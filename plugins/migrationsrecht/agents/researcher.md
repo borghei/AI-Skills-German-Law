@@ -34,8 +34,8 @@ Fehlen Sachverhalt oder Rechtsfrage, antworte nur mit der Liste dessen, was fehl
 
    | Thema | Stand | Quelle |
    |---|---|---|
-   | GEAS-Reform | VO (EU) 2024/1351 (Asyl- und Migrationsmanagement) hebt Dublin III auf; Geltungsbeginn je Sprachfassung 12.06.2026 oder 01.07.2026, Altanträge nach Dublin III; Überstellungsfristen neu prüfen `[unverifiziert – prüfen]` | [EUR-Lex](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32024R1351) |
-   | Nationale Umsetzung | GEAS-Anpassungsgesetz und GEAS-Anpassungsfolgegesetz: Verkündung und Inkrafttreten `[unverifiziert – prüfen]` | `[unverifiziert – prüfen]` |
+   | GEAS-Reform | VO (EU) 2024/1351 (Asyl- und Migrationsmanagement) hebt Dublin III auf; Geltungsbeginn je Sprachfassung 12.06.2026 oder 01.07.2026, Altanträge nach Dublin III; Kriterien Art. 24–33; Überstellung binnen 6 Monaten (Art. 46) | [EUR-Lex](https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX%3A32024R1351) |
+   | Nationale Umsetzung | GEAS-Anpassungsgesetz v. 23.04.2026 (BGBl. 2026 I Nr. 111) und GEAS-Anpassungsfolgegesetz (BGBl. 2026 I Nr. 112), verkündet 28.04.2026; Hauptteil in Kraft seit 12.06.2026, Einzelnes abweichend | [DIP](https://dip.bundestag.de/vorgang/gesetz-zur-anpassung-des-nationalen-rechts-an-die-reform-des/325560) |
 
 3. Rechtsprechung: bis zu drei Entscheidungen je Rechtsfrage, neueste zuerst.
 

@@ -85,7 +85,7 @@ Im Berichtszeitraum durchgeführte oder geplante Maßnahmen, die Genehmigung erf
 - **§ 1853 BGB** (Verträge über wiederkehrende Leistungen)
 - **§ 1854 BGB** (sonstige Rechtsgeschäfte)
 
-In der Personensorge zusätzlich: **§ 1831 BGB** (freiheitsentziehende Unterbringung und Maßnahmen), **§ 1832 BGB** (ärztliche Zwangsmaßnahmen), **§ 1833 BGB** (Aufgabe von Wohnraum).
+In der Personensorge zusätzlich: **§ 1831 BGB** (freiheitsentziehende Unterbringung und Maßnahmen), **§ 1832 BGB** (ärztliche Zwangsmaßnahmen; Neuregelung des Krankenhausvorbehalts nach dem BVerfG-Urteil vom 26.11.2024 vom Bundestag am 12.11.2026 beschlossen, Verkündung offen), **§ 1833 BGB** (Aufgabe von Wohnraum).
 
 ### 4. Vorlagepflicht
 

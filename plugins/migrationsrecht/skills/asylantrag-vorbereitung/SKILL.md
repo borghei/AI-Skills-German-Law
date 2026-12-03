@@ -45,7 +45,7 @@ Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 ### 2. Dublin-Vorprüfung (VO (EU) 2024/1351; Altfälle VO (EU) Nr. 604/2013)
 
 - **Regime bestimmen**: Registrierung ab 12.06.2026 → AMMR; vorher → Dublin III (Art. 84 Abs. 2 VO (EU) 2024/1351)
-- **Zuständigkeitskriterien** (Familienkriterien, Visum/Aufenthaltstitel, irreguläre Einreise; Dublin III: Art. 7 ff.; AMMR: Kriterien-Artikel `[unverifiziert – Artikelnummern in VO (EU) 2024/1351 prüfen]`)
+- **Zuständigkeitskriterien** (Familienkriterien, Visum/Aufenthaltstitel, irreguläre Einreise; Dublin III: Art. 7 ff.; AMMR: Art. 24–33 VO (EU) 2024/1351, u. a. Art. 25 unbegleitete Minderjährige, Art. 26–28 Familie, Art. 29 Aufenthaltstitel/Visum, Art. 33 Einreise; Überstellungsfrist 6 Monate, Art. 46)
 - **Eurodac-Treffer** in anderem Mitgliedstaat? – Wiederaufnahmegesuch / Aufnahmegesuch
 - **Selbsteintritt (Ermessensklausel Art. 35 Abs. 1 VO (EU) 2024/1351; Altfälle Art. 17 Dublin III)**: politische Souveränität DE; in Praxis bei systemischen Mängeln (EuGH, Urt. v. 21.12.2011 – verb. Rs. C-411/10, C-493/10, N.S. u.a., [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=EuGH&Datum=2011-12-21&Aktenzeichen=C-411/10); EuGH, Urt. v. 19.03.2019 – Rs. C-163/17, Jawo, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=EuGH&Datum=2019-03-19&Aktenzeichen=C-163/17)) oder bei Familieneinheit
 - **Überstellungsfristen Art. 46 VO (EU) 2024/1351**: **6 Monate** ab Annahme des Gesuchs; bis **1 Jahr** bei Haft; bis **3 Jahre** bei Flucht. Fristablauf = Zuständigkeitsübergang auf DE. Altfälle Art. 29 Dublin III: 6 / 12 / 18 Monate.
@@ -62,7 +62,7 @@ Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
   - **Interne Schutzalternative Art. 8**: kein Schutz, wenn vernünftigerweise in anderen Landesteil ausweichbar
 - **b) Asylberechtigung Art. 16a GG**
   - **Subsidiär gegenüber dem internationalen Schutz** und wegen **Drittstaatenregelung Art. 16a II GG / § 26a AsylG** in der Praxis selten einschlägig (Einreise aus EU = sicherer Drittstaat)
-- **c) Subsidiärer Schutz nach VO (EU) 2024/1347** (ernsthafter Schaden, Art. 15 `[unverifiziert – Artikelnummer prüfen]`; Altfälle § 4 AsylG aF)
+- **c) Subsidiärer Schutz nach VO (EU) 2024/1347** (ernsthafter Schaden, Art. 15; Altfälle § 4 AsylG aF)
   - **Ernsthafter Schaden**: (1) Todesstrafe, (2) Folter/unmenschliche oder erniedrigende Behandlung, (3) ernsthafte individuelle Bedrohung des Lebens / der Unversehrtheit infolge willkürlicher Gewalt im internen / internationalen bewaffneten Konflikt (EuGH, Urt. v. 17.02.2009 – Rs. C-465/07, Elgafaji, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=EuGH&Datum=2009-02-17&Aktenzeichen=C-465/07))
 - **d) Nationale Abschiebungsverbote**
   - **§ 60 V AufenthG**: Verstoß gegen EMRK (idR Art. 3) im Zielstaat
