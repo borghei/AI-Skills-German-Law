@@ -35,6 +35,10 @@ from pathlib import Path
 
 REQUIRED_PLUGIN_KEYS = {"name", "version", "description", "license"}
 REQUIRED_SKILL_FRONTMATTER = {"name", "description"}
+DESCRIPTION_MAX = 300
+SKILL_MAX_LINES = 300
+AGENT_MAX_WORDS = 900
+AGENT_ROLES = ("researcher", "drafter", "reviewer")
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PLUGINS_DIR = REPO_ROOT / "plugins"
 
@@ -162,6 +166,14 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
             if isinstance(meta[current_key], list):
                 meta[current_key].append(line.strip()[2:].strip())
             continue
+        # Nested mapping one level deep (`agents:` -> `  researcher: path`).
+        # Without this the agents-path check below never saw a dict and never ran.
+        nested = re.match(r"^\s+([A-Za-z_][A-Za-z0-9_]*):\s*(.+)$", line)
+        if nested and current_key:
+            if not isinstance(meta.get(current_key), dict):
+                meta[current_key] = {}
+            meta[current_key][nested.group(1)] = nested.group(2).strip().strip('"')
+            continue
         m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", line)
         if not m:
             continue
@@ -209,6 +221,26 @@ def validate_skill(skill_dir: Path, strict: bool, errors: list[ValidationError])
         errors.append(
             ValidationError(skill_md, "skill-frontmatter", "description too short or empty")
         )
+    # docs/AUTHORING.md: the description is resident in context in every
+    # session, so it is capped, and it must say when to use the skill.
+    desc = str(meta.get("description") or "")
+    if len(desc) > DESCRIPTION_MAX:
+        errors.append(ValidationError(
+            skill_md, "skill-frontmatter",
+            f"description is {len(desc)} chars, max {DESCRIPTION_MAX} (docs/AUTHORING.md)"))
+    if desc and "Use when" not in desc:
+        errors.append(ValidationError(
+            skill_md, "skill-frontmatter", 'description lacks the "Use when" trigger clause'))
+    if "## Zuerst klären" not in body:
+        errors.append(ValidationError(skill_md, "skill-body", 'missing "## Zuerst klären" gate'))
+    if "## Sub-Agent-Architektur" in body:
+        errors.append(ValidationError(
+            skill_md, "skill-body", '"## Sub-Agent-Architektur" was retired (docs/AUTHORING.md)'))
+    n_lines = text.count("\n") + 1
+    if n_lines > SKILL_MAX_LINES:
+        errors.append(ValidationError(
+            skill_md, "skill-body", f"{n_lines} lines, max {SKILL_MAX_LINES}"))
+
     # The frontmatter `name` is the slug the skill is invoked by. If it drifts
     # from the directory name the skill becomes unaddressable, and nothing else
     # in the toolchain catches it.
@@ -272,6 +304,49 @@ def validate_skill(skill_dir: Path, strict: bool, errors: list[ValidationError])
         errors.append(ValidationError(skill_dir, "skill", "missing test.md (eval fact pattern)"))
 
 
+def validate_agents(area: str, base: Path, errors: list[ValidationError]) -> None:
+    """Every area ships researcher/drafter/reviewer as real Claude Code subagents.
+
+    Before v1.0 the agent files had no `description` and no `tools`, so Claude
+    Code could not delegate to them; nothing checked that.
+    """
+    agents_dir = base / "agents"
+    for role in AGENT_ROLES:
+        path = agents_dir / f"{role}.md"
+        if not path.exists():
+            errors.append(ValidationError(path, "agent", "missing"))
+            continue
+        text = path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(text)
+        if meta.get("name") != f"{area}-{role}":
+            errors.append(ValidationError(path, "agent", f"name must be '{area}-{role}'"))
+        desc = str(meta.get("description") or "")
+        if not desc:
+            errors.append(ValidationError(path, "agent", "missing description"))
+        elif len(desc) > DESCRIPTION_MAX:
+            errors.append(ValidationError(
+                path, "agent", f"description is {len(desc)} chars, max {DESCRIPTION_MAX}"))
+        elif "Use when" not in desc and "Use proactively" not in desc:
+            errors.append(ValidationError(
+                path, "agent", 'description needs "Use when" or "Use proactively"'))
+        tools = meta.get("tools")
+        if not isinstance(tools, str) or not tools.strip():
+            errors.append(ValidationError(path, "agent", "tools must be a comma-separated string"))
+        elif re.search(r"\b(Agent|Task)\b", tools):
+            errors.append(ValidationError(path, "agent", "subagents cannot spawn agents"))
+        if str(meta.get("model", "")).strip() == "opus":
+            errors.append(ValidationError(path, "agent", "do not pin model: opus"))
+        words = len(body.split())
+        if words > AGENT_MAX_WORDS:
+            errors.append(ValidationError(
+                path, "agent", f"body is {words} words, max {AGENT_MAX_WORDS}"))
+        for target in re.findall(r"\]\((\.\.?/[^)#\s]*)", body):
+            resolved = (path.parent / target).resolve()
+            if not str(resolved).startswith(str(base.resolve())):
+                errors.append(ValidationError(
+                    path, "agent", f"link leaves the plugin folder: {target}"))
+
+
 def validate_area(area: str, strict: bool, errors: list[ValidationError]) -> None:
     base = PLUGINS_DIR / area
     if not base.is_dir():
@@ -285,6 +360,7 @@ def validate_area(area: str, strict: bool, errors: list[ValidationError]) -> Non
     for required in ("README.md", "skills"):
         if not (base / required).exists():
             errors.append(ValidationError(base / required, "area", "missing"))
+    validate_agents(area, base, errors)
     skills_dir = base / "skills"
     if skills_dir.is_dir():
         skill_dirs = [p for p in skills_dir.iterdir() if p.is_dir()]
