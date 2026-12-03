@@ -3,9 +3,9 @@ name: grundrechtspruefung
 description: "3-Stufen-Grundrechtsprüfung nach Schutzbereich, Eingriff und verfassungsrechtlicher Rechtfertigung inkl. Verhältnismäßigkeit und neuer Formel zu Art. 3 GG. Use when ein Hoheitsakt am Maßstab eines Freiheits- oder Gleichheitsrechts (Art. 1–19 GG) zu prüfen ist – ob als Vorstufe einer Verfassungsbeschwerde, im verwaltungsrechtlichen Klageverfahren oder in einem Gutachten zur Gesetzesfolgenabschätzung."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini

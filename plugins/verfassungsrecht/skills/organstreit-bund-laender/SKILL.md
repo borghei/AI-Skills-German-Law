@@ -3,9 +3,9 @@ name: organstreit-bund-laender
 description: "Abgrenzung Organstreit (Art. 93 I Nr. 1 GG, §§ 63 ff. BVerfGG), Bund-Länder-Streit (Art. 93 I Nr. 3 GG, §§ 68 ff. BVerfGG) und abstrakte Normenkontrolle (Art. 93 I Nr. 2 GG, §§ 76 ff. BVerfGG) inkl. Antragsberechtigung, Antragsgegenstand und Frist. Use when ein Verfassungsorgan, eine Bundes- oder Landesregierung oder ein Bundestagsdrittel eine Kompetenz- oder Verfahrensfrage vor das BVerfG bringen will."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini

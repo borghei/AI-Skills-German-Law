@@ -3,9 +3,9 @@ name: nachpruefungsverfahren-vergabekammer
 description: "Nachprüfungsverfahren vor der Vergabekammer §§ 155 ff. GWB – Antragsbefugnis § 160 Abs. 2 GWB (Interesse, Rechtsverletzung, Schadensgefahr), Rügeobliegenheit § 160 Abs. 3 GWB (10-Kalendertage-Frist), Suspensiveffekt § 169 GWB, Entscheidung § 168 GWB, Kostenfolgen § 182 GWB. Use when ein Bieter wegen drohender oder erfolgter Rechtsverletzung im Vergabeverfahren Eilrechtsschutz vor der zuständigen Vergabekammer (Bund: BKartA, Land: VK des jeweiligen Landes) sucht."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini

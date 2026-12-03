@@ -3,9 +3,9 @@ name: ausschreibungspruefung
 description: "Prüfung der Vergabeunterlagen einer EU-weiten Ausschreibung auf Vergaberechtskonformität (Bieterperspektive) – Eignungsanforderungen §§ 122–124 GWB, Mindestanforderungen, Zuschlagskriterien § 127 GWB und deren Gewichtung, Diskriminierungsverbot § 97 Abs. 2 GWB, Leistungsbeschreibung § 31 VgV, Losaufteilung § 97 Abs. 4 GWB. Use when ein Bieter vor Angebotsabgabe (oder ein Auftraggeber vor Bekanntmachung) klären muss, ob die Vergabeunterlagen rügefest sind."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini

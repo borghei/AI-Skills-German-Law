@@ -3,9 +3,9 @@ name: verfassungsbeschwerde
 description: "Zulässigkeits- und Begründetheitsprüfung einer Verfassungsbeschwerde nach Art. 93 I Nr. 4a GG, §§ 90 ff. BVerfGG inklusive Schriftsatzentwurf. Use when ein Mandant gegen einen Hoheitsakt (Gesetz, Verwaltungsakt, fachgerichtliches Urteil) eine Grundrechtsverletzung rügen möchte oder ein bereits eingegangener Beschwerdeentwurf auf Zulässigkeit geprüft werden soll."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini

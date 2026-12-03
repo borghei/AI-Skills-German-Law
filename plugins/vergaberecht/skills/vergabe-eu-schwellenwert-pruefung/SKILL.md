@@ -3,9 +3,9 @@ name: vergabe-eu-schwellenwert-pruefung
 description: "Schwellenwert- und Verfahrensprüfung im deutschen Vergaberecht – geschätzter Auftragswert nach § 3 VgV (Vollwertprinzip, Loseregelung § 3 Abs. 7 VgV), Abgleich mit aktuellen EU-Schwellenwerten (VO (EU) – regelmäßig prüfen), Auftraggebereigenschaft § 99 GWB und Empfehlung der Verfahrensart. Use when ein Auftraggeber vor Bekanntmachung klären muss, ob Oberschwellen- (GWB Teil 4 / VgV / SektVO / KonzVgV / VSVgV) oder Unterschwellenbereich (UVgO / VOB/A) gilt."
 language: de
 agents:
-  researcher: ../agents/researcher.md
-  drafter: ../agents/drafter.md
-  reviewer: ../agents/reviewer.md
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
