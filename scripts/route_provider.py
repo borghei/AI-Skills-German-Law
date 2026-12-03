@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 AREAS = [
     "arbeitsrecht",
     "datenschutzrecht",
@@ -100,7 +101,7 @@ GEMINI_FOOTER = """
 ----- END GEM INSTRUCTIONS -----
 
 Reminder: This Gem runs OUTSIDE the § 203 StGB-compliant gateway by default.
-For Mandatsarbeit, route via a German gateway (see references/gateway-setup.md).
+For Mandatsarbeit, route via a German gateway (see docs/references/gateway-setup.md).
 """
 
 OPENAI_HEADER = """SYSTEM INSTRUCTIONS — OpenAI Custom GPT / Assistant
@@ -130,7 +131,7 @@ OPENAI_FOOTER = """
 ----- END INSTRUCTIONS -----
 
 Reminder: This Assistant runs OUTSIDE the § 203 StGB-compliant gateway by default.
-For Mandatsarbeit, route via a German gateway (see references/gateway-setup.md).
+For Mandatsarbeit, route via a German gateway (see docs/references/gateway-setup.md).
 """
 
 
@@ -155,14 +156,14 @@ def render(provider: str, skill_path: str, frontmatter: str, body: str) -> str:
 
 def find_skills(area: str | None, skill: str | None) -> list[Path]:
     if skill:
-        skill_dir = REPO_ROOT / skill
+        skill_dir = PLUGINS_DIR / skill
         if not skill_dir.is_dir():
             sys.exit(f"skill directory not found: {skill_dir}")
         return [skill_dir]
     areas = [area] if area else AREAS
     found: list[Path] = []
     for a in areas:
-        skills_dir = REPO_ROOT / a / "skills"
+        skills_dir = PLUGINS_DIR / a / "skills"
         if not skills_dir.is_dir():
             continue
         for p in sorted(skills_dir.iterdir()):

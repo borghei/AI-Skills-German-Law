@@ -1928,20 +1928,20 @@ The reference section points to the binding documentation that every skill in th
 ## Source documents
 
 - **[README.md]({GITHUB_URL}/blob/main/README.md)** — project overview, install, and architecture.
-- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/CONVENTIONS.md)** — provider-neutral conventions every skill must follow (language, methodology, citation discipline).
-- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/VERIFICATION_STATUS.md)** — current snapshot of which plugins have completed an external case-law verification pass.
+- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md)** — provider-neutral conventions every skill must follow (language, methodology, citation discipline).
+- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md)** — current snapshot of which plugins have completed an external case-law verification pass.
 - **[CHANGELOG.md]({GITHUB_URL}/blob/main/CHANGELOG.md)** — notable changes per release.
-- **[QUICKSTART.md]({GITHUB_URL}/blob/main/QUICKSTART.md)** — 60-second walkthrough.
+- **[QUICKSTART.md]({GITHUB_URL}/blob/main/docs/QUICKSTART.md)** — 60-second walkthrough.
 - **[CONTRIBUTING.md]({GITHUB_URL}/blob/main/CONTRIBUTING.md)** — how to add or fix a skill.
 
 ## Tooling and automation
 
 Deterministic helpers that run without a model, plus the eval and verification harness:
 
-- **[references/rechner.md]({GITHUB_URL}/blob/main/references/rechner.md)** — deterministic legal calculators: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG and GKG fees, and Feiertage for all 16 Bundesländer.
+- **[references/rechner.md]({GITHUB_URL}/blob/main/docs/references/rechner.md)** — deterministic legal calculators: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG and GKG fees, and Feiertage for all 16 Bundesländer.
 - **[scripts/verify_citations.py]({GITHUB_URL}/blob/main/scripts/verify_citations.py)** — resolves `§`-anchors, ECLI and CELEX citations against gesetze-im-internet.de; offline-informational, `--strict` to gate.
 - **[evals/]({GITHUB_URL}/blob/main/evals/README.md)** — behavioural, LLM-graded eval harness (promptfoo) generated from the per-skill `test.md` files.
-- **[references/mcp-template.json]({GITHUB_URL}/blob/main/references/mcp-template.json)** — live legal-data wiring via the NeuRIS (rechtsinformationen.bund.de) MCP server.
+- **[references/mcp-template.json]({GITHUB_URL}/blob/main/docs/references/mcp-template.json)** — live legal-data wiring via the NeuRIS (rechtsinformationen.bund.de) MCP server.
 
 ## Repository conventions (summary)
 
@@ -2303,20 +2303,20 @@ Die Referenz verweist auf die verbindliche Dokumentation, der jeder Skill dieses
 ## Grundlagendokumente
 
 - **[README.md]({GITHUB_URL}/blob/main/README.md)** — Projektüberblick, Installation und Architektur.
-- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/CONVENTIONS.md)** — anbieterneutrale Konventionen, die jeder Skill einhalten muss (Sprache, Methodik, Zitierdisziplin).
-- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/VERIFICATION_STATUS.md)** — aktueller Stand, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.
+- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md)** — anbieterneutrale Konventionen, die jeder Skill einhalten muss (Sprache, Methodik, Zitierdisziplin).
+- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md)** — aktueller Stand, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.
 - **[CHANGELOG.md]({GITHUB_URL}/blob/main/CHANGELOG.md)** — wesentliche Änderungen je Release.
-- **[QUICKSTART.md]({GITHUB_URL}/blob/main/QUICKSTART.md)** — Einstieg in 60 Sekunden.
+- **[QUICKSTART.md]({GITHUB_URL}/blob/main/docs/QUICKSTART.md)** — Einstieg in 60 Sekunden.
 - **[CONTRIBUTING.md]({GITHUB_URL}/blob/main/CONTRIBUTING.md)** — wie Sie einen Skill ergänzen oder korrigieren.
 
 ## Werkzeuge und Automatisierung
 
 Deterministische Helfer, die ohne Modell laufen, sowie die Eval- und Prüfumgebung:
 
-- **[references/rechner.md]({GITHUB_URL}/blob/main/references/rechner.md)** — deterministische Rechner: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG- und GKG-Gebühren sowie Feiertage aller 16 Bundesländer.
+- **[references/rechner.md]({GITHUB_URL}/blob/main/docs/references/rechner.md)** — deterministische Rechner: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG- und GKG-Gebühren sowie Feiertage aller 16 Bundesländer.
 - **[scripts/verify_citations.py]({GITHUB_URL}/blob/main/scripts/verify_citations.py)** — löst `§`-Anker sowie ECLI- und CELEX-Fundstellen gegen gesetze-im-internet.de auf; standardmäßig nur informatorisch, mit `--strict` als Gate.
 - **[evals/]({GITHUB_URL}/blob/main/evals/README.md)** — verhaltensbasierte, LLM-bewertete Eval-Umgebung (promptfoo), erzeugt aus den `test.md`-Dateien der einzelnen Skills.
-- **[references/mcp-template.json]({GITHUB_URL}/blob/main/references/mcp-template.json)** — Anbindung an Live-Rechtsdaten über den MCP-Server von NeuRIS (rechtsinformationen.bund.de).
+- **[references/mcp-template.json]({GITHUB_URL}/blob/main/docs/references/mcp-template.json)** — Anbindung an Live-Rechtsdaten über den MCP-Server von NeuRIS (rechtsinformationen.bund.de).
 
 ## Konventionen des Repositorys (Kurzfassung)
 

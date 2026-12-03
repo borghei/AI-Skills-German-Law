@@ -61,7 +61,7 @@ Every skill lives inside an area directory and follows this layout:
 
 ### Authoring Workflow
 
-1. Read [`CONVENTIONS.md`](./CONVENTIONS.md) and [`references/zitierweise.md`](./references/zitierweise.md) before writing anything.
+1. Read [`CONVENTIONS.md`](./docs/CONVENTIONS.md) and [`references/zitierweise.md`](./docs/references/zitierweise.md) before writing anything.
 2. Create the directory structure under the appropriate area (e.g., `arbeitsrecht/skills/<your-skill>/`).
 3. Write `SKILL.md` following the canonical structure (frontmatter + Zweck / Eingaben / Ablauf / Researcher-Drafter-Reviewer / Quellen / Ausgabeformat / Beispiele / Risiken).
 4. Add a `test.md` fact pattern.
@@ -97,7 +97,7 @@ Skills failing structural validation will be sent back. Run before opening a PR.
 
 ## Citation Standard
 
-Every legal assertion must be sourced. See [`references/zitierweise.md`](./references/zitierweise.md).
+Every legal assertion must be sourced. See [`references/zitierweise.md`](./docs/references/zitierweise.md).
 
 Three verification states are mandatory:
 

@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 
 # Curated chains. Add new ones here as patterns emerge.
 PRESET_CHAINS: dict[str, list[str]] = {
@@ -75,7 +76,7 @@ def strip_frontmatter(text: str) -> tuple[str, str]:
 
 def find_skill(skill_path: str) -> Path:
     """skill_path is like 'arbeitsrecht/kuendigungs-pruefung'."""
-    candidate = REPO_ROOT / skill_path.split("/")[0] / "skills" / skill_path.split("/")[1] / "SKILL.md"
+    candidate = PLUGINS_DIR / skill_path.split("/")[0] / "skills" / skill_path.split("/")[1] / "SKILL.md"
     if not candidate.exists():
         sys.exit(f"skill not found: {candidate}")
     return candidate

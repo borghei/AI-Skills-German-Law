@@ -10,332 +10,332 @@
   "plugins": [
     {
       "name": "arbeitsrecht",
-      "source": "./arbeitsrecht",
+      "source": "./plugins/arbeitsrecht",
       "description": "Arbeitsrecht – KSchG-Kündigungsprüfung (allgemeiner & besonderer Schutz), § 102 BetrVG Anhörung, Aufhebungsvertrag inkl. Sperrzeit § 159 SGB III, Abmahnung nach BAG-Standard, Sozialauswahl, Massenentlassung §§ 17–18 KSchG, Arbeitszeit/Zeiterfassung, Entgeltfortzahlung/BEM, Mutterschutz/Elternzeit, Mindestlohn/Minijob/Aktivrente, Statusfeststellung, Wettbewerbsverbot, Betriebsratswahl-Anfechtung. Rechtsstand Oktober 2026."
     },
     {
       "name": "datenschutzrecht",
-      "source": "./datenschutzrecht",
+      "source": "./plugins/datenschutzrecht",
       "description": "Datenschutzrecht / GDPR – DSGVO, BDSG, TTDSG. AVV-Review (Art. 28), Auskunftsersuchen Art. 15, Datenpannenmeldung Art. 33/34, DPIA Art. 35, Drittlandtransfer Kap. V + Schrems II, Beschäftigtendatenschutz § 26 BDSG."
     },
     {
       "name": "vertragsrecht",
-      "source": "./vertragsrecht",
+      "source": "./plugins/vertragsrecht",
       "description": "Vertragsrecht – AGB-Kontrolle §§ 305–310 BGB, Klauselgestaltung B2B/B2C, c.i.c., Leistungsstörungsrecht §§ 280 ff., Anfechtung §§ 119 ff., Rücktritt und Schadensersatz."
     },
     {
       "name": "mietrecht",
-      "source": "./mietrecht",
+      "source": "./plugins/mietrecht",
       "description": "Mietrecht – Wohnraummiete, Mieterhöhung § 558 BGB, Modernisierung § 559, Eigenbedarfs- und Verwertungskündigung §§ 573 ff. BGB, Betriebskosten- und Heizkostenabrechnung, Index-/Staffelmiete, möbliertes Wohnen, Heizungstausch §§ 559e/559f BGB, Tod des Mieters, Mietwucher. Rechtsstand Oktober 2026."
     },
     {
       "name": "gesellschaftsrecht",
-      "source": "./gesellschaftsrecht",
+      "source": "./plugins/gesellschaftsrecht",
       "description": "Gesellschaftsrecht – GmbH-Recht (GmbHG), Geschäftsführerhaftung §§ 43, 64, Gesellschafterbeschlüsse und Anfechtungsklage, Stammkapital, AG-Grundzüge, Umwandlungsrecht-Einstieg."
     },
     {
       "name": "strafrecht",
-      "source": "./strafrecht",
+      "source": "./plugins/strafrecht",
       "description": "Strafrecht – Strafbefehl-Verteidigung (§§ 407 ff. StPO), Akteneinsicht und -aufbereitung, OWi-Verkehrsrecht, Beschuldigtenbelehrung § 136 StPO, Beweisverwertungsverbote."
     },
     {
       "name": "ki-vo-compliance",
-      "source": "./ki-vo-compliance",
+      "source": "./plugins/ki-vo-compliance",
       "description": "EU KI-VO / EU AI Act (VO (EU) 2024/1689) – Hochrisiko-Klassifizierung Art. 6 + Anhang III, Betreiberpflichten Art. 26, Transparenzpflichten Art. 50, GPAI-Anbieterpflichten Art. 51 ff., Konformitätsbewertung, Sanktionen Art. 99."
     },
     {
       "name": "nis2",
-      "source": "./nis2",
+      "source": "./plugins/nis2",
       "description": "NIS2-Richtlinie (EU 2022/2555) / NIS2UmsuCG – Risikomanagement Art. 21, 24-Stunden-Frühwarnung & 72h-Bericht Art. 23, Geschäftsleitungs-Haftung, KRITIS-Schnittstelle, BSI-Meldepflichten."
     },
     {
       "name": "hinweisgeberschutz",
-      "source": "./hinweisgeberschutz",
+      "source": "./plugins/hinweisgeberschutz",
       "description": "HinSchG (Hinweisgeberschutzgesetz) – Einrichtung interne Meldestelle § 12, Vertraulichkeitsschutz § 8, Anonymität § 16, Repressalienverbot § 36, externe Meldestelle, Pflicht ab 50 EE."
     },
     {
       "name": "lieferkettengesetz",
-      "source": "./lieferkettengesetz",
+      "source": "./plugins/lieferkettengesetz",
       "description": "LkSG (Lieferkettensorgfaltspflichtengesetz) – Risikomanagement § 4, Risikoanalyse § 5, Präventionsmaßnahmen § 6, Abhilfemaßnahmen § 7, Beschwerdeverfahren § 8, Berichterstattung an BAFA § 10. Erweiterung durch CSDDD (EU)."
     },
     {
       "name": "dora",
-      "source": "./dora",
+      "source": "./plugins/dora",
       "description": "DORA (Digital Operational Resilience Act, VO (EU) 2022/2554) – IKT-Risikomanagement Art. 5 ff., Meldung schwerwiegender IKT-Vorfälle Art. 19, Threat-Led Penetration Testing Art. 26, Drittparteienrisiko Art. 28 ff., für Finanzunternehmen."
     },
     {
       "name": "dsa-dma",
-      "source": "./dsa-dma",
+      "source": "./plugins/dsa-dma",
       "description": "DSA / DMA – Digital Services Act (VO (EU) 2022/2065) und Digital Markets Act (VO (EU) 2022/1925). Pflichten von Hosting-Anbietern, Online-Plattformen, VLOPs, Gatekeepern; Notice-and-Action Art. 16 DSA, Statement of Reasons Art. 17, Risikobewertung Art. 34."
     },
     {
       "name": "csrd",
-      "source": "./csrd",
+      "source": "./plugins/csrd",
       "description": "CSRD (Corporate Sustainability Reporting Directive, RL (EU) 2022/2464) und ESRS. Doppelte Wesentlichkeitsanalyse, Berichtspflichten, Prüfungspflichten, phasierte Anwendung 2024 bis 2028, Vorbereitung für CSDDD."
     },
     {
       "name": "insolvenzrecht",
-      "source": "./insolvenzrecht",
+      "source": "./plugins/insolvenzrecht",
       "description": "Insolvenzrecht und Sanierungsrahmen. Insolvenzantragspflicht § 15a InsO, StaRUG-Restrukturierungsplan, 13-Wochen-Liquiditätsplanung, positive Fortbestehensprognose, Zahlungsunfähigkeit und Überschuldung §§ 17, 19 InsO."
     },
     {
       "name": "prozessrecht",
-      "source": "./prozessrecht",
+      "source": "./plugins/prozessrecht",
       "description": "Zivilprozessrecht. Klageschrift §§ 253 ff. ZPO, Streitgegenstand, Sachvortrag und Beweisantritt, Zuständigkeit, Rechtsmittel, Vollstreckung."
     },
     {
       "name": "it-recht",
-      "source": "./it-recht",
+      "source": "./plugins/it-recht",
       "description": "IT-Recht (Fachanwaltschaft). IT-Vertragsgestaltung (SaaS, Outsourcing, Werkvertrag/Dienstvertrag), Softwarelizenzrecht, Open Source Compliance, KI- und DSGVO-Verzahnung, Cloud-AVV, EVB-IT."
     },
     {
       "name": "bankrecht",
-      "source": "./bankrecht",
+      "source": "./plugins/bankrecht",
       "description": "Bank- und Kapitalmarktrecht (Fachanwaltschaft). Kreditvertragsprüfung, Verbraucherdarlehen §§ 491 ff. BGB, Anlageberatung WpHG, MiFID II, Bauspar- und Hypothekenrecht."
     },
     {
       "name": "erbrecht",
-      "source": "./erbrecht",
+      "source": "./plugins/erbrecht",
       "description": "Erbrecht (Fachanwaltschaft). Testament und Erbvertrag §§ 1937 ff., 2274 ff. BGB, Pflichtteil §§ 2303 ff. BGB, Erbschein, Erbengemeinschaft, Erbschaftsteuer."
     },
     {
       "name": "familienrecht",
-      "source": "./familienrecht",
+      "source": "./plugins/familienrecht",
       "description": "Familienrecht (Fachanwaltschaft). Ehescheidung §§ 1564 ff. BGB, Zugewinnausgleich §§ 1372 ff. BGB, Unterhalt, Sorgerecht §§ 1626 ff. BGB, Umgangsrecht."
     },
     {
       "name": "betreuungsrecht",
-      "source": "./betreuungsrecht",
+      "source": "./plugins/betreuungsrecht",
       "description": "Betreuungsrecht (Reform 2023, §§ 1814 ff. BGB). Betreuungsbestellung, Jahresbericht § 1863 BGB, Vermögensverzeichnis und Rechnungslegung §§ 1835, 1865 BGB, Genehmigungspflicht-Prüfung §§ 1848 ff. BGB."
     },
     {
       "name": "gewerblicher-rechtsschutz",
-      "source": "./gewerblicher-rechtsschutz",
+      "source": "./plugins/gewerblicher-rechtsschutz",
       "description": "Gewerblicher Rechtsschutz (Fachanwaltschaft). Markenrecht MarkenG, Patentrecht PatG, Designrecht DesignG, UWG-Lauterkeitsrecht, Schutzrechtsverletzung und Abmahnung."
     },
     {
       "name": "steuerrecht",
-      "source": "./steuerrecht",
+      "source": "./plugins/steuerrecht",
       "description": "Steuerrecht (Fachanwaltschaft). Abgabenordnung AO, Außenprüfung/Betriebsprüfung §§ 193 ff. AO, Einspruchsverfahren §§ 347 ff. AO, Finanzgerichtsverfahren FGO, Aussetzung der Vollziehung, Korrekturvorschriften §§ 172 ff. AO, Stundung/Erlass/Vollstreckung, Haftungsbescheid, Fristen/Verspätungszuschlag, Grundsteuer, E-Rechnung, Selbstanzeige § 371 AO. Rechtsstand Oktober 2026."
     },
     {
       "name": "verwaltungsrecht",
-      "source": "./verwaltungsrecht",
+      "source": "./plugins/verwaltungsrecht",
       "description": "Verwaltungsrecht (Fachanwaltschaft). Widerspruchsverfahren §§ 68 ff. VwGO, Anfechtungs- und Verpflichtungsklage §§ 42, 113 VwGO, einstweiliger Rechtsschutz § 80 VwGO, Vollstreckung VwVG."
     },
     {
       "name": "europarecht",
-      "source": "./europarecht",
+      "source": "./plugins/europarecht",
       "description": "Europarecht aus deutscher Praxisperspektive – Vorabentscheidungsverfahren Art. 267 AEUV inkl. CILFIT/acte clair und BVerfG-Kontrolle Art. 101 I 2 GG, Vertragsverletzungsverfahren Art. 258–260 AEUV, Richtlinien-Umsetzungsprüfung (unmittelbare Wirkung, richtlinienkonforme Auslegung, Francovich-Staatshaftung)."
     },
     {
       "name": "verfassungsrecht",
-      "source": "./verfassungsrecht",
+      "source": "./plugins/verfassungsrecht",
       "description": "Deutsches Verfassungsrecht – Grundgesetz, BVerfGG, Grundrechtsdogmatik, Organstreitigkeiten. Verfassungsbeschwerde (Zulässigkeit §§ 90 ff. BVerfGG, Begründetheit), 3-Stufen-Grundrechtsprüfung mit Verhältnismäßigkeit, Abgrenzung Organstreit / Bund-Länder-Streit / abstrakte Normenkontrolle (Art. 93 GG)."
     },
     {
       "name": "umweltrecht",
-      "source": "./umweltrecht",
+      "source": "./plugins/umweltrecht",
       "description": "Deutsches Umweltrecht – Immissionsschutz (BImSchG §§ 4–7, 17, 20; 4./9. BImSchV; TA Luft/Lärm), Abfallrecht (KrWG §§ 3, 6, 14, 17, 47), Wasserrecht (WHG §§ 8 ff.), Naturschutz (BNatSchG §§ 13 ff., 44 ff., 64), UVP (UVPG §§ 5, 7, 15, 18, 25; UmwRG § 4), Bodenschutz (BBodSchG)."
     },
     {
       "name": "sozialrecht",
-      "source": "./sozialrecht",
+      "source": "./plugins/sozialrecht",
       "description": "Sozialrecht – Sozialgesetzbuch I–XII, Sozialgerichtsverfahren (SGG), Sozialverwaltungsverfahren (SGB X). Bürgergeld-Anspruchsprüfung § 7 ff. SGB II, Renten nach SGB VI (Altersrente / Erwerbsminderungsrente §§ 35, 43), Widerspruch gegen Leistungsbescheid § 84 SGG."
     },
     {
       "name": "vergaberecht",
-      "source": "./vergaberecht",
+      "source": "./plugins/vergaberecht",
       "description": "Deutsches Vergaberecht – Oberschwellenbereich (GWB Teil 4, VgV/SektVO/KonzVgV/VSVgV) und Unterschwellenbereich (UVgO/VOB/A). Schwellenwert- und Verfahrensprüfung, Nachprüfung vor der Vergabekammer (§§ 155 ff. GWB) inkl. Rügeobliegenheit § 160 III GWB, Ausschreibungsprüfung (Eignung §§ 122–124, Zuschlag § 127 GWB)."
     },
     {
       "name": "wettbewerbsrecht",
-      "source": "./wettbewerbsrecht",
+      "source": "./plugins/wettbewerbsrecht",
       "description": "Deutsches Lauterkeitsrecht (UWG) – Prüfung einer UWG-Abmahnung § 13 UWG (Aktivlegitimation, Rechtsmissbrauch § 8c, Vertragsstrafe § 13a, Aufwendungsersatz § 13 III), irreführende und vergleichende Werbung §§ 5, 5a, 5b, 6 UWG, einstweilige Verfügung §§ 12 ff. UWG mit Dringlichkeitsvermutung und Vollziehungsfrist § 929 II ZPO."
     },
     {
       "name": "handelsrecht",
-      "source": "./handelsrecht",
+      "source": "./plugins/handelsrecht",
       "description": "Deutsches Handelsrecht (HGB) – Kaufmannseigenschaft und Handelsregister §§ 1–15 HGB inkl. Publizitätswirkung, Handelsvertretervertrag §§ 84 ff. HGB mit Provision und Ausgleichsanspruch § 89b, Besonderheiten des Handelsgeschäfts §§ 343 ff. HGB einschließlich kaufmännischer Untersuchungs- und Rügepflicht §§ 377/378 HGB."
     },
     {
       "name": "medizinrecht",
-      "source": "./medizinrecht",
+      "source": "./plugins/medizinrecht",
       "description": "Deutsches Medizinrecht – Arzthaftung und Aufklärungspflicht (§§ 630a–630h BGB, § 823 BGB), Patientenrechte und Akteneinsicht (§ 630g BGB iVm Art. 15 DSGVO), berufsrechtliche Pflichten nach MBO-Ä (Werbung, Schweigepflicht § 203 StGB, Dokumentation, Fernbehandlung). Schnittstellen SGB V, BÄO, AMG, MPDG."
     },
     {
       "name": "versicherungsrecht",
-      "source": "./versicherungsrecht",
+      "source": "./plugins/versicherungsrecht",
       "description": "Deutsches Versicherungsvertragsrecht (VVG) – Deckungsprüfung in drei Stufen mit Unklarheitenregel § 305c II BGB und AGB-Kontrolle §§ 307 ff. BGB; vorvertragliche Anzeigepflicht §§ 19–22 VVG und Obliegenheiten §§ 28 ff. VVG inkl. Quotelung, Kausalitätsgegenbeweis und Belehrungspflichten; Haftung Versicherungsmakler §§ 60–63 VVG."
     },
     {
       "name": "baurecht",
-      "source": "./baurecht",
+      "source": "./plugins/baurecht",
       "description": "Deutsches Baurecht – privates Baurecht (BGB-Werkvertrag §§ 631 ff., Bauvertragsrecht 2018 §§ 650a–u, VOB/B als AGB inkl. Inhaltskontrolle, HOAI) und öffentliches Baurecht (BauGB §§ 29–35 Vorhabenzulässigkeit, BauNVO, Landes-BauO). Mängelprüfung, Baugenehmigung, Nachbarrechtsschutz und Eilrechtsschutz § 80a VwGO, § 212a BauGB."
     },
     {
       "name": "aussenwirtschaft-zoll-sanktionen",
-      "source": "./aussenwirtschaft-zoll-sanktionen",
+      "source": "./plugins/aussenwirtschaft-zoll-sanktionen",
       "description": "Außenwirtschafts-, Zoll- und Sanktionsrecht – Dual-Use-Ausfuhrprüfung VO (EU) 2021/821 inkl. BAFA-Genehmigung und Catch-all Art. 4, Sanktionslisten-Screening nach EU-Sanktions-VOen (833/2014 u.a.) mit Bereitstellungsverbot-Workflow, Tarifierung Unionszollkodex VO (EU) 952/2013 und verbindliche Zolltarifauskunft Art. 33 UZK."
     },
     {
       "name": "geldwaesche-aml-kyc",
-      "source": "./geldwaesche-aml-kyc",
+      "source": "./plugins/geldwaesche-aml-kyc",
       "description": "Geldwäsche- und Terrorismusfinanzierungs-Prävention – GwG-Risikoanalyse § 5, KYC-Identifikationspflicht §§ 10 ff. mit wirtschaftlich Berechtigtem und Transparenzregister, Verdachtsmeldung an FIU § 43 inkl. § 46 Stillhaltepflicht und § 47 Tippoff-Verbot. Schnittstellen zu § 261 StGB, KWG §§ 25h–25j, MaRisk; EU-Vollharmonisierung (AMLR / AMLA)."
     },
     {
       "name": "energierecht",
-      "source": "./energierecht",
+      "source": "./plugins/energierecht",
       "description": "Deutsches Energierecht – Netzanschluss §§ 17/18 EnWG und §§ 8 ff. EEG inkl. BNetzA-Beschlussverfahren, EEG-Förderprüfung (Marktprämie, Inbetriebnahme, MaStR-Meldung, anzulegender Wert) und Energieeffizienzpflichten nach EnEfG/EDL-G (EnMS-Pflicht ab 7,5 GWh/a, Energieaudit Nicht-KMU, Schnittstelle GEG/CSRD)."
     },
     {
       "name": "verkehrsrecht",
-      "source": "./verkehrsrecht",
+      "source": "./plugins/verkehrsrecht",
       "description": "Deutsches Straßenverkehrsrecht in drei Säulen: zivilrechtliche Haftung (StVG §§ 7, 17, 18; BGB §§ 823, 249–254) mit Quotenrechtsprechung und Schadensposten, verwaltungsrechtliche Fahreignungsprüfung (FeV §§ 11, 13, 14, 46; MPU-Anordnung; § 80 V VwGO), Verkehrs-OWi (StVO, BKatV, OWiG §§ 67, 71) und Schnittstelle Verkehrsstrafrecht §§ 142, 315c, 316 StGB."
     },
     {
       "name": "transportrecht",
-      "source": "./transportrecht",
+      "source": "./plugins/transportrecht",
       "description": "Deutsches Transportrecht – HGB-Frachtführerhaftung §§ 407–452d (Obhutshaftung § 425, Begrenzung § 431 mit 8,33 SZR/kg, qualifiziertes Verschulden § 435, Schadensanzeige § 438, Verjährung § 439), CMR für grenzüberschreitenden Straßengüterverkehr (Art. 17, 23, 29, 30, 31, 32), Speditionsvertrag §§ 453 ff. HGB, ADSp 2017 als AGB."
     },
     {
       "name": "produktrecht",
-      "source": "./produktrecht",
+      "source": "./plugins/produktrecht",
       "description": "Deutsches Produktrecht – verschuldensunabhängige Herstellerhaftung nach ProdHaftG und Produzentenhaftung § 823 BGB (Konstruktions-, Fabrikations-, Instruktions-, Produktbeobachtungsfehler), Produktsicherheit GPSR (VO (EU) 2023/988) mit ProdSG-Übergang und sektoraler Harmonisierung, Rückrufrecht zivil- und öffentlich-rechtlich (Marktaufsicht der Länder, BAuA, Safety Business Gateway)."
     },
     {
       "name": "ki-governance",
-      "source": "./ki-governance",
+      "source": "./plugins/ki-governance",
       "description": "KI-Governance als Querschnittsdisziplin – Aufbau- und Ablauforganisation für den KI-Einsatz, Rollen, Lieferantenmanagement (AVV Art. 28 DSGVO, § 43e BRAO), Ethik-Leitplanken, ISO/IEC 42001 / 23894, NIST AI RMF, BSI AIC4. Skills: KI-Risikoassessment, KI-Monitoring-Konzept, KI-Richtlinien-Entwurf. Gesetzliche KI-VO-Pflichten siehe Plugin ki-vo-compliance."
     },
     {
       "name": "patentrecht",
-      "source": "./patentrecht",
+      "source": "./plugins/patentrecht",
       "description": "Deutsches und europäisches Patentrecht – Patentanmeldung und Vorprüfung nach PatG/EPÜ (technischer Charakter, Neuheit § 3 PatG / Art. 54 EPÜ, erfinderische Tätigkeit § 4 PatG / Art. 56 EPÜ, Aufgabe-Lösungs-Ansatz), Patentverletzungsklage §§ 9, 14, 139 ff. PatG (Düsseldorfer Modell, dreifache Schadensberechnung, Äquivalenz), Freedom-to-Operate. Hinweise auf GebrMG, ArbnErfG, Einheitspatent/UPC."
     },
     {
       "name": "migrationsrecht",
-      "source": "./migrationsrecht",
+      "source": "./plugins/migrationsrecht",
       "description": "Deutsches Migrations- und Asylrecht – Aufenthaltstitel-Systematik nach AufenthG (Erteilungsvoraussetzungen § 5, Erwerb/Studium/Familiennachzug/humanitäre Titel, Chancen-Aufenthalt § 25c), Asylantrag und BAMF-Verfahren nach AsylG (§§ 3, 4, 60 V/VII AufenthG, Dublin-VO 604/2013, Folgeantrag § 71), Abschiebungsschutz und Eilrechtsschutz (§ 80 V VwGO, § 36 III AsylG, Duldung § 60a)."
     },
     {
       "name": "agrarrecht",
-      "source": "./agrarrecht",
+      "source": "./plugins/agrarrecht",
       "description": "Deutsches Agrarrecht – GAP-Förderantrag 2023–2027 (VO (EU) 2021/2115, GAP-DZG, GAPInVeKoSG, GAP-KondV, Öko-Regelungen, GLÖZ/GAB-Konditionalität), Grundstücksverkehrsrecht (GrdstVG-Genehmigung, RSG-Siedlungsvorkaufsrecht, LPachtVG-Anzeige), LwAnpG-Vermögensauseinandersetzung der LPG-Nachfolgegesellschaften vor dem Landwirtschaftsgericht."
     },
     {
       "name": "sportrecht",
-      "source": "./sportrecht",
+      "source": "./plugins/sportrecht",
       "description": "Deutsches Sportrecht – Verbands- und Vereinsrecht (BGB §§ 21 ff.), Verbands- und Schiedsgerichtsbarkeit (CAS Lausanne, DIS, Pechstein-Linie), Anti-Doping (WADC, NADC, AntiDopG §§ 2–4), Athletenrecht (Spielerarbeitsvertrag, Persönlichkeitsrecht KUG, Vermarktung), Stadionverbot, Schnittstellen Bosman/Meca-Medina und Sportwetten."
     },
     {
       "name": "urheber-medienrecht",
-      "source": "./urheber-medienrecht",
+      "source": "./plugins/urheber-medienrecht",
       "description": "Deutsches Urheber- und Medienrecht – Urheberrechtsverletzung mit § 97a UrhG-Abmahnung und dreifacher Schadensberechnung, Lizenzvertrag mit Zweckübertragungslehre und angemessener Vergütung §§ 32, 32a UrhG, medienrechtliche Pflichtenprüfung nach MStV (Impressum § 18, Trennungsgebot, journalistisch-redaktionelle Sorgfalt, Gegendarstellung). Schnittstellen UrhDaG, VGG, DSA, Landespressegesetze."
     },
     {
       "name": "berufsrecht-anwaltschaft",
-      "source": "./berufsrecht-anwaltschaft",
+      "source": "./plugins/berufsrecht-anwaltschaft",
       "description": "Anwaltliches Berufsrecht – BRAO-Grundpflichtenprüfung (Verschwiegenheit § 43a II + § 203 StGB, Interessenkollision § 43a IV, Sachlichkeit § 43a III/§ 44, Werbung § 43b/§§ 6 ff. BORA, Auslagerung/KI § 43e, Vergütung § 49b, Fremdgeld § 43a V), FAO-Fortbildungsnachweis § 15 FAO inkl. Widerrufsverteidigung § 25 FAO, RDG-Abgrenzung (§§ 1, 2, 5, 10 RDG, Inkasso, Legal-Tech)."
     },
     {
       "name": "kapitalmarktrecht",
-      "source": "./kapitalmarktrecht",
+      "source": "./plugins/kapitalmarktrecht",
       "description": "Deutsches Kapitalmarktrecht im engeren Sinne – WpHG/MAR (Marktmissbrauch, Insiderhandel, Ad-hoc-Publizität, Directors' Dealings, Stimmrechtsmeldungen), Prospekt-VO (EU) 2017/1129 iVm WpPG (Prospektpflicht, Ausnahmen, BaFin-Billigung, Prospekthaftung), WpÜG (Pflichtangebot, Acting in concert, Mindestpreis, Verhaltenspflichten Zielgesellschaft, Squeeze-out)."
     },
     {
       "name": "kartellrecht",
-      "source": "./kartellrecht",
+      "source": "./plugins/kartellrecht",
       "description": "Deutsches und EU-Kartellrecht – GWB Teile 1–3 (Kartellverbot § 1, Marktbeherrschung §§ 18 ff., Fusionskontrolle §§ 35 ff.) inkl. § 19a strukturmarktrelevante Unternehmen sowie Art. 101/102 AEUV und EU-FK-VO 139/2004. GWB-Zusammenschlussanmeldung mit Vollzugsverbot § 41, Kartellverbots-Prüfung inkl. Vertikal-GVO 2022/720, Marktbeherrschung und Missbrauchsbewertung."
     },
     {
       "name": "wohnungseigentumsrecht",
-      "source": "./wohnungseigentumsrecht",
+      "source": "./plugins/wohnungseigentumsrecht",
       "description": "Wohnungseigentumsrecht (WEG) nach der WEMoG-Reform (seit 01.12.2020) – Beschlussanfechtung §§ 23, 44, 45 WEG (Anfechtungsklage gegen die Gemeinschaft der Wohnungseigentümer, Monatsfrist, Nichtigkeit vs. Anfechtbarkeit), Jahresabrechnung und Hausgeld § 28 WEG (Wirtschaftsplan, Abrechnungsspitze, Vermögensbericht), bauliche Veränderung §§ 20, 21 WEG (Gestattungsbeschluss, privilegierte Maßnahmen inkl. E-Mobilität und Steckersolargeräte, Kostenverteilung), Eigentümerversammlung und virtuelle Versammlung § 23 Abs. 1a WEG, Verwalterbestellung und -abberufung §§ 26, 26a WEG, Änderung des Kostenverteilungsschlüssels § 16 Abs. 2 S. 2 WEG, Hausgeldbeitreibung und Entziehung §§ 17, 19, 28 WEG, Beschlussersetzungsklage § 44 Abs. 1 S. 2 WEG, vermietete Eigentumswohnung. Rechtsstand Oktober 2026."
     },
     {
       "name": "cyber-resilience-act",
-      "source": "./cyber-resilience-act",
+      "source": "./plugins/cyber-resilience-act",
       "description": "EU Cyber Resilience Act – VO (EU) 2024/2847. Anwendungsbereichsprüfung (Produkt mit digitalen Elementen, Ausnahmen Art. 2, Rollenbestimmung, Verwalter quelloffener Software, Einstufung nach Anhang III/IV), Meldepflichten nach Art. 14 ab 11.09.2026 (24h-Frühwarnung, 72h-Vollmeldung, Abschlussbericht binnen 14 Tagen bzw. 1 Monat über die einheitliche Meldeplattform an CSIRT und ENISA), grundlegende Anforderungen nach Anhang I mit SBOM, Unterstützungszeitraum, technischer Dokumentation Anhang VII, Konformitätsbewertung Anhang VIII und CE-Kennzeichnung sowie koordinierte Schwachstellenoffenlegung und Schwachstellenmanagement."
     },
     {
       "name": "immobilien-grundbuchrecht",
-      "source": "./immobilien-grundbuchrecht",
+      "source": "./plugins/immobilien-grundbuchrecht",
       "description": "Immobilien- und Grundbuchrecht. Grundstückskaufvertrag § 311b BGB, Auflassung § 925, GBO §§ 13/19/29/39, Grundschuld §§ 1191 ff., Teilungserklärung § 8 WEG."
     },
     {
       "name": "zwangsvollstreckung",
-      "source": "./zwangsvollstreckung",
+      "source": "./plugins/zwangsvollstreckung",
       "description": "Zwangsvollstreckung / ZVG. Titel-Klausel-Zustellung §§ 704 ff. ZPO, PfÜB §§ 829/835, P-Konto § 850k, Vermögensauskunft § 802c, ZVG §§ 15/44/81/180."
     },
     {
       "name": "kostenrecht-rvg",
-      "source": "./kostenrecht-rvg",
+      "source": "./plugins/kostenrecht-rvg",
       "description": "Kostenrecht (RVG / GKG / PKH). Gegenstandswert §§ 22 f. RVG, VV 2300/3100/3104, Kostenfestsetzung §§ 103 ff. ZPO, Vergütungsvereinbarung § 3a RVG, PKH §§ 114 ff. ZPO."
     },
     {
       "name": "wirtschafts-steuerstrafrecht",
-      "source": "./wirtschafts-steuerstrafrecht",
+      "source": "./plugins/wirtschafts-steuerstrafrecht",
       "description": "Wirtschafts- und Steuerstrafrecht. § 370 AO, §§ 263/266/266a/299 StGB, Verbandsgeldbuße §§ 30/130 OWiG, Einziehung §§ 73 ff. StGB, Internal Investigations."
     },
     {
       "name": "m-a-transaktionsrecht",
-      "source": "./m-a-transaktionsrecht",
+      "source": "./plugins/m-a-transaktionsrecht",
       "description": "M&A / Transaktionsrecht. Share Deal § 15 III/IV GmbHG, Garantien § 311 I BGB, Due Diligence, Asset Deal mit § 613a BGB und § 25 HGB."
     },
     {
       "name": "vereins-stiftungs-gemeinnuetzigkeitsrecht",
-      "source": "./vereins-stiftungs-gemeinnuetzigkeitsrecht",
+      "source": "./plugins/vereins-stiftungs-gemeinnuetzigkeitsrecht",
       "description": "Vereins-, Stiftungs- und Gemeinnützigkeitsrecht. Verein §§ 21 ff. BGB, Stiftungsrecht §§ 80–88 BGB (Reform 2023), Gemeinnützigkeit §§ 51–68 AO, Spendenrecht § 10b EStG."
     },
     {
       "name": "beamten-disziplinarrecht",
-      "source": "./beamten-disziplinarrecht",
+      "source": "./plugins/beamten-disziplinarrecht",
       "description": "Beamten- und Disziplinarrecht. Dienstvergehen § 47 BeamtStG, Disziplinarmaßnahmen §§ 5/13 BDG, Konkurrentenstreit Art. 33 II GG + § 123 VwGO, dienstliche Beurteilung."
     },
     {
       "name": "reise-fluggastrecht",
-      "source": "./reise-fluggastrecht",
+      "source": "./plugins/reise-fluggastrecht",
       "description": "Reise- und Fluggastrecht. VO (EG) 261/2004 Art. 5/7/8/9, Pauschalreise §§ 651a ff. BGB, Rücktritt § 651h, Insolvenzabsicherung § 651r."
     },
     {
       "name": "datenwirtschaftsrecht",
-      "source": "./datenwirtschaftsrecht",
+      "source": "./plugins/datenwirtschaftsrecht",
       "description": "Datenwirtschaftsrecht – EU-Datenverordnung (Data Act, VO (EU) 2023/2854) und ihre deutsche Durchführung im DADG. Anwendungsbereich und Rollen Art. 1, 2, 7, Geltungsbeginn 12.09.2025 / 12.09.2026 / 12.01.2027 Art. 50; Zugangsanspruch des Nutzers Art. 3, 4, 5, 6 mit Geschäftsgeheimnisschutz Art. 4 Abs. 6–8; B2B-Bereitstellung und angemessene Gegenleistung Art. 8, 9; Missbrauchskontrolle einseitig auferlegter Klauseln Art. 13 im Verhältnis zu §§ 305 ff. BGB; Anbieterwechsel bei Datenverarbeitungsdiensten Art. 23–31 mit Wegfall der Wechselentgelte ab 12.01.2027; Durchsetzung durch die Bundesnetzagentur §§ 2, 6–14 DADG und Bußgelder § 15 DADG. Abgrenzung zu DSGVO, GeschGehG und Datenbankschutz. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "barrierefreiheit-bfsg",
-      "source": "./barrierefreiheit-bfsg",
+      "source": "./plugins/barrierefreiheit-bfsg",
       "description": "Barrierefreiheitsrecht – Barrierefreiheitsstärkungsgesetz (BFSG) und BFSGV in Umsetzung der RL (EU) 2019/882, anwendbar seit dem 28.06.2025. Anwendungsbereich für Produkte § 1 Abs. 2 und Dienstleistungen § 1 Abs. 3, Kleinstunternehmensausnahme § 3 Abs. 3 iVm § 2 Nr. 17, Übergangsbestimmungen § 38; Pflichten von Hersteller, Einführer und Händler §§ 6–13 mit EU-Konformitätserklärung § 18 und CE-Kennzeichnung § 19; Pflichten des Dienstleistungserbringers § 14 mit Barrierefreiheitsinformationen nach Anlage 3 und den Anforderungen der §§ 12, 13, 19 BFSGV; Ausnahmen wegen grundlegender Veränderung § 16 und unverhältnismäßiger Belastung § 17 nebst Anlage 4; Marktüberwachung §§ 20–31, Verbraucher- und Verbandsrechte §§ 32–34, Bußgelder § 37. Abgrenzung zum Recht öffentlicher Stellen: BGG §§ 12a, 12b, 16 und BITV 2.0. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "schiedsverfahren-adr",
-      "source": "./schiedsverfahren-adr",
+      "source": "./plugins/schiedsverfahren-adr",
       "description": "Schiedsverfahrensrecht und alternative Streitbeilegung – Zehntes Buch der ZPO §§ 1025–1066. Schiedsvereinbarung §§ 1029, 1030, 1031 mit Verbraucherform § 1031 Abs. 5, Einrede und Feststellungsantrag § 1032, Kompetenz-Kompetenz § 1040; Bildung und Ablehnung des Schiedsgerichts §§ 1034–1039, Verfahren §§ 1042–1050, einstweiliger Rechtsschutz §§ 1033, 1041, Kosten § 1057, Schiedsspruch §§ 1054, 1055; Aufhebungsantrag § 1059 mit Dreimonatsfrist und OLG-Zuständigkeit § 1062, Verfahren § 1063, Rechtsbeschwerde § 1065; Vollstreckbarerklärung inländischer § 1060 und ausländischer Schiedssprüche § 1061 iVm dem New Yorker Übereinkommen von 1958. Institutionelle Verfahren nach der DIS-Schiedsgerichtsordnung 2018 und Mediation nach dem MediationsG / § 278a ZPO. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "gewerberecht",
-      "source": "./gewerberecht",
+      "source": "./plugins/gewerberecht",
       "description": "Gewerbe- und Handwerksrecht – Gewerbeordnung und Handwerksordnung in der Verwaltungspraxis. Gewerbeuntersagung wegen Unzuverlässigkeit § 35 GewO mit erweiterter Untersagung Abs. 1 S. 2, Sperrwirkung Abs. 8, Wiedergestattung Abs. 6 und Anhörung der Kammern Abs. 4; erlaubnispflichtige Gewerbe §§ 34a, 34c, 34d, 34f, 34i GewO nebst MaBV; Anzeigepflicht § 14 GewO und Verhinderung des Betriebs ohne Zulassung § 15 Abs. 2 GewO; Reisegewerbekarte §§ 55 ff. GewO, Anwendungsausnahmen § 6 GewO; Handwerksrolle §§ 1, 6–10 HwO, Meistervorbehalt Anlage A, Ausübungsberechtigung § 7b HwO, Ausnahmebewilligung § 8 HwO, EU/EWR § 9 HwO, Untersagung § 16 Abs. 3 HwO. Verfahren nach VwVfG und VwGO einschließlich Sofortvollzug § 80 Abs. 2 S. 1 Nr. 4 VwGO. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "verbandsklage-vdug",
-      "source": "./verbandsklage-vdug",
+      "source": "./plugins/verbandsklage-vdug",
       "description": "Verbandsklagerecht nach dem VDuG – Abhilfeklage § 14 mit Gleichartigkeitserfordernis § 15, Abhilfegrundurteil § 16, kollektivem Gesamtbetrag § 19 iVm § 287 ZPO und Abhilfeendurteil § 18 mit zulassungsfreier Revision; Musterfeststellungsklage § 41 und Bindungswirkung § 11 Abs. 3; Zulässigkeit §§ 1–8 mit klageberechtigten Stellen § 2, Verbraucherquorum von 50 Betroffenen § 4 Abs. 1, Verbot der Drittfinanzierung § 4 Abs. 2 und ausschließlicher OLG-Zuständigkeit § 3; Anmeldung zum Verbandsklageregister § 46 binnen drei Wochen nach Schluss der mündlichen Verhandlung ohne § 193 BGB, Sperrwirkungen §§ 8, 11 und Umsetzungsverfahren §§ 22–40 mit Sachwalter, Umsetzungsfonds § 25 und Widerspruchsverfahren § 28. Kleine Unternehmen gelten nach § 1 Abs. 2 als Verbraucher. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "kritis-resilienz",
-      "source": "./kritis-resilienz",
+      "source": "./plugins/kritis-resilienz",
       "description": "Physische Resilienz kritischer Anlagen nach dem KRITIS-Dachgesetz in Umsetzung der RL (EU) 2022/2557 – Geltungsbereich und zehn Sektoren § 4 mit Bereichsausnahme für DORA-Finanzunternehmen § 4 Abs. 2, Erheblichkeitsschwellen § 5, Registrierung binnen drei Monaten § 8 über die gemeinsame Stelle von BSI und BBK, Risikoanalyse des Betreibers § 12, Resilienzpflichten und Resilienzplan § 13, Mindestanforderungen § 14, Nachweise und Audits § 16, Vorfallmeldung § 18 mit 24-Stunden-Erstmeldung und ausführlichem Bericht binnen eines Monats, Umsetzungs- und Überwachungspflicht der Geschäftsleitung § 20 nebst Haftung, Berichtspflichten § 21 und Bußgelder bis 1 Mio. EUR § 24. Zentrale Anlaufstelle ist das BBK, sektorspezifisch zuständig sind BNetzA, BMI, BMWE und weitere Behörden § 3. Abgrenzung zu NIS2/BSIG. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "entgelttransparenz-eu",
-      "source": "./entgelttransparenz-eu",
+      "source": "./plugins/entgelttransparenz-eu",
       "description": "Entgelttransparenz nach der RL (EU) 2023/970 und dem EntgTranspG – Umsetzungsfrist 07.06.2026 von Deutschland versäumt, daher unmittelbare Wirkung gegenüber staatlichen Arbeitgebern, Staatshaftung nach Francovich und richtlinienkonforme Auslegung des geltenden EntgTranspG; Entgelttransparenz vor der Beschäftigung Art. 5 mit Verbot der Frage nach der Entgeltentwicklung, Auskunftsrecht Art. 7 mit Zweimonatsfrist und Unwirksamkeit von Verschwiegenheitsklauseln, Berichterstattung Art. 9 mit den Schwellen 250 / 150 / 100 Beschäftigte und den Stichtagen 07.06.2027 und 07.06.2031, gemeinsame Entgeltbewertung Art. 10 ab 5 Prozent unerklärtem Entgeltgefälle, Beweislastumkehr Art. 18 mit Vollumkehr bei Transparenzpflichtverletzungen, Verjährung von mindestens drei Jahren ab Kenntnis Art. 21, Schadensersatz Art. 16 und Kosten Art. 22. Researcher/Drafter/Reviewer-Subagenten."
     },
     {
       "name": "krypto-mikar",
-      "source": "./krypto-mikar",
+      "source": "./plugins/krypto-mikar",
       "description": "Kryptowerteaufsicht nach der MiCAR (VO (EU) 2023/1114) und dem deutschen Kryptomärkteaufsichtsgesetz (KMAG) – Anwendungsbereich und Tokenklassen (vermögenswertreferenzierte Token, E-Geld-Token, sonstige Kryptowerte) mit den Ausnahmen des Art. 2 Abs. 3, 4 und der Abgrenzung zu KWG, WpIG, KAGB und ZAG; Kryptowerte-Whitepaper, öffentliches Angebot und Zulassung zum Handel nebst Haftung Art. 15 und § 19 KMAG; Zulassung und laufende Aufsicht der Anbieter von Kryptowerte-Dienstleistungen mit BaFin-Befugnissen §§ 3, 4, 9 bis 25 KMAG, digitaler operationaler Resilienz § 26 und Übergangsvorschrift § 50; Marktmissbrauchsregime Titel VI MiCAR mit Insiderhandel und Marktmanipulation, Verfolgung §§ 31 bis 36 KMAG, Straf- und Bußgeldvorschriften §§ 46, 47 KMAG. Researcher/Drafter/Reviewer-Subagenten."
     }
   ]

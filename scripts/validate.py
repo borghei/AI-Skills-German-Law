@@ -36,6 +36,7 @@ from pathlib import Path
 REQUIRED_PLUGIN_KEYS = {"name", "version", "description", "license"}
 REQUIRED_SKILL_FRONTMATTER = {"name", "description"}
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -272,7 +273,7 @@ def validate_skill(skill_dir: Path, strict: bool, errors: list[ValidationError])
 
 
 def validate_area(area: str, strict: bool, errors: list[ValidationError]) -> None:
-    base = REPO_ROOT / area
+    base = PLUGINS_DIR / area
     if not base.is_dir():
         errors.append(ValidationError(base, "area", "directory missing"))
         return
@@ -323,14 +324,14 @@ def main() -> int:
     # ships unchecked, so make the omission loud.
     if not args.area:
         on_disk = {
-            p.name for p in REPO_ROOT.iterdir()
+            p.name for p in PLUGINS_DIR.iterdir()
             if p.is_dir() and (p / ".claude-plugin" / "plugin.json").exists()
         }
         unregistered = sorted(on_disk - set(AREAS))
         for name in unregistered:
             errors.append(
                 ValidationError(
-                    REPO_ROOT / name, "area",
+                    PLUGINS_DIR / name, "area",
                     "area directory exists but is not listed in AREAS "
                     "(scripts/validate.py and scripts/eval.py) — it is never checked",
                 )
@@ -339,7 +340,7 @@ def main() -> int:
         # Version consistency across plugin.json files and skills.json.
         versions: dict[str, list[str]] = {}
         for area in AREAS:
-            pj = REPO_ROOT / area / ".claude-plugin" / "plugin.json"
+            pj = PLUGINS_DIR / area / ".claude-plugin" / "plugin.json"
             if pj.exists():
                 try:
                     v = json.loads(pj.read_text(encoding="utf-8")).get("version", "?")

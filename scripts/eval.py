@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 AREAS = [
     "arbeitsrecht",
     "datenschutzrecht",
@@ -179,7 +180,7 @@ def parse_test(test_path: Path) -> dict:
 
 
 def evaluate(skill_dir: Path) -> EvalResult:
-    rel = skill_dir.relative_to(REPO_ROOT).as_posix()
+    rel = skill_dir.relative_to(PLUGINS_DIR).as_posix()
     result = EvalResult(rel)
     skill_md = skill_dir / "SKILL.md"
     test_md = skill_dir / "test.md"
@@ -220,14 +221,14 @@ def evaluate(skill_dir: Path) -> EvalResult:
 
 def find_skills(area: str | None, skill: str | None) -> list[Path]:
     if skill:
-        skill_dir = REPO_ROOT / skill
+        skill_dir = PLUGINS_DIR / skill
         if not skill_dir.is_dir():
             sys.exit(f"skill directory not found: {skill_dir}")
         return [skill_dir]
     areas = [area] if area else AREAS
     found: list[Path] = []
     for a in areas:
-        skills_dir = REPO_ROOT / a / "skills"
+        skills_dir = PLUGINS_DIR / a / "skills"
         if not skills_dir.is_dir():
             continue
         for p in sorted(skills_dir.iterdir()):
