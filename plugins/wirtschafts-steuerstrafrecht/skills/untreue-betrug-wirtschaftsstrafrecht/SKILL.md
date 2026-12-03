@@ -1,6 +1,6 @@
 ---
 name: untreue-betrug-wirtschaftsstrafrecht
-description: "Prüfung der zentralen Vermögensdelikte des Wirtschaftsstrafrechts – Untreue § 266 StGB mit Missbrauchs- und Treubruchstatbestand, Vermögensbetreuungspflicht und der verfassungsrechtlichen Pflicht zur Präzisierung des Vermögensnachteils, Betrug § 263 StGB in den Erscheinungsformen des Eingehungs- und Erfüllungsbetrugs, Vorenthalten und Veruntreuen von Arbeitsentgelt § 266a StGB als typische Geschäftsführerhaftung, Bestechlichkeit und Bestechung im geschäftlichen Verkehr § 299 StGB sowie die Vermögensabschöpfung nach §§ 73 ff. StGB. Use when ein wirtschaftsstrafrechtlicher Vorwurf gegen Organe oder Mitarbeiter zu bewerten, eine Verteidigungsstrategie zu entwickeln oder das Abschöpfungsrisiko zu beziffern ist."
+description: "Prüft Wirtschaftsdelikte: Untreue (§ 266 StGB), Betrug (§ 263 StGB), Vorenthalten von Arbeitsentgelt (§ 266a StGB), Bestechung im geschäftlichen Verkehr (§ 299 StGB). Use when gegen einen Geschäftsführer oder Mitarbeiter wegen Untreue, Betrug oder SV-Beiträgen ermittelt wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Die Untreue ist der weiteste Tatbestand des deutschen Wirtschaftsstrafrechts und deshalb der am häufigsten überdehnte. Dieser Skill prüft § 266 StGB entlang der vom Bundesverfassungsgericht geforderten Präzisierung, grenzt ihn vom Betrug ab, behandelt die für GmbH-Geschäftsführer wiederkehrende Strafbarkeit nach § 266a StGB und beziffert das Abschöpfungsrisiko nach §§ 73 ff. StGB — das in der Praxis häufig schwerer wiegt als die Strafe selbst.
 
-## Eingaben
+## Zuerst klären
 
-- Rolle des Beschuldigten: Organ, Prokurist, Mitarbeiter, externer Berater
-- Grundlage einer etwaigen Vermögensbetreuungspflicht: Gesetz, Anstellungsvertrag, Geschäftsordnung, Gesellschafterbeschluss
-- Die konkrete Vermögensverfügung mit Datum, Betrag und Empfänger
-- Zustimmung der Gesellschafter? Bei der GmbH: Einverständnis aller Gesellschafter erteilt?
-- Gegenleistung und deren Werthaltigkeit im Zeitpunkt der Verfügung
-- Bei § 266a StGB: Fälligkeitszeitpunkte der Sozialversicherungsbeiträge, Liquiditätslage, Insolvenzreife
-- Bei § 299 StGB: Vorteil, Bevorzugung, Wettbewerbsbezug, Kenntnis des Geschäftsherrn
-- Erlangtes Etwas für die Abschöpfung: Brutto- oder Nettobetrachtung, Aufwendungen
+Das Ergebnis hängt an der Vermögensbetreuungspflicht und an der konkreten Verfügung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle und Grundlage einer Vermögensbetreuungspflicht:** ohne sie scheidet § 266 StGB aus.
+- **Vermögensverfügung mit Datum, Betrag, Empfänger und Gegenleistung:** sie trägt die Bezifferung des Nachteils.
+- **Zustimmung der Gesellschafter:** bei der GmbH kann das Einverständnis aller Gesellschafter die Pflichtwidrigkeit entfallen lassen.
+- **Bei § 266a StGB Fälligkeiten und Liquiditätslage:** die Möglichkeit zur Zahlung im Fälligkeitszeitpunkt entscheidet.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) belegt Tatbestandsmerkmale und Pflichtenquellen und trennt gesicherte von umstrittener Dogmatik. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) subsumiert im Gutachtenstil und entwirft Einlassung oder Verteidigungsschrift. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft insbesondere, ob der Vermögensnachteil beziffert und nicht nur behauptet wird, und ob die Abschöpfung vollständig adressiert ist.
+Hilfreich, aber nicht entscheidend: bei § 299 StGB Vorteil, Bevorzugung und Kenntnis des Geschäftsherrn; erlangtes Etwas für die Einziehung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

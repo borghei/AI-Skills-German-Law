@@ -1,6 +1,6 @@
 ---
 name: grundrechtspruefung
-description: "3-Stufen-Grundrechtsprüfung nach Schutzbereich, Eingriff und verfassungsrechtlicher Rechtfertigung inkl. Verhältnismäßigkeit und neuer Formel zu Art. 3 GG. Use when ein Hoheitsakt am Maßstab eines Freiheits- oder Gleichheitsrechts (Art. 1–19 GG) zu prüfen ist – ob als Vorstufe einer Verfassungsbeschwerde, im verwaltungsrechtlichen Klageverfahren oder in einem Gutachten zur Gesetzesfolgenabschätzung."
+description: "Prüft einen Hoheitsakt in drei Stufen an einem Grundrecht: Schutzbereich, Eingriff, Rechtfertigung mit Verhältnismäßigkeit, bei Art. 3 GG nach der neuen Formel. Use when ein Gesetz, Bescheid oder Urteil ein Freiheits- oder Gleichheitsrecht (Art. 1–19 GG) verletzen könnte, etwa vor einer Klage."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,16 +19,17 @@ test: ./test.md
 
 Die Grundrechtsprüfung folgt dem **3-Stufen-Schema**: Schutzbereich → Eingriff → Verfassungsrechtliche Rechtfertigung. Bei Gleichheitsrechten greift die **neue Formel** zu Art. 3 Abs. 1 GG. Dieser Skill stellt sicher, dass die einzelnen Stufen, ihre Spezialfälle (Drittwirkung, Schutzpflicht, Leistungsrechte) und die Schranken-Schranken (insbesondere Verhältnismäßigkeit) vollständig durchlaufen werden.
 
-## Eingaben
+## Zuerst klären
 
-- gerügter Hoheitsakt (Gesetz, Verwaltungsakt, Urteil oder schlichtes Verwaltungshandeln)
-- benanntes Grundrecht (Art. 1–19 GG) oder grundrechtsgleiches Recht
-- betroffene Person(en); juristische Person? Ausländer?
-- Schrankentyp (qualifizierter Gesetzesvorbehalt, einfacher Gesetzesvorbehalt, verfassungsimmanente Schranken)
+Das Ergebnis hängt vor allem vom gerügten Hoheitsakt, vom betroffenen Grundrecht und dessen Schranke ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gerügter Hoheitsakt (Gesetz, Verwaltungsakt, Urteil oder schlichtes Verwaltungshandeln):** bestimmt Eingriffsqualität und Kontrolldichte.
+- **Benanntes Grundrecht (Art. 1–19 GG) oder grundrechtsgleiches Recht mit Schrankentyp (qualifizierter oder einfacher Gesetzesvorbehalt, verfassungsimmanente Schranken):** gibt vor, welche Rechtfertigung überhaupt zulässig ist.
+- **Betroffene Person(en), insbesondere juristische Person oder Ausländer:** entscheidet über die Grundrechtsberechtigung, etwa nach Art. 19 III GG oder bei Deutschengrundrechten.
 
-Researcher liefert Statute, Standardkommentare und einschlägige BVerfG-Leitentscheidungen zum Grundrecht. Drafter führt das 3-Stufen-Schema im Gutachtenstil durch. Reviewer prüft Vollständigkeit der Stufen, Verhältnismäßigkeit und die neue Formel bei Art. 3 GG.
+Hilfreich, aber nicht entscheidend: Kontext (Vorstufe einer Verfassungsbeschwerde, verwaltungsgerichtliches Verfahren, Gesetzesfolgenabschätzung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

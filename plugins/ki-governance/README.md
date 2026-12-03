@@ -24,7 +24,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install ki-governance
+/plugin install ki-governance@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → ki-governance.zip

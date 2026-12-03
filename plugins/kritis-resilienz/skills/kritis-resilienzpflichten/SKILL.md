@@ -1,6 +1,6 @@
 ---
 name: kritis-resilienzpflichten
-description: "Resilienzpflichten und Resilienzplan nach dem KRITIS-Dachgesetz – Risikoanalyse und Risikobewertung des Betreibers § 12 auf Grundlage der nationalen Risikoanalysen § 11, Resilienzpflichten § 13 mit den vier Zielen Verhinderung von Vorfällen, angemessener physischer Schutz von Liegenschaften und Anlagen, Reaktion und Begrenzung negativer Auswirkungen sowie zügige Wiederherstellung, Verhältnismäßigkeitsmaßstab und Stand der Technik § 13 Abs. 2, sektorenübergreifende und sektorspezifische Mindestanforderungen § 14, Vorrang von Durchführungsrechtsakten der Kommission § 15, Nachweise und behördliche Anordnungen einschließlich Audits § 16, Gleichwertigkeit von Nachweisen § 17, Unterstützung durch die Behörden § 19 und Ausnahmebescheid § 22. Use when ein Resilienzplan zu erstellen, ein Nachweis zu erbringen oder eine behördliche Anordnung abzuwehren ist."
+description: "Resilienzpflichten nach dem KRITIS-Dachgesetz: Risikoanalyse (§ 12), Resilienzmaßnahmen und Resilienzplan (§ 13), Mindestanforderungen (§ 14), Nachweise und Audits (§ 16). Use when ein Betreiber kritischer Anlagen seinen Resilienzplan aufstellen oder eine Behördenanordnung umsetzen muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill erstellt und prüft die materielle Compliance unter dem KRITIS-Dachgesetz: Risikoanalyse, Resilienzplan, Maßnahmenauswahl und Nachweisführung. Sein Schwerpunkt liegt auf dem **All-Gefahren-Ansatz** — anders als NIS2 erfasst das Dachgesetz Sabotage, Naturgefahren, technisches Versagen, Zutritt und Personal — und auf dem **Verhältnismäßigkeitsmaßstab**, der die einzige echte Begrenzung der Pflichten darstellt.
 
-## Eingaben
+## Zuerst klären
 
-- Registrierte kritische Anlage(n) und die erbrachte kritische Dienstleistung
-- Vorliegende nationale Risikoanalysen und Risikobewertungen nach § 11
-- Eigene Risikoanalyse nach § 12: Stand, Methodik, Datum
-- Bestehende Schutzkonzepte: Zutrittskontrolle, Perimeterschutz, Notstrom, Redundanzen, Notfall- und Wiederanlaufplanung, Personalsicherheit
-- Bereits vorhandene Zertifizierungen und Audits (ISO 27001, ISO 22301, branchenspezifische Nachweise, B3S)
-- Behördliche Anordnungen, Auditverlangen oder Fristsetzungen nach § 16
-- Ob eine Bereichsausnahme nach § 4 Abs. 2 greift
+Das Ergebnis hängt an der registrierten Anlage und am Stand der eigenen Risikoanalyse. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Registrierte kritische Anlage mit Dienstleistung:** sie bestimmt Gegenstand und Maßstab der Pflichten.
+- **Eigene Risikoanalyse nach § 12:** Stand, Methodik und Datum entscheiden, ob der Resilienzplan darauf aufbauen kann.
+- **Behördliche Anordnungen oder Fristsetzungen nach § 16:** sie geben Zeitplan und Prüfungsschwerpunkte vor.
+- **Bereichsausnahme nach § 4 Abs. 2:** sie kann die Pflichten ganz oder teilweise entfallen lassen.
 
-Der Researcher beschafft KRITIS-DachG, die Verordnungen nach §§ 11, 14, die RL (EU) 2022/2557, etwaige Durchführungsrechtsakte der Kommission und die Verlautbarungen des BBK. Der Drafter strukturiert Risikoanalyse und Resilienzplan entlang der vier Ziele des § 13 Abs. 1 und formuliert die Verhältnismäßigkeitsbegründung. Der Reviewer prüft, ob jede Maßnahme einem Ziel zugeordnet ist, ob die Zweck-Mittel-Relation belegt ist und ob Nachweise nach § 17 gleichwertig angerechnet werden können.
+Hilfreich, aber nicht entscheidend: nationale Risikoanalysen nach § 11, bestehende Schutzkonzepte (Zutritt, Perimeter, Notstrom, Redundanz, Notfallplanung, Personal), Zertifizierungen und Audits (ISO 27001, ISO 22301, B3S).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

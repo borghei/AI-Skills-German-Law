@@ -24,7 +24,7 @@ Kartellrecht (GWB) ist nicht Gegenstand dieses Plugins und wird separat ausgelie
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install wettbewerbsrecht
+/plugin install wettbewerbsrecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → wettbewerbsrecht.zip

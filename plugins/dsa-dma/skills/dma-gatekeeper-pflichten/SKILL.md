@@ -1,7 +1,11 @@
 ---
 name: dma-gatekeeper-pflichten
-description: "Prüfung der Torwächter-Benennung Art. 3 DMA und des Pflichtenkatalogs Art. 5 DMA und Art. 6 DMA (Verbot der Selbstbevorzugung, Datennutzung, Interoperabilität) sowie der Interoperabilität von Kommunikationsdiensten Art. 7 DMA – samt Durchsetzung. Use when ein Unternehmen prüft, ob es als Gatekeeper benannt ist oder wird, oder welche Verhaltenspflichten der DMA seinem zentralen Plattformdienst auferlegt."
+description: "Prüft Torwächter-Benennung nach Art. 3 DMA und die Verhaltenspflichten aus Art. 5–7 DMA (Selbstbevorzugung, Datenverknüpfung, Interoperabilität) samt Durchsetzung. Use when ein Unternehmen wissen will, ob es Gatekeeper ist oder welche DMA-Pflichten für seinen Plattformdienst gelten."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,16 +16,18 @@ test: ./test.md
 
 Die [VO (EU) 2022/1925 (DMA)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R1925) unterwirft als **Torwächter (Gatekeeper)** benannte Betreiber zentraler Plattformdienste einem festen Katalog von Verhaltenspflichten. Dieser Skill prüft, ob die Benennungsschwellen nach **Art. 3 DMA** erreicht sind und welche Ge- und Verbote nach **Art. 5 DMA** und **Art. 6 DMA** den jeweiligen zentralen Plattformdienst treffen.
 
-## Eingaben
+## Zuerst klären
 
-- Art des zentralen Plattformdienstes (Suchmaschine, Marktplatz, App-Store, Betriebssystem, Browser, sozialer Dienst, Messenger, Werbedienst)
-- Unternehmenskennzahlen (Umsatz/Marktkapitalisierung, aktive Endnutzer/gewerbliche Nutzer)
-- Bereits erfolgte Benennung durch die EU-Kommission?
-- Konkrete beanstandete Praxis (Selbstbevorzugung, Datenverknüpfung, Kopplung, Interoperabilität)
+Das Ergebnis hängt zuerst daran, ob überhaupt ein benannter zentraler Plattformdienst vorliegt, und dann an der konkreten Praxis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Art des zentralen Plattformdienstes:** nur die in Art. 2 Nr. 2 DMA gelisteten Dienste können benannt werden, und Art. 6 und Art. 7 DMA knüpfen an bestimmte Diensttypen an (Betriebssystem, Messenger, Suchmaschine).
+- **Unternehmenskennzahlen:** Umsatz oder Marktkapitalisierung und Nutzerzahlen entscheiden über die Vermutung nach Art. 3 Abs. 2 DMA und damit über die Benennung.
+- **Benennungsstand:** ob die Kommission bereits benannt hat, bestimmt, ob es um Pflichtenerfüllung oder um die Widerlegung der Vermutung geht.
+- **Beanstandete Praxis:** erst die konkrete Praxis zeigt, welcher Tatbestand aus Art. 5 oder Art. 6 DMA greift.
 
-Drei gedankliche Rollen strukturieren die Prüfung. Ein **Benennungs-Prüfer** untersucht, ob die quantitativen und qualitativen Schwellen des Art. 3 DMA erfüllt sind oder eine Benennung bereits vorliegt. Ein **Pflichten-Mapper** ordnet dem konkreten zentralen Plattformdienst die einschlägigen Pflichten aus Art. 5 DMA (unmittelbar anwendbar) und Art. 6 DMA (gegebenenfalls konkretisierungsbedürftig) zu. Ein **Durchsetzungs-Analyst** bewertet das Bußgeldrisiko und Verfahren bei Verstößen. Der Benennungs-Prüfer übergibt an den Pflichten-Mapper erst, wenn die Gatekeeper-Eigenschaft bejaht oder unterstellt ist.
+Hilfreich, aber nicht entscheidend: Unterlagen zu bisherigen Compliance-Berichten oder Kommissionskontakten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

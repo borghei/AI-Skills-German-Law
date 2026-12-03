@@ -1,7 +1,11 @@
 ---
 name: beweislast
-description: "Darlegungs- und Beweislast im Zivilprozess nach §§ 138, 286 ff. ZPO. Freie Beweiswürdigung (§ 286 ZPO), gerichtliches Geständnis (§ 288 ZPO), Beweisaufnahme über streitige Tatsachen (§ 355 ZPO), prozessuale Wahrheits- und Erklärungspflicht (§ 138 ZPO), Anscheinsbeweis und sekundäre Darlegungslast. Use when geklärt werden soll, welche Partei welche Tatsache beweisen muss und wie der Beweis geführt oder erschüttert wird."
+description: "Verteilt Darlegungs- und Beweislast im Zivilprozess: Erklärungspflicht (§ 138 ZPO), freie Beweiswürdigung (§ 286 ZPO), Geständnis (§ 288 ZPO), Anscheinsbeweis, sekundäre Darlegungslast. Use when unklar ist, wer im Prozess was beweisen muss oder wie man einen Beweis führt oder erschüttert."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Wer eine für sich günstige Tatsache nicht beweisen kann, verliert insoweit den Prozess — die Beweislast entscheidet den Rechtsstreit, wenn eine Tatsache streitig und unaufklärbar bleibt (non liquet). Der Skill verteilt die Darlegungs- und Beweislast, prüft die Erklärungspflicht der Gegenseite und ordnet Beweiserleichterungen (Anscheinsbeweis, sekundäre Darlegungslast) ein. Fehler bei der Beweislastverteilung führen dazu, dass eine Partei für eine Tatsache beweisbelastet bleibt, für die sie es gar nicht ist — oder umgekehrt.
+Wer eine für sich günstige Tatsache nicht beweisen kann, verliert insoweit den Prozess — die Beweislast entscheidet den Rechtsstreit, wenn eine Tatsache streitig und unaufklärbar bleibt (non liquet). Fehler bei der Beweislastverteilung führen dazu, dass eine Partei für eine Tatsache beweisbelastet bleibt, für die sie es gar nicht ist — oder umgekehrt.
 
-## Eingaben
+## Zuerst klären
 
-- Streitige und unstreitige Tatsachen (Abgleich der Schriftsätze)
-- Anspruchsgrundlage und ihre Tatbestandsmerkmale (für die Grundregel der Beweislast)
-- Einwendungen und Einreden der Gegenseite (rechtshindernd, rechtsvernichtend, rechtshemmend)
-- Beweismittel je Tatsache (Urkunde, Zeuge, Sachverständiger, Augenschein, Parteivernehmung)
-- Typischer Geschehensablauf (für den Anscheinsbeweis)
-- Informationsasymmetrie (für die sekundäre Darlegungslast)
+Am stärksten bestimmt das Ergebnis, welche Tatsachen streitig sind und zu welchem Tatbestandsmerkmal sie gehören. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Streitige und unstreitige Tatsachen:** nur streitige Tatsachen brauchen Beweis; ein Geständnis nach § 288 ZPO bindet.
+- **Anspruchsgrundlage und Einwendungen der Gegenseite:** nach der Grundregel trägt jede Partei die Beweislast für die ihr günstigen Merkmale.
+- **Typischer Geschehensablauf oder Informationsasymmetrie:** sie eröffnen Anscheinsbeweis oder sekundäre Darlegungslast und können die Last faktisch umkehren.
+- **Beweismittel je Tatsache:** die freie Beweiswürdigung nach § 286 ZPO entscheidet, ob der Beweis geführt ist; ein schwaches Beweismittel für eine beweisbelastete Tatsache ist das eigentliche Prozessrisiko.
 
-Der Skill arbeitet mit drei gedanklichen Einheiten. Eine **Verteilungs-Einheit** wendet die Grundregel an: Jede Partei trägt die Beweislast für die tatsächlichen Voraussetzungen der ihr günstigen Norm; der Anspruchsteller beweist die anspruchsbegründenden, der Gegner die rechtshindernden, -vernichtenden und -hemmenden Tatsachen. Eine **Erklärungs-Einheit** prüft die prozessuale Wahrheits- und Erklärungspflicht nach § 138 ZPO (Geständnisfiktion bei Nichtbestreiten, sekundäre Darlegungslast bei Informationsasymmetrie). Eine **Würdigungs-Einheit** ordnet die Beweisaufnahme (§ 355 ZPO) und die freie Beweiswürdigung (§ 286 ZPO) ein und prüft Beweiserleichterungen wie den Anscheinsbeweis. Die Einheiten arbeiten nacheinander.
+Hilfreich, aber nicht entscheidend: Art der verfügbaren Beweismittel (Urkunde, Zeuge, Sachverständiger, Augenschein, Parteivernehmung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

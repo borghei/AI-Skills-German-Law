@@ -1,6 +1,6 @@
 ---
 name: schiedsvereinbarung-pruefung
-description: "Prüfung und Gestaltung von Schiedsvereinbarungen – Begriff § 1029 ZPO, objektive Schiedsfähigkeit § 1030 mit Unwirksamkeit bei Wohnraummietbestand § 1030 Abs. 2, Form § 1031 einschließlich Verbraucherform Abs. 5 (eigenhändige Urkunde oder elektronische Form nach § 126a BGB) und Heilung durch rügelose Einlassung Abs. 6, Schiedseinrede und Feststellungsantrag § 1032, räumlicher Anwendungsbereich § 1025, Kompetenz-Kompetenz und Rügefristen § 1040, Trennungsprinzip, mehrstufige Streitbeilegungsklauseln, DIS- und ICC-Musterklauseln sowie Mediation nach MediationsG und § 278a ZPO. Use when eine Schiedsklausel entworfen, angegriffen oder verteidigt werden soll oder vor dem staatlichen Gericht die Schiedseinrede im Raum steht."
+description: "Prüft und gestaltet Schiedsvereinbarungen (§ 1029 ZPO): Schiedsfähigkeit (§ 1030 ZPO), Form einschließlich Verbraucherform (§ 1031 ZPO), Schiedseinrede (§ 1032 ZPO). Use when eine Schiedsklausel entworfen wird oder streitig ist, ob das Schiedsgericht oder das staatliche Gericht zuständig ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,20 @@ test: ./test.md
 
 Der Skill prüft eine bestehende Schiedsvereinbarung auf Wirksamkeit, Reichweite und Durchführbarkeit und entwirft, wo nötig, eine tragfähige Ersatzklausel. Er behandelt die drei Angriffspunkte, an denen Schiedsklauseln in der Praxis scheitern — objektive Schiedsfähigkeit, Form und Bestimmtheit — und ordnet die prozessualen Konsequenzen vor dem staatlichen Gericht zu.
 
-## Eingaben
-
-- Wortlaut der Klausel und des Vertrags, in dem sie steht
-- Parteien: Kaufleute, Verbraucher, Gesellschaften, öffentliche Hand
-- Streitgegenstand: vermögensrechtlich oder nichtvermögensrechtlich; Sonderbereiche
-- Vereinbarter Schiedsort und – falls abweichend – Verhandlungsort
-- Institution oder Ad-hoc-Verfahren; in Bezug genommene Verfahrensordnung
-- Verfahrensstand: Schiedsklage erhoben, staatliche Klage erhoben, Schiedsgericht gebildet
-- Bei Klauselgestaltung: gewünschte Sprache, Sitz, Anzahl der Schiedsrichter, Rechtswahl
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft die Normen des Zehnten Buchs, die einschlägige Verfahrensordnung (DIS-SchiedsO 2018, ICC-SchiedsO) und die Rechtsprechung der Oberlandesgerichte und des BGH zur Wirksamkeit von Schiedsklauseln. Der Drafter prüft Wirksamkeit, Reichweite und Durchführbarkeit und formuliert die Klausel oder den Schriftsatz. Der Reviewer kontrolliert die Formprüfung, die Rügefristen des § 1040 Abs. 2 und ob die Schiedseinrede rechtzeitig erhoben wurde.
-
 > **Hinweis zum Rechtsstand.** Das Zehnte Buch der ZPO ist Gegenstand des Gesetzes vom 20.05.2026 (BGBl. 2026 I Nr. 152); die Änderungen sind auf gesetze-im-internet.de textlich nachgewiesen, dokumentarisch aber noch nicht abschließend eingearbeitet. Vor jeder Verwendung ist der konsolidierte Stand gegen das Bundesgesetzblatt abzugleichen `[unverifiziert – prüfen]`.
+
+## Zuerst klären
+
+Das Ergebnis hängt an Wortlaut, Parteien und Streitgegenstand. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Wortlaut der Klausel und des Vertrags:** Reichweite und Bestimmtheit entscheiden, welche Streitigkeiten erfasst sind.
+- **Parteien:** ist ein Verbraucher beteiligt, gilt die strenge Form des § 1031 Abs. 5 ZPO.
+- **Streitgegenstand:** Sonderbereiche wie Wohnraummiete sind nach § 1030 Abs. 2 ZPO nicht schiedsfähig.
+- **Verfahrensstand:** die Schiedseinrede muss vor Beginn der mündlichen Verhandlung zur Hauptsache erhoben werden.
+
+Hilfreich, aber nicht entscheidend: Schiedsort und Verhandlungsort, Institution oder Ad-hoc mit Verfahrensordnung, bei Gestaltung Sprache, Sitz, Zahl der Schiedsrichter, Rechtswahl.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

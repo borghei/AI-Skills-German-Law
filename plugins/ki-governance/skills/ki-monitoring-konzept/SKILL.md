@@ -1,6 +1,6 @@
 ---
 name: ki-monitoring-konzept
-description: "Konzept zur laufenden Überwachung eines produktiv eingesetzten KI-Systems – Performance-Metriken, Daten- und Concept-Drift, Fairness, Robustheit, Logging Art. 12 KI-VO, menschliche Aufsicht Art. 14 KI-VO, Vorfallsmanagement und Audit-Intervalle nach ISO/IEC 42001. Use when ein KI-System produktiv läuft oder vor Inbetriebnahme das Monitoring-Konzept festgelegt werden muss."
+description: "Entwirft das Überwachungskonzept für ein produktives KI-System: Metriken, Drift, Fairness, Logging (Art. 12 KI-VO), menschliche Aufsicht (Art. 14 KI-VO), Audits nach ISO/IEC 42001. Use when ein KI-System live geht und festgelegt werden soll, wie es laufend überwacht wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill erstellt ein **Monitoring-Konzept** für die laufende Überwachung eines KI-Systems nach Inbetriebnahme: welche Metriken, in welcher Frequenz, mit welchen Schwellenwerten, durch wen, mit welcher Eskalation. Methodisch folgt der Skill **ISO/IEC 42001** (Kap. 8 Operation, Kap. 9 Performance Evaluation) und **NIST AI RMF** (Funktion MEASURE / MANAGE). Gesetzliche Logging- und Aufsichtspflichten der KI-VO (Art. 12 Aufzeichnungspflichten, Art. 14 menschliche Aufsicht, Art. 72 Post-Market Monitoring) werden als Bezugspunkt referenziert; die Pflichtenprüfung selbst gehört in `ki-vo-compliance`.
 
-## Eingaben
+## Zuerst klären
 
-- System-ID und Risikoklasse (aus dem Risikoassessment)
-- Modelltyp (klassische ML / LLM / Hybrid) und Trainingsdatenquellen
-- Einsatzkontext (kritischer / nicht-kritischer Prozess; Hochrisiko-Indizien Anhang III KI-VO)
-- Bestehende Telemetrie und Logging-Infrastruktur
-- Betroffene Schutzgüter (Personenrechte, Geschäftsgeheimnisse, Berufsgeheimnis)
+Das Ergebnis hängt vor allem von der Risikoklasse und dem Einsatzkontext des Systems ab, denn sie bestimmen Frequenz und Tiefe der Überwachung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **System-ID und Risikoklasse (aus dem Risikoassessment):** steuern Monitoring-Frequenz, Schwellenwerte und Audit-Intervalle.
+- **Einsatzkontext (kritischer / nicht-kritischer Prozess; Hochrisiko-Indizien Anhang III KI-VO):** entscheidet, ob Logging und menschliche Aufsicht nach Art. 12 und 14 KI-VO Pflicht sind.
+- **Modelltyp (klassische ML / LLM / Hybrid) und Trainingsdatenquellen:** bestimmen, welche Drift- und Qualitätsmetriken sinnvoll sind.
 
-Researcher liefert KI-VO-Anker (Art. 12, 14, 72), DSGVO-Anker (Art. 32), Standards (ISO/IEC 42001 Kap. 8/9, NIST AI RMF MEASURE/MANAGE, BSI AIC4 Anforderungen zu Monitoring), BaFin BDAI / MaRisk AT 7.2. Drafter erstellt das Monitoring-Konzept mit KPI-Tabelle, Eskalationsmatrix und Audit-Plan. Reviewer prüft auf Vollständigkeit der Metriken, klare Schwellenwerte, Logging-Konformität und human-in-the-loop.
+Hilfreich, aber nicht entscheidend: bestehende Telemetrie- und Logging-Infrastruktur, betroffene Schutzgüter (Personenrechte, Geschäftsgeheimnisse, Berufsgeheimnis).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

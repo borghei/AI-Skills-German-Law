@@ -1,7 +1,11 @@
 ---
 name: kaution-mietsicherheit
-description: "Mietsicherheit im Wohnraummietrecht – Höchstbetrag von drei Nettokaltmieten und Ratenzahlungsrecht § 551 Abs. 1, Abs. 2 BGB, insolvenzfeste Anlagepflicht getrennt vom Vermietervermögen § 551 Abs. 3 BGB, Unwirksamkeit abweichender Vereinbarungen § 551 Abs. 4 BGB, Kündigung wegen Kautionsverzugs § 569 Abs. 2a BGB, Abrechnung und Zurückbehaltung nach Rückgabe, Verwertung und Aufrechnung, Verjährung § 548 BGB. Rechtsstand: Oktober 2026. Use when eine Kaution vereinbart, angelegt, verwertet oder nach Mietende abgerechnet und zurückgefordert wird."
+description: "Prüft die Mietkaution: Höchstbetrag und Raten (§ 551 BGB), insolvenzfeste Anlage, Kündigung wegen Kautionsverzugs (§ 569 Abs. 2a BGB) und Abrechnung nach Auszug. Use when eine Kaution zu hoch, nicht getrennt angelegt oder nach Auszug nicht zurückgezahlt wurde."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,19 +16,18 @@ test: ./test.md
 
 Die Kaution ist wirtschaftlich klein und rechtlich scharf reguliert: Jede Abweichung zulasten des Mieters ist nach § 551 Abs. 4 BGB unwirksam. Die beiden Streitpunkte der Praxis sind die **Anlagepflicht** — sie macht die Kaution insolvenzfest und gibt dem Mieter ein Zurückbehaltungsrecht an der Miete — und die **Abrechnung nach Rückgabe**, für die das Gesetz gerade keine feste Frist nennt. Diese Skill führt beides sauber durch und verzahnt es mit der kurzen Verjährung des § 548 BGB.
 
-## Eingaben
+## Zuerst klären
 
-- **Kautionsvereinbarung**: Höhe, Form (Barkaution, Bürgschaft, Verpfändung, Sparbuch), Fälligkeit
-- **Nettokaltmiete** bei Vertragsschluss (Bezugsgröße für den Höchstbetrag)
-- **Zahlungsverlauf** der Kaution (Raten, Termine)
-- **Anlagenachweis**: Konto, Trennung vom Vermietervermögen, Zinsgutschriften
-- **Rückgabedatum** der Mietsache und Rückgabeprotokoll
-- Offene Forderungen des Vermieters: Mietrückstand, Betriebskostennachzahlung, Schadensersatz
-- Ob der Vermieter **gewechselt** hat oder Zwangsverwaltung bzw. Insolvenz eingetreten ist
+Das Ergebnis hängt an Höhe und Anlage der Kaution und am Zeitpunkt der Rückgabe. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kautionsvereinbarung: Höhe, Form (Barkaution, Bürgschaft, Verpfändung, Sparbuch), Fälligkeit:** mit der **Nettokaltmiete** bei Vertragsschluss als Bezugsgröße für den Höchstbetrag; der Überschuss ist zurückzuzahlen.
+- **Anlagenachweis: Konto, Trennung vom Vermietervermögen, Zinsgutschriften:** fehlt die getrennte Anlage, hat der Mieter ein Zurückbehaltungsrecht und ist im Insolvenzfall ungeschützt.
+- **Rückgabedatum der Mietsache und Rückgabeprotokoll:** startet Abrechnungszeitraum und kurze Verjährung.
+- **Offene Forderungen des Vermieters: Mietrückstand, Betriebskostennachzahlung, Schadensersatz:** bestimmen, was einbehalten oder aufgerechnet werden darf.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Vereinbarungs-Prüfer** kontrolliert Höhe, Form und Ratenrecht und verwirft nach § 551 Abs. 4 BGB unwirksame Klauseln. Ein **Anlage-Prüfer** untersucht die getrennte Anlage und die daraus folgenden Rechte des Mieters. Ein **Abrechnungs-Prüfer** bestimmt Zeitpunkt und Umfang der Rückzahlung sowie den Umfang zulässiger Zurückbehaltung. Ein **Verwertungs-Prüfer** klärt, gegen welche Forderungen aufgerechnet werden darf. Ein **Verjährungs-Prüfer** spiegelt alle Vermieterforderungen gegen die Sechsmonatsfrist des § 548 BGB.
+Hilfreich, aber nicht entscheidend: **Zahlungsverlauf** der Kaution (Raten, Termine), ob der Vermieter **gewechselt** hat oder Zwangsverwaltung bzw. Insolvenz eingetreten ist.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

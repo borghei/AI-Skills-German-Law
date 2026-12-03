@@ -1,6 +1,6 @@
 ---
 name: data-act-anwendungsbereich
-description: "Anwendungsbereich und Rollenzuordnung der EU-Datenverordnung (Data Act, VO (EU) 2023/2854) – vernetztes Produkt und verbundener Dienst Art. 2, Rollen Nutzer / Dateninhaber / Datenempfänger, Ausnahme für Kleinst- und Kleinunternehmen Art. 7 Abs. 1, gestaffelter Geltungsbeginn nach Art. 50 (12.09.2025 / 12.09.2026 / 12.01.2027 / 12.09.2027), Durchsetzung durch die Bundesnetzagentur §§ 2, 6 DADG und Bußgeldrahmen § 15 DADG sowie die Abgrenzung zu DSGVO, GeschGehG und Datenbankschutz. Use when zu klären ist, ob ein Unternehmen überhaupt Data-Act-Pflichten trifft, in welcher Rolle und ab wann."
+description: "Klärt Anwendungsbereich und Rolle nach Data Act (VO (EU) 2023/2854): vernetztes Produkt und verbundener Dienst (Art. 2), KMU-Ausnahme (Art. 7), Geltungsbeginn (Art. 50), Bußgeld nach § 15 DADG. Use when wir wissen müssen, ob und ab wann uns der Data Act trifft und in welcher Rolle."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill beantwortet die Eingangsfrage jedes Data-Act-Mandats: Ist das Unternehmen betroffen, in welcher Rolle und ab welchem Datum. Er ordnet Produkte und Dienste den Begriffen der Verordnung zu, prüft die Ausnahme für Kleinst- und Kleinunternehmen und legt den nach Art. 50 gestaffelten Geltungsbeginn auf den konkreten Sachverhalt um. Er liefert außerdem die Zuständigkeits- und Sanktionslage nach dem deutschen Durchführungsgesetz.
 
-## Eingaben
+## Zuerst klären
 
-- Produkt- oder Dienstbeschreibung: Welche Daten entstehen, wo werden sie erhoben, wo gespeichert
-- Rolle im Markt: Hersteller, Anbieter eines verbundenen Dienstes, Händler, Vermieter, Leasinggeber, Anbieter eines Datenverarbeitungsdienstes
-- Unternehmensgröße nach Empfehlung 2003/361/EG einschließlich Partner- und verbundener Unternehmen
-- Zeitpunkt des Inverkehrbringens des Produkts bzw. des Vertragsschlusses
-- Bestehende Verträge: Laufzeit, unbefristet oder befristet, Enddatum
-- Ob personenbezogene Daten betroffen sind und wer Verantwortlicher iSd Art. 4 Nr. 7 DSGVO ist
-- Ob Geschäftsgeheimnisse iSd § 2 Nr. 1 GeschGehG in den Daten stecken
+Das Ergebnis hängt an Produkt, Rolle, Unternehmensgröße und Zeitpunkt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Produkt- oder Dienstbeschreibung mit Datenfluss:** sie entscheidet, ob ein vernetztes Produkt oder verbundener Dienst nach Art. 2 vorliegt.
+- **Rolle im Markt:** Hersteller, Dienstanbieter, Vermieter oder Cloud-Anbieter tragen je eigene Pflichten, pro Datenstrom nur eine Rolle.
+- **Unternehmensgröße einschließlich verbundener Unternehmen:** Kleinst- und Kleinunternehmen sind nach Art. 7 Abs. 1 teilweise ausgenommen.
+- **Zeitpunkt des Inverkehrbringens oder Vertragsschlusses:** Art. 50 staffelt den Geltungsbeginn.
 
-Ein Researcher zieht den Verordnungstext, das DADG und – soweit vorhanden – Leitlinien der Kommission und der Bundesnetzagentur heran. Ein Drafter ordnet den Sachverhalt den Legaldefinitionen des Art. 2 zu und rechnet die Fristen des Art. 50 aus. Ein Reviewer prüft, ob die Rollenzuordnung durchgehalten wurde, ob die Größenausnahme des Art. 7 Abs. 1 einschließlich der Partnerunternehmensregel geprüft ist und ob jede Aussage zur Sanktionshöhe auf § 15 DADG gestützt ist. Kein Beteiligter zitiert deutsche Rechtsprechung zum Data Act ohne Fundstelle.
+Hilfreich, aber nicht entscheidend: bestehende Verträge mit Laufzeit, Personenbezug und Verantwortlicher nach Art. 4 Nr. 7 DSGVO, Geschäftsgeheimnisse nach § 2 Nr. 1 GeschGehG.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

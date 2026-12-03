@@ -1,6 +1,6 @@
 ---
 name: abtretung-vertragsuebernahme
-description: "Prüfung und Gestaltung von Forderungsabtretung, Schuld- und Vertragsübernahme – Abtretung § 398 BGB, Abtretungsausschluss § 399 BGB und dessen Durchbrechung für Geldforderungen aus Handelsgeschäften nach § 354a HGB, Schuldnerschutz bei stiller Zession § 407 BGB, Schuldübernahme §§ 414, 415 BGB, Vertragsübernahme als Drei-Parteien-Vereinbarung sowie Factoring und Abtretungsanzeige. Use when eine Forderung übertragen, ein Vertrag auf einen Dritten übergeleitet oder ein vertragliches Abtretungsverbot geprüft werden soll."
+description: "Wählt und prüft das richtige Übertragungsinstrument: Abtretung (§ 398 BGB) mit Abtretungsverbot und § 354a HGB, Schuldübernahme (§§ 414, 415 BGB), Vertragsübernahme, Factoring. Use when eine Forderung verkauft, ein Vertrag auf einen anderen übertragen oder an den alten Gläubiger gezahlt wurde."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Wer eine Forderung überträgt, überträgt sie mit allen Einreden und trifft auf drei Fallen: ein **vertragliches Abtretungsverbot**, den **Schuldnerschutz** bei nicht angezeigter Zession und die Verwechslung von **Forderungsabtretung** mit **Vertragsübernahme**. Dieser Skill ordnet das gewünschte wirtschaftliche Ergebnis dem richtigen Instrument zu, prüft die Wirksamkeit und liefert die Muster für Abtretungsvereinbarung und Abtretungsanzeige.
 
-## Eingaben
+## Zuerst klären
 
-- Übertragungsziel: nur Forderung, nur Schuld, gesamtes Vertragsverhältnis, gesamter Betrieb
-- Ausgangsvertrag: Wortlaut zu Abtretung, Übertragung und Zustimmungserfordernissen
-- Parteirollen: beiderseitiges Handelsgeschäft? Öffentlich-rechtlicher Schuldner? Verbraucher?
-- Art der Forderung: Geldforderung, höchstpersönlicher Anspruch, künftige Forderung, Teilforderung
-- Zweck: Finanzierung (Factoring, Forfaitierung), Sicherung, Konzernumstrukturierung, Verkauf
-- Bereits erfolgte Erklärungen: Abtretungsanzeige, Zustimmung des Schuldners, Zahlungen an den Altgläubiger
+Das Ergebnis hängt davon ab, was übertragen werden soll und ob ein Abtretungsverbot im Weg steht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Übertragungsziel:** nur Forderung, nur Schuld, gesamtes Vertragsverhältnis oder gesamter Betrieb bestimmt das Instrument und wessen Zustimmung nötig ist.
+- **Ausgangsvertrag: Wortlaut zu Abtretung, Übertragung und Zustimmungserfordernissen:** ein Abtretungsausschluss macht die Abtretung nach § 399 BGB unwirksam, soweit § 354a HGB nicht greift.
+- **Parteirollen: beiderseitiges Handelsgeschäft? Öffentlich-rechtlicher Schuldner? Verbraucher?** entscheidet, ob § 354a HGB das Verbot durchbricht.
+- **Bereits erfolgte Erklärungen: Abtretungsanzeige, Zustimmung des Schuldners, Zahlungen an den Altgläubiger:** ohne Anzeige wird der Schuldner durch Zahlung an den Altgläubiger frei (§ 407 BGB).
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute (BGB §§ 398 ff., 414 ff.; HGB § 354a) mit URL und Kommentarstellen zu Bestimmbarkeit und Prioritätsgrundsatz.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) wählt das Instrument, prüft Übertragbarkeit und entwirft Abtretungsvereinbarung, Anzeige oder Vertragsübernahmevereinbarung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Bestimmbarkeit, Abtretungsverbote, Zustimmungserfordernisse, Prioritätskonflikte und die Vollständigkeit der Nebenrechteübertragung.
+Hilfreich, aber nicht entscheidend: Art der Forderung (Geldforderung, höchstpersönlicher Anspruch, künftige Forderung, Teilforderung), Zweck (Finanzierung (Factoring, Forfaitierung), Sicherung, Konzernumstrukturierung, Verkauf).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

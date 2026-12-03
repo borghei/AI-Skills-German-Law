@@ -1,7 +1,11 @@
 ---
 name: repressalienschutz
-description: "Schutz hinweisgebender Personen vor Benachteiligung nach §§ 33, 36, 37 HinSchG – Verbot von Repressalien, Beweislastumkehr nach § 36 Abs. 2 HinSchG, Schadensersatzanspruch des Hinweisgebers, Voraussetzungen des Schutzes. Use when ein Hinweisgeber nach einer Meldung eine berufliche Benachteiligung erleidet oder ein Arbeitgeber eine Personalmaßnahme gegen einen Hinweisgeber auf Repressalienrisiko prüfen lässt."
+description: "Prüft Repressalienschutz nach dem HinSchG: Schutzvoraussetzungen (§ 33 HinSchG), Verbot und Beweislastumkehr (§ 36 HinSchG), Schadensersatz (§ 37 HinSchG). Use when ein Hinweisgeber nach seiner Meldung gekündigt, abgemahnt oder versetzt wurde oder ein Arbeitgeber eine solche Maßnahme plant."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Der materielle Kern des HinSchG ist das **Repressalienverbot**: Wer eine geschützte Meldung abgibt, darf dafür keine berufliche Benachteiligung erleiden. Die **Beweislastumkehr** verschiebt das Prozessrisiko auf den Arbeitgeber — erleidet der Hinweisgeber nach der Meldung einen Nachteil, wird die Repressalie vermutet. Dieses Skill prüft die Schutzvoraussetzungen, die Beweislage und den Schadensersatzanspruch.
+Der materielle Kern des HinSchG ist das **Repressalienverbot**: Wer eine geschützte Meldung abgibt, darf dafür keine berufliche Benachteiligung erleiden. Die **Beweislastumkehr** verschiebt das Prozessrisiko auf den Arbeitgeber — erleidet der Hinweisgeber nach der Meldung einen Nachteil, wird die Repressalie vermutet.
 
-## Eingaben
+## Zuerst klären
 
-- Meldung / Offenlegung (Datum, Kanal, intern § 17 / extern § 28 / Offenlegung § 32)
-- Gutgläubigkeit zum Zeitpunkt der Meldung (hinreichender Grund)
-- Erlittene Maßnahme (Kündigung, Abmahnung, Versetzung, Nichtbeförderung, Mobbing)
-- Zeitlicher Zusammenhang zwischen Meldung und Maßnahme
-- Begründung des Arbeitgebers für die Maßnahme
+Am stärksten bestimmt das Ergebnis, ob die Meldung geschützt war, denn nur dann greift die Beweislastumkehr. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Meldung oder Offenlegung (Datum, Kanal):** nur eine Meldung nach § 17, § 28 oder eine Offenlegung nach § 32 HinSchG löst den Schutz aus.
+- **Hinreichender Grund zum Zeitpunkt der Meldung:** fehlt er, entfällt der Schutz nach § 33 HinSchG vollständig.
+- **Maßnahme und zeitlicher Zusammenhang:** eine Benachteiligung kurz nach der Meldung löst die Vermutung des § 36 Abs. 2 HinSchG aus.
+- **Begründung des Arbeitgebers:** nur sachliche, meldungsunabhängige Gründe können die Vermutung widerlegen.
 
-Drei gedankliche Rollen arbeiten zusammen. Ein **Voraussetzungs-Agent** prüft, ob eine geschützte Meldung nach § 33 HinSchG vorliegt (zulässiger Meldeweg, hinreichender Grund, sachlicher Anwendungsbereich). Ein **Beweis-Agent** ordnet die erlittene Maßnahme als mögliche Repressalie ein und wendet die Beweislastumkehr nach § 36 Abs. 2 HinSchG an. Ein **Anspruchs-Agent** beziffert den Schadensersatz nach § 37 HinSchG und prüft flankierende arbeitsrechtliche Ansprüche. Der Voraussetzungs-Agent ist vorgeschaltet: Ohne geschützte Meldung greifen weder Beweislastumkehr noch Schadensersatz.
+Hilfreich, aber nicht entscheidend: Art der Maßnahme im Einzelnen (Kündigung, Abmahnung, Versetzung, Nichtbeförderung, Mobbing).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -19,7 +19,7 @@ must_cite:
   - "Art. 18 MAR"
   - "Art. 19 MAR"
   - "§ 119 WpHG"
-  - "§ 38 WpHG"
+  - "§ 120 WpHG"
 
 must_appear:
   - "Insiderinformation"

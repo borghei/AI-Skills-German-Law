@@ -1,6 +1,6 @@
 ---
 name: hgb-handelsgeschaeft-besonderheiten
-description: "Praxischeck der Besonderheiten des Vierten Buches HGB im Vergleich zum BGB-Schuldrecht – Handelsbrauch § 346, kaufmännische Sorgfalt § 347, Form § 350, Zinsen § 352, gutgläubiger Erwerb § 366, kaufmännisches Bestätigungsschreiben §§ 362/363 sowie insbesondere Untersuchungs- und Rügepflicht §§ 377/378 HGB. Use when ein B2B-Sachverhalt zu beurteilen ist und zu klären, ob HGB-Sonderregeln greifen oder das BGB anwendbar bleibt."
+description: "Prüft, welche HGB-Sonderregeln das BGB im Handelsgeschäft verdrängen: Rügepflicht (§ 377 HGB), kaufmännisches Bestätigungsschreiben, Schweigen (§ 362 HGB), Form (§ 350 HGB). Use when in einem B2B-Geschäft eine Mängelrüge zu spät sein könnte oder Schweigen auf ein Schreiben bindet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill klärt für ein konkretes Geschäft, **ob HGB oder BGB** anwendbar ist und welche kaufmannsspezifischen Sonderregeln des Vierten Buches HGB die BGB-Lage verändern. Schwerpunkt ist die Untersuchungs- und Rügepflicht beim Handelskauf §§ 377/378 HGB, deren Versäumung den Verlust der Gewährleistungsrechte bedeutet – einer der praktisch häufigsten und folgenschwersten Mandantenirrtümer im B2B-Geschäft.
 
-## Eingaben
+## Zuerst klären
 
-- Parteien (Status: Kaufmann ja/nein nach §§ 1 ff. HGB)
-- Geschäftsgegenstand (Kauf, Werk, Werklieferung, Dienst, Auftrag, Bürgschaft, Vertragsstrafe, …)
-- Vertragsabschluss (formfrei, telefonisch, E-Mail, kaufmännisches Bestätigungsschreiben?)
-- Bei Mangelproblem: Zeitpunkt der Lieferung, Zeitpunkt der Mängelentdeckung, Art des Mangels (offen/verdeckt), bisher erfolgte Rüge (Form, Zeitpunkt, Inhalt)
-- konkrete Frage (Greift HGB? Ist Rügefrist gewahrt? Ist Schweigen Annahme? Gilt die Klausel ohne Form?)
+Das Ergebnis hängt vor allem davon ab, ob ein beiderseitiges Handelsgeschäft vorliegt und wann was gerügt wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Status der Parteien (Kaufmann ja/nein nach §§ 1 ff. HGB):** § 377 HGB verlangt ein beiderseitiges Handelsgeschäft, andere Sonderregeln nur Kaufmannseigenschaft auf einer Seite.
+- **Bei Mängeln: Zeitpunkt der Lieferung und der Entdeckung, offener oder verdeckter Mangel, bisherige Rüge (Form, Zeitpunkt, Inhalt):** entscheiden, ob die Ware als genehmigt gilt.
+- **Vertragsabschluss (formfrei, telefonisch, E-Mail, kaufmännisches Bestätigungsschreiben):** entscheidet, ob Schweigen als Annahme wirkt und ob eine Klausel ohne Form gilt.
 
-Researcher liefert §§ 343–384 HGB, BGH-Rechtsprechung zu § 377 HGB "Unverzüglichkeit", kaufmännischem Bestätigungsschreiben und Handelsbrauch sowie Standardkommentare. Drafter prüft im Gutachten- oder Urteilsstil norm für norm, was sich gegenüber dem BGB ändert, und konzipiert ggf. ein Rügeschreiben. Reviewer prüft Rügefrist, Beweislast und Vollständigkeit.
+Hilfreich, aber nicht entscheidend: Geschäftsgegenstand (Kauf, Werk, Werklieferung, Dienst, Auftrag, Bürgschaft, Vertragsstrafe), die konkrete Frage.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: markenanmeldung
-description: "Prüfung der Eintragungsfähigkeit und Anmeldestrategie einer Marke nach §§ 3, 8, 9, 32, 47 MarkenG – markenfähige Zeichen, absolute und relative Schutzhindernisse, Anmeldung beim DPMA, Waren- und Dienstleistungsverzeichnis (Nizza), Schutzdauer. Use when ein Mandant ein Zeichen als Marke anmelden will und Eintragungsfähigkeit, Klassifizierung und Anmeldestrategie zu klären sind."
+description: "Prüft Eintragungsfähigkeit und Anmeldestrategie einer Marke: Markenfähigkeit (§ 3 MarkenG), absolute und relative Schutzhindernisse (§§ 8, 9 MarkenG), Nizza-Klassen, DE/EU/IR. Use when jemand einen Namen, ein Logo oder Zeichen als Marke anmelden will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Vor jeder Markenanmeldung steht die Doppelprüfung: Ist das Zeichen überhaupt **markenfähig** und frei von **absoluten Schutzhindernissen**, und kollidiert es mit **älteren Rechten** (relative Schutzhindernisse)? Eine Anmeldung ohne diese Prüfung verbrennt Gebühren, erzeugt löschungsreife Marken und provoziert Widersprüche oder Abmahnungen Dritter. Dieses Skill strukturiert die Eintragungsprüfung und die Anmeldestrategie beim DPMA.
+Vor jeder Markenanmeldung steht die Doppelprüfung: Ist das Zeichen überhaupt **markenfähig** und frei von **absoluten Schutzhindernissen**, und kollidiert es mit **älteren Rechten** (relative Schutzhindernisse)? Eine Anmeldung ohne diese Prüfung verbrennt Gebühren, erzeugt löschungsreife Marken und provoziert Widersprüche oder Abmahnungen Dritter.
 
-## Eingaben
+## Zuerst klären
 
-- Zeichen (Wortmarke, Wort-/Bildmarke, Bildmarke, 3D-Form, Farbe, Klang)
-- Beabsichtigte Waren und Dienstleistungen (für Nizza-Klassifikation)
-- Geografischer Schutzbereich (DE / EU-Unionsmarke / IR-Marke)
-- Branche und Verkehrskreise (Fachpublikum vs. Endverbraucher)
-- Vorhandene eigene Kennzeichen / Voranmeldungen
-- Budget und Zeithorizont (Beschleunigung möglich)
+Am stärksten bestimmt das Ergebnis das Zeichen selbst im Verhältnis zu den beanspruchten Waren und Dienstleistungen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeichen und Markenform:** beschreibende oder nicht unterscheidungskräftige Zeichen scheitern an § 8 MarkenG; die Form (Wort, Bild, 3D, Farbe, Klang) ändert die Hürde.
+- **Waren und Dienstleistungen:** sie bestimmen die Nizza-Klassen, die Prüfung der beschreibenden Angabe und die Kollisionsgefahr mit älteren Rechten.
+- **Geografischer Schutzbereich (DE, Unionsmarke, IR-Marke):** entscheidet über Amt, Kosten und welche älteren Rechte zu recherchieren sind.
 
-Die Bearbeitung verteilt sich auf vier gedankliche Rollen, die nacheinander arbeiten. Ein **Recherche-Agent** ermittelt das Zeichen, die Waren/Dienstleistungen und führt die Identitäts- und Ähnlichkeitsrecherche in DPMAregister und EUIPO durch. Ein **Prüf-Agent** subsumiert die Markenfähigkeit nach § 3 MarkenG und die absoluten Schutzhindernisse nach § 8 MarkenG. Ein **Kollisions-Agent** bewertet die relativen Schutzhindernisse nach § 9 MarkenG (ältere Marken, Verwechslungsgefahr). Ein **Strategie-Agent** wählt Markenform, Klassen, Schutzgebiet und Anmeldeweg und erstellt das Anmeldeprotokoll. Konflikte zwischen Prüf- und Kollisions-Agent (z. B. schwache Kennzeichnungskraft trotz Eintragbarkeit) werden im Strategie-Agent aufgelöst.
+Hilfreich, aber nicht entscheidend: Branche und Verkehrskreise (Fachpublikum oder Endverbraucher), eigene Kennzeichen oder Voranmeldungen, Budget und Zeithorizont (Beschleunigung möglich).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

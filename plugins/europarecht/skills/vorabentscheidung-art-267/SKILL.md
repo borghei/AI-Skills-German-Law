@@ -1,6 +1,6 @@
 ---
 name: vorabentscheidung-art-267
-description: "Prüfung der Vorlagepflicht eines deutschen Gerichts nach Art. 267 AEUV und Entwurf der Vorlagefrage an den EuGH – CILFIT/acte clair/acte éclairé, fakultative Vorlage Art. 267 II, BVerfG-Kontrolle über Art. 101 I 2 GG. Use when ein deutsches Gericht in letzter oder vorletzter Instanz vor einer auslegungsbedürftigen Norm des Unionsrechts steht oder ein Mandant die unterbliebene Vorlage rügen will."
+description: "Prüft die Vorlagepflicht nach Art. 267 AEUV (CILFIT, acte clair), formuliert Vorlagefragen an den EuGH und rügt unterlassene Vorlagen (Art. 101 I 2 GG). Use when vor einem deutschen Gericht eine Auslegungsfrage des Unionsrechts streitig ist und eine EuGH-Vorlage im Raum steht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein deutsches Gericht zur Vorlage an den EuGH **verpflichtet** (Art. 267 III AEUV) oder lediglich **berechtigt** (Art. 267 II AEUV) ist, und unterstützt beim Entwurf des Vorlagebeschlusses. Er adressiert zugleich die verfassungsrechtliche Folgenseite einer unterbliebenen Vorlage durch das letztinstanzliche Gericht (Art. 101 I 2 GG, BVerfG-Beschwerde).
 
-## Eingaben
+## Zuerst klären
 
-- Verfahrensstand (Instanz, Gericht, Aktenzeichen, ggf. Verfahrensart)
-- konkrete unionsrechtliche Norm, deren Auslegung streitig ist (Art. AEUV, EUV, GRCh, oder Sekundärrechtsakt mit CELEX)
-- Sachverhalt mit Bezug zur streitigen Auslegungsfrage
-- bisherige EuGH-Rspr. zur Norm (sofern bekannt)
-- Position des Mandanten: prozessführende Partei, die Vorlage anregt, oder Partei, die unterbliebene Vorlage rügen will
+Das Ergebnis hängt vor allem davon ab, in welcher Instanz das Verfahren steht und ob die Auslegungsfrage bereits geklärt ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verfahrensstand (Instanz, Gericht, Aktenzeichen, Verfahrensart):** nur ein letztinstanzliches Gericht ist nach Art. 267 III AEUV zur Vorlage verpflichtet; sonst ist sie fakultativ.
+- **Streitige unionsrechtliche Norm (AEUV, EUV, GRCh oder Sekundärrechtsakt mit CELEX) und bisherige EuGH-Rspr.:** entscheiden, ob acte clair oder acte éclairé die Vorlagepflicht entfallen lässt.
+- **Position des Mandanten (Partei, die die Vorlage anregt, oder Partei, die die unterbliebene Vorlage rügt):** wählt zwischen Vorlageentwurf und Verfassungsbeschwerde wegen Entzugs des gesetzlichen Richters.
 
-Researcher liefert AEUV-Statute, EuGH-Leitentscheidungen (CILFIT, Da Costa, Consorzio Italian Management) und BVerfG-Rechtsprechung (Solange II, Honeywell, PSPP) sowie Kommentarstellen. Drafter prüft die Vorlagepflicht in Gutachtenstil, entwirft die Vorlagefrage und ggf. den Vorlagebeschluss-Tenor. Reviewer prüft, ob CILFIT sauber abgearbeitet und Art. 101 I 2 GG adressiert ist.
+Hilfreich, aber nicht entscheidend: Sachverhalt mit Bezug zur Auslegungsfrage.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

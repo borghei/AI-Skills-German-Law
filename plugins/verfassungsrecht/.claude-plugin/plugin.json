@@ -1,7 +1,7 @@
 {
   "name": "verfassungsrecht",
-  "version": "0.5.0",
-  "description": "Deutsches Verfassungsrecht – Grundgesetz, BVerfGG, Grundrechtsdogmatik, Organstreitigkeiten, Bund-Länder-Verhältnis. Verfassungsbeschwerde (Zulässigkeit §§ 90 ff. BVerfGG + Begründetheit), 3-Stufen-Grundrechtsprüfung mit Verhältnismäßigkeit, Abgrenzung Organstreit / Bund-Länder-Streit / abstrakte Normenkontrolle (Art. 93 GG).",
+  "version": "1.0.0",
+  "description": "Verfassungsrecht: Verfassungsbeschwerde §§ 90 ff. BVerfGG, Grundrechtsprüfung mit Verhältnismäßigkeit, Organstreit, Bund-Länder-Streit und Normenkontrolle nach Art. 93 GG.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

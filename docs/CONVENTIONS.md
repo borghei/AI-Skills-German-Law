@@ -65,33 +65,11 @@ If the skill cannot reliably classify a citation, default to `[unverifiziert –
 - Kostenhinweis (RVG / Honorarvereinbarung)
 - Unterschrift mit Berufsbezeichnung
 
-## Skill convention
+## Skill format
 
-Every skill lives at `<plugin>/skills/<skill-name>/SKILL.md` with YAML frontmatter:
-
-```yaml
----
-name: skill-name
-description: One-sentence description of what the skill does and its main statutory anchors.
-language: de
-provider_variants:
-  - claude
-  - gemini
-  - openai
-test: ./test.md
----
-```
-
-The body follows this canonical structure:
-
-1. **Zweck** (purpose, ~3 sentences)
-2. **Eingaben** (inputs the skill needs)
-3. **Ablauf** (numbered workflow with statutory anchors)
-4. **Researcher → Drafter → Reviewer** sub-agent breakdown (where the area defines sub-agents)
-5. **Quellen und Zitierweise** (primary-source links + verification markers)
-6. **Ausgabeformat** (concrete output template)
-7. **Beispiele** (one minimum, in Gutachtenstil or Urteilsstil)
-8. **Risiken / typische Fehler**
+Every skill lives at `plugins/<area>/skills/<skill-name>/SKILL.md`. Frontmatter, section order
+(`Zweck` → `Zuerst klären` → `Ablauf` → `Ausgabeformat` → `Risiken / typische Fehler` → `Quellen`) and
+the agent format are fixed in [AUTHORING.md](./AUTHORING.md) and enforced by `scripts/validate.py`.
 
 Skills must be reproducible and auditable.
 
@@ -105,7 +83,7 @@ Skills must be reproducible and auditable.
 
 These conventions apply identically whether the skill is loaded into:
 
-- **Claude Code** via `.claude-plugin/plugin.json` + `skills/<name>/SKILL.md`
+- **Claude Code** via `plugins/<area>/.claude-plugin/plugin.json` + `skills/<name>/SKILL.md`
 - **Gemini Gems** via the rendered `providers/gemini.md` adapter
 - **OpenAI Custom GPTs / Assistants** via the rendered `providers/openai.md` adapter
 - **Any other provider** via the canonical `SKILL.md` body pasted directly into system instructions

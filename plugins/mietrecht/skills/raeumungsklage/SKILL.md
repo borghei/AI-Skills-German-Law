@@ -1,7 +1,11 @@
 ---
 name: raeumungsklage
-description: "Räumungsklage und Zwangsräumung im Wohnraum- und Gewerberaummietrecht – Rückgabeanspruch § 546 BGB und Herausgabeanspruch § 985 BGB, Nutzungsentschädigung § 546a BGB, Verbindung mit der Zahlungsklage, Klage auf künftige Räumung § 259 ZPO, Zuständigkeit § 23 Nr. 2a GVG und § 29a ZPO, Räumungsfrist § 721 ZPO und Vollstreckungsschutz § 765a ZPO, Sicherungsanordnung § 283a ZPO, einstweilige Räumungsverfügung § 940a ZPO, Berliner Räumung § 885a ZPO. Rechtsstand: Oktober 2026. Use when eine Räumungsklage vorbereitet, erhoben oder abgewehrt wird oder eine Zwangsräumung ansteht."
+description: "Baut die Räumungsklage auf (§§ 546, 546a, 985 BGB), verbindet sie mit der Zahlungsklage und führt bis Räumungsfrist, Vollstreckungsschutz und Berliner Räumung (§§ 721, 765a ZPO). Use when ein gekündigter Mieter nicht auszieht oder eine Räumungsklage abgewehrt werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Die Räumungsklage ist der Ort, an dem materielle Fehler der Kündigung sichtbar werden — und an dem Verfahrensfehler das materiell Richtige scheitern lassen. Diese Skill baut den Räumungsanspruch von der Anspruchsgrundlage über die Antragsfassung bis zur Vollstreckung auf, verbindet ihn mit der Zahlungsklage und behandelt die Verteidigungslinien des Mieters: Räumungsfrist, Vollstreckungsschutz und Sozialklausel.
 
-## Eingaben
+## Zuerst klären
 
-- **Beendigungstatbestand**: Kündigung (fristlos / ordentlich), Zeitablauf, Aufhebungsvertrag — mit Datum und Zugangsnachweis
-- **Mietvertrag**, Parteien, genaue Bezeichnung der Mieträume (Lage im Haus, Nebenräume, Stellplatz)
-- **Zahlungsrückstand** und laufende Nutzungsentschädigung
-- Ob **Untermieter, Angehörige oder Dritte** in der Wohnung wohnen
-- **Widerspruch** des Mieters nach §§ 574 ff. BGB, geltend gemachte Härtegründe
-- Vermögenslage des Mieters (für § 283a ZPO), Titel- und Vollstreckungsstand
+Der Titel taugt nur gegen alle Besitzer und auf einer wirksamen Beendigung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beendigungstatbestand:** Kündigung (fristlos / ordentlich), Zeitablauf, Aufhebungsvertrag — mit Datum und Zugangsnachweis; ohne wirksame Beendigung kein Rückgabeanspruch.
+- **Ob Untermieter, Angehörige oder Dritte in der Wohnung wohnen:** gegen jeden Mitbesitzer braucht es einen eigenen Titel.
+- **Widerspruch des Mieters nach §§ 574 ff. BGB, geltend gemachte Härtegründe:** können zur Fortsetzung oder zu einer Räumungsfrist führen.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Anspruchs-Prüfer** klärt zuerst, ob das Mietverhältnis wirksam beendet ist — ohne Beendigung ist die Klage unschlüssig. Ein **Antrags-Architekt** formuliert Räumungs-, Zahlungs- und Hilfsanträge und achtet auf die Vollstreckungsfähigkeit der Bezeichnung. Ein **Passivlegitimations-Prüfer** ermittelt alle Mitbesitzer und stellt sicher, dass gegen jeden ein Titel erwirkt wird. Ein **Eilrechtsschutz-Prüfer** bewertet Sicherungsanordnung und einstweilige Räumungsverfügung. Ein **Vollstreckungs-Prüfer** plant Räumungsfrist, Berliner Räumung und Vollstreckungsschutz.
+Hilfreich, aber nicht entscheidend: **Mietvertrag**, Parteien, genaue Bezeichnung der Mieträume (Lage im Haus, Nebenräume, Stellplatz); **Zahlungsrückstand** und laufende Nutzungsentschädigung; Vermögenslage des Mieters (für § 283a ZPO), Titel- und Vollstreckungsstand.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

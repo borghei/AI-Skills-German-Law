@@ -1,6 +1,6 @@
 ---
 name: eu-richtlinien-umsetzungspruefung
-description: "Prüfung von Umsetzung, unmittelbarer Wirkung und richtlinienkonformer Auslegung einer EU-Richtlinie nach Art. 288 AEUV – vertikale unmittelbare Wirkung (Marshall/Faccini Dori), richtlinienkonforme Auslegung (von Colson/Marleasing/Pfeiffer), Francovich-Staatshaftung. Use when ein Mandant sich auf eine nicht oder fehlerhaft umgesetzte Richtlinie berufen will oder eine deutsche Norm auf RL-Konformität geprüft werden soll."
+description: "Prüft die Umsetzung einer EU-Richtlinie (Art. 288 AEUV) und die Folgen: richtlinienkonforme Auslegung, unmittelbare Wirkung, Francovich-Staatshaftung. Use when sich jemand auf eine nicht oder falsch umgesetzte Richtlinie berufen will oder ein deutsches Gesetz richtlinienwidrig scheint."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft systematisch, ob eine EU-Richtlinie ordnungsgemäß ins deutsche Recht umgesetzt wurde und welche Konsequenzen ein Umsetzungsdefizit hat: **richtlinienkonforme Auslegung** (vorrangig), **unmittelbare Wirkung** (subsidiär, nur vertikal), **Francovich-Staatshaftung** (letztes Mittel). Er liefert ein klares Prüfungsraster für die Praxis vor deutschen Zivil- und Verwaltungsgerichten.
 
-## Eingaben
+## Zuerst klären
 
-- konkrete EU-Richtlinie (Titel, RL-Nummer, ABl.-Fundstelle, CELEX)
-- Umsetzungsfrist (Art. … RL) und Datum des Fristablaufs
-- vermeintliches deutsches Umsetzungsgesetz (Name, Norm, Fundstelle)
-- konkretes Auslegungs-/Anwendungsproblem (welche RL-Bestimmung wird wie unzureichend umgesetzt?)
-- Konstellation: Bürger gegen Staat (vertikal) oder Bürger gegen Bürger (horizontal)?
+Das Ergebnis hängt vor allem davon ab, ob die Umsetzungsfrist abgelaufen ist und wer wem gegenübersteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete Richtlinie (Titel, RL-Nummer, ABl.-Fundstelle, CELEX) mit Umsetzungsfrist und Datum des Fristablaufs:** vor Fristablauf gibt es keine unmittelbare Wirkung und keine Staatshaftung.
+- **Konstellation: Bürger gegen Staat (vertikal) oder Bürger gegen Bürger (horizontal):** unmittelbare Wirkung gibt es nur vertikal; horizontal bleiben Auslegung und Staatshaftung.
+- **Konkretes Umsetzungsdefizit (welche RL-Bestimmung wird wie unzureichend umgesetzt, durch welche deutsche Norm):** entscheidet, ob richtlinienkonforme Auslegung reicht oder die Grenze contra legem erreicht ist.
 
-Researcher liefert AEUV-Normen, EuGH-Leitentscheidungen (van Gend, Marshall, Faccini Dori, von Colson, Marleasing, Pfeiffer, Francovich, Köbler) und Kommentarstellen. Drafter prüft im Gutachtenstil die drei Folgenrichtungen und ordnet das Risiko ein. Reviewer prüft insb. die Abgrenzung vertikal/horizontal und die Grenze "contra legem" der RL-konformen Auslegung.
+Hilfreich, aber nicht entscheidend: Name und Fundstelle des vermeintlichen Umsetzungsgesetzes.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

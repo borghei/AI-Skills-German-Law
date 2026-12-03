@@ -1,7 +1,11 @@
 ---
 name: ki-vertraege
-description: "Gestaltung und Prüfung von Verträgen über KI-Systeme: Leistungsbeschreibung und Gewährleistung (§ 434, § 633, § 327 BGB), Trainingsdaten und Text-und-Data-Mining-Schranke (§ 44b UrhG), Verzahnung mit der KI-VO (Hochrisiko- und Transparenzpflichten) sowie Haftung für KI-Output. Use when ein Vertrag über Beschaffung, Entwicklung oder Nutzung eines KI-Systems gestaltet oder bewertet wird."
+description: "Gestaltet und prüft Verträge über KI-Systeme: Leistungsbeschreibung und Gewährleistung (§§ 327, 434, 633 BGB), Trainingsdaten und TDM-Schranke (§ 44b UrhG), KI-VO-Pflichten, Haftung für Halluzinationen. Use when KI eingekauft, entwickelt oder als Service lizenziert wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Verträge über KI-Systeme stellen klassische IT-Vertragsmuster vor neue Fragen: probabilistische Outputs entziehen sich der vereinbarten Beschaffenheit, Trainingsdaten werfen Urheberrechtsfragen auf, und die KI-VO verteilt öffentlich-rechtliche Pflichten zwischen Anbieter und Betreiber. Dieser Skill strukturiert die Gestaltung entlang von Leistung und **Gewährleistung** (**§ 434 BGB**, **§ 633 BGB**, **§ 327 BGB**), Rechten an **Trainingsdaten** und Output (**§ 44b UrhG**), den Pflichten aus der KI-VO und der Haftung für fehlerhaften KI-Output.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (Kauf/Lizenz eines KI-Produkts, Werkvertrag KI-Entwicklung, SaaS/„KI-as-a-Service", Datenlieferung)
-- Rolle des Mandanten (Anbieter / Betreiber / Datenlieferant)
-- Einsatzkontext und KI-VO-Risikoklasse (verbotene Praktik, Hochrisiko, Transparenz, GPAI)
-- Herkunft der Trainingsdaten (lizenziert, gescraped, Kundendaten, personenbezogen)
-- Zugesicherte Leistungsmerkmale (Genauigkeit, Verfügbarkeit, Bias-Grenzen)
-- Vorgesehene Haftungs- und Freistellungsklauseln
+Am stärksten bestimmt das Ergebnis die KI-VO-Risikoklasse des Einsatzes und der Vertragstyp. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Einsatzkontext und KI-VO-Risikoklasse:** Hochrisiko- oder Transparenzpflichten müssen vertraglich zwischen Anbieter und Betreiber verteilt werden.
+- **Vertragstyp (Lizenz, Werkvertrag, SaaS, Datenlieferung):** er bestimmt das Gewährleistungsregime nach § 434, § 633 oder § 327 BGB.
+- **Herkunft der Trainingsdaten:** gescrapte oder personenbezogene Daten werfen Opt-out-Fragen nach § 44b UrhG und DSGVO-Risiken auf.
 
-Die Gestaltung verteilt sich auf vier Rollen. Ein **Leistungs-Agent** übersetzt das KI-Verhalten in eine justiziable Leistungsbeschreibung (Metriken, Testdatensätze, Abnahmekriterien) und ordnet den Vertrag dem richtigen Gewährleistungsregime zu (§ 434 BGB Kauf, § 633 BGB Werk, § 327 BGB digitale Produkte). Ein **Daten-Agent** prüft die Rechtekette der Trainingsdaten, insbesondere die TDM-Schranke und den Nutzungsvorbehalt nach § 44b UrhG, sowie datenschutzrechtliche Rollen. Ein **Compliance-Agent** ordnet das System der KI-VO-Risikoklasse zu und verteilt die Anbieter-/Betreiberpflichten (Hochrisiko, Transparenz) vertraglich. Ein **Haftungs-Agent** gestaltet Haftung, Freistellung und Versicherung für fehlerhaften oder rechtsverletzenden Output. Aktenzeichen werden nicht erfunden; unklare Fundstellen erhalten `[unverifiziert – prüfen]`.
+Hilfreich, aber nicht entscheidend: Rolle des Mandanten (Anbieter, Betreiber, Datenlieferant), zugesicherte Leistungsmerkmale (Genauigkeit, Verfügbarkeit, Bias-Grenzen), vorgesehene Haftungs- und Freistellungsklauseln.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

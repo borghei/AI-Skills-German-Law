@@ -1,6 +1,6 @@
 ---
 name: marktbeherrschung-bewertung
-description: "Prüfung einer Marktbeherrschung und eines Missbrauchs nach §§ 18, 19, 19a, 20 GWB / Art. 102 AEUV – Marktabgrenzung sachlich/räumlich/zeitlich (Bedarfsmarktkonzept, SSNIP-Test), Marktanteilsvermutung § 18 IV GWB, Behinderungs- und Ausbeutungsmissbrauch, strukturmarktrelevante Plattformen § 19a GWB, relative Marktmacht § 20 GWB, objektive Rechtfertigung. Use when ein Mandant ein marktstarkes Unternehmen ist oder einem solchen ausgesetzt ist und sein Verhalten auf Missbrauch geprüft werden soll."
+description: "Prüft Marktbeherrschung und Missbrauch nach §§ 18–20 GWB und Art. 102 AEUV: Marktabgrenzung, Behinderung, Ausbeutung, Plattformen (§ 19a GWB). Use when ein marktstarkes Unternehmen Lieferung verweigert, Preise diktiert oder diskriminiert, oder sein eigenes Verhalten absichern will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein Unternehmen marktbeherrschend iSv § 18 GWB bzw. Art. 102 AEUV ist und ob ein konkretes Verhalten einen **Missbrauch** darstellt — Behinderungs-, Ausbeutungs- oder Diskriminierungsmissbrauch sowie Sondertatbestände § 19 II Nr. 1–5 GWB. Er erfasst zugleich die jüngeren Verschärfungen für digitale Plattformen über § 19a GWB (überragende marktübergreifende Bedeutung) und die relative Marktmacht § 20 GWB ggü. kleinen und mittleren Unternehmen. Maßstab ist Marktabgrenzung → Marktstellung → Missbrauchstatbestand → objektive Rechtfertigung.
 
-## Eingaben
+## Zuerst klären
 
-- Verhaltensbeschreibung (Ausbeutung — Preise/Konditionen; Behinderung — Lieferverweigerung, Zugangsverweigerung, Kampfpreis, Marge-Squeeze, Kopplung, Bündelung, Self-Preferencing; Diskriminierung; Anzapfen)
-- betroffenes Unternehmen und Marktstellung (Marktanteil, Umsätze, Marktstrukturindikatoren)
-- abgegrenzter sachlicher / räumlicher Markt (sofern verfügbar)
-- ggf. Hinweise auf BKartA-Verfahren / KOM-Verfahren / § 19a-Adressatschaft
-- Position des Mandanten: marktstarkes Unternehmen, das sich rechtfertigen muss, oder geschädigtes Unternehmen
+Das Ergebnis hängt vor allem von der Marktabgrenzung und dem konkret vorgeworfenen Verhalten ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verhaltensbeschreibung (Ausbeutung – Preise/Konditionen; Behinderung – Lieferverweigerung, Zugangsverweigerung, Kampfpreis, Marge-Squeeze, Kopplung, Bündelung, Self-Preferencing; Diskriminierung; Anzapfen):** wählt den Missbrauchstatbestand und den Rechtfertigungsmaßstab.
+- **Marktstellung des Unternehmens (Marktanteil, Umsätze, Marktstrukturindikatoren) und abgegrenzter sachlicher / räumlicher Markt:** entscheidet über Beherrschung, die Vermutung des § 18 IV GWB oder nur relative Marktmacht nach § 20 GWB.
+- **Position des Mandanten (marktstarkes Unternehmen, das sich rechtfertigen muss, oder geschädigtes Unternehmen):** wählt zwischen Verteidigung mit objektiver Rechtfertigung und Anspruchsdurchsetzung.
 
-Researcher liefert §§ 18, 19, 19a, 20, 21 GWB, Art. 102 AEUV, KOM-Markt-Mitteilung, EuGH-Leitentscheidungen (Hoffmann-La Roche, United Brands, AKZO, Deutsche Telekom, Intel, Google Shopping), BGH-Kartellsenat-Rspr. und BKartA-Beschlüsse (Facebook, Amazon, Apple, Google, Meta § 19a). Drafter prüft Markt → Marktstellung → Missbrauch → Rechtfertigung. Reviewer prüft saubere Marktabgrenzung, korrekte Marktanteilsvermutung, vollständige Tatbestandsprüfung und Rechtfertigungs-Analyse.
+Hilfreich, aber nicht entscheidend: Hinweise auf BKartA- oder KOM-Verfahren oder § 19a-Adressatschaft.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

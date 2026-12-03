@@ -1,6 +1,6 @@
 ---
 name: kartellverbot-pruefung
-description: "Subsumtion einer Vereinbarung, eines Beschlusses oder einer abgestimmten Verhaltensweise unter das Kartellverbot § 1 GWB / Art. 101 AEUV – Unternehmens- und Vereinbarungsbegriff, Wettbewerbsbeschränkung als Zweck (Hardcore) oder Wirkung, Spürbarkeit (De-minimis), Vertikal-GVO 2022/720-Sicherheitshafen, Einzelausnahme § 2 GWB / Art. 101 III AEUV. Use when ein Liefer-, Vertriebs-, Kooperations- oder Lizenzvertrag oder eine horizontale Absprache kartellrechtlich zu bewerten ist."
+description: "Prüft eine Vereinbarung am Kartellverbot (§ 1 GWB, Art. 101 AEUV): Kernbeschränkungen, Spürbarkeit, Vertikal-GVO 2022/720, Freistellung (§ 2 GWB). Use when ein Liefer-, Vertriebs-, Kooperations- oder Lizenzvertrag oder eine Absprache unter Wettbewerbern kartellrechtlich zu bewerten ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob eine Vereinbarung, ein Beschluss einer Unternehmensvereinigung oder eine abgestimmte Verhaltensweise gegen das Kartellverbot § 1 GWB bzw. Art. 101 I AEUV verstößt, und ob ein Sicherheitshafen (De-minimis-Bekanntmachung; Vertikal-GVO 2022/720; FuE-GVO 2023/1066; Spezialisierungs-GVO) oder die Einzelausnahme § 2 GWB / Art. 101 III AEUV greift. Er adressiert die zivilrechtliche Folgenseite (Nichtigkeit § 134 BGB iVm § 1 GWB), das Bußgeldrisiko §§ 81 ff. GWB und die private Schadensersatzhaftung §§ 33 ff. GWB.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstext oder Beschreibung der Absprache / des Verhaltens (horizontal vs. vertikal)
-- Beteiligte Unternehmen, deren Tätigkeit und ihre **Marktanteile** auf den betroffenen Märkten
-- Zwischenstaatlichkeitsbezug (grenzüberschreitende Auswirkung iSv Art. 101 AEUV)
-- Vorhandensein etwaiger Hardcore-Beschränkungen (Preis, Markt, Mengen, Kunden, Submission, absoluter Gebietsschutz)
-- Bei Einzelausnahme-Plädoyer: Effizienzgewinne, Verbraucherbeteiligung, Unerlässlichkeit, Restwettbewerb
+Das Ergebnis hängt vor allem von der Art der Beschränkung und den Marktanteilen der Beteiligten ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertragstext oder Beschreibung der Absprache (horizontal vs. vertikal) mit etwaigen Hardcore-Beschränkungen (Preis, Markt, Mengen, Kunden, Submission, absoluter Gebietsschutz):** eine bezweckte Beschränkung ist ohne Spürbarkeitsprüfung verboten und nicht GVO-fähig.
+- **Beteiligte Unternehmen und ihre Marktanteile auf den betroffenen Märkten:** entscheiden über De-minimis und die 30-%-Schwelle der Vertikal-GVO.
+- **Zwischenstaatlichkeitsbezug:** entscheidet, ob neben § 1 GWB auch Art. 101 AEUV anwendbar ist.
 
-Researcher liefert § 1, § 2 GWB, Art. 101 AEUV, Vertikal-GVO 2022/720, FuE-/Spezialisierungs-GVO 2023, De-minimis-Bekanntmachung, einschlägige EuGH-Leitentscheidungen (STM, Allianz Hungária, Cartes Bancaires, Generics, Coty), BGH-Kartellsenat-Rspr. und Kommentarstellen (Immenga/Mestmäcker, Langen/Bunte). Drafter führt die vierstufige Subsumtion durch (Tatbestand → Spürbarkeit/De-minimis → GVO-Sicherheitshafen → Einzelausnahme). Reviewer prüft Hardcore-Identifikation, GVO-Marktanteilsschwelle und Vollständigkeit der vier kumulativen Voraussetzungen des Art. 101 III AEUV / § 2 GWB.
+Hilfreich, aber nicht entscheidend: für ein Einzelausnahme-Plädoyer Angaben zu Effizienzgewinnen, Verbraucherbeteiligung, Unerlässlichkeit und Restwettbewerb.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

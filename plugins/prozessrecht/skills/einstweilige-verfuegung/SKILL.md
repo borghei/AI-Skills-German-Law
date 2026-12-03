@@ -1,7 +1,11 @@
 ---
 name: einstweilige-verfuegung
-description: "Antrag auf einstweilige Verfügung im einstweiligen Rechtsschutz – Sicherungsverfügung § 935 ZPO, Regelungsverfügung § 940 ZPO, Verfügungsanspruch und Verfügungsgrund, Glaubhaftmachung § 920 ZPO, entsprechende Anwendung der Arrestvorschriften § 936 ZPO, Dringlichkeit. Use when ein Anspruch eilig gesichert oder ein Zustand vorläufig geregelt werden soll, bevor das Hauptsacheverfahren entscheidet."
+description: "Beantragt eine einstweilige Verfügung für Nicht-Geldansprüche: Sicherungs- und Regelungsverfügung (§§ 935, 940 ZPO), Verfügungsanspruch und Dringlichkeit, Glaubhaftmachung (§§ 920, 936 ZPO). Use when etwas sofort unterlassen, herausgegeben oder vorläufig geregelt werden muss, bevor ein Urteil kommt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Die einstweilige Verfügung sichert vorläufig einen Individualanspruch (kein Geldanspruch – dafür der Arrest), wenn das reguläre Hauptsacheverfahren zu langsam wäre. Sie steht und fällt mit zwei Voraussetzungen: dem **Verfügungsanspruch** (dem materiellen Recht) und dem **Verfügungsgrund** (der Dringlichkeit). Beide müssen nur **glaubhaft gemacht**, nicht voll bewiesen werden. Dieser Skill ordnet das Begehren in Sicherungs- oder Regelungsverfügung ein, prüft die Dringlichkeit und stellt den Antrag zusammen.
+Die einstweilige Verfügung sichert vorläufig einen Individualanspruch (kein Geldanspruch – dafür der Arrest), wenn das reguläre Hauptsacheverfahren zu langsam wäre. Sie steht und fällt mit zwei Voraussetzungen: dem **Verfügungsanspruch** (dem materiellen Recht) und dem **Verfügungsgrund** (der Dringlichkeit). Beide müssen nur **glaubhaft gemacht**, nicht voll bewiesen werden.
 
-## Eingaben
+## Zuerst klären
 
-- **Anspruch** (Unterlassung, Vornahme, Sicherung — materielle Anspruchsgrundlage)
-- **Bedrohungslage** (drohende Veränderung des Status quo, wesentliche Nachteile, Gewalt)
-- **Zeitablauf** (wann wurde der Verstoß bekannt? Selbstwiderlegung der Dringlichkeit?)
-- **Glaubhaftmachungsmittel** (eidesstattliche Versicherung, Urkunden, präsente Beweismittel)
-- **Gegner** (Name, Anschrift, Vollstreckbarkeit)
-- **Ziel** (Sicherung eines bestehenden Zustands oder Regelung eines streitigen Verhältnisses)
+Am stärksten bestimmt das Ergebnis die Dringlichkeit, und die kann der Antragsteller durch eigenes Zuwarten selbst widerlegen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitablauf seit Kenntnis vom Verstoß:** wer zu lange wartet, widerlegt den Verfügungsgrund selbst; die Gerichte setzen dafür enge Grenzen.
+- **Anspruch und Ziel (Sicherung oder Regelung):** bestimmt, ob § 935 oder § 940 ZPO greift und ob eine unzulässige Vorwegnahme der Hauptsache droht.
+- **Glaubhaftmachungsmittel:** ohne eidesstattliche Versicherung, Urkunden oder präsente Beweismittel scheitert der Antrag.
 
-Die Prüfung wird in drei gedankliche Prüfstränge zerlegt, die parallel laufen und zusammengeführt werden. Ein erster Strang klärt den **Verfügungsanspruch** – das materielle Recht, das gesichert werden soll, und seine Schlüssigkeit. Ein zweiter Strang prüft den **Verfügungsgrund** – die Dringlichkeit nach § 935 ZPO (drohende Vereitelung) oder § 940 ZPO (Regelungsbedürfnis) sowie eine etwaige Selbstwiderlegung durch Zuwarten. Ein dritter Strang stellt die **Glaubhaftmachung** zusammen (§ 920 Abs. 2 ZPO über § 936 ZPO) und wählt das Verfahren (mit/ohne mündliche Verhandlung, Beschluss- oder Urteilsverfügung). Die Synthese formuliert den bestimmten Verfügungsantrag und prüft, ob er hinter dem Hauptsacheziel zurückbleibt (Verbot der Vorwegnahme).
+Hilfreich, aber nicht entscheidend: Bedrohungslage (drohende Veränderung des Status quo, wesentliche Nachteile, Gewalt), Gegner (Name, Anschrift, Vollstreckbarkeit).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

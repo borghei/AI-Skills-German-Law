@@ -1,6 +1,6 @@
 ---
 name: casp-zulassung-uebergang
-description: "Zulassung als Anbieter von Kryptowerte-Dienstleistungen und deutsches Übergangsrecht – Zulassungserfordernis Art. 59 VO (EU) 2023/1114, Erbringung durch bestimmte Finanzunternehmen mit Anzeige nach Art. 60, Antrag Art. 62 und Prüfung Art. 63, Unternehmensführung Art. 68, sichere Aufbewahrung von Kundenwerten Art. 70, Verwahrdienstleistung Art. 75, unionsrechtliches Übergangsrecht Art. 143 Abs. 3 bis zum 01.07.2026 mit ausdrücklicher Verkürzungsbefugnis der Mitgliedstaaten und die deutsche Verkürzung in § 50 Abs. 2 Nr. 3 KMAG auf den Ablauf des 31.12.2025, vereinfachtes Verfahren § 50 Abs. 3 KMAG, Anzeigepflicht § 50 Abs. 4 KMAG, digitale operationale Resilienz § 26 KMAG sowie Einschreiten gegen unerlaubte Geschäfte § 9 KMAG. Use when eine CASP-Zulassung zu beantragen, ein Bestandsgeschäft zu überführen oder ein Vorwurf unerlaubter Geschäfte abzuwehren ist."
+description: "Zulassung als Kryptowerte-Dienstleister nach Art. 59 ff. MiCAR (VO (EU) 2023/1114), Anzeigeverfahren für Institute (Art. 60), deutsches Übergangsrecht und Folgen fehlender Zulassung nach KMAG. Use when ein Krypto-Unternehmen eine CASP-Zulassung braucht oder ohne sie weiterarbeiten will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill klärt, ob und wie ein Unternehmen Kryptowerte-Dienstleistungen erbringen darf — und beantwortet die Frage, die in Deutschland 2026 die meisten Mandate auslöst: **Wie lange durfte Bestandsgeschäft ohne MiCAR-Zulassung weiterlaufen?** Die Antwort weicht vom Unionsrecht ab, weil Deutschland die Übergangsfrist verkürzt hat.
 
-## Eingaben
+## Zuerst klären
 
-- Erbrachte Dienstleistungen: Verwahrung, Betrieb einer Handelsplattform, Tausch, Ausführung, Platzierung, Annahme und Übermittlung von Aufträgen, Beratung, Portfolioverwaltung, Transfer
-- Bestehende Erlaubnisse: KWG, WpIG, ZAG, BörsG, KAGB
-- Seit wann die Tätigkeit erbracht wird; Stand am 29.12.2024
-- Ob und wann ein Zulassungsantrag gestellt wurde und wie das Verfahren steht
-- Gesellschaftsrechtliche Struktur, Geschäftsleitung, Eigenmittel
-- Verwahrmodell für Kundenwerte und Trennung vom Eigenvermögen
-- Ob die BaFin bereits Maßnahmen angekündigt oder erlassen hat
+Das Ergebnis hängt an der erbrachten Dienstleistung, an bestehenden Erlaubnissen und an den Daten für das Übergangsrecht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Erbrachte Dienstleistungen:** Verwahrung, Handelsplattform, Tausch oder Beratung bestimmen Zulassungsumfang und Eigenmittel.
+- **Bestehende Erlaubnisse nach KWG, WpIG, ZAG, BörsG oder KAGB:** sie eröffnen das Anzeigeverfahren nach Art. 60 statt der Vollzulassung.
+- **Tätigkeitsbeginn und Stand am 29.12.2024:** sie entscheiden, ob das verkürzte deutsche Übergangsrecht überhaupt greift.
+- **Antragsstand und BaFin-Maßnahmen:** ein laufender Antrag oder angekündigte Maßnahmen bestimmen die Handlungsoptionen.
 
-Der Researcher beschafft MiCAR Titel V, Art. 143, das KMAG einschließlich § 50 und die BaFin-Verlautbarungen zum Zulassungs- und zum vereinfachten Verfahren. Der Drafter erstellt die Zulassungs- oder Überleitungsstrategie. Der Reviewer prüft vor allem eines: dass **nicht** mit der unionsrechtlichen Frist des Art. 143 Abs. 3 gerechnet wird, wo § 50 Abs. 2 Nr. 3 KMAG früher endet.
+Hilfreich, aber nicht entscheidend: gesellschaftsrechtliche Struktur, Geschäftsleitung und Eigenmittel, Verwahrmodell und Trennung der Kundenwerte.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -24,7 +24,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install reise-fluggastrecht
+/plugin install reise-fluggastrecht@ai-skills-german-law
 ```
 
 ### Gemini Gems

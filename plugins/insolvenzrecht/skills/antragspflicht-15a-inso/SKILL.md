@@ -1,7 +1,11 @@
 ---
 name: antragspflicht-15a-inso
-description: "Prüfung der Insolvenzantragspflicht nach § 15a InsO bei juristischen Personen und Gesellschaften ohne Rechtspersönlichkeit. Zahlungsunfähigkeit § 17 InsO, drohende Zahlungsunfähigkeit § 18 InsO, Überschuldung § 19 InsO; 3-Wochen-Frist bei ZU, 6-Wochen-Frist bei Überschuldung; Außenhaftung Neugläubiger § 823 Abs. 2 BGB i.V.m. § 15a InsO; § 15b InsO Erstattungspflicht. Use when ein Mandant in der Krise ist oder ein Geschäftsführer auf Antragspflicht-Risiko geprüft wird."
+description: "Prüft die Insolvenzantragspflicht: Insolvenzgründe (§§ 17–19 InsO), Antragsfristen (§ 15a InsO), Haftung nach § 15b InsO und § 823 Abs. 2 BGB, Strafbarkeit. Use when ein Unternehmen in der Krise steckt und der Geschäftsführer wissen will, ob und bis wann er Insolvenz anmelden muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,15 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Die Insolvenzantragspflicht ist die schärfste Norm im Krisenrecht: persönliche zivilrechtliche Haftung gegenüber Neugläubigern, strafrechtliche Verfolgung nach § 15a Abs. 4 InsO (Vorsatz) bzw. Abs. 5 (Fahrlässigkeit), Erstattungspflicht für ab Insolvenzreife geleistete Zahlungen aus dem Gesellschaftsvermögen nach § 15b InsO. Dieser Skill prüft den Zeitpunkt der Insolvenzreife und die laufende Antragspflicht.
+Die Insolvenzantragspflicht ist die schärfste Norm im Krisenrecht: persönliche zivilrechtliche Haftung gegenüber Neugläubigern, strafrechtliche Verfolgung nach § 15a Abs. 4 InsO (Vorsatz) bzw. Abs. 5 (Fahrlässigkeit), Erstattungspflicht für ab Insolvenzreife geleistete Zahlungen aus dem Gesellschaftsvermögen nach § 15b InsO.
 
-## Eingaben
+## Zuerst klären
 
-- Rechtsform (GmbH, AG, GmbH & Co. KG, OHG ohne natürliche Person als persönlich haftender Gesellschafter)
-- Aktuelle Liquiditätslage (Bankguthaben, Forderungen, fällige Verbindlichkeiten, Zahlungsstockungen)
-- Bilanz und Fortbestehensprognose (siehe `fortbestehensprognose`)
-- Zeitpunkt der Kenntniserlangung des Antragspflichtigen
-- Gibt es Sanierungsbemühungen (StaRUG-Anzeige, Vergleichsverhandlungen, Investorensuche)?
+Am stärksten bestimmt das Ergebnis, welcher Insolvenzgrund seit wann vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Liquiditätslage (Guthaben, Forderungen, fällige Verbindlichkeiten, Zahlungsstockungen):** eine Liquiditätslücke von 10 % oder mehr, die nicht binnen drei Wochen geschlossen wird, ist Zahlungsunfähigkeit und setzt die kürzeste Frist in Gang.
+- **Bilanz und Fortbestehensprognose (siehe `fortbestehensprognose`):** nur bei negativer Prognose begründet rechnerische Überschuldung die Antragspflicht.
+- **Zeitpunkt des Eintritts und der Kenntnis:** ab dem Eintritt der Insolvenzreife laufen die 3- bzw. 6-Wochen-Frist und die Haftung nach § 15b InsO.
+- **Rechtsform:** die Antragspflicht trifft nur juristische Personen und Gesellschaften ohne natürliche Person als persönlich haftenden Gesellschafter.
+
+Hilfreich, aber nicht entscheidend: laufende Sanierungsbemühungen (StaRUG-Anzeige, Vergleichsverhandlungen, Investorensuche).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -88,7 +97,7 @@ Der Geschäftsführer haftet auf Erstattung, **persönlich** und **gesamtschuldn
 - **Keine Insolvenzreife eingetreten** (z. B. Liquiditätsstockung statt -unfähigkeit, positive Fortbestehensprognose, abgewendet).
 - **Innerhalb der Antragsfrist gehandelt** (3 bzw. 6 Wochen) mit ernsthaften Sanierungsbemühungen.
 - **Kein Verschulden** bei objektivem Vorliegen (selten erfolgreich).
-- **Verjährung** § 15a Abs. 6 InsO i.V.m. allgemeinen Verjährungsregeln (regelmäßig 5 Jahre).
+- **Verjährung**: Erstattungsansprüche nach § 15b InsO verjähren in fünf Jahren, bei Börsennotierung zum Zeitpunkt der Pflichtverletzung in zehn Jahren (§ 15b Abs. 7 InsO); die Außenhaftung nach § 823 Abs. 2 BGB folgt den allgemeinen Verjährungsregeln.
 - **D&O-Versicherung** (in der Regel werden Insolvenzverschleppungsfälle aber als vorsätzliche Pflichtverletzung ausgeschlossen — Deckung prüfen).
 
 ### 6. Verzahnung mit StaRUG

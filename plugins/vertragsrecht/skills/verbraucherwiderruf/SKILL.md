@@ -1,6 +1,6 @@
 ---
 name: verbraucherwiderruf
-description: "Prüfung und Gestaltung des Verbraucherwiderrufsrechts – Widerrufsrecht bei Fernabsatz und außerhalb von Geschäftsräumen § 312g BGB, Widerrufsfrist § 355 BGB, Fristbeginn und Erlöschen § 356 BGB, Rechtsfolgen §§ 357, 357a BGB einschließlich Wertersatz, Informationspflichten und Muster-Widerrufsbelehrung nach Art. 246a EGBGB sowie Verträge über digitale Produkte §§ 327 ff. BGB. Use when zu klären ist, ob ein Verbraucher widerrufen kann, bis wann die Frist läuft, ob die Belehrung wirksam ist und wie rückabzuwickeln ist."
+description: "Prüft Bestehen, Frist und Folgen des Verbraucherwiderrufs (§§ 312g, 355–357a BGB) samt Belehrung nach Art. 246a EGBGB und Wertersatz. Use when ein Verbraucher einen online oder außerhalb von Geschäftsräumen geschlossenen Vertrag widerrufen will oder ein Shop seine Belehrung prüft."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Das Widerrufsrecht ist der schärfste Hebel des Verbrauchervertragsrechts: Eine fehlerhafte Belehrung lässt die 14-Tage-Frist **nicht anlaufen** und hält den Vertrag bis zur gesetzlichen Höchstfrist widerruflich. Dieser Skill prüft in einer Kette — Verbrauchervertrag? Vertriebsform? Ausnahmetatbestand? Belehrung ordnungsgemäß? Frist abgelaufen? — und berechnet die Rechtsfolgen einschließlich Wertersatz.
 
-## Eingaben
+## Zuerst klären
 
-- Parteirollen: Unternehmer (§ 14 BGB) und Verbraucher (§ 13 BGB) — bei gemischter Nutzung überwiegender Zweck
-- Vertriebsform: Fernabsatzvertrag (§ 312c BGB), außerhalb von Geschäftsräumen geschlossener Vertrag (§ 312b BGB), Präsenzgeschäft
-- Vertragsgegenstand: Ware, Dienstleistung, digitale Inhalte, digitale Dienstleistung, Finanzdienstleistung, Bauvertrag
-- Datum des Vertragsschlusses, Datum der Warenlieferung, Datum und Form der Widerrufsbelehrung
-- Bereits erfolgte Leistungen, Nutzung der Ware, ausdrückliches Verlangen des vorzeitigen Leistungsbeginns
-- Widerrufserklärung: Datum, Form, Inhalt
+Das Ergebnis hängt an Vertriebsform, Vertragsgegenstand und daran, ob die Belehrung die Frist überhaupt in Gang gesetzt hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Parteirollen: Unternehmer (§ 14 BGB) und Verbraucher (§ 13 BGB):** bei gemischter Nutzung entscheidet der überwiegende Zweck; ohne Verbrauchervertrag kein Widerrufsrecht.
+- **Vertriebsform:** Fernabsatzvertrag (§ 312c BGB), außerhalb von Geschäftsräumen geschlossener Vertrag (§ 312b BGB) oder Präsenzgeschäft; im Laden besteht kein gesetzliches Widerrufsrecht.
+- **Datum des Vertragsschlusses, Datum der Warenlieferung, Datum und Form der Widerrufsbelehrung:** bestimmen Fristbeginn und Höchstfrist.
+- **Vertragsgegenstand:** Ware, Dienstleistung, digitale Inhalte, digitale Dienstleistung, Finanzdienstleistung, Bauvertrag; Ausnahmen und Erlöschensgründe hängen daran.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute (BGB, EGBGB) mit URL, EU-Rechtsgrundlagen (Verbraucherrechte-RL 2011/83/EU, Digitale-Inhalte-RL (EU) 2019/770) und Kommentarstellen.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Anwendungsbereich → Ausnahmen → Belehrung → Fristlauf → Rechtsfolgen und entwirft Belehrungstext oder Widerrufsschreiben.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Fristberechnung gegen den Rechner, Textformerfordernisse und Vollständigkeit der Pflichtangaben nach Art. 246a EGBGB.
+Hilfreich, aber nicht entscheidend: bereits erfolgte Leistungen, Nutzung der Ware, ausdrückliches Verlangen des vorzeitigen Leistungsbeginns, Widerrufserklärung (Datum, Form, Inhalt).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

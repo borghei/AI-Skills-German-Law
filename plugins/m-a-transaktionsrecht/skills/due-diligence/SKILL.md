@@ -1,6 +1,6 @@
 ---
 name: due-diligence
-description: "Steuerung der rechtlichen Due Diligence beim Unternehmenskauf – Aufbau der DD-Request List, Abgrenzung Red-Flag-Report und Full-Scope-Report, Datenraumorganisation und Vertraulichkeit, Disclosure Schedules und Disclosure gegen den Garantiekatalog, Übersetzung von Findings in Vertragsinstrumente (Freistellung, Kaufpreisabschlag, Closing-Bedingung, Walk-away), Datenschutz in der Due Diligence nach Art. 6 Abs. 1 lit. f DSGVO mit Schwärzung von Personaldaten sowie kartellrechtliche Grenzen des Informationsaustauschs und Gun-Jumping. Use when eine Due Diligence geplant, eine Request List erstellt, ein Datenraum aufgesetzt oder ein DD-Report in Vertragsklauseln überführt werden soll."
+description: "Steuert die rechtliche Due Diligence beim Unternehmenskauf: Request List, Red-Flag- oder Full-Scope-Report, Datenraum, Findings in Vertragsklauseln, Datenschutz (Art. 6 Abs. 1 lit. f DSGVO), Gun-Jumping. Use when eine DD aufgesetzt, geführt oder ihre Ergebnisse in den Vertrag übersetzt werden."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Die Due Diligence ist kein Selbstzweck: Ihr Wert entsteht erst dort, wo ein Finding in eine Vertragsklausel übersetzt wird. Dieser Skill organisiert die rechtliche Prüfung von der Request List über den Datenraum bis zum Report — und stellt sicher, dass Datenschutz und Kartellrecht die Prüfung nicht in einen eigenständigen Rechtsverstoß verwandeln.
 
-## Eingaben
+## Zuerst klären
 
-- Transaktionsstruktur: Share Deal oder Asset Deal, Zielgesellschaft, Branche, Größenordnung
-- Rolle: Käuferseite (Buy-side) oder Verkäuferseite (Vendor DD / Vendor Legal Due Diligence)
-- Prüfungstiefe und Budget: Red Flag oder Full Scope, Wesentlichkeitsschwelle in Euro
-- Zeitplan: Datenraumöffnung, Q&A-Fenster, Reportabgabe, Signing-Ziel
-- Prüfgebiete: Corporate, Verträge, Arbeitsrecht, IP/IT, Datenschutz, Immobilien, Öffentliches Recht, Litigation, Compliance, Steuern, Versicherungen
-- Wettbewerbsverhältnis der Parteien (entscheidet über den Informationsaustausch-Rahmen)
-- Vorhandenes NDA und dessen Reichweite (siehe `/vertragsrecht:vorvertragliche-phase`)
+Das Ergebnis hängt an Rolle, Prüfungstiefe und Zeitplan. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle:** Buy-side oder Vendor DD verändern Zweck, Haftung und Aufbau des Reports.
+- **Prüfungstiefe und Wesentlichkeitsschwelle:** Red Flag oder Full Scope bestimmen Umfang und Kosten.
+- **Wettbewerbsverhältnis der Parteien:** bei Wettbewerbern braucht der Informationsaustausch Clean-Team-Regeln.
+- **Zeitplan bis Signing:** er begrenzt, was geprüft werden kann.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert die Rechtsgrundlagen für Datenraumzugriff und Informationsaustausch (DSGVO, GWB, GeschGehG) und branchenspezifische Prüfnormen.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Request List, Findings-Matrix und Reportstruktur und formuliert die abgeleiteten Vertragsklauseln.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft, ob jedes wesentliche Finding eine Vertragsentsprechung hat, ob geschwärzt wurde, wo erforderlich, und ob die Clean-Team-Regeln eingehalten sind.
+Hilfreich, aber nicht entscheidend: Transaktionsstruktur, Zielgesellschaft, Branche und Größe, Prüfgebiete, vorhandenes NDA und seine Reichweite.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

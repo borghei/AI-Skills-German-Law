@@ -1,7 +1,11 @@
 ---
 name: patentverletzung-pruefung
-description: "Verletzungsprüfung eines Patents nach §§ 9, 14, 139, 140b, 140c PatG – Wirkung des Patents, Bestimmung des Schutzbereichs durch die Patentansprüche, wortsinngemäße vs. äquivalente Verletzung, Unterlassungs- und Schadensersatzanspruch, Auskunfts- und Besichtigungsanspruch. Use when zu prüfen ist, ob ein angegriffenes Erzeugnis oder Verfahren ein Patent verletzt und welche Ansprüche dem Patentinhaber zustehen."
+description: "Prüft eine Patentverletzung: Schutzbereich und Merkmalsanalyse (§§ 9, 14 PatG), wortsinngemäß oder äquivalent, Ansprüche, Auskunft und Besichtigung (§§ 139, 140b, 140c PatG). Use when ein Wettbewerberprodukt ein Patent verletzen könnte oder man selbst wegen Patentverletzung angegriffen wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Die Patentverletzungsprüfung vergleicht die Merkmale des Patentanspruchs mit der angegriffenen Ausführungsform. Maßgeblich ist der **Schutzbereich** nach den Patentansprüchen, ausgelegt im Licht von Beschreibung und Zeichnungen. Erfasst werden die **wortsinngemäße** und die **äquivalente** Verletzung. Dieses Skill führt durch die Merkmalsanalyse, die Anspruchsprüfung und die Bewertung der Verteidigungseinwände.
+Die Patentverletzungsprüfung vergleicht die Merkmale des Patentanspruchs mit der angegriffenen Ausführungsform. Maßgeblich ist der **Schutzbereich** nach den Patentansprüchen, ausgelegt im Licht von Beschreibung und Zeichnungen. Erfasst werden die **wortsinngemäße** und die **äquivalente** Verletzung.
 
-## Eingaben
+## Zuerst klären
 
-- Patentschrift (Anspruchssatz, Beschreibung, Zeichnungen, Erteilungsstand)
-- Angegriffene Ausführungsform (Produkt, Verfahren, Belege, Muster)
-- Rechtsstand des Patents (erteilt, Einspruch, Nichtigkeitsklage anhängig?)
-- Benutzungshandlungen (Herstellen, Anbieten, Inverkehrbringen, Einführen, Gebrauchen)
-- Verschulden / Kenntnis des Verletzers; Verletzungszeitraum
+Am stärksten bestimmt das Ergebnis der Vergleich der Anspruchsmerkmale mit der angegriffenen Ausführungsform. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Patentschrift mit Anspruchssatz:** der Schutzbereich ergibt sich aus den Ansprüchen; ohne sie ist keine Merkmalsanalyse möglich.
+- **Angegriffene Ausführungsform mit Belegen:** nur was belegt ist, trägt die Verletzung; fehlen Belege, wird der Besichtigungsanspruch nach § 140c PatG zur ersten Stufe.
+- **Rechtsstand des Patents:** ein laufender Einspruch oder eine Nichtigkeitsklage kann zur Aussetzung führen und verschiebt die Strategie.
 
-Vier gedankliche Rollen greifen ineinander. Ein **Merkmals-Agent** gliedert den Patentanspruch in einzelne Merkmale (Merkmalsanalyse) und ordnet die Ausführungsform zu. Ein **Auslegungs-Agent** bestimmt den Schutzbereich nach § 14 PatG und prüft zunächst die wortsinngemäße, dann die äquivalente Verletzung. Ein **Verteidigungs-Agent** prüft Bestandsangriffe (Nichtigkeitsklage, Stand der Technik) und den Formstein-Einwand. Ein **Anspruchs-Agent** leitet aus § 9, § 139, § 140b, § 140c PatG die Rechtsfolgen ab und erstellt das Verletzungsprotokoll. Der Auslegungs-Agent priorisiert stets die wortsinngemäße Prüfung; nur bei deren Verneinung wird die Äquivalenzprüfung durchlaufen.
+Hilfreich, aber nicht entscheidend: Benutzungshandlungen (Herstellen, Anbieten, Inverkehrbringen, Einführen, Gebrauchen), Verschulden oder Kenntnis des Verletzers, Verletzungszeitraum.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

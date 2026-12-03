@@ -1,7 +1,11 @@
 ---
 name: verbotene-ki-praktiken
-description: "Prüfung der verbotenen KI-Praktiken nach Art. 5 KI-VO – manipulative und ausnutzende Systeme, Social Scoring, biometrische Echtzeit-Fernidentifizierung, Ausnahmen und Bußgeldrisiko Art. 99 KI-VO. Use when ein Unternehmen oder eine Behörde prüfen muss, ob ein geplantes oder eingesetztes KI-System unter die Verbotstatbestände der KI-VO fällt."
+description: "Prüft ein KI-System gegen die Verbote des Art. 5 KI-VO: Manipulation, Ausnutzung von Schwächen, Social Scoring, biometrische Echtzeit-Fernidentifizierung samt Ausnahmen, neue Verbote; Bußgeld nach Art. 99 KI-VO. Use when gefragt wird, ob ein KI-Einsatz überhaupt erlaubt ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,7 +14,7 @@ test: ./test.md
 
 ## Zweck
 
-**Art. 5 KI-VO** ([VO (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689)) listet die KI-Praktiken, die als mit den europäischen Grundrechten unvereinbar **vollständig verboten** sind. Diese Verbote gelten seit dem 2. Februar 2025. Verstöße bilden die höchste Bußgeldstufe der Verordnung. Dieser Skill prüft, ob ein System einen Verbotstatbestand erfüllt und ob eine eng auszulegende Ausnahme greift.
+**Art. 5 KI-VO** ([VO (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689)) listet die KI-Praktiken, die als mit den europäischen Grundrechten unvereinbar **vollständig verboten** sind. Diese Verbote gelten seit dem 2. Februar 2025. Verstöße bilden die höchste Bußgeldstufe der Verordnung.
 
 > **⚠️ Aktualität (Stand 2026-07): Zwei neue Verbotstatbestände ab 02.12.2026.** Der **Digital Omnibus on AI** (Europäisches Parlament **16.06.2026**, Rat **29.06.2026**) hat den Katalog des Art. 5 KI-VO um **zwei** Praktiken erweitert, die **ab dem 02.12.2026** verboten sind:
 >
@@ -25,17 +29,17 @@ test: ./test.md
 >
 > **Nationale Zuständigkeit in Deutschland:** Marktüberwachungsbehörde ist die **Bundesnetzagentur** (Auffangzuständigkeit nach dem KI-MIG), **nicht** die Datenschutzaufsicht oder die/der BfDI. Für biometrische Systeme in Strafverfolgung, Grenzkontrolle, Justiz und demokratischen Prozessen ist die unabhängige **KI-Marktüberwachungskammer (UKIM)** zuständig. Das **KI-MIG** hat den Bundestag am **11.06.2026** und den Bundesrat am **10.07.2026** passiert, war zum **21.07.2026 aber noch nicht im BGBl. verkündet** — eine BGBl.-Fundstelle existiert daher nicht und darf nicht zitiert werden. `[unverifiziert - prüfen]`
 
-## Eingaben
+## Zuerst klären
 
-- Funktion und Zweck des KI-Systems
-- Adressatenkreis (allgemeine Öffentlichkeit, Beschäftigte, vulnerable Gruppen)
-- Einsatzkontext (öffentlich zugänglicher Raum, Strafverfolgung, privat, behördlich)
-- Verwendete Techniken (Manipulation, biometrische Erfassung, Bewertung von Sozialverhalten)
-- Rolle des Mandanten (Anbieter, Betreiber)
+Am stärksten bestimmt das Ergebnis, welche Technik das System einsetzt und gegenüber wem. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Funktion, Zweck und eingesetzte Techniken:** Manipulation, biometrische Erfassung oder Bewertung von Sozialverhalten sind die Tatbestandsmerkmale der Verbote.
+- **Adressatenkreis:** die Ausnutzung von Schwächen knüpft an vulnerable Gruppen an; bei Beschäftigten greift das Verbot der Emotionserkennung am Arbeitsplatz.
+- **Einsatzkontext:** öffentlich zugängliche Räume und Strafverfolgung entscheiden über die biometrischen Verbote und ihre Ausnahmen.
 
-Drei gedankliche Rollen prüfen das System. Ein **Tatbestands-Prüfer** ordnet die Funktion den acht Verbotskategorien des Art. 5 KI-VO zu und arbeitet die jeweiligen Tatbestandsmerkmale heraus. Ein **Ausnahme-Analyst** prüft spiegelbildlich die eng gefassten Ausnahmen, insbesondere bei der biometrischen Echtzeit-Fernidentifizierung zu Strafverfolgungszwecken. Ein **Sanktions-Bewerter** beziffert das Bußgeldrisiko nach Art. 99 KI-VO und grenzt zur Hochrisiko-Einstufung ab. Der Tatbestands-Prüfer übergibt jeden bejahten Verbotstatbestand an den Ausnahme-Analysten, bevor das Endergebnis steht.
+Hilfreich, aber nicht entscheidend: Rolle des Mandanten (Anbieter, Betreiber).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

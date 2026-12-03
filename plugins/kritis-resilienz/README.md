@@ -26,7 +26,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install kritis-resilienz
+/plugin install kritis-resilienz@ai-skills-german-law
 ```
 
 ### Gemini Gems

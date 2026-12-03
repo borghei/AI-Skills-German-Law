@@ -1,7 +1,11 @@
 ---
 name: datenpanne-meldung
-description: "Meldung einer Verletzung des Schutzes personenbezogener Daten nach Art. 33 und Art. 34 DSGVO – 72-Stunden-Meldung an die Aufsichtsbehörde, Risikobewertung, Benachrichtigung der Betroffenen bei hohem Risiko, Dokumentationspflicht Art. 33 Abs. 5 DSGVO, Bußgeldrisiko Art. 83 Abs. 4 DSGVO. Use when ein Verantwortlicher nach Kenntnis von einer Datenpanne die Meldepflichten und Fristen prüfen muss."
+description: "Führt durch die Meldung einer Datenpanne nach Art. 33 und 34 DSGVO: Vorliegen, Risikobewertung, 72-Stunden-Meldung, Benachrichtigung bei hohem Risiko, Dokumentation Art. 33 Abs. 5. Use when ein Sicherheitsvorfall mit personenbezogenen Daten bekannt wird und Fristen und Meldetexte gebraucht werden."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,19 +19,19 @@ test: ./test.md
 
 Nach Kenntnis einer Datenpanne läuft eine kurze, harte Meldekette: Vorliegen prüfen → Risiko bewerten → binnen **72 Stunden** an die Aufsichtsbehörde melden (sofern ein Risiko besteht) → bei hohem Risiko zusätzlich die Betroffenen benachrichtigen → alles lückenlos dokumentieren. Dieser Skill führt den Verantwortlichen entlang dieser Kette, hält die Fristen nach und entwirft Melde- und Benachrichtigungstexte, ohne die Meldepflicht über- oder unterzubewerten.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Art. 33, 34 DSGVO unverändert. Der Digital-Omnibus-Vorschlag der Kommission (19.11.2025) sieht u. a. eine Meldepflicht nur bei hohem Risiko und eine längere Frist vor; er ist **nicht beschlossen** (Ratsmandat 21.10.2026, Parlament offen) und gilt nicht. Parallele Meldepflichten nach dem BSIG (NIS2-Umsetzung) und DORA bleiben daneben bestehen.
 
-- Verantwortlicher (bzw. Auftragsverarbeiter, der den Vorfall meldet)
-- Art des Vorfalls (Hack, Fehlversand, Verlust eines Datenträgers, Fehlkonfiguration, Innentäter)
-- Betroffene Datenkategorien (Stammdaten, Zahlungsdaten, Gesundheitsdaten, besondere Kategorien Art. 9)
-- Zahl der betroffenen Personen und Datensätze (geschätzt zulässig)
-- Zeitpunkt der Kenntniserlangung (Fristbeginn der 72 Stunden)
-- Bereits getroffene Sofortmaßnahmen / Eindämmung
-- Beteiligung eines Auftragsverarbeiters
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Am stärksten bestimmen der Zeitpunkt der Kenntnis und die Art der betroffenen Daten das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Der Skill arbeitet in Prosa-Schritten ohne separaten agents-Block. Sinnvoll ist eine gedankliche Dreiteilung: ein **Sachverhalts-Strang** rekonstruiert Hergang, Datenkategorien und Zahl der Betroffenen; ein **Risiko-Strang** bewertet anhand von Art und Sensibilität der Daten das Risiko für die Rechte und Freiheiten der betroffenen Personen (kein / normales / hohes Risiko); ein **Fristen- und Dokumentations-Strang** überwacht die 72-Stunden-Frist, formuliert die Meldung an die Aufsichtsbehörde und die Benachrichtigung der Betroffenen und legt die Dokumentation an. Die Stränge werden zu einem Meldeentwurf zusammengeführt.
+- **Zeitpunkt der Kenntniserlangung (Datum, Uhrzeit, durch wen):** startet die 72-Stunden-Frist; wer zu lange nachfragt, verliert Zeit, also im Zweifel ab dem frühesten belegbaren Zeitpunkt rechnen.
+- **Datenkategorien und Zahl der Betroffenen:** tragen die Risikobewertung und damit die Frage, ob auch Betroffene zu benachrichtigen sind.
+- **Verschlüsselung und Eindämmung:** können das Risiko senken und die Benachrichtigung nach Art. 34 Abs. 3 entbehrlich machen.
+
+Hilfreich, aber nicht entscheidend: beteiligter Auftragsverarbeiter, Forensikbericht, Branche (KRITIS, Finanzsektor) wegen paralleler Meldepflichten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -80,7 +84,13 @@ Parallel zur Meldung: betroffene Systeme isolieren, Zugangsdaten zurücksetzen, 
 
 - **Fristbeginn**: Zeitpunkt der **Kenntniserlangung** des Verantwortlichen – nicht der bloße Vorfallszeitpunkt.
 - Meldet ein **Auftragsverarbeiter**, beginnt die 72-Stunden-Frist des Verantwortlichen mit dessen Unterrichtung (Art. 33 Abs. 2).
+- Der Auftragsverarbeiter muss dem Verantwortlichen **unverzüglich** melden (Art. 33 Abs. 2 DSGVO); AVV-Fristen dazu prüfen.
 - Die 72 Stunden laufen **kalendarisch** (inkl. Wochenende/Feiertag) – eine am Freitagabend bekannt gewordene Panne ist regelmäßig bis Montagabend zu melden.
+
+### 8. Verwendungsverbot und parallele Meldungen
+
+- Eine Meldung nach Art. 33 oder Benachrichtigung nach Art. 34 darf in einem Bußgeldverfahren gegen den Meldepflichtigen nur mit dessen Zustimmung verwendet werden ([§ 43 Abs. 4 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__43.html)). Das schützt die Meldung selbst, nicht die übrigen Erkenntnisse der Behörde.
+- Daneben prüfen: Meldepflichten nach BSIG (besonders wichtige und wichtige Einrichtungen), DORA (Finanzunternehmen), TKG, Strafanzeige bei Angriff.
 
 ## Ausgabeformat
 
@@ -128,6 +138,7 @@ Datenpanne (Art. 4 Nr. 12)?
 - **hohes Risiko** verkannt → unterbliebene Benachrichtigung der Betroffenen (Art. 34) → eigenständiger Verstoß.
 - **Dokumentationspflicht** (Art. 33 Abs. 5) übersehen, auch wenn nicht gemeldet wird → fehlende Nachweisbarkeit gegenüber der Aufsichtsbehörde.
 - Fristbeginn falsch angesetzt (Vorfall statt Kenntniserlangung).
+- **Selbstbelastung überschätzt:** Aus Angst vor Bußgeldern nicht gemeldet, obwohl § 43 Abs. 4 BDSG die Verwendung der Meldung sperrt; die unterlassene Meldung ist der größere Verstoß.
 - **Bußgeld** nach [Art. 83 Abs. 4 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) bei Verstoß gegen die Melde-, Benachrichtigungs- oder Dokumentationspflichten der Art. 33/34 (bis 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes).
 
 ## Quellen
@@ -138,3 +149,8 @@ Datenpanne (Art. 4 Nr. 12)?
 - [Art. 33 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) (Meldung an die Aufsichtsbehörde)
 - [Art. 34 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) (Benachrichtigung der Betroffenen)
 - [Art. 83 Abs. 4 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) (Bußgeld)
+- [§ 43 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__43.html) (Abs. 4: Verwendungsverbot)
+
+### Leitlinien
+
+- EDPB, Guidelines 9/2022 on personal data breach notification under GDPR, Version 2.0 (2023), https://edpb.europa.eu/

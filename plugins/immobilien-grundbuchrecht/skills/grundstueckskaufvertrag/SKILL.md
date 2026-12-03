@@ -1,6 +1,6 @@
 ---
 name: grundstueckskaufvertrag
-description: "Gestaltung und Prüfung des Grundstückskaufvertrags – Beurkundungszwang § 311b Abs. 1 BGB und Vollständigkeitsgrundsatz, Belehrungs- und Vorlesepflicht § 17 BeurkG nebst Zwei-Wochen-Frist § 17 Abs. 2a BeurkG, Auflassung § 925 BGB und Auflassungsvormerkung §§ 883, 885 BGB, Fälligkeitsvoraussetzungen der Kaufpreiszahlung, Lastenfreistellung und Belastungsvollmacht, Gefahr-, Nutzen- und Lastenwechsel §§ 446, 103 BGB, Sachmängelhaftung §§ 434, 442, 444 BGB und die Grenzen des Ausschlusses 'gekauft wie besichtigt'. Use when ein Grundstücks- oder Wohnungskaufvertrag entworfen, ein Notarentwurf für Käufer oder Verkäufer geprüft oder eine gescheiterte Abwicklung aufgearbeitet wird."
+description: "Gestaltet und prüft Grundstückskaufverträge: Beurkundung (§ 311b BGB), Zwei-Wochen-Frist (§ 17 Abs. 2a BeurkG), Auflassung und Vormerkung, Fälligkeit, Lastenfreistellung, Mängelhaftung. Use when ein notarieller Kaufvertragsentwurf geprüft oder ein Grundstückskauf gestaltet oder rückabgewickelt wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,22 +16,18 @@ test: ./test.md
 
 Der Grundstückskaufvertrag ist die formstrengste Alltagsurkunde des deutschen Zivilrechts: Ohne notarielle Beurkundung ist er nichtig, und jede nicht mitbeurkundete Nebenabrede zieht den gesamten Vertrag in die Nichtigkeit. Zugleich ist er ein Zahlungs- und Sicherungsmechanismus — der Käufer soll erst zahlen, wenn er das Eigentum sicher erhält, der Verkäufer soll erst übereignen, wenn er das Geld sicher hat. Dieser Skill entwirft und prüft den Vertrag entlang beider Achsen: Wirksamkeit (Form, Belehrung, Bestimmtheit) und Abwicklungssicherheit (Vormerkung, Fälligkeit, Lastenfreistellung).
 
-## Eingaben
+## Zuerst klären
 
-- **Perspektive**: Verkäufer-Entwurf / Käufer-Prüfung eines Notarentwurfs / Aufarbeitung einer gestörten Abwicklung
-- **Kaufgegenstand**: Grundbuchblatt, Gemarkung, Flur, Flurstück, Größe; bei Wohnungseigentum Miteigentumsanteil und Sondereigentumseinheit
-- **Kaufpreis**, Aufteilung auf Grundstück / Gebäude / mitverkauftes Inventar, Finanzierung des Käufers
-- **Grundbuchstand** in Abteilung I, II und III (Belastungen, Rechte, Grundschulden)
-- Beteiligte: natürliche Personen, Gesellschaften (bei GbR: **Eintragung im Gesellschaftsregister**), Erbengemeinschaft, Betreute, Minderjährige
-- **Vorkaufsrechte**, Genehmigungserfordernisse (Grundstücksverkehrsgesetz, Sanierungsrecht, Umlegung, WEG-Verwalterzustimmung)
-- Bekannte **Mängel**, durchgeführte Untersuchungen, Zusagen im Exposé oder in der Besichtigung
-- Ist der Käufer **Verbraucher** und der Verkäufer Unternehmer (§ 17 Abs. 2a S. 2 Nr. 2 BeurkG)?
+Das Ergebnis hängt an der Perspektive und an den Risiken aus Grundbuch und Kaufgegenstand. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Perspektive:** Verkäuferentwurf, Käuferprüfung oder gestörte Abwicklung verlangen jeweils andere Schutzklauseln.
+- **Grundbuchstand in Abteilung I bis III:** Belastungen bestimmen Lastenfreistellung und Fälligkeitsvoraussetzungen.
+- **Verbraucher gegenüber Unternehmer:** dann gilt die Zwei-Wochen-Frist nach § 17 Abs. 2a S. 2 Nr. 2 BeurkG.
+- **Bekannte Mängel und Zusagen:** sie entscheiden, ob der Haftungsausschluss trägt.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft BGB-, BeurkG- und GBO-Normen mit URL, die Kommentarstellen (Grüneberg, MüKoBGB, Winkler BeurkG) und die BGH-Linien zu Arglist und Beschaffenheitsvereinbarung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Vertragsentwurf oder Prüfvermerk mit Fälligkeitskaskade und Fristenplan.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Beurkundungsvollständigkeit, Vormerkungsschutz, Lastenfreistellung und Belehrungsdokumentation.
+Hilfreich, aber nicht entscheidend: Kaufgegenstand mit Flurstück und Größe, Kaufpreis und Aufteilung, Finanzierung, Beteiligte (GbR im Gesellschaftsregister, Erbengemeinschaft, Betreute, Minderjährige), Vorkaufsrechte und Genehmigungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

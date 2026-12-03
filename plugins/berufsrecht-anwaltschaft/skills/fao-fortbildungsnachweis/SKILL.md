@@ -1,6 +1,6 @@
 ---
 name: fao-fortbildungsnachweis
-description: "Nachweis der Fortbildungspflicht nach § 15 FAO (15 Zeitstunden pro Jahr je Fachgebiet, kumulativ bei Mehrfach-Fachanwaltschaft) und Verteidigung gegen Widerruf der Fachanwaltsbezeichnung nach § 25 FAO. Use when die RAK einen Stichproben-Nachweis fordert, ein Fachanwalt die Vollständigkeit seiner Fortbildung prüfen will, oder ein Widerrufsbescheid wegen unterlassener Fortbildung anzufechten ist."
+description: "Prüft die Fortbildungspflicht nach § 15 FAO (15 Zeitstunden je Fachgebiet und Jahr) und verteidigt gegen den Widerruf der Fachanwaltsbezeichnung (§ 25 FAO). Use when die RAK Fortbildungsnachweise anfordert oder den Widerruf der Fachanwaltsbezeichnung betreibt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein Fachanwalt die Fortbildungspflicht des § 15 FAO erfüllt hat, listet anerkennungsfähige und nicht anerkennungsfähige Formate auf und entwirft die Stellungnahme an die zuständige Rechtsanwaltskammer (RAK) bzw. die Klagebegründung gegen einen Widerrufsbescheid nach § 25 FAO. Er erfasst die kumulative Pflicht bei Mehrfach-Fachanwaltschaft und die Grenzen des § 15 Abs. 4 FAO zum Selbststudium.
 
-## Eingaben
+## Zuerst klären
 
-- Fachanwaltsbezeichnung(en) des Mandanten (z. B. Arbeitsrecht, Steuerrecht, …)
-- Kalenderjahr / Berichtszeitraum (i.d.R. Kalenderjahr)
-- Aufstellung der absolvierten Fortbildung mit Format, Stundenumfang, Veranstalter, Bescheinigung
-- Eigene Lehr-/Dozenten- oder Publikationstätigkeit (§ 15 Abs. 3 FAO)
-- Stand des RAK-Verfahrens (Stichproben-Anforderung, Anhörung, Widerrufsbescheid)
-- ggf. Anhörungsfrist / Klagefrist VwGO iVm § 112c BRAO
+Das Ergebnis hängt vor allem davon ab, wie viele anerkennungsfähige Stunden je Fachgebiet tatsächlich belegt sind und wie weit das RAK-Verfahren ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Fachanwaltsbezeichnung(en):** die Pflicht gilt kumulativ, 15 Stunden je Fachgebiet.
+- **Aufstellung der Fortbildung mit Format, Stundenumfang, Veranstalter und Bescheinigung:** entscheidet, was anerkannt wird und ob die Selbststudium-Grenze des § 15 Abs. 4 FAO überschritten ist.
+- **Stand des RAK-Verfahrens (Stichproben-Anforderung, Anhörung, Widerrufsbescheid) mit Anhörungs- oder Klagefrist (VwGO iVm § 112c BRAO):** bestimmt, ob noch nachgewiesen oder schon geklagt werden muss.
 
-Researcher liefert FAO-Normen, BGH-Anwaltssenat-Rspr. zu anerkennungsfähigen Formaten und § 25 FAO-Widerruf, Standardkommentar Offermann-Burckart sowie BRAK-Mitteilungen zur Anerkennungspraxis (Online-Veranstaltungen seit 2020 — Übergangs-/Dauerpraxis `[unverifiziert]`). Drafter erstellt Nachweis-Aufstellung und Stellungnahme an RAK bzw. Klagebegründung. Reviewer prüft Stundenrechnung (kumulativ je Fachgebiet), Bescheinigungs-Vollständigkeit, Selbststudium-Grenze § 15 Abs. 4 FAO und Anfechtungsfristen.
+Hilfreich, aber nicht entscheidend: Kalenderjahr bzw. Berichtszeitraum, eigene Lehr-, Dozenten- oder Publikationstätigkeit (§ 15 Abs. 3 FAO).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -159,7 +158,7 @@ VIII. Quellenverzeichnis
 
 - **Kumulative Pflicht bei Mehrfach-Fachanwaltschaft übersehen** — 15 Std. **je** Fachgebiet, nicht 15 Std. insgesamt.
 - **Online-Veranstaltungen ohne Lernerfolgskontrolle** als Präsenz-Äquivalent gewertet — fallen unter § 15 Abs. 4 FAO mit Halbierungs-Grenze.
-- **Selbststudium-Stunden über die Hälfte hinaus** angesetzt — § 15 Abs. 4 FAO begrenzt.
+- **Selbststudium-Stunden über die Hälfte hinaus** angesetzt — Selbststudium-Grenze des § 15 Abs. 4 FAO.
 - **Bescheinigung ohne Veranstalter-Angabe / Stundenzahl / Datum** — von RAK nicht akzeptiert.
 - **Dozierende Tätigkeit ohne dokumentierte Vorbereitung** — Vorbereitungsstunden ggf. nicht anerkannt.
 - **Anhörungs-/Klagefrist § 74 VwGO (1 Monat) verstrichen** — Widerrufsbescheid bestandskräftig, Fachanwaltsbezeichnung verloren.

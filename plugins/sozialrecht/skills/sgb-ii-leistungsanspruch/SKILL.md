@@ -1,6 +1,6 @@
 ---
 name: sgb-ii-leistungsanspruch
-description: "Vollprüfung des Bürgergeld-Anspruchs nach SGB II – Erwerbsfähigkeit § 8, Hilfebedürftigkeit § 9, Bedarfsgemeinschaft § 7 Abs. 3, anrechenbares Einkommen §§ 11 ff., Vermögen § 12, Regelbedarf § 20, Kosten der Unterkunft § 22, Mehrbedarfe § 21, Leistungsminderungen §§ 31 ff. nach Bürgergeld-Reform 2023. Use when Mandantin einen Erstantrag, eine Bedarfsneuberechnung oder eine Bescheidkontrolle benötigt."
+description: "Prüft den Bürgergeld-Anspruch nach SGB II: Bedarfsgemeinschaft (§ 7), Einkommen und Vermögen (§§ 11, 12), Regelbedarf, Unterkunftskosten (§ 22), Leistungsminderungen. Use when jemand Bürgergeld beantragen will oder wissen will, ob der Bescheid des Jobcenters richtig gerechnet ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,20 +19,18 @@ test: ./test.md
 
 Bürgergeld nach SGB II ist die Existenzsicherung für erwerbsfähige Leistungsberechtigte. Der Anspruch hängt an fünf Hauptvoraussetzungen (§ 7 Abs. 1 SGB II), wird in der Bedarfsgemeinschaft horizontal berechnet (§ 7 Abs. 3 SGB II) und durch Einkommen / Vermögen reduziert (§§ 11, 12 SGB II). Dieser Skill prüft Anspruchsdurchgang Schritt für Schritt und macht Lücken sichtbar.
 
-## Eingaben
+## Zuerst klären
 
-- Antragstellerin / Antragsteller: Alter, Staatsangehörigkeit, gewöhnlicher Aufenthalt
-- Haushaltszusammensetzung (Partner, Kinder mit Alter, sonstige Mitbewohner)
-- Erwerbsfähigkeit (gesundheitliche Einschränkungen?)
-- Einkommen aller BG-Mitglieder (brutto / netto, Quelle, Frequenz)
-- Vermögen (Konto, Tagesgeld, Wertpapiere, Auto, Immobilie, Versicherungen)
-- Wohnsituation (Eigentum / Miete, Kaltmiete, Nebenkosten, Heizung, Wohnfläche, Ort)
-- Besondere Bedarfe (Schwangerschaft, Alleinerziehung, Erwerbstätigkeit, Behinderung, kostenaufwändige Ernährung)
-- Bisherige Sanktionen / Leistungsminderungen, Eingliederungsvereinbarung
+Das Ergebnis hängt vor allem von der Zusammensetzung der Bedarfsgemeinschaft und deren Einkommen und Vermögen ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Haushaltszusammensetzung (Partner, Kinder mit Alter, sonstige Mitbewohner):** bestimmt die Bedarfsgemeinschaft und damit, wessen Einkommen angerechnet wird.
+- **Einkommen aller BG-Mitglieder (brutto / netto, Quelle, Frequenz) und Vermögen (Konto, Tagesgeld, Wertpapiere, Auto, Immobilie, Versicherungen):** entscheiden über Hilfebedürftigkeit und Höhe.
+- **Wohnsituation (Eigentum / Miete, Kaltmiete, Nebenkosten, Heizung, Wohnfläche, Ort):** bestimmt die Kosten der Unterkunft und deren Angemessenheit.
+- **Alter, Staatsangehörigkeit, gewöhnlicher Aufenthalt und Erwerbsfähigkeit:** entscheiden, ob überhaupt SGB II gilt oder ein Leistungsausschluss greift.
 
-Researcher liefert SGB-II-Normen, Bürgergeld-Reform-Materialien (Karenzzeit, Schonvermögen) und BSG-Rechtsprechung zu Bedarfsgemeinschaft / KdU / Einkommen. Drafter erstellt strukturierte Anspruchsprüfung samt Bedarfsberechnung. Reviewer prüft Fristen, Mitwirkungspflichten und Vollständigkeit.
+Hilfreich, aber nicht entscheidend: besondere Bedarfe (Schwangerschaft, Alleinerziehung, Erwerbstätigkeit, Behinderung, kostenaufwändige Ernährung), bisherige Sanktionen / Leistungsminderungen, Eingliederungsvereinbarung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

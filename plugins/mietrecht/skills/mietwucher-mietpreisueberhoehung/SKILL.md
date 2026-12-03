@@ -1,7 +1,11 @@
 ---
 name: mietwucher-mietpreisueberhoehung
-description: "Mietpreisüberhöhung und Mietwucher – Ordnungswidrigkeit § 5 WiStG (Überschreitung der üblichen Entgelte um mehr als 20 % infolge Ausnutzung eines geringen Angebots, Bußgeld bis 50.000 EUR), Straftat Wucher § 291 Abs. 1 Nr. 1 StGB (auffälliges Missverhältnis, Ausbeutung einer Zwangslage), Teilnichtigkeit der Mietabrede § 134 BGB und Rückforderung § 812 BGB bis zur Wesentlichkeitsgrenze (BGHZ 89, 316), Darlegungslast des Mieters für das Ausnutzen, Abgrenzung zur Mietpreisbremse §§ 556d ff. BGB, anhängige Reform BT-Drs. 21/1397. Rechtsstand: Oktober 2026. Use when eine Miete außerhalb oder neben der Mietpreisbremse als überhöht angegriffen, eine Anzeige bei der Bußgeldbehörde erwogen oder ein Vermieter gegen den Vorwurf der Mietpreisüberhöhung verteidigt wird."
+description: "Prüft überhöhte Mieten außerhalb der Mietpreisbremse: Mietpreisüberhöhung (§ 5 WiStG, mehr als 20 %), Mietwucher (§ 291 StGB), Teilnichtigkeit und Rückforderung (§§ 134, 812 BGB). Use when eine Miete weit über dem Mietspiegel liegt und keine Mietpreisbremse gilt oder die Rügefrist verpasst ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,31 +14,25 @@ test: ./test.md
 
 ## Zweck
 
-Die Mietpreisbremse greift nur bei Vertragsschluss, nur in Gebieten mit Landesverordnung und nur nach einer Rüge. § 5 WiStG greift dagegen bundesweit, während der gesamten Mietzeit und ohne Rüge. Dafür liegt die Hürde höher: Der Mieter muss darlegen, dass der Vermieter ein **geringes Angebot ausgenutzt** hat. § 291 StGB erfasst die schweren Fälle. Diese Skill prüft beide Tatbestände, beziffert den Rückforderungsanspruch und grenzt ihn von der Mietpreisbremse ab. Sie markiert die anhängige Reform, die das Ausnutzungsmerkmal streichen will.
+Die Mietpreisbremse greift nur bei Vertragsschluss, nur in Gebieten mit Landesverordnung und nur nach einer Rüge. § 5 WiStG greift dagegen bundesweit, während der gesamten Mietzeit und ohne Rüge. Dafür liegt die Hürde höher: Der Mieter muss darlegen, dass der Vermieter ein **geringes Angebot ausgenutzt** hat. § 291 StGB erfasst die schweren Fälle. Sie markiert die anhängige Reform, die das Ausnutzungsmerkmal streichen will.
 
 **Rechtsstand: Oktober 2026.**
 
 - **Geltend:** § 5 WiStG mit dem Merkmal „infolge der Ausnutzung eines geringen Angebots", Bußgeld bis 50.000 EUR; § 291 StGB.
 - **Anhängig, nicht geltend:** Gesetzentwurf des Bundesrates BT-Drs. 21/1397 v. 27.08.2025 (Streichung des Ausnutzungsmerkmals, Bußgeld bis 100.000 EUR). Die Expertenkommission zum Mietrecht soll bis 31.12.2026 berichten. Der Regierungsentwurf BT-Drs. 21/6807 enthält **keine** Mietwucherregelung.
 
-## Eingaben
+## Zuerst klären
 
-- Vereinbarte Nettokaltmiete, Datum des Vertragsschlusses, spätere Erhöhungen
-- **Übliche Entgelte:** Mietspiegelwert (Feld, Spanne), Gutachten, Vergleichsmieten der letzten sechs Jahre
-- **Wohnungsmarktlage:** Leerstandsquote, Zweckentfremdungs- oder Mietpreisbremsenverordnung, Statistiken der Gemeinde
-- **Suchverhalten des Mieters:** Dauer der Suche, Zahl der Bewerbungen, Absagen, Gründe für die Anmietung
-- Persönliche Lage bei Vertragsschluss (Zwangslage, Unerfahrenheit, Sprachkenntnis) — für § 291 StGB
-- Laufende Aufwendungen des Vermieters (für die Kostendeckungseinrede des § 5 Abs. 2 S. 2 WiStG)
+Ob § 5 WiStG greift, entscheidet sich weniger an der Höhe als an der Ausnutzung eines geringen Angebots. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Übliche Entgelte: Mietspiegelwert (Feld, Spanne), Gutachten, Vergleichsmieten der letzten sechs Jahre:** sie entscheiden, ob die 20-%-Schwelle überschritten ist.
+- **Suchverhalten des Mieters: Dauer der Suche, Zahl der Bewerbungen, Absagen, Gründe für die Anmietung:** der Mieter muss das Ausnutzen des geringen Angebots darlegen.
+- **Wohnungsmarktlage: Leerstandsquote, Zweckentfremdungs- oder Mietpreisbremsenverordnung, Statistiken der Gemeinde:** belegt das geringe Angebot.
+- **Persönliche Lage bei Vertragsschluss (Zwangslage, Unerfahrenheit, Sprachkenntnis):** nur damit ist der Wuchertatbestand des § 291 StGB erreichbar.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: vereinbarte Nettokaltmiete, Datum des Vertragsschlusses, spätere Erhöhungen; laufende Aufwendungen des Vermieters (für die Kostendeckungseinrede des § 5 Abs. 2 S. 2 WiStG).
 
-- Ein **Vergleichs-Rechner** ermittelt die üblichen Entgelte und die Überschreitung in Prozent.
-- Ein **Markt-Prüfer** beurteilt das geringe Angebot im Teilmarkt.
-- Ein **Ausnutzungs-Prüfer** baut die Darlegung des Mieters zum Kausalzusammenhang auf. Dieser Teil ist der Engpass jedes Verfahrens.
-- Ein **Straf-Prüfer** prüft § 291 StGB gesondert.
-- Ein **Anspruchs-Prüfer** beziffert die Rückforderung und die Verjährung und grenzt zur Mietpreisbremse ab.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

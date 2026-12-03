@@ -1,6 +1,6 @@
 ---
 name: vollstreckungsvoraussetzungen
-description: "Die allgemeinen Voraussetzungen jeder Zwangsvollstreckung – Titel §§ 704, 794 ZPO, Vollstreckungsklausel §§ 724–726 ZPO, Zustellung § 750 ZPO als Trias, vollstreckbare Ausfertigung, Rechtsnachfolgeklausel § 727 ZPO, besondere Voraussetzungen §§ 751, 756 ZPO, sowie die Zuordnung der Rechtsbehelfe: Erinnerung § 766 ZPO, Klauselerinnerung § 732 ZPO, Klauselgegenklage § 768 ZPO, Vollstreckungsschutz § 765a ZPO und sofortige Beschwerde § 793 ZPO. Use when geprüft wird, ob aus einem Titel vollstreckt werden darf, eine Klausel erteilt oder angegriffen werden soll oder ein Schuldner sich gegen eine laufende Vollstreckung wehrt."
+description: "Prüft Titel, Klausel und Zustellung (§§ 704, 724, 750 ZPO), Rechtsnachfolgeklausel (§ 727 ZPO), besondere Voraussetzungen und den richtigen Rechtsbehelf (§§ 766, 732, 768, 765a, 793 ZPO). Use when vor einer Vollstreckung die Grundlagen zu prüfen sind oder ein Schuldner sich gegen sie wehren will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,22 +16,18 @@ test: ./test.md
 
 Jede Zwangsvollstreckung steht auf drei Beinen: **Titel, Klausel, Zustellung**. Fehlt eines, ist die Vollstreckung fehlerhaft — und zwar unabhängig davon, ob der Anspruch materiell besteht. Diese Trennung von formeller und materieller Ebene ist zugleich die Landkarte der Rechtsbehelfe: Jeder Angriff gehört zu genau einer Ebene, und der falsch gewählte Rechtsbehelf geht als unzulässig verloren. Dieser Skill prüft die Trias vor Vollstreckungsbeginn und ordnet auf Schuldnerseite jeden Einwand dem richtigen Rechtsbehelf zu.
 
-## Eingaben
+## Zuerst klären
 
-- **Titel**: Art (Urteil, Vollstreckungsbescheid, Prozessvergleich, notarielle Urkunde, Kostenfestsetzungsbeschluss, einstweilige Verfügung), Gericht/Notar, Datum, Aktenzeichen
-- **Tenor im Wortlaut** — insbesondere Bestimmtheit von Leistung, Zeit und Person
-- **Rechtskraft** bzw. vorläufige Vollstreckbarkeit und etwaige **Sicherheitsleistung**
-- **Klausel**: erteilt am, durch wen, einfache oder qualifizierte Klausel, Rechtsnachfolge
-- **Zustellung**: Datum, Art (Zustellungsurkunde, Empfangsbekenntnis, Parteibetrieb), Nachweis
-- Identität von **Gläubiger und Schuldner** mit den im Titel Genannten
-- Auf Schuldnerseite: der konkrete **Einwand** (Erfüllung, Stundung, Aufrechnung, Formfehler, Härte)
-- Vollstreckungsart und Stand des Verfahrens; drohende Termine
+Das Ergebnis hängt an Titel, Klausel und Zustellung und auf Schuldnerseite am konkreten Einwand. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Titel mit Tenor im Wortlaut:** nur ein bestimmter Tenor ist vollstreckbar.
+- **Klausel:** einfache, qualifizierte oder Rechtsnachfolgeklausel bestimmen, wer gegen wen vollstrecken darf.
+- **Zustellung mit Datum und Nachweis:** ohne sie darf nach § 750 ZPO nicht begonnen werden.
+- **Einwand des Schuldners:** Formfehler, materielle Einwendung oder Härte führen zu jeweils anderem Rechtsbehelf.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft die ZPO-Normen des 8. Buchs mit URL sowie Kommentarstellen (Zöller, Musielak/Voit, Stein/Jonas) und die BGH-Linien zur Bestimmtheit des Titels.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Klauselantrag, Vollstreckungsauftrag oder Rechtsbehelfsschriftsatz.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft die Trias, die Zuordnung des Rechtsbehelfs und die Fristen.
+Hilfreich, aber nicht entscheidend: Rechtskraft oder vorläufige Vollstreckbarkeit mit Sicherheitsleistung, Identität der Parteien mit dem Titel, Vollstreckungsart, Verfahrensstand und drohende Termine.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

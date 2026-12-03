@@ -1,7 +1,11 @@
 ---
 name: stundung-erlass-vollstreckungsschutz
-description: "Zahlungsschwierigkeiten gegenüber dem Finanzamt – Stundung § 222 AO mit Stundungszinsen § 234 AO, Erlass aus sachlichen oder persönlichen Billigkeitsgründen § 227 AO (Erlassbedürftigkeit, Erlasswürdigkeit), Säumniszuschläge § 240 AO (verfassungsgemäß, BFH XI R 18/23) und ihr hälftiger Erlass, Vollstreckungsvoraussetzungen §§ 249, 254 AO, Vollstreckungsaufschub § 258 AO, Kontopfändung §§ 309, 314 AO mit P-Konto-Schutz § 850k ZPO, Vermögensauskunft § 284 AO, Rechtsschutz durch Einspruch und einstweilige Anordnung § 114 FGO, Zahlungsverjährung § 228 AO. Rechtsstand Oktober 2026, mit Hinweis auf die geplante elektronische Kontopfändung (§ 309a, Entwurf JStG 2026). Use when ein Mandant Steuern nicht fristgerecht zahlen kann, Säumniszuschläge angefallen sind oder das Finanzamt vollstreckt."
+description: "Ordnet Zahlungsschwierigkeiten gegenüber dem Finanzamt dem richtigen Hebel zu: Stundung (§ 222 AO), Vollstreckungsaufschub (§ 258 AO), Erlass (§ 227 AO), Säumniszuschläge (§ 240 AO). Use when eine unstreitige Steuerschuld nicht bezahlt werden kann oder das Finanzamt bereits vollstreckt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,23 +15,24 @@ test: ./test.md
 
 # /steuerrecht:stundung-erlass-vollstreckungsschutz
 
-> **Rechtsstand: Oktober 2026.** §§ 222, 227, 234, 240, 249 ff., 258, 309 AO sind 2025–2026 unverändert. Der BFH hat die Höhe der Säumniszuschläge auch für Zeiträume nach 2018 bestätigt ([BFH, Urt. v. 19.02.2025 – XI R 18/23](https://www.bundesfinanzhof.de/en/entscheidungen/entscheidungen-online/decision-detail/STRE202520150/)). Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): elektronische Pfändung bei Kreditinstituten über einen neuen § 309a — anwendbar erst ab einer gesonderten Bekanntmachung des BMF im BGBl.
+> **Rechtsstand: Oktober 2026.** §§ 222, 227, 234, 240, 249 ff., 258, 309 AO sind 2025–2026 unverändert. Der BFH hat die Höhe der Säumniszuschläge auch für Zeiträume nach 2018 bestätigt ([BFH, Urt. v. 19.02.2025 – XI R 18/23](https://www.bundesfinanzhof.de/en/entscheidungen/entscheidungen-online/decision-detail/STRE202520150/)). Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): elektronische Pfändung bei Kreditinstituten über einen neuen § 309a — anwendbar erst ab einer gesonderten Bekanntmachung des BMF im BGBl.
 
 ## Zweck
 
 Wer die festgesetzte Steuer nicht zahlen kann, hat vier Hebel: Stundung vor Fälligkeit, Vollstreckungsaufschub nach Fälligkeit, Erlass bei Unbilligkeit und den Rechtsschutz gegen einzelne Vollstreckungsmaßnahmen. Dazu kommen Säumniszuschläge von 1 % je Monat, die schnell zum eigentlichen Problem werden. Dieser Skill ordnet die Lage des Mandanten dem richtigen Instrument zu, bereitet den Antrag mit Liquiditätsnachweis vor und sichert gegen Kontopfändung und Insolvenzantrag ab.
 
-## Eingaben
+## Zuerst klären
 
-- Rückstände (Steuerart, Betrag, Fälligkeit), bereits angefallene Säumniszuschläge, Vollstreckungsmaßnahmen (Pfändungs- und Einziehungsverfügung, Vollziehungsbeamter, Ladung zur Vermögensauskunft, Insolvenzantrag angekündigt?)
-- Liquiditätsstatus und Liquiditätsplanung (Einnahmen, Ausgaben, Kredite, Sicherheiten), Gründe der Zahlungsschwierigkeit
-- Steuerliches Verhalten in der Vergangenheit (pünktliche Erklärungen und Zahlungen?)
-- Ist der Bescheid selbst streitig? (dann AdV vorrangig — `/steuerrecht:aussetzung-der-vollziehung`)
-- Bei Unternehmen: Insolvenzreife (Zahlungsunfähigkeit, Überschuldung), Geschäftsführerhaftung (`/steuerrecht:haftungsbescheid`)
+Welcher Hebel passt, hängt an Fälligkeit, Vollstreckungsstand und an der wirtschaftlichen Lage. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rückstände (Steuerart, Betrag, Fälligkeit), bereits angefallene Säumniszuschläge, Vollstreckungsmaßnahmen:** Pfändungs- und Einziehungsverfügung, Vollziehungsbeamter, Ladung zur Vermögensauskunft, angekündigter Insolvenzantrag; Stundung geht nur vor Fälligkeit, danach Vollstreckungsaufschub.
+- **Liquiditätsstatus und Liquiditätsplanung (Einnahmen, Ausgaben, Kredite, Sicherheiten), Gründe der Zahlungsschwierigkeit:** belegen erhebliche Härte und Erlassbedürftigkeit.
+- **Ist der Bescheid selbst streitig?** dann AdV vorrangig — `/steuerrecht:aussetzung-der-vollziehung`.
+- **Steuerliches Verhalten in der Vergangenheit (pünktliche Erklärungen und Zahlungen?):** entscheidet über die Erlasswürdigkeit.
 
-Ein **Lage-Prüfer** trennt streitige von unstreitigen Rückständen und ordnet nach Fälligkeit. Ein **Instrumenten-Prüfer** wählt zwischen Stundung, Vollstreckungsaufschub, Erlass und AdV. Ein **Liquiditäts-Prüfer** baut den Zahlungsplan und die Glaubhaftmachung. Ein **Vollstreckungs-Prüfer** prüft jede Maßnahme auf Rechtmäßigkeit, Pfändungsschutz und Rechtsbehelf.
+Hilfreich, aber nicht entscheidend: bei Unternehmen Insolvenzreife (Zahlungsunfähigkeit, Überschuldung) und Geschäftsführerhaftung (`/steuerrecht:haftungsbescheid`).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -79,7 +84,7 @@ Ein **Lage-Prüfer** trennt streitige von unstreitigen Rückständen und ordnet 
 - **Pfändungsschutz**: Über § 309 Abs. 3 und § 319 AO gelten die Schutzvorschriften der ZPO; **Pfändungsschutzkonto** ([§ 850k ZPO](https://www.gesetze-im-internet.de/zpo/__850k.html)) einrichten (Umwandlung binnen eines Monats wirkt zurück); Freibetragserhöhung über Bescheinigung (§ 903 ZPO) oder Antrag an die Vollstreckungsstelle (§ 850l ZPO entsprechend, bei Unpfändbarkeit).
 - **Vermögensauskunft** ([§ 284 AO](https://www.gesetze-im-internet.de/ao_1977/__284.html)): Folge ist Eintragung ins Schuldnerverzeichnis — mit Zahlungsplan abwenden.
 - **Insolvenzantrag** des Finanzamts (§ 14 InsO) als Druckmittel: frühzeitige Kommunikation mit der Vollstreckungsstelle; bei Unternehmen Insolvenzantragspflicht (§ 15a InsO) eigenständig prüfen.
-- **Entwurf JStG 2026 — elektronische Kontopfändung**: Pfändung bei Kreditinstituten nach amtlichem Datensatz über sichere Übermittlungswege, Zustellung an ein elektronisches Postfach der Bank; anwendbar erst ab Bekanntmachung des BMF über die technischen Voraussetzungen. Für den Mandanten: kürzere Reaktionszeit zwischen Verfügung und Kontosperre einkalkulieren.
+- **Entwurf JStG 2026 — elektronische Kontopfändung** (vom Bundestag beschlossen, nicht in Kraft): Pfändung bei Kreditinstituten nach amtlichem Datensatz über sichere Übermittlungswege, Zustellung an ein elektronisches Postfach der Bank; anwendbar erst ab Bekanntmachung des BMF über die technischen Voraussetzungen. Für den Mandanten: kürzere Reaktionszeit zwischen Verfügung und Kontosperre einkalkulieren.
 
 ### 7. Rechtsschutz in der Vollstreckung
 
@@ -146,7 +151,8 @@ Die Einzelunternehmerin U schuldet ESt-Nachzahlung 2024 von 18.000 EUR, fällig 
 
 ### Gesetzgebung (nicht in Kraft)
 
-- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 15 (elektronische Pfändung bei einem Kreditinstitut), Art. 20 Nr. 2 (Anwendung erst nach BMF-Bekanntmachung)
+- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 15 (elektronische Pfändung bei einem Kreditinstitut), Art. 20 Nr. 2 (Anwendung erst nach BMF-Bekanntmachung); in der Ausschussfassung unverändert als Art. 20 Nr. 18 (§ 309a AO) und Art. 22 Nr. 3 (Art. 97 § 17f EGAO)
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

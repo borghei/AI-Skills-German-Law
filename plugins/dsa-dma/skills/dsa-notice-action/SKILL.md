@@ -1,7 +1,11 @@
 ---
 name: dsa-notice-action
-description: "Prüfung und Gestaltung des Melde- und Abhilfeverfahrens (Notice-and-Action) nach Art. 16 DSA samt Begründungspflicht Art. 17 DSA und Haftungsprivileg des Hosting-Anbieters Art. 6 DSA – Meldewege, Kenntniserlangung, Reaktionsfristen, Folgen für die Haftung. Use when ein Hosting-Anbieter oder eine Online-Plattform eine Meldung über (angeblich) rechtswidrige Inhalte erhält oder sein Meldesystem DSA-konform gestalten will."
+description: "Melde- und Abhilfeverfahren nach Art. 16 DSA: wirksame Meldung, Kenntniserlangung und Verlust des Haftungsprivilegs nach Art. 6 DSA, Begründung nach Art. 17 DSA. Use when eine Plattform eine Meldung über rechtswidrige Inhalte erhalten hat oder ihr Meldesystem gestalten will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,17 +16,18 @@ test: ./test.md
 
 Der Notice-and-Action-Mechanismus nach **Art. 16 DSA** ([VO (EU) 2022/2065](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R2065)) ist das zentrale Scharnier zwischen Meldung rechtswidriger Inhalte, Reaktionspflicht der Plattform und dem **Haftungsprivileg nach Art. 6 DSA**. Eine ordnungsgemäße Meldung kann die "tatsächliche Kenntnis" auslösen, die das Privileg entfallen lässt. Dieser Skill prüft, ob ein Meldesystem konform ist und ob auf eine konkrete Meldung richtig reagiert wurde.
 
-## Eingaben
+## Zuerst klären
 
-- Rolle des Mandanten (Hosting-Anbieter, Online-Plattform, Online-Marktplatz i.S.v. Art. 3 DSA)
-- Inhalt und Form der eingegangenen Meldung (Notice)
-- Behauptete Rechtswidrigkeit (nationaler/europäischer Rechtsverstoß)
-- Bestehendes Meldesystem (elektronisch, leicht zugänglich?)
-- Bisherige Reaktion (Entfernung, Sperrung, keine Maßnahme)
+Das Ergebnis hängt davon ab, ob die Meldung so präzise ist, dass sie Kenntnis im Sinne von Art. 6 DSA verschafft. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle des Mandanten:** Hosting-Anbieter, Online-Plattform oder Marktplatz tragen nach Art. 3 DSA unterschiedlich weite Pflichten.
+- **Inhalt und Form der Meldung:** nur eine Meldung mit den Angaben aus Art. 16 Abs. 2 DSA löst die Kenntnis und damit das Haftungsrisiko aus.
+- **Behauptete Rechtswidrigkeit:** ob ein offensichtlicher Rechtsverstoß vorliegt, entscheidet über die gebotene Reaktion.
+- **Bisherige Reaktion:** Entfernung, Sperrung oder Untätigkeit bestimmen, ob Haftung droht und welche Begründung geschuldet ist.
 
-Die Bearbeitung folgt drei gedanklichen Rollen. Ein **Melde-Prüfer** untersucht, ob die eingegangene Notice die inhaltlichen Anforderungen von Art. 16 Abs. 2 DSA erfüllt und damit überhaupt geeignet ist, Kenntnis zu vermitteln. Ein **Haftungs-Analyst** beurteilt parallel, ob und ab wann das Haftungsprivileg nach Art. 6 DSA entfällt und welche Reaktionsfrist ("zügig", "unverzüglich") gilt. Ein **Begründungs-Redakteur** stellt sicher, dass jede getroffene Maßnahme eine Begründung nach Art. 17 DSA erhält und der Meldende über Rechtsbehelfe informiert wird. Die Rollen werden nacheinander durchlaufen; Konflikte (z. B. unklare Rechtswidrigkeit) werden an den Haftungs-Analysten zurückgespielt.
+Hilfreich, aber nicht entscheidend: Beschreibung des bestehenden Meldesystems (elektronisch, leicht zugänglich).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

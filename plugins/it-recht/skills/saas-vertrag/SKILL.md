@@ -1,7 +1,11 @@
 ---
 name: saas-vertrag
-description: "Prüfung von Software-as-a-Service-Verträgen: vertragstypologische Einordnung als Mietvertrag (§ 535 BGB, BGH zu ASP), Mängelrechte des Mietrechts (§ 536 BGB), Service Level Agreement/Verfügbarkeit, Datenexport und AGB-Inhaltskontrolle (§§ 305, 307, 310 BGB). Use when ein SaaS- oder Cloud-Nutzungsvertrag bewertet, verhandelt oder gestaltet wird."
+description: "Prüft einen SaaS-Vertrag am Mietrecht: Einordnung (§ 535 BGB, BGH zu ASP), Mängelrechte bei Ausfall (§ 536 BGB), Verfügbarkeits-SLA, Datenexport, AGB-Kontrolle (§§ 307, 310 BGB). Use when ein Software-as-a-Service-Abo abgeschlossen, nachverhandelt oder wegen Ausfällen angegriffen wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Beim Software-as-a-Service überlässt der Anbieter dem Kunden Software zur zeitlich begrenzten Nutzung über das Netz; die Software verbleibt auf den Servern des Anbieters. Dieser Skill ordnet den Vertrag rechtlich ein, prüft die Verfügbarkeits- und Mängelregelungen am Maßstab des Mietrechts und unterzieht die typischen Klauseln der AGB-Inhaltskontrolle. Ziel ist eine belastbare Risikoeinschätzung für Anbieter wie Kunden.
+Beim Software-as-a-Service überlässt der Anbieter dem Kunden Software zur zeitlich begrenzten Nutzung über das Netz; die Software verbleibt auf den Servern des Anbieters. Ziel ist eine belastbare Risikoeinschätzung für Anbieter wie Kunden.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsrolle (Anbieter / Kunde)
-- Vertragsdokument oder Klauselauszüge (Verfügbarkeit, Haftung, Beendigung)
-- Größenklasse (B2B / B2C)
-- Vereinbarte Verfügbarkeitsquote und etwaige Service-Level-Anlage
-- Regelung zu Datenexport und Datenlöschung bei Vertragsende
+Am stärksten bestimmt das Ergebnis, wie Verfügbarkeit und Mängelrechte im Vertrag geregelt sind. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertragsdokument oder Klauselauszüge:** Haftungs- und Verfügbarkeitsklauseln werden am mietrechtlichen Leitbild gemessen; ohne Wortlaut bleibt die Prüfung abstrakt.
+- **Vereinbarte Verfügbarkeitsquote und SLA-Anlage:** sie bestimmt, wann ein Ausfall ein Mangel nach § 536 BGB ist.
+- **Vertragsrolle und B2B oder B2C:** die AGB-Kontrolle ist im B2B-Verkehr über § 310 BGB gelockert und der Prüffokus kehrt sich je nach Rolle um.
 
-Die Prüfung wird gedanklich auf drei Rollen verteilt, die nacheinander arbeiten. Ein **Einordnungs-Agent** bestimmt zunächst den Vertragstyp und das anwendbare Gewährleistungsregime, weil davon Mängelrechte und Verjährung abhängen. Ein **AGB-Agent** prüft sodann jede vorformulierte Klausel isoliert gegen §§ 305 ff. BGB und markiert Verstöße gegen das Klauselverbot. Ein **Risiko- und Verhandlungs-Agent** bündelt schließlich Verfügbarkeit, Haftung und Beendigung zu einer Empfehlung. Die Rollen tauschen nur strukturierte Zwischenergebnisse aus; Quelle bleibt stets der konkrete Vertragstext, nicht eine Vermutung über die Branchenüblichkeit.
+Hilfreich, aber nicht entscheidend: Regelung zu Datenexport und Datenlöschung bei Vertragsende.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

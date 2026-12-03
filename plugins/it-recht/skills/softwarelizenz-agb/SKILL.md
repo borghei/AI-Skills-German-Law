@@ -1,7 +1,11 @@
 ---
 name: softwarelizenz-agb
-description: "Prüfung von Software-Lizenz- und Nutzungs-AGB: Einräumung von Nutzungsrechten (§ 31 UrhG), zustimmungsbedürftige Handlungen und Erschöpfungsgrundsatz bei Gebrauchtsoftware (§ 69c UrhG, UsedSoft), AGB-Inhaltskontrolle von Weitergabe- und Audit-Klauseln (§§ 305, 307 BGB). Use when Lizenzbedingungen für Software gestaltet oder auf Wirksamkeit geprüft werden."
+description: "Prüft Software-Lizenz-AGB: Nutzungsrechte (§ 31 UrhG), Erschöpfung und Gebrauchtsoftware (§ 69c UrhG, UsedSoft), Weitergabe- und Audit-Klauseln (§§ 305, 307 BGB). Use when Lizenzbedingungen entworfen, gebrauchte Lizenzen gekauft werden oder ein Hersteller ein Lizenz-Audit ankündigt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Software-Lizenzbedingungen verbinden Urheberrecht und AGB-Recht: Sie räumen Nutzungsrechte ein und beschränken sie zugleich durch vorformulierte Klauseln. Dieser Skill prüft die wirksame Einräumung der Nutzungsrechte, die Grenzen des Erschöpfungsgrundsatzes beim Weiterverkauf von Gebrauchtsoftware und die AGB-Festigkeit von Weitergabe-, Audit- und Bindungsklauseln.
+Software-Lizenzbedingungen verbinden Urheberrecht und AGB-Recht: Sie räumen Nutzungsrechte ein und beschränken sie zugleich durch vorformulierte Klauseln.
 
-## Eingaben
+## Zuerst klären
 
-- Rolle (Lizenzgeber / Lizenznehmer)
-- Lizenzmodell (Kauf/Dauerlizenz, Miete/Abo, Volumen-/Konzernlizenz)
-- Vertriebsweg (Datenträger / Download)
-- streitige Klauseln (Weitergabeverbot, Aufspaltungsverbot, Audit-/Nachlizenzierung)
-- Sachverhalt (Erstverkauf in der EU mit Zustimmung des Rechtsinhabers?)
+Am stärksten bestimmt das Ergebnis, ob die Lizenz dauerhaft gegen Einmalentgelt überlassen wurde, denn nur dann tritt Erschöpfung ein. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Lizenzmodell (Dauerlizenz, Abo, Volumen- oder Konzernlizenz):** Miete oder Abo erschöpfen nicht; Volumenlizenzen dürfen nicht beliebig aufgespalten werden.
+- **Erstverkauf in der EU mit Zustimmung des Rechtsinhabers:** das ist die Voraussetzung der Erschöpfung nach § 69c Nr. 3 UrhG und der UsedSoft-Rechtsprechung.
+- **Streitige Klauseln (Weitergabeverbot, Aufspaltungsverbot, Audit, Nachlizenzierung):** sie sind der Prüfgegenstand der AGB-Kontrolle.
 
-Drei Rollen arbeiten zusammen. Ein **Rechteeinräumungs-Agent** prüft zunächst nach § 31 UrhG, welche Nutzungsrechte in welchem Umfang (einfach/ausschließlich, räumlich/zeitlich/inhaltlich) wirksam eingeräumt wurden, denn nur der eingeräumte Umfang bindet. Ein **Erschöpfungs-Agent** beurteilt sodann nach § 69c UrhG und der UsedSoft-Rechtsprechung, ob das Verbreitungsrecht erschöpft und der Weiterverkauf zulässig ist. Ein **AGB-Agent** kontrolliert schließlich die einschränkenden Klauseln (Weitergabe-, Aufspaltungs-, Audit-Klausel) an §§ 305, 307 BGB. Übergeben werden nur Befunde; Grundlage bleibt der konkrete Lizenztext und der Erwerbsvorgang.
+Hilfreich, aber nicht entscheidend: Rolle (Lizenzgeber oder Lizenznehmer), Vertriebsweg (Datenträger oder Download).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

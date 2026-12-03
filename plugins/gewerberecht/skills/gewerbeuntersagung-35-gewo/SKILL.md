@@ -1,6 +1,6 @@
 ---
 name: gewerbeuntersagung-35-gewo
-description: "Gewerbeuntersagung wegen Unzuverlässigkeit nach § 35 GewO – gebundene Entscheidung bei Unzuverlässigkeit und Erforderlichkeit Abs. 1 S. 1, erweiterte Untersagung auf andere Gewerbe und Leitungstätigkeiten Abs. 1 S. 2, Fortsetzung des Verfahrens trotz Betriebsaufgabe Abs. 1 S. 3, Gestattung durch Stellvertreter Abs. 2, Bindung an strafgerichtliche Feststellungen Abs. 3, Anhörung von IHK und Handwerkskammer Abs. 4, Wiedergestattung Abs. 6 mit Jahressperre, Zuständigkeit Abs. 7, Untersagung gegen Vertretungsberechtigte Abs. 7a, Sperrwirkung spezialgesetzlicher Untersagungsvorschriften Abs. 8 sowie Anhörung § 28 VwVfG, Sofortvollzug § 80 Abs. 2 S. 1 Nr. 4 VwGO und Rechtsschutz nach der VwGO. Use when eine Gewerbeuntersagung droht, angehört wird oder bereits ergangen ist."
+description: "Verteidigung gegen eine Gewerbeuntersagung nach § 35 GewO: Unzuverlässigkeit (oft Steuer- oder Beitragsrückstände), erweiterte Untersagung, Sperrwirkung von Spezialnormen, Sofortvollzug, Wiedergestattung. Use when das Gewerbeamt eine Untersagung angehört oder verfügt hat."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill führt ein Untersagungsverfahren nach § 35 GewO von der Anhörung bis zum Eilrechtsschutz. Er prüft die Unzuverlässigkeit anhand der in der Praxis maßgeblichen Fallgruppen, kontrolliert die Erforderlichkeit und die Reichweite der Untersagung und benennt den einzigen wirksamen Verteidigungsansatz in der Sache: die Beseitigung der Unzuverlässigkeitsgründe vor dem maßgeblichen Beurteilungszeitpunkt.
 
-## Eingaben
+## Zuerst klären
 
-- Untersagungsverfügung oder Anhörungsschreiben mit Datum
-- Gewerbe und Rechtsform; bei juristischen Personen die Organe
-- Anknüpfungstatsachen: Steuerrückstände, Sozialversicherungsrückstände, Insolvenz, Vollstreckungsmaßnahmen, Eintragungen im Schuldnerverzeichnis, Straftaten, Ordnungswidrigkeiten
-- Erklärungs- und Zahlungsverhalten gegenüber Finanzamt und Einzugsstelle
-- Etwaige Ratenvereinbarung, Stundung, Sanierungskonzept, Restschuldbefreiung
-- Ob eine spezialgesetzliche Untersagungs- oder Widerrufsvorschrift besteht
-- Ob Sofortvollzug angeordnet wurde und wie er begründet ist
+Das Ergebnis hängt an den Anknüpfungstatsachen und daran, ob der Betroffene sie noch ausräumen kann. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Untersagungsverfügung oder Anhörung mit Datum:** sie setzt Klage- und Eilrechtsschutzfristen und zeigt die Reichweite der Untersagung.
+- **Anknüpfungstatsachen:** Steuer- und Sozialversicherungsrückstände, Insolvenz oder Straftaten tragen die Unzuverlässigkeitsprognose.
+- **Sanierungsbemühungen:** Ratenvereinbarung, Stundung oder Sanierungskonzept können die Prognose entkräften.
+- **Sofortvollzug:** ob und wie er begründet ist, entscheidet über den Antrag nach § 80 Abs. 5 VwGO.
 
-Der Researcher beschafft § 35 GewO, die Verwaltungsvorschriften, die einschlägige Rechtsprechung des BVerwG und der Oberverwaltungsgerichte sowie die Kommentarliteratur. Der Drafter subsumiert die Anknüpfungstatsachen, prüft Erforderlichkeit und Reichweite und entwirft Stellungnahme, Widerspruch oder Eilantrag. Der Reviewer kontrolliert den Beurteilungszeitpunkt, die Sperrwirkung des Abs. 8, die Anhörung der Kammern nach Abs. 4 und die Fristen.
+Hilfreich, aber nicht entscheidend: Gewerbe und Rechtsform mit Organen, Erklärungs- und Zahlungsverhalten gegenüber Finanzamt und Einzugsstelle, spezialgesetzliche Untersagungs- oder Widerrufsnormen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

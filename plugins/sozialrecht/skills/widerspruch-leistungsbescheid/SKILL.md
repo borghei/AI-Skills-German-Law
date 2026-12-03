@@ -1,6 +1,6 @@
 ---
 name: widerspruch-leistungsbescheid
-description: "Bescheidanalyse und Entwurf einer Widerspruchsschrift gegen einen sozialrechtlichen Leistungsbescheid – Frist § 84 SGG, Form §§ 81, 84 SGG, Begründungsmängel § 35 SGB X, aufschiebende Wirkung § 86a SGG, einstweiliger Rechtsschutz § 86b SGG, Anschluss-Klagefrist § 87 SGG. Use when Mandant einen Bescheid des Jobcenters, der Rentenversicherung, der Krankenkasse oder des Sozialamts angreifen möchte."
+description: "Analysiert einen Sozialleistungsbescheid und entwirft den Widerspruch: Frist (§ 84 SGG), Begründungsmängel (§ 35 SGB X), aufschiebende Wirkung (§ 86a SGG), Eilantrag (§ 86b SGG). Use when jemand einen Bescheid vom Jobcenter, der Rentenversicherung, der Krankenkasse oder dem Sozialamt angreifen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Widerspruch ist im Sozialrecht regelmäßiges Vorverfahren (§§ 78 ff. SGG) und Bedingung für die spätere Klage. Wirksam ist er nur bei **fristgerechter, formgerechter Einlegung bei der Ausgangsbehörde**. Dieser Skill prüft den angegriffenen Bescheid systematisch (Tenor, Begründung, Rechtsgrundlage, Anhörung), entwirft die Widerspruchsschrift und sichert ggf. die aufschiebende Wirkung über § 86b SGG.
 
-## Eingaben
+## Zuerst klären
 
-- Bescheid (Behörde, Aktenzeichen, Datum, Bekanntgabedatum, Anlagen)
-- Art des Bescheids (Ablehnung, Bewilligung mit zu niedrigem Betrag, Aufhebung, Erstattung, Sanktion / Leistungsminderung)
-- Rechtsbehelfsbelehrung (vorhanden / fehlerhaft / fehlend?)
-- Sachverhaltsdarstellung des Mandanten und seine Einwände
-- Vorausgegangene Anhörung § 24 SGB X (ja / nein / unzureichend)?
-- Aktenstand (Akteneinsicht § 25 SGB X bereits beantragt?)
-- Bedürfnis nach Eilrechtsschutz (Existenzminimum, Krankenversicherung, Wohnungsverlust)
+Das Ergebnis hängt vor allem davon ab, wann der Bescheid bekannt gegeben wurde und was er regelt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bescheid (Behörde, Aktenzeichen, Datum, Bekanntgabedatum, Anlagen) und Rechtsbehelfsbelehrung (vorhanden / fehlerhaft / fehlend):** entscheiden, ob die Monatsfrist des § 84 SGG oder die Jahresfrist des § 66 SGG läuft.
+- **Art des Bescheids (Ablehnung, Bewilligung mit zu niedrigem Betrag, Aufhebung, Erstattung, Sanktion / Leistungsminderung):** bestimmt Prüfprogramm und ob der Widerspruch aufschiebende Wirkung hat.
+- **Bedürfnis nach Eilrechtsschutz (Existenzminimum, Krankenversicherung, Wohnungsverlust):** entscheidet, ob parallel ein Antrag nach § 86b SGG nötig ist.
 
-Researcher liefert SGG- und SGB-X-Normen, Kassler Kommentar zur Bescheidanalyse und BSG-Rechtsprechung zu Fristen / Formfragen. Drafter erstellt die Widerspruchsschrift sowie — bei Bedarf — den Antrag auf Anordnung der aufschiebenden Wirkung. Reviewer prüft Frist (mit konkretem Datum), Antragsformulierung, Mitwirkungs- und Berufsrechtshinweise.
+Hilfreich, aber nicht entscheidend: Sachverhaltsdarstellung und Einwände des Mandanten, vorausgegangene Anhörung nach § 24 SGB X, Aktenstand (Akteneinsicht § 25 SGB X beantragt?).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

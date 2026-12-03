@@ -1,6 +1,6 @@
 ---
 name: ordnungswidrigkeit-stvo
-description: "Prüfung eines Bußgeldbescheids wegen Verstoßes gegen die StVO – formelle Anforderungen § 66 OWiG, Einspruchsfrist 2 Wochen § 67 OWiG, standardisierte Messverfahren mit Akteneinsicht in Rohmessdaten, Fahrverbot § 25 StVG, Absehen wegen besonderer Härte § 4 IV BKatV, Verfolgungsverjährung § 26 III StVG / § 31 OWiG. Use when ein Mandant einen Bußgeldbescheid (Geschwindigkeit, Abstand, Rotlicht, Handy) erhalten hat und Einspruch geprüft werden soll."
+description: "Prüft einen Bußgeldbescheid nach der StVO: Form (§ 66 OWiG), Einspruchsfrist von zwei Wochen (§ 67 OWiG), Messverfahren und Rohmessdaten, Fahrverbot (§ 25 StVG), Verjährung. Use when jemand einen Bußgeldbescheid wegen Blitzer, Abstand, Rotlicht oder Handy bekommen hat und Einspruch erwägt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft Bußgeldbescheide wegen Ordnungswidrigkeiten nach StVO/StVG, entwickelt Verteidigungsansätze (Bestreiten der Fahrereigenschaft, Messfehler, Verfahrensfehler, Verfolgungsverjährung, Absehen vom Fahrverbot) und entwirft die Einspruchsbegründung samt Beweis- und Akteneinsichtsanträgen. Er klärt die Schnittstelle zum Verkehrsstrafrecht (§§ 142, 315c, 316 StGB) und das Doppelverfolgungsverbot § 21 OWiG.
 
-## Eingaben
+## Zuerst klären
 
-- Bußgeldbescheid (Tatzeit, Tatort, Tatvorwurf, BKatV-Anlagen-Position, Bußgeld, FAER-Punkte, ggf. Fahrverbot)
-- Messverfahren / Beweismittel (Lasermessgerät, PoliScan, ES 3.0, Lichtschrankenmessung, Polizeibeobachtung)
-- Bisheriger Verfahrensgang (Anhörungsbogen, Zeugenfragebogen, Zustellungsdatum)
-- Position des Mandanten (Fahrer- oder Halterhaftung; berufliche Angewiesenheit auf Fahrerlaubnis)
-- Vor-OWi-Eintragungen (FAER-Auszug)
+Das Ergebnis hängt vor allem vom Zustellungsdatum, vom Messverfahren und von drohendem Fahrverbot ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bußgeldbescheid (Tatzeit, Tatort, Tatvorwurf, BKatV-Position, Bußgeld, FAER-Punkte, ggf. Fahrverbot) und bisheriger Verfahrensgang (Anhörungsbogen, Zeugenfragebogen, Zustellungsdatum):** entscheiden über Einspruchsfrist und Verfolgungsverjährung.
+- **Messverfahren / Beweismittel (Lasermessgerät, PoliScan, ES 3.0, Lichtschrankenmessung, Polizeibeobachtung):** bestimmt, ob ein standardisiertes Messverfahren vorliegt und welche Messdaten angefordert werden.
+- **Berufliche Angewiesenheit auf die Fahrerlaubnis und Vor-OWi-Eintragungen (FAER-Auszug):** tragen ein Absehen vom Fahrverbot nach § 4 IV BKatV oder sprechen dagegen.
 
-Researcher liefert StVO, BKatV, OWiG, OLG-Bußgeldsenat-Rspr. und BVerfG-Rspr. zu standardisierten Messverfahren sowie Burhoff- und Krenberger/Krumm-Belegstellen. Drafter entwirft die Einspruchsbegründung in Urteilsstil mit Beweis- und Akteneinsichtsanträgen. Reviewer prüft Einspruchsfrist § 67 OWiG, Verfolgungsverjährung § 26 III StVG, Doppelverfolgungsverbot § 21 OWiG.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Fahrer- oder Halterhaftung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

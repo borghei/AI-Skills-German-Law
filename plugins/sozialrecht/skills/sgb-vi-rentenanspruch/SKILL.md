@@ -1,6 +1,6 @@
 ---
 name: sgb-vi-rentenanspruch
-description: "Prüfung des Rentenanspruchs nach SGB VI – Altersrenten §§ 35–38 (Regelaltersrente, langjährig / besonders langjährig Versicherte, Schwerbehinderte), Erwerbsminderungsrente §§ 43, 50, 51 (volle vs. teilweise EM, Wartezeit, besondere versicherungsrechtliche Voraussetzungen), Hinzuverdienst § 96a. Use when Mandantin Renteneintritt plant, Erwerbsminderung geltend macht oder einen Rentenbescheid prüft."
+description: "Prüft Rentenansprüche nach SGB VI: Altersrenten (§§ 35–38), Erwerbsminderungsrente (§ 43) mit Wartezeit und besondere versicherungsrechtliche Voraussetzungen, Hinzuverdienst (§ 96a). Use when jemand den Rentenbeginn plant, eine Erwerbsminderungsrente beantragt oder einen Rentenbescheid prüfen lässt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Renten nach SGB VI sind beitragsbasiert; jeder Anspruch hängt von versicherungsrechtlichen Voraussetzungen (Wartezeit § 50, Pflichtbeiträge § 51) und persönlichen Voraussetzungen (Alter, gesundheitlicher Leistungsfall) ab. Dieser Skill prüft systematisch beide Achsen und bestimmt, **welche** Rentenart in Betracht kommt und ob ein Antrag erfolgversprechend ist.
 
-## Eingaben
+## Zuerst klären
 
-- Geburtsdatum, Geschlecht, Versicherungsnummer (anonymisiert)
-- Versicherungsverlauf: Pflichtbeitragszeiten, freiwillige Beiträge, Anrechnungszeiten, Berücksichtigungszeiten (z. B. Kindererziehung § 56 SGB VI, Pflegezeiten § 3 S. 1 Nr. 1a SGB VI)
-- Letzte ausgeübte Beschäftigung / Selbständigkeit (Datum, Dauer)
-- Gesundheitlicher Befund (bei EM-Antrag): Diagnose, sozialmedizinisches Leistungsvermögen (Stunden pro Tag auf dem allgemeinen Arbeitsmarkt), Reha-Maßnahmen
-- Schwerbehinderung (Grad, Feststellungsbescheid Versorgungsamt)
-- Bisherige Rentenbescheide / Renteninformation / Rentenauskunft
-- Aktueller Hinzuverdienst (Brutto pro Jahr)
+Das Ergebnis hängt vor allem vom Versicherungsverlauf und, bei der Erwerbsminderungsrente, vom Leistungsvermögen ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geburtsdatum und Versicherungsverlauf (Pflichtbeitragszeiten, freiwillige Beiträge, Anrechnungszeiten, Berücksichtigungszeiten wie Kindererziehung § 56 SGB VI oder Pflegezeiten § 3 S. 1 Nr. 1a SGB VI):** entscheiden über Rentenart, Altersgrenze und Wartezeiten.
+- **Gesundheitlicher Befund bei EM-Antrag (Diagnose, sozialmedizinisches Leistungsvermögen in Stunden pro Tag auf dem allgemeinen Arbeitsmarkt, Reha-Maßnahmen) und letzte Beschäftigung (Datum, Dauer):** trennen volle und teilweise Erwerbsminderung und tragen die 3-in-5-Prüfung.
+- **Schwerbehinderung (Grad, Feststellungsbescheid Versorgungsamt):** eröffnet die Altersrente für schwerbehinderte Menschen.
 
-Researcher liefert SGB-VI-Normen, Kassler Kommentar / jurisPK-SGB VI sowie BSG-Rechtsprechung zu Wartezeit, Leistungsfall und Berufsschutz. Drafter erstellt die Anspruchsprüfung nach Rentenarten gestaffelt. Reviewer prüft Antragsfrist § 99 SGB VI, Mitwirkung § 60 SGB I, Hinzuverdienst und das Zusammenspiel mit ALG II / SGB XII.
+Hilfreich, aber nicht entscheidend: Geschlecht, Versicherungsnummer (anonymisiert), bisherige Rentenbescheide, Renteninformation oder Rentenauskunft, aktueller Hinzuverdienst (Brutto pro Jahr).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

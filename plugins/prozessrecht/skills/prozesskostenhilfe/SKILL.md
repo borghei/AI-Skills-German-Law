@@ -1,7 +1,11 @@
 ---
 name: prozesskostenhilfe
-description: "Prüfung und Antrag auf Prozesskostenhilfe (PKH) – die drei Voraussetzungen Bedürftigkeit, hinreichende Erfolgsaussicht und fehlende Mutwilligkeit § 114 ZPO, Einsatz von Einkommen und Vermögen mit Ratenberechnung § 115 ZPO, Beiordnung eines Rechtsanwalts § 121 ZPO. Use when eine bedürftige Partei für einen Zivilprozess Prozesskostenhilfe beantragen will oder die Erfolgsaussichten eines PKH-Antrags zu beurteilen sind."
+description: "Prüft und beantragt Prozesskostenhilfe: Bedürftigkeit, Erfolgsaussicht und fehlende Mutwilligkeit (§ 114 ZPO), Einsatz von Einkommen und Vermögen mit Raten (§ 115 ZPO), Anwaltsbeiordnung (§ 121 ZPO). Use when jemand klagen oder sich verteidigen muss, sich die Prozesskosten aber nicht leisten kann."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Prozesskostenhilfe (PKH) sichert den Zugang zum Recht für Parteien, die die Prozesskosten nicht aufbringen können (Art. 3, 20 GG – Rechtsschutzgleichheit). Sie hängt an **drei Voraussetzungen**: persönlich-wirtschaftlicher **Bedürftigkeit**, **hinreichender Erfolgsaussicht** und fehlender **Mutwilligkeit** (§ 114 ZPO). Liegen sie vor, übernimmt die Staatskasse die Kosten – ganz oder gegen Raten. Dieser Skill prüft die drei Voraussetzungen, berechnet einzusetzendes Einkommen und Vermögen und klärt die Anwaltsbeiordnung.
+Prozesskostenhilfe (PKH) sichert den Zugang zum Recht für Parteien, die die Prozesskosten nicht aufbringen können (Art. 3, 20 GG – Rechtsschutzgleichheit). Sie hängt an **drei Voraussetzungen**: persönlich-wirtschaftlicher **Bedürftigkeit**, **hinreichender Erfolgsaussicht** und fehlender **Mutwilligkeit** (§ 114 ZPO). Liegen sie vor, übernimmt die Staatskasse die Kosten – ganz oder gegen Raten.
 
-## Eingaben
+## Zuerst klären
 
-- **Wirtschaftliche Verhältnisse** (Nettoeinkommen, Unterhaltspflichten, Wohnkosten, Vermögen)
-- **Streitgegenstand** (Anspruch, Beweislage, Erfolgsaussichten der beabsichtigten Klage/Verteidigung)
-- **Verfahrensart** (Anwaltszwang? sachliche Zuständigkeit AG/LG)
-- **Belege** (Erklärung über persönliche und wirtschaftliche Verhältnisse – Formular PKHFV)
-- **Gegenseite** (anwaltlich vertreten? Aussicht auf Vergleich?)
-- **Bisherige Kostendeckung** (Rechtsschutzversicherung, vorrangige Hilfen)
+Am stärksten bestimmt das Ergebnis das einzusetzende Einkommen und Vermögen, gefolgt von der Erfolgsaussicht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wirtschaftliche Verhältnisse (Nettoeinkommen, Unterhaltspflichten, Wohnkosten, Vermögen):** sie entscheiden, ob PKH ohne Raten, mit Monatsraten oder gar nicht gewährt wird.
+- **Streitgegenstand und Beweislage:** ohne hinreichende Erfolgsaussicht wird PKH versagt, auch bei voller Bedürftigkeit.
+- **Bisherige Kostendeckung (Rechtsschutzversicherung, vorrangige Hilfen):** eine eintrittspflichtige Versicherung schließt PKH aus.
 
-Die Prüfung wird in drei gedankliche Prüfstränge zerlegt, die zusammengeführt werden. Ein erster Strang prüft die **Erfolgsaussicht und Mutwilligkeit** – ob die beabsichtigte Rechtsverfolgung bei summarischer Prüfung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig ist (§ 114 Abs. 1 ZPO). Ein zweiter Strang berechnet die **Bedürftigkeit** – einzusetzendes Einkommen nach Abzug der Freibeträge und einzusetzendes Vermögen (§ 115 ZPO) sowie die daraus folgende Ratenhöhe oder ratenfreie Bewilligung. Ein dritter Strang klärt die **Beiordnung eines Rechtsanwalts** (§ 121 ZPO) und den Umfang der Kostenübernahme. Die Synthese fasst die Bewilligungschance zusammen und benennt die Mitwirkungs- und Mitteilungspflichten.
+Hilfreich, aber nicht entscheidend: Verfahrensart (Anwaltszwang, Zuständigkeit AG oder LG), Belege (Erklärung nach Formular PKHFV), Gegenseite (anwaltlich vertreten, Aussicht auf Vergleich).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

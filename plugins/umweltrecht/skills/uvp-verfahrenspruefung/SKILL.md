@@ -1,6 +1,6 @@
 ---
 name: uvp-verfahrenspruefung
-description: "Prüfung der Umweltverträglichkeitsprüfung – UVP-Pflicht nach § 5 UVPG i. V. m. Anlage 1, Vorprüfung des Einzelfalls § 7 UVPG (allgemeine/standortbezogene), Verfahrensschritte (Scoping § 15, Untersuchungsrahmen, Beteiligung § 18, Bewertung § 25), Verbindung mit immissionsschutzrechtlichem Trägerverfahren sowie Rechtsfolgen unterbliebener oder fehlerhafter UVP nach § 4 UmwRG. Use when ein Vorhaben UVP-Pflicht auslöst, eine Vorprüfung dokumentiert werden soll oder ein Verfahrensfehler im Genehmigungsbescheid geltend gemacht wird."
+description: "Prüft die UVP: Pflicht nach § 5 UVPG mit Anlage 1, Vorprüfung (§ 7 UVPG), Scoping, Beteiligung, Folgen von UVP-Fehlern nach § 4 UmwRG. Use when unklar ist, ob ein Vorhaben eine UVP braucht, eine Vorprüfung zu dokumentieren ist oder ein Bescheid wegen UVP-Fehlern angegriffen wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,16 +19,17 @@ test: ./test.md
 
 Die UVP ist ein unselbstständiger Verfahrensteil eines Trägerverfahrens (z. B. immissionsschutzrechtliche Genehmigung, wasserrechtliche Erlaubnis, Planfeststellung). Sie ist umweltrechtlich tragend, weil Verfahrensfehler nach § 4 UmwRG zur Aufhebung der Trägerentscheidung führen können – auch ohne Verletzung subjektiver Rechte. Dieser Skill prüft UVP-Pflicht, Vorprüfung, Verfahrensschritte und Verfahrensfehler-Folgen.
 
-## Eingaben
+## Zuerst klären
 
-- Vorhabentyp und Dimensionierung (Anlage 1 UVPG-Bezug)
-- Standort (Schutzgebiete, kumulative Vorhaben im Umfeld)
-- Stand des Trägerverfahrens (Antrag, Bescheid, Klage)
-- Bereits erfolgte Vorprüfung (Datum, Ergebnis, Dokumentation § 7 Abs. 7 UVPG)
+Das Ergebnis hängt vor allem von Vorhabentyp und Dimensionierung im Abgleich mit Anlage 1 UVPG ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorhabentyp und Dimensionierung (Anlage 1 UVPG-Bezug):** entscheiden zwischen unbedingter UVP-Pflicht, allgemeiner oder standortbezogener Vorprüfung.
+- **Standort (Schutzgebiete, kumulative Vorhaben im Umfeld):** kann über die Kumulation oder die standortbezogene Vorprüfung eine UVP-Pflicht auslösen.
+- **Bereits erfolgte Vorprüfung (Datum, Ergebnis, Dokumentation § 7 Abs. 7 UVPG) und Stand des Trägerverfahrens (Antrag, Bescheid, Klage):** bestimmen, ob ein Verfahrensfehler nach § 4 UmwRG geltend gemacht werden kann.
 
-Researcher liefert Anlage 1-Nummer, kumulative Konstellationen (§ 10 UVPG), einschlägige BVerwG- und EuGH-Rspr. zur UVP-RL. Drafter prüft UVP-Pflicht (obligatorisch oder Vorprüfung), führt Vorprüfung durch und ordnet Verfahrensschritte ein. Reviewer prüft § 4 UmwRG-Konsequenzen, Klagebefugnis und EU-Konformität.
+Hilfreich, aber nicht entscheidend: Unterlagen aus dem Trägerverfahren.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

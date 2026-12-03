@@ -1,6 +1,6 @@
 ---
 name: gkg-gerichtskosten-pkh
-description: "Gerichtskosten und Prozesskostenhilfe – Wertgebühr § 34 GKG mit Anlage 2, Verfahrenssätze des Kostenverzeichnisses (KV 1210 mit 3,0 in erster Instanz, Ermäßigung auf 1,0 nach KV 1211 bei Klagerücknahme, Anerkenntnis oder Vergleich, KV 1220 Berufung), Vorschusspflicht § 12 GKG, Streitwertfestsetzung §§ 63, 68 GKG sowie Prozess- und Verfahrenskostenhilfe §§ 114 ff. ZPO mit Erfolgsaussicht und Mutwilligkeit § 114 ZPO, einzusetzendem Einkommen und Vermögen § 115 ZPO, Ratenzahlung, Überprüfungsverfahren § 120a ZPO und Aufhebung § 124 ZPO. Use when die Kostenlast eines Verfahrens vorab zu beziffern oder ein PKH- beziehungsweise VKH-Antrag vorzubereiten und gegen Aufhebungsrisiken zu sichern ist."
+description: "Berechnet Gerichtskosten nach GKG (§ 34 GKG, KV 1210/1211, Vorschuss nach § 12 GKG, Streitwert) und prüft Prozess- und Verfahrenskostenhilfe nach §§ 114 ff. ZPO mit Ratenberechnung. Use when jemand wissen will, was ein Prozess an Gerichtskosten kostet oder ob er Prozesskostenhilfe bekommt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Vor jeder Klage stehen zwei Fragen, die den Mandanten mehr interessieren als die Rechtslage: Was kostet das Verfahren, und wer trägt das Risiko? Dieser Skill beziffert die Gerichtskosten nach GKG deterministisch, zeigt die Ermäßigungswege bei früher Verfahrensbeendigung und bereitet den PKH- oder VKH-Antrag so vor, dass er weder an der Erfolgsaussicht noch an einer unvollständigen Erklärung scheitert — und dass die Bewilligung die Überprüfung nach § 120a ZPO übersteht.
 
-## Eingaben
+## Zuerst klären
 
-- Streitwert und dessen Herleitung (§§ 39 ff. GKG i.V.m. §§ 3 ff. ZPO)
-- Instanz und Verfahrensart; Familiensache? (dann FamGKG statt GKG, VKH statt PKH)
-- Realistische Prognose zur Verfahrensbeendigung (streitiges Urteil, Vergleich, Rücknahme, Anerkenntnis)
-- Für PKH: Einkommen aller Art, Unterhaltspflichten, Wohnkosten, besondere Belastungen, Vermögen einschließlich Schonvermögen
-- Erfolgsaussicht: die tragenden Tatsachen und Beweismittel, nicht nur das Ergebnis
-- Bereits gestellte PKH-Anträge, laufende Ratenzahlungen, frühere Aufhebungen
-- Rechtsschutzversicherung vorhanden? (schließt Bedürftigkeit regelmäßig aus)
+Das Ergebnis hängt am Streitwert, an der voraussichtlichen Verfahrensbeendigung und für PKH an den wirtschaftlichen Verhältnissen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Streitwert mit Herleitung:** er bestimmt die Wertgebühr nach § 34 GKG und damit alle Beträge.
+- **Verfahrensart und Instanz:** in Familiensachen gilt das FamGKG und Verfahrenskostenhilfe statt PKH.
+- **Voraussichtliche Beendigung:** Rücknahme, Anerkenntnis oder Vergleich ermäßigen nach KV 1211 von 3,0 auf 1,0.
+- **Einkommen, Belastungen und Vermögen:** sie entscheiden über Bedürftigkeit und Ratenhöhe; eine Rechtsschutzversicherung schließt PKH regelmäßig aus.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet Verfahren und Gebührentatbestand der richtigen KV-Nummer zu und belegt die PKH-Voraussetzungen aus §§ 114 ff. ZPO. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt die Kostenprognose und den PKH-Antrag nebst Erklärung. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Vollständigkeit der Erklärung, Belehrung über § 120a ZPO und die Aufhebungsrisiken nach § 124 ZPO.
+Hilfreich, aber nicht entscheidend: tragende Tatsachen und Beweismittel zur Erfolgsaussicht, frühere PKH-Anträge, laufende Raten oder Aufhebungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

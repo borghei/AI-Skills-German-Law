@@ -1,6 +1,6 @@
 ---
 name: mutterschutz-elternzeit
-description: "Mutterschutz und Elternzeit im Arbeitsverhältnis – Schutzfristen § 3 MuSchG einschließlich der seit 01.06.2025 geltenden gestaffelten Schutzfristen nach Fehlgeburt ab der 13. Schwangerschaftswoche (§ 3 Abs. 5 MuSchG), Gefährdungsbeurteilung und Beschäftigungsverbote §§ 10–16 MuSchG, Mutterschutzlohn und Zuschuss §§ 18–20 MuSchG, Kündigungsverbot § 17 MuSchG mit Zwei-Wochen-Mitteilungsfrist und Zulässigkeitserklärung, nachträgliche Klagezulassung § 5 Abs. 1 S. 2 KSchG und § 4 S. 4 KSchG (BAG 03.04.2025), Elternzeitverlangen in Textform § 16 BEEG (Schriftform nur noch für vor dem 01.05.2025 geborene Kinder, § 28 Abs. 1b BEEG), Teilzeit in Elternzeit § 15 Abs. 4–7 BEEG, Sonderkündigungsschutz § 18 BEEG, Urlaubskürzung § 17 BEEG. Use when eine Schwangerschaft, Fehlgeburt oder Elternzeit Auswirkungen auf Beschäftigung, Vergütung oder eine Kündigung hat."
+description: "Prüft Schutzfristen, Beschäftigungsverbote und Kündigungsverbot nach MuSchG (§§ 3, 17) sowie Elternzeitverlangen, Teilzeit und Sonderkündigungsschutz nach BEEG (§§ 15, 16, 18). Use when eine Schwangerschaft, Fehlgeburt oder Elternzeit Beschäftigung, Gehalt oder eine Kündigung betrifft."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,23 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Mutterschutz und Elternzeit erzeugen die strengsten Kündigungsverbote des deutschen Arbeitsrechts und eine Reihe von Fristen, die auf beiden Seiten versäumt werden: die Zwei-Wochen-Mitteilung nach § 17 MuSchG, die Sieben- bzw. Dreizehn-Wochen-Anmeldung der Elternzeit, die Ablehnungsfristen beim Teilzeitantrag. Seit dem 01.06.2025 gelten zudem **Schutzfristen nach einer Fehlgeburt**. Dieser Skill prüft Beschäftigung, Vergütung und Bestandsschutz in einem Durchgang.
+Mutterschutz und Elternzeit erzeugen die strengsten Kündigungsverbote des deutschen Arbeitsrechts und eine Reihe von Fristen, die auf beiden Seiten versäumt werden: die Zwei-Wochen-Mitteilung nach § 17 MuSchG, die Sieben- bzw. Dreizehn-Wochen-Anmeldung der Elternzeit, die Ablehnungsfristen beim Teilzeitantrag. Seit dem 01.06.2025 gelten zudem **Schutzfristen nach einer Fehlgeburt**.
 
 > **Rechtsstand: Oktober 2026.** § 3 Abs. 5 MuSchG gilt seit 01.06.2025. Eine Elterngeldreform ist nur als Referentenentwurf berichtet (`[unverifiziert – prüfen]`) und nicht in Kraft.
 
-## Eingaben
+## Zuerst klären
 
-- Datum der Mitteilung der Schwangerschaft, voraussichtlicher Entbindungstermin, tatsächliches Entbindungsdatum, Frühgeburt / Mehrlinge / Behinderung des Kindes
-- Bei Fehlgeburt: Schwangerschaftswoche (13., 17., 20. SSW maßgeblich)
-- Tätigkeit und Gefährdungsbeurteilung; ärztliches Beschäftigungsverbot?
-- Kündigung: Datum des Zugangs, Kenntnis des Arbeitgebers, Datum der ärztlichen Feststellung der Schwangerschaft
-- Elternzeit: Geburtsdatum des Kindes, Verlangen (Datum, Form, Zeiträume), Teilzeitwunsch (Stunden, Verteilung), Betriebsgröße, Beschäftigungsdauer
+Kündigungsschutz und Fristen hängen an wenigen Daten: Mitteilung, Zugang, Geburt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kündigung: Datum des Zugangs, Kenntnis des Arbeitgebers, Datum der ärztlichen Feststellung der Schwangerschaft:** entscheiden über das Kündigungsverbot, die Zwei-Wochen-Mitteilungsfrist und die nachträgliche Klagezulassung.
+- **Datum der Mitteilung der Schwangerschaft, voraussichtlicher Entbindungstermin, tatsächliches Entbindungsdatum:** bei Frühgeburt / Mehrlinge / Behinderung des Kindes verlängern sich die Schutzfristen.
+- **Bei Fehlgeburt: Schwangerschaftswoche (13., 17., 20. SSW maßgeblich):** bestimmt, ob und wie lange die gestaffelte Schutzfrist läuft.
+- **Elternzeit: Geburtsdatum des Kindes, Verlangen (Datum, Form, Zeiträume):** das Geburtsdatum entscheidet über Textform oder Schriftform (§ 28 Abs. 1b BEEG), das Verlangen startet den Sonderkündigungsschutz.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert MuSchG-, BEEG- und KSchG-Normen mit URL und die BAG-Linien zu Mitteilung, Klagefrist und Form des Elternzeitverlangens.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Elternzeitverlangen, Ablehnung oder Zustimmung zum Teilzeitantrag, Antrag auf Zulässigkeitserklärung oder Klageschrift mit Antrag auf nachträgliche Zulassung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Fristen, Form, Kenntnisstand und behördliche Zustimmung.
+Hilfreich, aber nicht entscheidend: Tätigkeit und Gefährdungsbeurteilung, ärztliches Beschäftigungsverbot, Teilzeitwunsch (Stunden, Verteilung), Betriebsgröße, Beschäftigungsdauer.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

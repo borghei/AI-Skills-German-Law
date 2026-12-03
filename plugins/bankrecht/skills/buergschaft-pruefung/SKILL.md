@@ -1,7 +1,11 @@
 ---
 name: buergschaft-pruefung
-description: "Prüfung einer Bürgschaft § 765 BGB auf Wirksamkeit. Schriftform § 766 BGB, Akzessorietät § 767 BGB, Einrede der Vorausklage § 771 BGB, Sittenwidrigkeit bei krasser finanzieller Überforderung naher Angehöriger § 138 BGB. Use when eine Bürgschaftserklärung auf Form und Sittenwidrigkeit geprüft oder die Inanspruchnahme eines Bürgen verteidigt wird."
+description: "Prüft eine Bürgschaft auf Wirksamkeit und Einreden: Schriftform (§ 766 BGB), Akzessorietät (§ 767 BGB), Vorausklage (§ 771 BGB), Sittenwidrigkeit bei Angehörigen (§ 138 BGB). Use when jemand als Bürge in Anspruch genommen wird oder für Partner oder Kind bürgen soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Bürgschaften scheitern in der Praxis häufig an der Form oder an der Sittenwidrigkeit. Die ständige Rechtsprechung kassiert Bürgschaften naher Angehöriger, die den Bürgen krass finanziell überfordern und allein aus emotionaler Verbundenheit übernommen wurden. Dieser Skill prüft Wirksamkeit, Einreden und Reichweite der Bürgenhaftung und identifiziert Verteidigungslinien.
+Bürgschaften scheitern in der Praxis häufig an der Form oder an der Sittenwidrigkeit. Die ständige Rechtsprechung kassiert Bürgschaften naher Angehöriger, die den Bürgen krass finanziell überfordern und allein aus emotionaler Verbundenheit übernommen wurden.
 
-## Eingaben
+## Zuerst klären
 
-- Bürgschaftsurkunde (Wortlaut, Datum, Unterschrift)
-- Hauptforderung (Gläubiger, Hauptschuldner, Betrag, Rechtsgrund)
-- Art der Bürgschaft (gewöhnlich, selbstschuldnerisch, Höchstbetrag, global)
-- Beziehung Bürge–Hauptschuldner (Ehegatte, Kind, Geschäftspartner)
-- Einkommens- und Vermögensverhältnisse des Bürgen bei Übernahme
-- Mitwirkung des Gläubigers/der Bank an der Übernahme
+Am stärksten bestimmt das Ergebnis, ob die Bürgschaft formwirksam ist und den Bürgen krass finanziell überfordert. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bürgschaftsurkunde (Wortlaut, Datum, Unterschrift):** fehlt die Schriftform des § 766 BGB, ist die Bürgschaft grundsätzlich unwirksam.
+- **Beziehung zum Hauptschuldner und Einkommen und Vermögen des Bürgen bei Übernahme:** bei nahen Angehörigen und krasser Überforderung wird Sittenwidrigkeit nach § 138 BGB vermutet.
+- **Art der Bürgschaft:** selbstschuldnerisch, Höchstbetrag oder global entscheidet über die Einrede der Vorausklage und den Haftungsumfang.
 
-Der **Researcher** bestätigt §§ 765 ff. BGB über gesetze-im-internet.de und recherchiert die BGH-Rechtsprechung zur Sittenwidrigkeit krasser Überforderung; nicht gesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** subsumiert Form, Akzessorietät und Einreden und prüft die Sittenwidrigkeitsindizien (krasse Überforderung, emotionale Verbundenheit, Gläubigerverhalten). Der **Reviewer** kontrolliert die Akzessorietätsfolgen, die Vollständigkeit der Einredenprüfung und stellt sicher, dass keine Tatsachen oder Entscheidungen erfunden wurden.
+Hilfreich, aber nicht entscheidend: Hauptforderung (Gläubiger, Hauptschuldner, Betrag, Rechtsgrund), Mitwirkung des Gläubigers oder der Bank an der Übernahme.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

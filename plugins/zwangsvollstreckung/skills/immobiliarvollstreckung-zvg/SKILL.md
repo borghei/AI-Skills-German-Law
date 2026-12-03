@@ -1,6 +1,6 @@
 ---
 name: immobiliarvollstreckung-zvg
-description: "Zwangsvollstreckung in das unbewegliche Vermögen nach dem ZVG – Anordnung der Zwangsversteigerung § 15 ZVG, Beitritt § 27 ZVG, Verkehrswertfestsetzung § 74a Abs. 5 ZVG, geringstes Gebot und Deckungsgrundsatz §§ 44, 52 ZVG, Zuschlag § 81 ZVG, die 7/10-Grenze § 74a und die 5/10-Grenze § 85a ZVG, Versagungsgründe § 83 ZVG, einstweilige Einstellung § 30a ZVG, Zwangsverwaltung §§ 146 ff. ZVG, Zwangshypothek § 867 ZPO sowie die Teilungsversteigerung § 180 ZVG bei Erbengemeinschaft und Scheidung. Use when aus einem Titel oder einer Grundschuld in Grundbesitz vollstreckt, ein Versteigerungstermin vorbereitet oder abgewehrt oder eine Gemeinschaft durch Teilungsversteigerung aufgelöst werden soll."
+description: "Vollstreckung in Grundstücke nach ZVG: Anordnung (§ 15 ZVG), geringstes Gebot, Zuschlag mit 7/10- und 5/10-Grenze, Einstellung (§ 30a ZVG), Zwangsverwaltung, Zwangshypothek, Teilungsversteigerung. Use when eine Immobilie zwangsversteigert werden soll oder der Eigentümer das abwehren will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Die Immobiliarvollstreckung ist die langsamste, aber die durchsetzungsstärkste Zugriffsform: Sie erfasst den regelmäßig wertvollsten Vermögensgegenstand und endet mit einem Zuschlag, der Eigentum überträgt. Ihr Verfahren folgt nicht der ZPO, sondern dem **ZVG** — mit eigenen Fristen, eigenen Wertgrenzen und einem Rangsystem, das über Erfolg oder Totalausfall des Gläubigers entscheidet. Dieser Skill plant das Verfahren aus Gläubigersicht, entwickelt die Verteidigungslinien des Schuldners und behandelt die Teilungsversteigerung als eigenständigen Auflösungsmechanismus.
 
-## Eingaben
+## Zuerst klären
 
-- **Verfahrensziel**: Zwangsversteigerung, Zwangsverwaltung, Zwangshypothek, Teilungsversteigerung
-- **Titel** und Vollstreckungsvoraussetzungen — geprüft nach `/zwangsvollstreckung:vollstreckungsvoraussetzungen`; bei dinglicher Vollstreckung die Grundschuldurkunde mit Unterwerfung
-- **Grundbuchauszug** vollständig: Bestandsverzeichnis, Abteilung I, II und III mit Rangfolge und Valutastand
-- **Verkehrswert**: vorhandenes Gutachten, Festsetzungsbeschluss, eigene Einschätzung
-- **Nutzung**: selbstgenutzt, vermietet (Mietverträge, Kautionen), gewerblich, unbebaut
-- Bei Teilungsversteigerung: Gemeinschaftsverhältnis (Erbengemeinschaft, Bruchteil, Gütergemeinschaft), Beteiligte, Verfügungsbeschränkungen
-- Auf Schuldnerseite: Zahlungsfähigkeit, Verkaufsbemühungen, gesundheitliche und soziale Umstände
+Das Ergebnis hängt am Verfahrensziel und an der Rangfolge im Grundbuch. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verfahrensziel:** Versteigerung, Zwangsverwaltung, Zwangshypothek oder Teilungsversteigerung folgen unterschiedlichen Regeln.
+- **Vollständiger Grundbuchauszug mit Rang und Valutastand:** er bestimmt geringstes Gebot und die Aussicht auf Erlös.
+- **Verkehrswert:** er setzt die 7/10- und 5/10-Grenzen für den Zuschlag.
+- **Lage des Schuldners:** Zahlungsfähigkeit, Verkaufsbemühungen und Härtegründe tragen Einstellungsanträge.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft das ZVG mit URL, die flankierenden ZPO-Normen und Kommentarstellen (Stöber ZVG, Dassler/Schiffhauer, Böttcher).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Versteigerungs-, Beitritts- oder Einstellungsantrag und die Terminvorbereitung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Rang, geringstes Gebot, Wertgrenzen, Fristen und Versagungsgründe.
+Hilfreich, aber nicht entscheidend: Titel und Vollstreckungsvoraussetzungen (bei dinglicher Vollstreckung Grundschuldurkunde mit Unterwerfung), Nutzung und Mietverhältnisse, bei Teilungsversteigerung Gemeinschaftsverhältnis und Verfügungsbeschränkungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

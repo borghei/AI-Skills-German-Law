@@ -1,6 +1,6 @@
 ---
 name: hausgeldabrechnung
-description: "Prüfung von Wirtschaftsplan, Jahresabrechnung und Nachschussbeschluss im Wohnungseigentumsrecht nach der WEMoG-Reform – Vorschüsse und Wirtschaftsplan § 28 Abs. 1 WEG, Nachschüsse und Abrechnungsspitze § 28 Abs. 2 WEG (Auslegung eines Beschlusses über die „Jahresabrechnung" als Beschluss über die Abrechnungsspitzen; Anfechtbarkeit nur bei Fehlern mit Auswirkung auf die Spitze), Vermögensbericht § 28 Abs. 4 WEG, Verteilung nach Miteigentumsanteilen § 16 Abs. 2 WEG, Fälligkeit § 28 Abs. 3 WEG, kein Zurückbehaltungsrecht gegenüber Vorschüssen, Entziehung § 17 WEG als ultima ratio. Rechtsstand: Oktober 2026. Use when eine WEG-Jahresabrechnung oder ein Hausgeld-/Nachschussbeschluss auf Plausibilität, Beschlusskompetenz und Anfechtungsaussicht geprüft wird."
+description: "Prüft Wirtschaftsplan, Jahresabrechnung und Nachschussbeschluss (§ 28 WEG) auf Beschlussgegenstand, anfechtungsrelevante Fehler in der Abrechnungsspitze und Verteilungsschlüssel. Use when ein Eigentümer seine Einzelabrechnung oder den Beschluss über die Jahresabrechnung prüfen oder anfechten will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -23,20 +23,18 @@ Seit der **WEMoG**-Reform (in Kraft seit 01.12.2020) beschließen die Eigentüme
 
 **Rechtsstand: Oktober 2026.** § 28 WEG ist seit dem WEMoG unverändert. Die Rechtsprechung des V. Zivilsenats 2024–2026 hat die Lesart des § 28 WEG weitgehend geklärt (Nachweise unten).
 
-## Eingaben
+## Zuerst klären
 
-- **Wirtschaftsplan** des Abrechnungsjahres und der Beschluss über die Vorschüsse
-- **Jahresabrechnung** (Gesamtabrechnung) und **Einzelabrechnung** des Eigentümers
-- der gefasste Beschluss im **Wortlaut** (Beschluss-Sammlung, Protokoll)
-- **Verteilungsschlüssel** laut Gemeinschaftsordnung und etwaige Änderungsbeschlüsse nach § 16 Abs. 2 S. 2 WEG
-- **Vermögensbericht** des Verwalters
-- Datum der Beschlussfassung (für die Anfechtungsfrist des § 45 WEG)
+Anfechtbar ist nur, was auf die Abrechnungsspitze durchschlägt; deshalb kommt es zuerst auf den Beschlusswortlaut an. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Der gefasste Beschluss im Wortlaut (Beschluss-Sammlung, Protokoll):** bestimmt, worüber beschlossen wurde und welche Fehler relevant sind.
+- **Jahresabrechnung (Gesamtabrechnung) und Einzelabrechnung des Eigentümers:** Grundlage der Plausibilitätsprüfung.
+- **Verteilungsschlüssel laut Gemeinschaftsordnung und etwaige Änderungsbeschlüsse nach § 16 Abs. 2 S. 2 WEG:** ein falscher Schlüssel wirkt sich unmittelbar auf die Spitze aus.
+- **Datum der Beschlussfassung (für die Anfechtungsfrist des § 45 WEG):** nach Fristablauf ist der Beschluss bestandskräftig.
 
-- **Researcher** liefert §§ 16, 17, 28 WEG in der post-WEMoG-Fassung und die verifizierte Rechtsprechung des V. Zivilsenats zu § 28 WEG.
-- **Drafter** erstellt die Prüfung und ggf. die Anfechtungsbegründung, beschränkt auf die angreifbaren Positionen.
-- **Reviewer** prüft Beschlussauslegung, Auswirkung jedes gerügten Fehlers auf die Spitze, Verteilungsschlüssel und Frist.
+Hilfreich, aber nicht entscheidend: **Wirtschaftsplan** des Abrechnungsjahres und der Beschluss über die Vorschüsse, **Vermögensbericht** des Verwalters.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

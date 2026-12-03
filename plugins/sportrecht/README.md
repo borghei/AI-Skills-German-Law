@@ -22,7 +22,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install sportrecht
+/plugin install sportrecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → sportrecht.zip

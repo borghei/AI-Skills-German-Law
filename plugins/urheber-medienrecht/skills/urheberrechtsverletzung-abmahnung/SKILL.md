@@ -1,6 +1,6 @@
 ---
 name: urheberrechtsverletzung-abmahnung
-description: "Prüfung einer Urheberrechtsverletzung und Entwurf einer § 97a UrhG-konformen Abmahnung mit dreifacher Schadensberechnung, Auskunftsanspruch § 101 UrhG (insb. Provider-Auskunft § 101 IX) und Reaktionsoptionen (modifizierte Unterlassungserklärung, negative Feststellungsklage). Use when der Mandant eine eigene Urheberrechtsverletzung geltend machen will oder eine Abmahnung erhalten hat, einschließlich Filesharing- und Plattform-Konstellationen (UrhDaG)."
+description: "Prüft eine Urheberrechtsverletzung und entwirft die Abmahnung nach § 97a UrhG mit Schadensersatz, Auskunft (§ 101 UrhG) und Reaktionsoptionen. Use when jemand ein Foto, einen Text oder Musik ohne Lizenz genutzt hat oder eine urheberrechtliche Abmahnung erhalten hat."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill prüft systematisch eine behauptete Urheberrechtsverletzung (Werkqualität, Aktivlegitimation, Verletzungshandlung, Schranken) und entwirft eine **§ 97a UrhG-konforme Abmahnung** mit Unterlassungsforderung, Schadensersatzberechnung (dreifache Methode), Auskunftsanspruch und Frist. Er adressiert zugleich Filesharing-Besonderheiten und Plattformkonstellationen (UrhDaG, DSA) sowie die Reaktionsseite (modifizierte Unterlassungserklärung, negative Feststellungsklage).
 
-## Eingaben
+## Zuerst klären
 
-- Werk (Art: Lichtbildwerk / Lichtbild, Sprachwerk, Musikwerk, Filmwerk, Software, Werk der angewandten Kunst, Datenbank etc.)
-- Schöpfungsdatum, Erstveröffentlichung, ggf. Urheberbezeichnung (§ 10 UrhG-Vermutung)
-- Rechtsinhaberschaft (Urheber / Rechtsnachfolger / exklusiver Lizenznehmer)
-- Konkrete Verletzungshandlung (Vervielfältigung, Verbreitung, öffentliche Zugänglichmachung iSv § 19a UrhG, etc.) — mit Datum, URL, Screenshot-Beleg
-- Verletzergröße (privater Verbraucher iSv § 97a III UrhG / Gewerbetreibender / Plattform)
-- Vorhergehende Lizenzanfrage / Lizenzangebote (relevant für Lizenzanalogie)
-- Position des Mandanten: Verletzter (Abmahnung versendet) oder Empfänger einer Abmahnung (Reaktion)
+Das Ergebnis hängt vor allem davon ab, ob ein geschütztes Werk vorliegt, wer die Rechte hält und wer verletzt hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Werk (Lichtbildwerk / Lichtbild, Sprachwerk, Musikwerk, Filmwerk, Software, Werk der angewandten Kunst, Datenbank etc.) und Rechtsinhaberschaft (Urheber / Rechtsnachfolger / exklusiver Lizenznehmer, ggf. Urheberbezeichnung nach § 10 UrhG):** tragen Schutzfähigkeit und Aktivlegitimation.
+- **Konkrete Verletzungshandlung (Vervielfältigung, Verbreitung, öffentliche Zugänglichmachung iSv § 19a UrhG) mit Datum, URL und Screenshot-Beleg:** ist der Kern von Unterlassungsanspruch und Beweis.
+- **Verletzergröße (privater Verbraucher iSv § 97a III UrhG / Gewerbetreibender / Plattform):** bei Verbrauchern deckelt § 97a III UrhG den Gegenstandswert der Abmahnkosten.
+- **Position des Mandanten (Verletzter oder Empfänger einer Abmahnung):** wählt zwischen Abmahnentwurf und Reaktionsstrategie.
 
-Researcher liefert Statute (§§ 2, 15, 72, 97, 97a, 101, 102 UrhG; UrhDaG), die einschlägige BGH I. ZS-Rspr. zur dreifachen Schadensberechnung, EuGH-Linie zur Schöpfungshöhe (Cofemel, Brompton), Filesharing-Rspr. (Sommer unseres Lebens, BearShare, Loud) sowie MFM-Bildhonorartabellen für die Lizenzanalogie. Drafter prüft die Verletzung im Gutachtenstil und entwirft die Abmahnung mit Unterlassungserklärung (vorformuliert + Hinweis nach § 97a II Nr. 4 UrhG). Reviewer prüft § 97a-Inhaltsanforderungen, § 97a III-Deckelung und Wahlrecht der Schadensberechnung.
+Hilfreich, aber nicht entscheidend: Schöpfungsdatum, Erstveröffentlichung, vorhergehende Lizenzanfragen oder Lizenzangebote (für die Lizenzanalogie).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

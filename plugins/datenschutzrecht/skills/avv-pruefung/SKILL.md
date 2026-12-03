@@ -1,7 +1,11 @@
 ---
 name: avv-pruefung
-description: "Prüfung eines Auftragsverarbeitungsvertrags (AVV) nach Art. 28 DSGVO – Pflichtklauseln Art. 28 Abs. 3 lit. a–h, Unterauftragsverarbeiter Art. 28 Abs. 2 und Abs. 4, technische und organisatorische Maßnahmen Art. 32 DSGVO, § 203 StGB bei Berufsgeheimnisträgern, Bußgeldrisiko Art. 83 Abs. 4 DSGVO. Use when ein Verantwortlicher oder Auftragsverarbeiter einen AVV auf Wirksamkeit und Vollständigkeit prüft."
+description: "Prüft einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO: Rollen, Pflichtklauseln Abs. 3 lit. a–h, Unterauftragsverarbeiter, TOM nach Art. 32, Drittland, § 203 StGB bei Berufsgeheimnisträgern. Use when ein AVV verhandelt, unterschrieben oder auf Lücken geprüft werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,22 +19,20 @@ test: ./test.md
 
 Wer personenbezogene Daten durch einen Dienstleister verarbeiten lässt (Cloud, Lohnabrechnung, IT-Wartung, Marketing), benötigt einen Auftragsverarbeitungsvertrag (AVV) nach [Art. 28 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679). Das Besondere: Eine **fehlende oder mangelhafte AVV ist selbst ein eigenständiger, bußgeldbewehrter Verstoß** – unabhängig davon, ob es jemals zu einer Datenpanne kommt. Fehlt eine der Pflichtklauseln des Art. 28 Abs. 3 lit. a–h, ist der Vertrag unvollständig und die Auftragsverarbeitung formell rechtswidrig. Dieser Skill prüft Rollen, Pflichtklauseln, Unterauftragsverarbeiter, technische und organisatorische Maßnahmen sowie – bei Berufsgeheimnisträgern – den zusätzlichen Schutz nach § 203 StGB und erstellt eine konkrete Mängelliste.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Art. 28 DSGVO unverändert; die EU-Standardvertragsklauseln nach Art. 28 Abs. 7 DSGVO (Durchführungsbeschluss (EU) 2021/915) können als AVV verwendet werden. Die Digital-Omnibus-Vorschläge zur DSGVO sind nicht beschlossen.
 
-- Vertragstext (AVV-Entwurf oder unterzeichnete Fassung)
-- Rollen: Wer ist Verantwortlicher, wer Auftragsverarbeiter? (ggf. mehrstufig)
-- Berufsgeheimnisträger ja/nein (Rechtsanwalt, Steuerberater, Arzt, Notar)
-- Eingesetzte Unterauftragsverarbeiter (bekannt / geplant / Liste vorhanden?)
-- Drittlandbezug (Serverstandort, Konzernmutter, Support aus Drittland)
-- Anlagen: TOM-Beschreibung (Art. 32), Subunternehmerliste, Genehmigungsregime
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Am stärksten bestimmen die tatsächliche Rollenverteilung und ein Drittlandbezug das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Die Prüfung läuft in drei Rollen, die nacheinander arbeiten:
+- **Vertragstext mit Anlagen (TOM, Subunternehmerliste):** ohne den Wortlaut lässt sich keine Pflichtklausel abhaken.
+- **Rollen und Entscheidungsspielraum des Dienstleisters:** entscheidet, ob überhaupt Auftragsverarbeitung vorliegt oder eigene bzw. gemeinsame Verantwortlichkeit.
+- **Berufsgeheimnisträger ja/nein:** löst die zusätzliche Prüfung nach § 203 StGB aus.
+- **Drittlandbezug (Serverstandort, Support, Konzernmutter, Subunternehmer):** verlangt eine Transfergrundlage nach Kapitel V DSGVO.
 
-- **Researcher** – liest den Vertragstext und die Anlagen, ordnet jede Klausel den gesetzlichen Anforderungen des Art. 28 Abs. 3 lit. a–h zu und sammelt offene Stellen. Klärt den Drittlandbezug und die tatsächlich eingesetzten Subunternehmer.
-- **Drafter** – formuliert zu jeder fehlenden oder schwachen Klausel einen konkreten Nachbesserungsvorschlag und entwirft die Mängelliste mit Priorität.
-- **Reviewer** – kontrolliert auf Vollständigkeit (alle lit. a–h abgedeckt?), prüft die § 203-StGB-Einbindung bei Berufsgeheimnisträgern und bewertet das Haftungs- und Bußgeldrisiko. Keine erfundenen Klauselnummern, keine erfundene Rechtsprechung.
+Hilfreich, aber nicht entscheidend: Verhandlungsposition (Verantwortlicher oder Anbieter), Haftungs- und Auditklauseln des Hauptvertrags.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -75,14 +77,6 @@ Verstöße gegen Art. 28 DSGVO (fehlende oder mangelhafte AVV) sind nach **[Art.
 
 Abschließend alle Befunde in einer priorisierten **Mängelliste** bündeln: je Eintrag die betroffene Norm, der konkrete Mangel und ein Nachbesserungsvorschlag. Trennung in „blockierend" (Vertrag nicht abschlussfähig) und „nachzubessern".
 
-## Risiken
-
-- **Falsche Rolleneinordnung** – AVV trotz gemeinsamer/eigener Verantwortlichkeit → falsches Instrument, weiterhin rechtswidrig.
-- **Scheinklauseln** – lit. a–h nur dem Wortlaut nach abgeschrieben, ohne operativen Gehalt → formal vorhanden, materiell unwirksam.
-- **Stiller Drittlandtransfer** – Support/Subunternehmer im Drittland ohne Transfergrundlage übersehen.
-- **§ 203 StGB übersehen** – bei Berufsgeheimnisträgern Strafbarkeit trotz formal sauberer DSGVO-AVV.
-- **Veraltete TOM-Anlage** – technische und organisatorische Maßnahmen entsprechen nicht dem tatsächlichen Stand.
-
 ## Ausgabeformat
 
 ```
@@ -113,6 +107,15 @@ VII. Mängelliste
 
 Empfehlung: <…>
 ```
+
+## Risiken / typische Fehler
+
+- **Falsche Rolleneinordnung** – AVV trotz gemeinsamer/eigener Verantwortlichkeit → falsches Instrument, weiterhin rechtswidrig.
+- **Scheinklauseln** – lit. a–h nur dem Wortlaut nach abgeschrieben, ohne operativen Gehalt → formal vorhanden, materiell unwirksam.
+- **Stiller Drittlandtransfer** – Support/Subunternehmer im Drittland ohne Transfergrundlage übersehen.
+- **§ 203 StGB übersehen** – bei Berufsgeheimnisträgern Strafbarkeit trotz formal sauberer DSGVO-AVV.
+- **Veraltete TOM-Anlage** – technische und organisatorische Maßnahmen entsprechen nicht dem tatsächlichen Stand.
+- **Bußgeld** nach Art. 83 Abs. 4 DSGVO für Verantwortlichen und Auftragsverarbeiter, unabhängig von einer Datenpanne.
 
 ## Quellen
 

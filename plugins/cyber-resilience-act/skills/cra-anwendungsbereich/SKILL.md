@@ -1,7 +1,11 @@
 ---
 name: cra-anwendungsbereich
-description: "Prüfung, ob ein Produkt in den Anwendungsbereich des Cyber Resilience Act fällt – Produkt mit digitalen Elementen (Art. 3 CRA), Bereichsausnahmen nach Art. 2 CRA (Medizinprodukte, Kraftfahrzeuge, Luftfahrt, Schiffsausrüstung, Verteidigung), Rollenbestimmung als Hersteller, Einführer oder Händler, Verwalter quelloffener Software nach Art. 24 CRA sowie Einstufung als wichtiges Produkt nach Anhang III oder kritisches Produkt nach Anhang IV. Use when ein Unternehmen sein Produktportfolio gegen die VO (EU) 2024/2847 abgleichen, ein CRA-Produktinventar aufbauen oder vor dem 11.09.2026 klären muss, welche Produkte und welche Rolle die Melde- und Herstellerpflichten auslösen."
+description: "Prüft, ob ein Produkt unter den Cyber Resilience Act fällt: Produkt mit digitalen Elementen (Art. 3 CRA), Ausnahmen nach Art. 2 CRA, Rolle als Hersteller, Einführer oder Händler, Einstufung nach Anhang III/IV. Use when wir wissen müssen, ob und wie unsere Produkte vom CRA erfasst sind."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -18,19 +22,18 @@ Der Cyber Resilience Act ([VO (EU) 2024/2847](https://eur-lex.europa.eu/legal-co
 >
 > **Sanktionsrahmen:** Für Verstöße gegen die grundlegenden Cybersicherheitsanforderungen und die zentralen Hersteller- und Meldepflichten **bis zu 15 Mio. EUR oder 2,5 % des weltweiten Jahresumsatzes**, je nachdem, welcher Betrag höher ist (Art. 64 CRA).
 
-## Eingaben
+## Zuerst klären
 
-- Produktliste des Mandanten mit technischer Kurzbeschreibung (Hardware, Software, eingebettete Systeme, Firmware)
-- Vertriebsweg und Marktzugang (Eigenentwicklung, Zukauf, White Label, Import aus Drittstaat, reiner Weiterverkauf)
-- Marke, unter der das Produkt bereitgestellt wird, und Sitz der Rechtsträger
-- Verwendete Fremdkomponenten, insbesondere quelloffene Software und deren Herkunft
-- Bestehende sektorale Zulassungen oder Konformitätsbewertungen (MDR, Typgenehmigung, Luftfahrtzulassung, Funkanlagenrecht)
-- Geplante oder erfolgte Bereitstellung auf dem Unionsmarkt und deren Zeitpunkt
-- Angaben zu Fernverarbeitungslösungen, die für die Funktion des Produkts erforderlich sind
+Das Ergebnis hängt an der technischen Natur des Produkts, an sektoralen Sonderregimen und an der eigenen Rolle in der Lieferkette. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Technische Kurzbeschreibung je Produkt:** sie entscheidet, ob ein Produkt mit digitalen Elementen nach Art. 3 CRA vorliegt und ob es unter Anhang III oder IV fällt.
+- **Bestehende sektorale Zulassungen:** MDR, Typgenehmigung oder Luftfahrtzulassung können nach Art. 2 CRA zur Bereichsausnahme führen.
+- **Vertriebsweg und Marke:** Eigenentwicklung, White Label oder Import bestimmen, ob der Mandant Hersteller, Einführer oder Händler ist.
+- **Quelloffene Fremdkomponenten:** sie können eine Rolle als Verwalter quelloffener Software nach Art. 24 CRA begründen.
 
-Drei gedankliche Rollen strukturieren die Analyse. Ein **Scope-Prüfer** klärt, ob überhaupt ein Produkt mit digitalen Elementen im Sinne des Art. 3 CRA vorliegt und ob eine Bereichsausnahme nach Art. 2 CRA greift; er entscheidet zuerst, denn ohne Anwendungsbereich entfällt jede weitere Prüfung. Ein **Rollen-Analyst** bestimmt anschließend, ob der Mandant Hersteller, Bevollmächtigter, Einführer, Händler oder Verwalter quelloffener Software ist, und prüft insbesondere den Rollenwechsel bei Eigenmarke und wesentlicher Veränderung. Ein **Klassifizierungs-Prüfer** ordnet das Produkt sodann der Standardkategorie, den wichtigen Produkten nach Anhang III oder den kritischen Produkten nach Anhang IV zu und leitet daraus den zulässigen Konformitätsbewertungsweg ab. Das Ergebnis der drei Rollen wird in einem einzigen Produktinventar zusammengeführt, das je Produkt Rolle, Klasse, Fristen und Verantwortlichen ausweist.
+Hilfreich, aber nicht entscheidend: Sitz der Rechtsträger, Zeitpunkt der Bereitstellung auf dem Unionsmarkt, für die Funktion nötige Fernverarbeitungslösungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

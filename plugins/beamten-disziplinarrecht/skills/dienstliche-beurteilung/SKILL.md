@@ -1,6 +1,6 @@
 ---
 name: dienstliche-beurteilung
-description: "Angriff auf eine dienstliche Beurteilung – Beurteilungsrichtlinien als Verwaltungsvorschrift, Beurteilungsspielraum und die vier Kategorien eingeschränkter gerichtlicher Kontrolle (Verfahrensfehler, unrichtiger Sachverhalt, sachfremde Erwägungen, Verkennung allgemeingültiger Wertmaßstäbe), Regel- und Anlassbeurteilung, Quotierung und Richtwerte, Plausibilisierungspflicht des Dienstherrn, Gegenvorstellung und Widerspruch, Klage auf Neubeurteilung nach § 113 Abs. 5 S. 2 VwGO. Use when eine Regel- oder Anlassbeurteilung angegriffen werden soll, weil sie fehlerhaft zustande gekommen oder nicht plausibel begründet ist."
+description: "Greift eine dienstliche Beurteilung an: Beurteilungsrichtlinien, eingeschränkte Kontrolle des Beurteilungsspielraums, Richtwerte, Plausibilisierung, Klage auf Neubeurteilung nach § 113 Abs. 5 S. 2 VwGO. Use when ein Beamter seine Regel- oder Anlassbeurteilung für fehlerhaft oder zu schlecht hält."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Die dienstliche Beurteilung ist die Währung des Beförderungswettbewerbs: Wer sie nicht angreift, verliert den Konkurrentenstreit, bevor er beginnt. Der Skill prüft die Beurteilung entlang der vier gerichtlich überprüfbaren Fehlerkategorien, erzwingt die Plausibilisierung durch den Dienstherrn und entwirft Gegenvorstellung, Widerspruch und Klage auf Neubeurteilung. Er stellt zugleich klar, was **nicht** erreichbar ist: eine bestimmte Note.
 
-## Eingaben
+## Zuerst klären
 
-- Dienstherr (Bund / Land / Kommune) und Statusamt
-- Beurteilungsart (Regelbeurteilung / Anlassbeurteilung) und Beurteilungszeitraum
-- Beurteilungstext mit Einzelmerkmalen und Gesamturteil
-- Vorbeurteilung(en) mit Note und Zeitraum
-- Einschlägige Beurteilungsrichtlinie mit Notenskala und Richtwerten
-- Beurteiler, Zweitbeurteiler, Beurteilungsbeitragende und deren Erkenntnisquellen
-- Eröffnungs- und Besprechungsdatum, Vermerke über das Beurteilungsgespräch
-- Anhängige oder bevorstehende Auswahlverfahren
+Das Ergebnis hängt an Beurteilungsrichtlinie, Beurteilungstext und Verfahren, weil das Gericht nur auf Fehler im Spielraum prüft. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beurteilungstext mit Einzelmerkmalen und Gesamturteil:** daran zeigt sich, ob Gesamturteil und Einzelmerkmale schlüssig zusammenpassen.
+- **Einschlägige Beurteilungsrichtlinie:** Notenskala, Richtwerte und Verfahrensregeln sind der Maßstab für Verfahrensfehler.
+- **Beurteiler und Erkenntnisquellen:** fehlende eigene Anschauung oder fehlende Beurteilungsbeiträge sind häufige Fehlerquellen.
+- **Anhängige Auswahlverfahren:** sie machen Eile nötig und können einen Konkurrentenstreit erfordern.
 
-Ein Researcher beschafft die geltende Beurteilungsrichtlinie, die Laufbahnverordnung des jeweiligen Dienstherrn und die Rechtsprechung des 2. Senats des BVerwG zu Beurteilungsspielraum, Richtwerten und Plausibilisierung. Ein Drafter ordnet jeden Einwand genau einer der vier Fehlerkategorien zu und entwirft Gegenvorstellung, Widerspruch oder Klageschrift. Ein Reviewer kontrolliert, dass kein Angriff auf die Bewertung als solche geführt wird, dass der Antrag auf **Neubeurteilung** und nicht auf eine Note gerichtet ist und dass jede Fundstelle belegt ist; nicht bestätigte Entscheidungen werden mit `[unverifiziert - prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: Dienstherr und Statusamt, Beurteilungsart und -zeitraum, Vorbeurteilungen, Eröffnungs- und Besprechungsdatum mit Vermerken.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

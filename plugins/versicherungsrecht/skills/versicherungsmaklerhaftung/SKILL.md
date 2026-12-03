@@ -1,6 +1,6 @@
 ---
 name: versicherungsmaklerhaftung
-description: "Haftung des Versicherungsmaklers wegen Pflichtverletzung – Marktauswahl § 60 VVG, anlassbezogene Beratung § 61 VVG, Dokumentation/Beratungsprotokoll § 62 VVG, Schadensersatz § 63 VVG; Abgrenzung zum Versicherungsvertreter § 59 Abs. 2 VVG und § 34d GewO; Mitverschulden § 254 BGB; Verjährung §§ 195, 199 BGB. Use when ein Versicherungsnehmer Schadensersatz gegen den Makler verlangt (Unterversicherung, falsche Sparten-Empfehlung, fehlende Anlassprüfung, unvollständige Dokumentation)."
+description: "Prüft die Haftung eines Versicherungsmaklers für Beratungsfehler: Marktauswahl (§ 60 VVG), Beratung und Dokumentation (§§ 61, 62 VVG), Schadensersatz (§ 63 VVG), Verjährung. Use when jemand unterversichert oder falsch versichert war und den Makler dafür haftbar machen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Versicherungsmakler ist "Sachwalter des Kunden" (BGH IVa ZR 190/83 (https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=22.05.1985&Aktenzeichen=IVa+ZR+190/83)) und unterliegt umfassenden Pflichten aus §§ 60–62 VVG: hinreichende Marktauswahl, anlassbezogene Beratung, Dokumentation. Bei Pflichtverletzung haftet er nach § 63 VVG auf Schadensersatz, daneben aus § 280 Abs. 1 BGB iVm Maklervertrag und § 311 Abs. 2 BGB. Der Skill prüft Pflichtumfang, Pflichtverletzung, Verschulden, Schaden, Kausalität, Mitverschulden § 254 BGB und Verjährung §§ 195, 199 BGB.
 
-## Eingaben
+## Zuerst klären
 
-- Maklervertrag / Maklerauftrag (schriftlich, mündlich, konkludent)
-- Beratungsanlass und -gegenstand (Vertragsabschluss, -anpassung, Schadenfall-Begleitung)
-- Beratungsdokumentation / Beratungsprotokoll § 62 VVG
-- Vermittelter Versicherungsvertrag und tatsächlicher Versicherungsbedarf
-- Schadensereignis und Schadenshöhe (insb. Differenz zwischen Versicherungsleistung und tatsächlichem Schaden bei Unterversicherung)
-- Verhalten des VN (Mitwirkung, Angaben, Selbstinformation)
-- Verjährungsrelevante Daten (Kenntnis von Pflichtverletzung und Schaden)
+Das Ergebnis hängt vor allem davon ab, ob der Vermittler Makler war, was dokumentiert ist und wie groß die Deckungslücke ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Maklervertrag / Maklerauftrag (schriftlich, mündlich, konkludent):** trennt die umfassenden Maklerpflichten von denen eines Versicherungsvertreters (§ 59 Abs. 2 VVG).
+- **Beratungsanlass und Beratungsdokumentation nach § 62 VVG:** fehlt die Dokumentation, kommen dem VN Beweiserleichterungen zugute.
+- **Vermittelter Vertrag, tatsächlicher Versicherungsbedarf und Schadenshöhe (insb. Differenz zwischen Versicherungsleistung und tatsächlichem Schaden):** bestimmen Pflichtverletzung und Schaden.
+- **Verjährungsrelevante Daten (Kenntnis von Pflichtverletzung und Schaden):** entscheiden über die Verjährung nach §§ 195, 199 BGB.
 
-Researcher liefert VVG-Statute (§§ 59–63), GewO § 34d, BGB-Anker, BGH-Rspr. zur Sachwalterstellung des Maklers und Kommentarstellen (Prölss/Martin, MüKoVVG, BeckOK VVG, Beckmann/Matusche-Beckmann). Drafter prüft Pflichtenkatalog, Pflichtverletzung, Schaden, Kausalität, Mitverschulden und entwirft Anspruchsschreiben oder Klage. Reviewer prüft Verjährung (§§ 195, 199 BGB), Abgrenzung Makler/Vertreter, vollständigen Anspruchsaufbau und ob die IDD-Umsetzung (§§ 1a, 6, 7, 60 ff. VVG) berücksichtigt ist.
+Hilfreich, aber nicht entscheidend: Verhalten des VN (Mitwirkung, Angaben, Selbstinformation) für das Mitverschulden.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: betriebsuebergang
-description: "Betriebsübergang nach § 613a BGB – Tatbestand des Übergangs einer wirtschaftlichen Einheit durch Rechtsgeschäft, Eintritt in die Rechte und Pflichten § 613a Abs. 1 S. 1 BGB, Transformation und einjährige Veränderungssperre § 613a Abs. 1 S. 2–4 BGB, gesamtschuldnerische Nachhaftung des Veräußerers § 613a Abs. 2 BGB, Kündigungsverbot wegen des Übergangs § 613a Abs. 4 BGB, Unterrichtung in Textform § 613a Abs. 5 BGB und der von der Rechtsprechung entwickelte Katalog, Widerspruchsrecht binnen eines Monats § 613a Abs. 6 BGB, Richtlinie 2001/23/EG. Use when ein Asset Deal, Outsourcing, Betriebsteilübergang oder Rückübertragung ansteht oder wenn ein Unterrichtungsschreiben auf Fehler geprüft wird."
+description: "Prüft den Betriebsübergang nach § 613a BGB, entwirft das Unterrichtungsschreiben (Abs. 5) und bewertet das Widerspruchsrisiko (Abs. 6). Use when ein Asset Deal, Outsourcing oder Betriebsteilübergang ansteht oder ein Unterrichtungsschreiben auf Fehler geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,24 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-§ 613a BGB ist die Norm, an der Transaktionen scheitern, nachdem sie abgeschlossen wurden. Der Grund ist fast immer derselbe: ein fehlerhaftes Unterrichtungsschreiben, das die **Monatsfrist des § 613a Abs. 6 BGB nicht in Gang setzt** und den Arbeitnehmern damit ein zeitlich unbefristetes Widerspruchsrecht belässt. Dieser Skill prüft den Tatbestand, erstellt das Unterrichtungsschreiben entlang des von der Rechtsprechung entwickelten Katalogs und bewertet Widerspruchsrisiken.
+§ 613a BGB ist die Norm, an der Transaktionen scheitern, nachdem sie abgeschlossen wurden. Der Grund ist fast immer derselbe: ein fehlerhaftes Unterrichtungsschreiben, das die **Monatsfrist des § 613a Abs. 6 BGB nicht in Gang setzt** und den Arbeitnehmern damit ein zeitlich unbefristetes Widerspruchsrecht belässt.
 
 > **Rechtsstand: Oktober 2026.** § 613a BGB unverändert; keine neue Leitentscheidung des BAG 2025/2026 festgestellt.
-## Eingaben
 
-- Transaktionsform: Asset Deal / Outsourcing / Insourcing / Funktionsnachfolge / Umwandlung nach UmwG / Share Deal
-- Übergehende Betriebsmittel: materiell (Maschinen, Immobilien, Warenlager) und immateriell (Kundenstamm, Know-how, Marken)
-- Betriebsprägung: **betriebsmittelgeprägt** oder **betriebsmittelarm / personalgeprägt**?
-- Wird die Hauptbelegschaft nach Zahl und Sachkunde übernommen?
-- Anwendbare Tarifverträge und Betriebsvereinbarungen bei Veräußerer und Erwerber; Tarifbindung des Erwerbers
-- Betriebsratsstrukturen; geplante Betriebsänderung (§§ 111 ff. BetrVG)?
-- Geplanter Übergangsstichtag und Adressatenliste
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Ob überhaupt ein Übergang vorliegt, entscheidet die Prägung des Betriebs; ob die Widerspruchsfrist läuft, die Qualität der Unterrichtung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 613a BGB mit URL, die Richtlinie 2001/23/EG und die EuGH-/BAG-Linien zum Tatbestand und zum Unterrichtungsinhalt.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt das Unterrichtungsschreiben und den Zeitplan.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft den Katalog Punkt für Punkt, Adressaten, Form und Fristauslösung.
+- **Transaktionsform:** Asset Deal / Outsourcing / Insourcing / Funktionsnachfolge / Umwandlung nach UmwG / Share Deal; beim Share Deal wechselt der Arbeitgeber nicht.
+- **Betriebsprägung: betriebsmittelgeprägt oder betriebsmittelarm / personalgeprägt?** bestimmt, ob es auf übergehende Betriebsmittel oder auf die Übernahme der Hauptbelegschaft ankommt.
+- **Übergehende Betriebsmittel und Personal:** materiell (Maschinen, Immobilien, Warenlager), immateriell (Kundenstamm, Know-how, Marken) und ob die Hauptbelegschaft nach Zahl und Sachkunde übernommen wird.
+- **Anwendbare Tarifverträge und Betriebsvereinbarungen bei Veräußerer und Erwerber; Tarifbindung des Erwerbers:** entscheidet über kollektive Fortgeltung oder Transformation mit Veränderungssperre.
+
+Hilfreich, aber nicht entscheidend: Betriebsratsstrukturen, geplante Betriebsänderung (§§ 111 ff. BetrVG), geplanter Übergangsstichtag und Adressatenliste.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: statusfeststellung-scheinselbstaendigkeit
-description: "Abgrenzung von Beschäftigung und Selbständigkeit und Statusfeststellungsverfahren – Beschäftigungsbegriff § 7 Abs. 1 SGB IV und Arbeitsvertrag § 611a BGB, Gesamtabwägung nach Weisungsgebundenheit, Eingliederung und Unternehmerrisiko, Anfrageverfahren § 7a SGB IV mit Prognose- und Gruppenfeststellung, Haftung für den Gesamtsozialversicherungsbeitrag §§ 28e, 28g SGB IV, Verjährung § 25 SGB IV, Säumniszuschläge § 24 SGB IV, Strafbarkeit § 266a StGB, Lohnsteuerhaftung § 42d EStG, verdeckte Arbeitnehmerüberlassung §§ 9, 10 AÜG, Rentenversicherungspflicht Selbständiger § 2 SGB VI; Ausblick Plattformarbeits-RL (EU) 2024/2831 (Umsetzungsfrist 02.12.2026) und BMAS-Referentenentwurf 2026. Use when Freelancer, Honorarkräfte, Interim-Manager oder Plattformtätige eingesetzt werden oder eine Betriebsprüfung der DRV droht."
+description: "Grenzt Beschäftigung von Selbständigkeit ab (§ 7 SGB IV, § 611a BGB), entscheidet über das Statusfeststellungsverfahren (§ 7a SGB IV) und beziffert die Beitragshaftung. Use when Freelancer, Honorarkräfte oder Interim-Manager eingesetzt werden oder eine DRV-Prüfung wegen Scheinselbständigkeit droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -18,20 +18,18 @@ Scheinselbständigkeit ist ein Haftungsthema, kein Etikettenthema: Wird ein „F
 
 > **Rechtsstand: Oktober 2026.** §§ 7, 7a SGB IV in der Fassung seit 01.04.2022. Die Plattformarbeits-RL ist bis 02.12.2026 umzusetzen; ein deutscher Entwurf ist nicht veröffentlicht. Ein BMAS-Referentenentwurf zur Erleichterung der Statusfeststellung (26.03.2026) ist nicht beschlossen `[unverifiziert – prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Vertrag (Bezeichnung, Leistungsbeschreibung, Vergütung nach Stunden oder Ergebnis, Laufzeit, Kündigung)
-- **Tatsächliche** Durchführung: Weisungen zu Zeit, Ort, Art; Einbindung in Dienstpläne, Teams, Tools, E-Mail-Adresse, Visitenkarte
-- Eigene Betriebsmittel, eigene Mitarbeiter, Werbung am Markt, weitere Auftraggeber, Umsatzanteil des Auftraggebers
-- Vergütungshöhe im Vergleich zu angestellten Kräften
-- Vermittlung über eine Agentur oder Plattform?
-- Bisherige Statusentscheidungen, DRV-Betriebsprüfungen, Hinweise von Behörden
+Maßgeblich ist die tatsächliche Durchführung, nicht der Vertragstext. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tatsächliche Durchführung:** Weisungen zu Zeit, Ort, Art; Einbindung in Dienstpläne, Teams, Tools, E-Mail-Adresse, Visitenkarte sind die Kernindizien der Eingliederung.
+- **Unternehmerrisiko:** eigene Betriebsmittel, eigene Mitarbeiter, Werbung am Markt, weitere Auftraggeber, Umsatzanteil des Auftraggebers sprechen für Selbständigkeit.
+- **Vermittlung über eine Agentur oder Plattform?** dann stellt sich die Frage verdeckter Arbeitnehmerüberlassung mit eigenen Rechtsfolgen.
+- **Bisherige Statusentscheidungen, DRV-Betriebsprüfungen, Hinweise von Behörden:** entscheiden über Vertrauensschutz, Vorsatz und damit die Verjährung von vier oder 30 Jahren.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert SGB-IV-, BGB- und AÜG-Normen mit URL sowie die Leitentscheidungen von BSG und BAG zur Abgrenzung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Statusgutachten, Antrag nach § 7a SGB IV, Vertragsanpassung oder Widerspruch gegen einen Beitragsbescheid.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Gesamtabwägung, Haftungsrisiko, Verjährung und strafrechtliche Bezüge.
+Hilfreich, aber nicht entscheidend: Vertrag (Bezeichnung, Leistungsbeschreibung, Vergütung nach Stunden oder Ergebnis, Laufzeit, Kündigung), Vergütungshöhe im Vergleich zu angestellten Kräften.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: aufenthaltstitel-pruefung
-description: "Prüfung der einschlägigen Aufenthaltstitel-Art nach AufenthG (Visum § 6, Aufenthaltserlaubnis § 7, Niederlassungserlaubnis § 9, Daueraufenthalt-EU § 9a, Blaue Karte EU § 18b, Chancenkarte § 20a) und der allgemeinen Erteilungsvoraussetzungen § 5 AufenthG, Entwurf von Antrag und Begründung an die Ausländerbehörde. Use when ein Drittstaatsangehöriger erstmalig oder zum Zweckwechsel einen Aufenthaltstitel benötigt oder die Verlängerung beantragt."
+description: "Wählt den passenden Aufenthaltstitel nach AufenthG (u. a. Blaue Karte § 18b, Chancenkarte § 20a), prüft § 5 AufenthG und entwirft den Antrag an die Ausländerbehörde. Use when ein Nicht-EU-Bürger einen Aufenthaltstitel erstmals, zum Zweckwechsel oder zur Verlängerung braucht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,20 +19,19 @@ test: ./test.md
 
 Der Skill ordnet ein Aufenthaltsanliegen einem konkreten Titel des AufenthG zu, prüft die **speziellen Erteilungsvoraussetzungen** des Titelzwecks (§§ 16 ff. Studium, §§ 18 ff. Erwerb, §§ 25 ff. humanitär, §§ 27 ff. Familie) und die **allgemeinen Erteilungsvoraussetzungen § 5 AufenthG** und entwirft einen begründeten Antrag an die Ausländerbehörde. Er adressiert typische Versagungsgründe (Ausweisungsinteresse, fehlende Identitätsklärung) frühzeitig.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Seit 12.06.2026 gilt das reformierte GEAS (VO (EU) 2024/1347, 2024/1348, 2024/1351); AsylG und AufenthG sind durch das GEAS-Anpassungsgesetz v. 23.04.2026 (BGBl. 2026 I Nr. 111) angepasst. Für die Erwerbs-, Bildungs- und Familientitel dieses Skills ändert sich dadurch nichts Grundsätzliches; bei Titeln nach Schutzzuerkennung (§ 25 I, II AufenthG), beim Familiennachzug zu Schutzberechtigten (§ 36a) und beim Zweckwechsel aus der Aufenthaltsgestattung die Fassung ab 12.06.2026 prüfen `[unverifiziert – Art. 2 GEAS-Anpassungsgesetz (AufenthG) nicht ausgewertet]`. Asylverfahren und Abschiebungsschutz behandeln die Skills `asylantrag-vorbereitung` und `abschiebungsschutz`.
 
-- Staatsangehörigkeit, Geburtsdatum, derzeitiger Aufenthaltsstatus (kein Titel / Visum / AE / NE / Duldung / Gestattung)
-- Zweck des Aufenthalts (Studium / Erwerb / Familie / humanitär / Bleiberecht)
-- Lebenslauf in Deutschland (Einreisedatum, bisherige Titel, Erwerbszeiten)
-- Lebensunterhalt: Einkommensnachweise, Krankenversicherung, Wohnraum
-- Identitätspapiere: Pass / Passersatz, Geburtsurkunde, ggf. legalisierte / apostillierte Urkunden
-- Vorstrafen, laufende Ermittlungsverfahren, Sozialleistungen
-- Bei Familiennachzug: Status des Stammberechtigten (Deutscher § 28, Drittstaatsangehöriger § 29, anerkannter Schutzberechtigter § 36a), Sprachnachweis A1 (§ 30 I Nr. 2)
-- Bei Erwerb: Arbeitsvertragsangebot, Gehalt, ggf. anerkannte Qualifikation
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Ergebnis hängt vor allem vom Aufenthaltszweck und vom derzeitigen Status ab, denn daraus folgt der Titel und ob ein Visumverfahren nötig ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Researcher liefert AufenthG-Statute, BVerwG-Rspr. (insb. 1. Senat), EuGH-Rspr. zur Familienzusammenführungs-RL und Daueraufenthalt-RL sowie Kommentarstellen (Bergmann/Dienelt, Hailbronner). Drafter ordnet den Titel zu, prüft § 5 AufenthG und entwirft den Antrag. Reviewer prüft, ob § 5 I Nr. 2 (Ausweisungsinteresse) und § 5 I Nr. 1a (Identitätsklärung) als typische Blocker adressiert sind.
+- **Zweck des Aufenthalts (Studium / Erwerb / Familie / humanitär / Bleiberecht), bei Erwerb mit Arbeitsvertragsangebot, Gehalt und anerkannter Qualifikation, bei Familiennachzug mit Status des Stammberechtigten (Deutscher § 28, Drittstaatsangehöriger § 29, anerkannter Schutzberechtigter § 36a) und Sprachnachweis A1 (§ 30 I Nr. 2):** wählt die Rechtsgrundlage und die speziellen Voraussetzungen.
+- **Derzeitiger Aufenthaltsstatus (kein Titel / Visum / AE / NE / Duldung / Gestattung) mit bisherigen Titeln und Erwerbszeiten:** entscheidet, ob ein Zweckwechsel im Inland möglich ist und ob Fristen für die Niederlassungserlaubnis erfüllt sind.
+- **Lebensunterhalt (Einkommen, Krankenversicherung, Wohnraum), Vorstrafen, laufende Ermittlungsverfahren und Sozialleistungen:** sind die Regelerteilungsvoraussetzungen des § 5 AufenthG.
+
+Hilfreich, aber nicht entscheidend: Staatsangehörigkeit, Geburtsdatum, Einreisedatum, Identitätspapiere (Pass / Passersatz, Geburtsurkunde, legalisierte oder apostillierte Urkunden).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: widerruf-verbraucherdarlehen
-description: "Prüfung des Widerrufs eines Verbraucherdarlehensvertrags § 491 BGB. Pflichtangaben § 492 BGB i.V.m. Art. 247 EGBGB, Widerrufsrecht § 495 BGB i.V.m. § 355 BGB, Fristbeginn § 356b BGB, Rückabwicklung § 357b BGB; fehlerhafte Widerrufsinformation („Widerrufsjoker\"). Use when ein Verbraucher den Widerruf eines Darlehensvertrags erwägt oder die Wirksamkeit einer Widerrufsbelehrung geprüft wird."
+description: "Prüft, ob ein Verbraucherdarlehen noch widerrufbar ist (Widerrufsjoker): Pflichtangaben (§ 492 BGB, Art. 247 EGBGB), Widerruf und Fristbeginn (§§ 495, 356b BGB), Rückabwicklung (§ 357b BGB). Use when ein Verbraucher per Widerruf aus einem Kredit oder einer Autofinanzierung heraus will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Bei fehlerhaften Pflichtangaben oder fehlerhafter Widerrufsinformation beginnt die 14-tägige Widerrufsfrist nicht zu laufen — der Vertrag bleibt für den Verbraucher unter Umständen jahrelang widerruflich („Widerrufsjoker"). Dieser Skill prüft, ob ein Widerruf nach § 495 BGB noch möglich ist, welche Rechtsfolgen die Rückabwicklung nach § 357b BGB auslöst und welche Angriffspunkte die Widerrufsinformation bietet.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (Allgemein-Verbraucherdarlehen, Immobiliar-Verbraucherdarlehen, verbundenes Geschäft)
-- Datum des Vertragsschlusses (maßgebend für die anwendbare Fassung)
-- Darlehensbetrag, Sollzinssatz, effektiver Jahreszins, Laufzeit
-- Vollständige Widerrufsinformation/Widerrufsbelehrung im Vertragstext
-- Vorhandensein und Wortlaut der Pflichtangaben (Art. 247 EGBGB)
-- Bereits geleistete Zahlungen, ggf. Verbundgeschäft
+Am stärksten bestimmt das Ergebnis, ob Widerrufsinformation und Pflichtangaben fehlerfrei sind, denn sonst hat die Widerrufsfrist nie begonnen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Widerrufsinformation im Vertragstext (vollständig):** ein Fehler hier verschiebt den Fristbeginn nach § 356b BGB.
+- **Pflichtangaben nach Art. 247 EGBGB:** fehlende Pflichtangaben verhindern den Fristbeginn ebenfalls.
+- **Vertragstyp und Datum des Vertragsschlusses:** Immobiliar-Verbraucherdarlehen und Altverträge haben eigene Erlöschensfristen; das Datum bestimmt die anwendbare Fassung.
 
-Der **Researcher** verifiziert die einschlägige Fassung der §§ 491 ff. BGB zum Vertragsdatum, bestätigt jeden Paragraphen über gesetze-im-internet.de und recherchiert einschlägige BGH-/EuGH-Rechtsprechung zur Widerrufsinformation; ungesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** ordnet die Vertragsklauseln den gesetzlichen Pflichtangaben zu und entwirft die Widerrufsprüfung entlang des Ablaufs. Der **Reviewer** prüft, ob der Fristbeginn nach § 356b BGB korrekt hergeleitet ist, ob Kausalität und Rechtsfolgen vollständig adressiert sind und ob keine Tatsachen erfunden wurden.
+Hilfreich, aber nicht entscheidend: Darlehensbetrag, Sollzinssatz, effektiver Jahreszins, Laufzeit, bereits geleistete Zahlungen, Verbundgeschäft.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

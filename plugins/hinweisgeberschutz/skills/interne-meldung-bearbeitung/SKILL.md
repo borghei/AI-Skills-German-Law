@@ -1,7 +1,11 @@
 ---
 name: interne-meldung-bearbeitung
-description: "Bearbeitung einer eingegangenen internen Meldung durch die Meldestelle nach §§ 8, 13, 17, 18 HinSchG – Eingangsbestätigung binnen 7 Tagen, Prüfung der Stichhaltigkeit, Folgemaßnahmen, Rückmeldung binnen 3 Monaten, Vertraulichkeitsgebot und Dokumentation. Use when eine interne Meldestelle eine eingegangene Hinweisgebermeldung verfahrenskonform bearbeiten und fristgerecht beantworten muss."
+description: "Führt die interne Meldestelle durch die Bearbeitung eines Hinweises: Eingangsbestätigung in 7 Tagen, Folgemaßnahmen, Rückmeldung in 3 Monaten (§§ 17, 18 HinSchG), Vertraulichkeit (§ 8 HinSchG). Use when bei der Meldestelle ein Hinweis eingegangen ist und die nächsten Schritte anstehen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Nach Einrichtung der Meldestelle entscheidet die **Bearbeitungsqualität** über die Wirksamkeit des Hinweisgeberschutzes. Fristverstöße, Vertraulichkeitsbrüche und unterlassene Folgemaßnahmen verlagern den Schutz auf die externe Meldestelle, schwächen die Beweisposition des Arbeitgebers im Repressalienstreit und können Bußgelder auslösen. Dieses Skill steuert die verfahrenskonforme Bearbeitung von der Eingangsbestätigung bis zur Rückmeldung.
+Nach Einrichtung der Meldestelle entscheidet die **Bearbeitungsqualität** über die Wirksamkeit des Hinweisgeberschutzes. Fristverstöße, Vertraulichkeitsbrüche und unterlassene Folgemaßnahmen verlagern den Schutz auf die externe Meldestelle, schwächen die Beweisposition des Arbeitgebers im Repressalienstreit und können Bußgelder auslösen.
 
-## Eingaben
+## Zuerst klären
 
-- Meldung (Kanal, Datum, anonym / offen, Inhalt)
-- Sachlicher Anwendungsbereich (§ 2 HinSchG) — fällt der Verstoß darunter?
-- Beteiligte Personen (Hinweisgeber, betroffene Person, Dritte)
-- Bestehende Untersuchungs- und Eskalationsprozesse
-- Frühere Meldungen / Zusammenhang
+Am stärksten bestimmt das Ergebnis, wann die Meldung eingegangen ist und ob sie in den sachlichen Anwendungsbereich fällt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Eingangsdatum und Kanal:** ab dem Eingang laufen die 7-Tage-Frist der Eingangsbestätigung und die 3-Monats-Frist der Rückmeldung.
+- **Sachlicher Anwendungsbereich (§ 2 HinSchG):** fällt der Verstoß nicht darunter, gelten die Verfahrenspflichten nicht, der Umgang muss trotzdem dokumentiert werden.
+- **Beteiligte Personen:** bestimmt, wessen Identität nach § 8 HinSchG geschützt werden muss und ob ein Interessenkonflikt der Meldestelle besteht.
 
-Drei gedankliche Rollen bearbeiten den Vorgang. Ein **Eingangs-Agent** erfasst die Meldung, hält Fristen nach (Eingangsbestätigung 7 Tage, Rückmeldung 3 Monate) und sichert die Vertraulichkeit nach § 8 HinSchG. Ein **Prüf-Agent** beurteilt die Stichhaltigkeit und den sachlichen Anwendungsbereich und wählt die Folgemaßnahmen nach § 18 HinSchG. Ein **Eskalations-Agent** prüft Interessenkonflikte, leitet bei Strafverdacht an zuständige Stellen weiter und dokumentiert nach § 11 HinSchG. Der Eingangs-Agent hat Vorrang bei Fristen und Vertraulichkeit; der Eskalations-Agent kann den Prüf-Agent bei Befangenheit der Meldestelle übersteuern.
+Hilfreich, aber nicht entscheidend: Inhalt der Meldung (anonym / offen), bestehende Untersuchungs- und Eskalationsprozesse, frühere Meldungen oder Zusammenhänge.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

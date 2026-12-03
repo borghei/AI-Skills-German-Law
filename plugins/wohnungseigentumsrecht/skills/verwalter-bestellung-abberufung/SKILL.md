@@ -1,6 +1,6 @@
 ---
 name: verwalter-bestellung-abberufung
-description: "Bestellung, Abberufung und Pflichten des WEG-Verwalters nach der WEMoG-Reform – Bestellung durch Beschluss mit Höchstdauer fünf Jahre (erste Bestellung drei Jahre) und Wiederbestellung frühestens ein Jahr vor Ablauf § 26 Abs. 1, 2 WEG, jederzeitige Abberufung ohne wichtigen Grund und Ende des Verwaltervertrags spätestens sechs Monate danach § 26 Abs. 3 WEG, Unabdingbarkeit § 26 Abs. 5 WEG, Anspruch auf zertifizierten Verwalter § 19 Abs. 2 Nr. 6, § 26a WEG mit ZertVerwV (seit 01.12.2023; Übergangsschutz für Altverwalter bis 01.06.2024 abgelaufen), Aufgaben und Befugnisse § 27 WEG, Vertretung der GdWE § 9b WEG, Haftung gegenüber der GdWE. Rechtsstand: Oktober 2026. Use when ein Verwalter bestellt, wiederbestellt oder abberufen werden soll, ein Eigentümer einen zertifizierten Verwalter verlangt oder Pflichtverletzungen und Haftung des Verwalters geprüft werden."
+description: "Prüft Bestellung, Abberufung und Pflichten des WEG-Verwalters (§§ 26, 26a, 27 WEG): Höchstdauer, jederzeitige Abberufung, Vertragsende, Zertifizierung, Haftung. Use when ein Verwalter bestellt oder abberufen werden soll oder Eigentümer gegen einen untätigen Verwalter vorgehen wollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,24 +17,22 @@ test: ./test.md
 
 ## Zweck
 
-Seit dem WEMoG ist der Verwalter **Organ der Gemeinschaft der Wohnungseigentümer (GdWE)**: Er vertritt sie nach außen ([§ 9b WEG](https://www.gesetze-im-internet.de/woeigg/__9b.html)) und ist ihr gegenüber zur ordnungsmäßigen Verwaltung verpflichtet ([§ 27 WEG](https://www.gesetze-im-internet.de/woeigg/__27.html)). Die Eigentümer können ihn **jederzeit ohne wichtigen Grund abberufen** ([§ 26 Abs. 3 WEG](https://www.gesetze-im-internet.de/woeigg/__26.html)), und jeder Eigentümer kann einen **zertifizierten Verwalter** verlangen ([§ 19 Abs. 2 Nr. 6 WEG](https://www.gesetze-im-internet.de/woeigg/__19.html)). Dieser Skill führt durch Bestellung, Wiederbestellung, Abberufung, Vertragsende, Zertifizierung und Haftung.
+Seit dem WEMoG ist der Verwalter **Organ der Gemeinschaft der Wohnungseigentümer (GdWE)**: Er vertritt sie nach außen ([§ 9b WEG](https://www.gesetze-im-internet.de/woeigg/__9b.html)) und ist ihr gegenüber zur ordnungsmäßigen Verwaltung verpflichtet ([§ 27 WEG](https://www.gesetze-im-internet.de/woeigg/__27.html)). Die Eigentümer können ihn **jederzeit ohne wichtigen Grund abberufen** ([§ 26 Abs. 3 WEG](https://www.gesetze-im-internet.de/woeigg/__26.html)), und jeder Eigentümer kann einen **zertifizierten Verwalter** verlangen ([§ 19 Abs. 2 Nr. 6 WEG](https://www.gesetze-im-internet.de/woeigg/__19.html)).
 
 **Rechtsstand: Oktober 2026.** §§ 26, 26a, 27 WEG sind seit dem WEMoG unverändert. Der Anspruch auf einen zertifizierten Verwalter gilt seit **01.12.2023**; die Fiktion, dass ein am 01.12.2020 amtierender Verwalter als zertifiziert gilt, ist am **01.06.2024 ausgelaufen** ([§ 48 Abs. 4 WEG](https://www.gesetze-im-internet.de/woeigg/__48.html)). Ein Altverwalter ohne Zertifikat oder Befreiung erfüllt den Anspruch heute nicht mehr.
 
-## Eingaben
+## Zuerst klären
 
-- Bestellungsbeschluss (Datum, Laufzeit), Verwaltervertrag (Laufzeit, Vergütung, Kündigungsregeln)
-- erste Bestellung nach Begründung des Wohnungseigentums? (Höchstdauer drei Jahre)
-- Zertifikat nach § 26a WEG / Befreiungstatbestand nach der ZertVerwV
-- Anzahl der Sondereigentumsrechte; ist ein Eigentümer Verwalter?
-- Pflichtverletzungen (fehlende Jahresabrechnung, fehlender Vermögensbericht, Untätigkeit, eigenmächtige Zahlungen)
-- Wer soll handeln: Eigentümermehrheit, einzelner Eigentümer, Verwaltungsbeirat?
+Das Ergebnis hängt an Laufzeit und Art der Bestellung und daran, wer handeln will. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bestellungsbeschluss (Datum, Laufzeit), Verwaltervertrag (Laufzeit, Vergütung, Kündigungsregeln):** bestimmen Höchstdauer, Wiederbestellungsfenster und das Vertragsende nach Abberufung.
+- **Erste Bestellung nach Begründung des Wohnungseigentums?** dann Höchstdauer drei Jahre.
+- **Wer soll handeln: Eigentümermehrheit, einzelner Eigentümer, Verwaltungsbeirat?** der einzelne Eigentümer braucht den Weg über § 18 Abs. 2 WEG und die Beschlussersetzungsklage.
+- **Zertifikat nach § 26a WEG / Befreiungstatbestand nach der ZertVerwV:** mit Anzahl der Sondereigentumsrechte und der Frage, ob ein Eigentümer Verwalter ist, entscheidet es über den Anspruch auf einen zertifizierten Verwalter.
 
-- **Researcher** liefert §§ 9b, 19, 26, 26a, 27, 48 WEG, die ZertVerwV und die Rechtsprechung zur Verwalterhaftung.
-- **Drafter** erstellt Beschlussanträge (Bestellung, Abberufung, Vertragsabschluss, Ermächtigung des Beirats), Kündigungsschreiben und ggf. die Beschlussersetzungsklage.
-- **Reviewer** prüft Laufzeitgrenzen, Vertragsende, Vertretung beim Vertragsschluss und den Zertifizierungsstatus.
+Hilfreich, aber nicht entscheidend: Pflichtverletzungen (fehlende Jahresabrechnung, fehlender Vermögensbericht, Untätigkeit, eigenmächtige Zahlungen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: irrefuehrende-werbung-pruefung
-description: "Prüfung einer Werbeaussage auf Irreführung nach §§ 5, 5a, 5b UWG und vergleichende Werbung nach § 6 UWG – Maßstab des durchschnittlich informierten, aufmerksamen und verständigen Verbrauchers, Beispielskatalog § 5 II, Vorenthalten wesentlicher Informationen § 5a, Preisangaben-Schnittstelle PAngV, Abgleich mit Schwarzer Liste (Anhang § 3 III). Use when eine Werbeaussage präventiv geprüft oder gegen eine Werbeaussage des Wettbewerbers vorgegangen werden soll."
+description: "Prüft eine Werbeaussage auf Irreführung (§§ 5, 5a UWG), vergleichende Werbung (§ 6 UWG) und die Schwarze Liste aus Sicht des Durchschnittsverbrauchers. Use when ein Claim oder eine Preisangabe vor Veröffentlichung geprüft werden soll oder ein Wettbewerber irreführend wirbt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft eine konkrete Werbeaussage auf Irreführung nach §§ 5, 5a, 5b UWG und – soweit ein Mitbewerber bezeichnet ist – auf vergleichende Werbung nach § 6 UWG. Maßstab ist der durchschnittlich informierte, aufmerksame und verständige Verbraucher (UGP-RL-konform). Der Skill liefert ein Werbeaussage-Prüfraster mit Schnittstellen zur Schwarzen Liste (Anhang zu § 3 III), PAngV und HWG.
 
-## Eingaben
+## Zuerst klären
 
-- konkrete Werbeaussage (Wortlaut, Kontext, Medium: Print, Webseite, Social Media, Radio/TV)
-- ggf. Gesamtwerbung (Visual, Sternchen-Hinweis, Footer-Auflösung)
-- Zielgruppe (Endverbraucher, Fachkreis, gemischt)
-- Branche (insb. Lebensmittel/HWG-relevant?)
-- Tatsachenkern (Beleg / Studie / Quelle der beworbenen Eigenschaft)
-- Position des Mandanten: Werbender oder Mitbewerber/Verband, der vorgehen will
+Das Ergebnis hängt vor allem vom genauen Wortlaut im Gesamtkontext und von der angesprochenen Zielgruppe ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete Werbeaussage (Wortlaut, Kontext, Medium) mit Gesamtwerbung (Visual, Sternchen-Hinweis, Footer-Auflösung):** maßgeblich ist der Gesamteindruck, nicht der isolierte Satz.
+- **Zielgruppe (Endverbraucher, Fachkreis, gemischt) und Branche (insb. Lebensmittel/HWG-relevant):** bestimmen den Verbraucherleitbild-Maßstab und strengere Sonderregeln.
+- **Tatsachenkern (Beleg / Studie / Quelle der beworbenen Eigenschaft):** entscheidet, ob die Aussage nachweisbar wahr ist.
 
-Researcher liefert UWG-Statute (§§ 3, 3 III iVm Anhang, 5, 5a, 5b, 6), UGP-RL 2005/29/EG, BGH-Rspr. zur Verkehrsauffassung und Kommentarstellen. Drafter prüft die Werbeaussage in Gutachtenstil entlang des Prüfrasters und entwirft je nach Mandantenseite: präventive Werbe-Freigabe oder Abmahnentwurf nach § 13 UWG. Reviewer prüft UGP-RL-konforme Auslegung und Spürbarkeitsschwelle § 3 II.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Werbender oder Mitbewerber/Verband, der vorgehen will).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

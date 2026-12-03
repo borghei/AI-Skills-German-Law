@@ -1,7 +1,11 @@
 ---
 name: dsa-statement-of-reasons
-description: "Erstellung eines DSA-konformen 'Statement of Reasons' nach Art. 17 DSA bei Inhaltsmoderations-Entscheidungen (Sperrung, Löschung, Demonetarisierung, Account-Sperre) – Inhaltsanforderungen, Bezug zu Allgemeinen Geschäftsbedingungen, Rechtsbehelfsbelehrung, DSA-Transparenzdatenbank. Use when ein Hosting-Anbieter oder eine Online-Plattform eine Inhalts-Restriktion gegenüber einem Nutzer kommuniziert."
+description: "Entwirft die Begründung einer Moderationsmaßnahme nach Art. 17 DSA (Löschung, Sperre, Demonetarisierung) mit Rechts- oder AGB-Grundlage, Rechtsbehelfsbelehrung und Meldung an die DSA-Transparenzdatenbank. Use when eine Plattform einem Nutzer eine Sperrung oder Löschung mitteilen muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,13 +16,18 @@ test: ./test.md
 
 Art. 17 DSA verlangt, dass Plattformen jede Moderationsentscheidung **klar und konkret begründen**. Pauschal-Sperren ("Verstoß gegen unsere AGB") sind unzureichend. Die Begründungen werden zentral in der **DSA-Transparenzdatenbank** veröffentlicht — Mängel sind öffentlich nachvollziehbar.
 
-## Eingaben
+## Zuerst klären
 
-- Art der Restriktion (Entfernung, Sperrung, Demonetarisierung, Reichweitenbeschränkung, Account-Sperre)
-- Adressat (Nutzer / Geschäftsanwender)
-- Anlass (eigene AGB-Verletzung / rechtswidriger Inhalt nach nationalem Recht / Trusted-Flagger-Meldung)
-- Automatisierung (algorithmisch / menschlich)
-- Gerichtliche oder behördliche Anordnung (Art. 9 DSA) zugrunde liegend?
+Der Inhalt der Begründung hängt vor allem von Art und Anlass der Maßnahme ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Art der Restriktion:** Art. 17 Abs. 1 DSA erfasst nur bestimmte Beschränkungen, und jede verlangt eigene Pflichtangaben.
+- **Anlass:** AGB-Verstoß und rechtswidriger Inhalt verlangen nach Art. 17 Abs. 3 DSA eine jeweils andere Begründungsgrundlage.
+- **Automatisierung:** der Einsatz automatisierter Mittel ist offenzulegen und beeinflusst die Überprüfbarkeit.
+- **Behördliche oder gerichtliche Anordnung:** eine Anordnung nach Art. 9 DSA kann die Begründungspflicht modifizieren.
+
+Hilfreich, aber nicht entscheidend: Adressat (Nutzer oder Geschäftsanwender).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

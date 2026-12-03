@@ -1,7 +1,11 @@
 ---
 name: gesellschafterbeschluss-anfechtung
-description: "Prüfung der Anfechtung und Nichtigkeit von GmbH-Gesellschafterbeschlüssen – Beschlussfassung § 47 GmbHG, Stimmverbote § 47 Abs. 4 GmbHG, Einberufung und Ankündigung § 51 GmbHG, Beschlussmängelrecht in analoger Anwendung der §§ 241, 243, 246 AktG (Nichtigkeit, Anfechtbarkeit, Anfechtungsfrist). Use when ein GmbH-Gesellschafter einen Beschluss der Gesellschafterversammlung auf Nichtigkeit oder Anfechtbarkeit prüfen oder eine Beschlussmängelklage erheben will."
+description: "Prüft GmbH-Gesellschafterbeschlüsse auf Nichtigkeit und Anfechtbarkeit: Mehrheit und Stimmverbot § 47 GmbHG, Ladung § 51 GmbHG, Beschlussmängelrecht analog §§ 241, 243, 246 AktG, Klagefrist. Use when ein Gesellschafter einen Beschluss angreifen oder einen eigenen Beschluss absichern will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,20 @@ test: ./test.md
 
 Beschlüsse der GmbH-Gesellschafterversammlung können an formellen (Einberufung, Ankündigung, Verfahren) oder materiellen Mängeln (Gesetzes- oder Satzungsverstoß, Treuepflicht) leiden. Anders als das Aktienrecht kennt das GmbHG kein eigenes Beschlussmängelrecht: Die Behandlung fehlerhafter Beschlüsse folgt der **analogen Anwendung** der aktienrechtlichen §§ 241, 243, 246 AktG (gefestigte Rechtsprechung/h.M.). Dieser Skill ordnet einen angegriffenen Beschluss in das Raster **Nichtigkeit / Anfechtbarkeit / wirksam** ein, prüft Stimmrechte und Mehrheiten und führt zur richtigen Beschlussmängelklage.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Das GmbHG enthält weiter kein kodifiziertes Beschlussmängelrecht. Versammlungen per Telefon oder Video sind nach [§ 48 Abs. 1 S. 2 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__48.html) zulässig, wenn alle Gesellschafter in Textform einverstanden sind. Der Gesetzentwurf zur Ausweitung notarieller Online-Verfahren (BT-Drs. 21/4782, Beschlussempfehlung BT-Drs. 21/8596 vom 14.10.2026) betrifft Vollmachten zur Stimmabgabe; im BGBl. noch nicht nachgewiesen `[unverifiziert – Verkündung prüfen]`.
 
-- **Beschluss** (Wortlaut, Beschlussgegenstand, festgestelltes Ergebnis)
-- **Protokoll** der Gesellschafterversammlung (Versammlungsleiter, Feststellung des Ergebnisses)
-- **Ladung** (Einberufender, Form, Frist, Tagesordnung/Ankündigung des Zwecks)
-- **Satzung** (abweichende Mehrheits-, Form- oder Fristregelungen, Einziehungsklauseln)
-- **Beschlussdatum** (maßgeblich für die Anfechtungsfrist)
-- **Stimmrechtslage** (Geschäftsanteile, Stimmverteilung, Betroffenheit/Befangenheit einzelner Gesellschafter)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Am stärksten bestimmen das Beschlussdatum und der festgestellte Beschlussinhalt das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Die Prüfung wird in drei gedankliche Prüfstränge zerlegt, die parallel laufen und am Ende zusammengeführt werden. Ein erster Strang klärt die **Beschlussfassung selbst** – ob mit dem richtigen Stimmgewicht und ohne Verstoß gegen Stimmverbote die erforderliche Mehrheit zustande kam (§ 47 GmbHG). Ein zweiter Strang prüft das **formelle Zustandekommen** – Einberufung, Frist und Ankündigung nach § 51 GmbHG sowie die Zuständigkeit der Versammlung (§ 48 GmbHG). Ein dritter Strang ordnet jeden festgestellten Mangel rechtlich ein – **Nichtigkeit (analog § 241 AktG)** oder **Anfechtbarkeit (analog § 243 AktG)** – und zieht daraus die prozessualen Folgen (Frist, Klageart, Beklagter). Die Synthese gewichtet die Mängel, bestimmt die schwerste Rechtsfolge und formuliert die Empfehlung.
+- **Beschlussdatum und Satzungsregel zur Klagefrist:** entscheidet, ob Anfechtung noch möglich ist oder nur Nichtigkeitsgründe bleiben.
+- **Protokoll mit Feststellung des Ergebnisses durch einen Versammlungsleiter:** ohne Feststellung ist nicht die Anfechtungs-, sondern die Feststellungsklage richtig.
+- **Ladung (wer, wie, wann, mit welcher Tagesordnung):** trägt die formellen Mängel und die Abgrenzung Anfechtbarkeit oder Nichtigkeit.
+- **Stimmverteilung und Betroffenheit einzelner Gesellschafter:** zeigt, ob ein Stimmverbot das Ergebnis kippt.
+
+Hilfreich, aber nicht entscheidend: Satzung vollständig, Vorgeschichte des Konflikts, Gesellschafterliste.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -37,7 +43,7 @@ Zunächst den angegriffenen Beschluss exakt isolieren: Welcher Tagesordnungspunk
 ### 2. Stimmrechte, Mehrheiten und Stimmverbote ([§ 47 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__47.html))
 
 - **Mehrheit:** Beschlüsse werden nach der Mehrheit der abgegebenen Stimmen gefasst (§ 47 Abs. 1 GmbHG); je Euro eines Geschäftsanteils eine Stimme (§ 47 Abs. 2 GmbHG), soweit die Satzung nichts anderes regelt.
-- **Stimmverbot (§ 47 Abs. 4 GmbHG):** Ein Gesellschafter hat **kein Stimmrecht** bei seiner Entlastung oder Befreiung von einer Verbindlichkeit sowie bei Beschlüssen über die Vornahme eines Rechtsgeschäfts oder die Einleitung/Erledigung eines Rechtsstreits **ihm gegenüber** (Verbot des Richtens in eigener Sache). Praktisch wichtig: Bei der Einziehung des eigenen Geschäftsanteils oder der Abberufung aus wichtigem Grund kann der betroffene Gesellschafter einem **Stimmverbot** unterliegen.
+- **Stimmverbot (§ 47 Abs. 4 GmbHG):** Ein Gesellschafter hat **kein Stimmrecht** bei seiner Entlastung oder Befreiung von einer Verbindlichkeit sowie bei Beschlüssen über die Vornahme eines Rechtsgeschäfts oder die Einleitung/Erledigung eines Rechtsstreits **ihm gegenüber** (Verbot des Richtens in eigener Sache). Praktisch wichtig: Bei der Einziehung des eigenen Geschäftsanteils oder der Abberufung aus wichtigem Grund kann der betroffene Gesellschafter einem **Stimmverbot** unterliegen. Ein Gesellschafter-Geschäftsführer darf bei seiner Abberufung aus wichtigem Grund nicht mitstimmen; maßgeblich ist, ob der wichtige Grund bei der Abstimmung tatsächlich vorlag (BGH, Urt. v. 04.04.2017 – II ZR 77/16, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=04.04.2017&Aktenzeichen=II%20ZR%2077/16)). Dasselbe Prinzip gilt für die Einziehung aus wichtigem Grund.
 - Wird eine vom Stimmverbot betroffene Stimme **mitgezählt**, ist das festgestellte Beschlussergebnis fehlerhaft: Die Stimmen sind neu zu zählen; ergibt sich dann ein anderes Ergebnis, ist der festgestellte Beschluss anfechtbar (bzw. der tatsächlich gefasste Beschluss festzustellen).
 
 ### 3. Formelle Mängel: Einberufung und Ankündigung ([§ 51 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__51.html))
@@ -57,7 +63,7 @@ Das GmbH-**Beschlussmängel**recht ist nicht im GmbHG kodifiziert; es folgt der 
 ### 5. Anfechtungsfrist (Monatsfrist analog [§ 246 AktG](https://www.gesetze-im-internet.de/aktg/__246.html))
 
 - Im Aktienrecht beträgt die Frist **einen Monat** ab Beschlussfassung (§ 246 Abs. 1 AktG).
-- Im **GmbH-Recht** gilt diese Monatsfrist nicht starr, sondern als **Leitbild/Orientierungsmaßstab**: Anzustreben ist eine Anfechtung **mit aller dem Gesellschafter zumutbaren Beschleunigung**; die Monatsfrist markiert die regelmäßig **angemessene Frist**, von der nur bei zwingenden Gründen abgewichen werden darf. Eine abweichende **Satzungsregelung** (häufig: feste Klagefrist von einem oder mehreren Monaten) geht vor und ist vorrangig zu prüfen.
+- Im **GmbH-Recht** gilt diese Monatsfrist nicht starr, sondern als **Leitbild/Orientierungsmaßstab**: Anzustreben ist eine Anfechtung **mit aller dem Gesellschafter zumutbaren Beschleunigung**; die Monatsfrist markiert die regelmäßig **angemessene Frist**, von der nur bei zwingenden Gründen abgewichen werden darf (BGH, Urt. v. 14.05.1990 – II ZR 126/89, BGHZ 111, 224, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=14.05.1990&Aktenzeichen=II%20ZR%20126/89)). Anfechtungsgründe müssen innerhalb dieser Frist in ihrem wesentlichen Kern vorgetragen sein; ein Nachschieben danach ist ausgeschlossen (BGH, Urt. v. 14.03.2005 – II ZR 153/03, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=14.03.2005&Aktenzeichen=II%20ZR%20153/03)). Eine abweichende **Satzungsregelung** (häufig: feste Klagefrist von einem oder mehreren Monaten) geht vor und ist vorrangig zu prüfen.
 - **Anfechtungsfrist** stets aktiv prüfen und mit dem Beschlussdatum abgleichen – Fristversäumung führt zur Heilung der Anfechtbarkeit.
 
 ### 6. Richtiger Beklagter und Klageart
@@ -69,15 +75,6 @@ Das GmbH-**Beschlussmängel**recht ist nicht im GmbHG kodifiziert; es folgt der 
 ### 7. Ergebnis
 
 Schwerste Rechtsfolge bestimmt das Ergebnis: nichtig > anfechtbar > wirksam. Empfehlung mit Klageart, Beklagtem, Fristlage und Erfolgsaussicht; falls die Frist bereits abgelaufen ist, prüfen, ob (nur) Nichtigkeitsgründe verbleiben.
-
-## Risiken / typische Fehler
-
-- **Anfechtungsfrist** verkannt: Behandlung als zeitlich unbegrenzt anfechtbar, obwohl die Monatsfrist als Leitbild längst überschritten ist → Heilung übersehen.
-- **Stimmverbot** des § 47 Abs. 4 GmbHG nicht geprüft: mitgezählte befangene Stimme bleibt unbeanstandet, falsches Beschlussergebnis akzeptiert.
-- **Ladungsmangel** pauschal als Nichtigkeit eingeordnet, obwohl regelmäßig nur Anfechtbarkeit vorliegt (oder umgekehrt: Nichtladung eines Gesellschafters als bloß anfechtbar behandelt).
-- **Beschlussmängel**recht als kodifiziertes GmbHG-Recht zitiert – tatsächlich nur **analoge** Anwendung der §§ 241, 243, 246 AktG.
-- **Falscher Beklagter:** Klage gegen Mitgesellschafter statt gegen die GmbH.
-- **Satzung übersehen:** abweichende Mehrheits-, Form- oder Klagefristregelung nicht berücksichtigt.
 
 ## Ausgabeformat
 
@@ -102,6 +99,16 @@ VII.  Ergebnis                       [nichtig / anfechtbar / wirksam]
 Empfehlung: <…>
 ```
 
+## Risiken / typische Fehler
+
+- **Anfechtungsfrist** verkannt: Behandlung als zeitlich unbegrenzt anfechtbar, obwohl die Monatsfrist als Leitbild längst überschritten ist → Heilung übersehen.
+- **Stimmverbot** des § 47 Abs. 4 GmbHG nicht geprüft: mitgezählte befangene Stimme bleibt unbeanstandet, falsches Beschlussergebnis akzeptiert.
+- **Ladungsmangel** pauschal als Nichtigkeit eingeordnet, obwohl regelmäßig nur Anfechtbarkeit vorliegt (oder umgekehrt: Nichtladung eines Gesellschafters als bloß anfechtbar behandelt).
+- **Beschlussmängel**recht als kodifiziertes GmbHG-Recht zitiert – tatsächlich nur **analoge** Anwendung der §§ 241, 243, 246 AktG.
+- **Falscher Beklagter:** Klage gegen Mitgesellschafter statt gegen die GmbH.
+- **Satzung übersehen:** abweichende Mehrheits-, Form- oder Klagefristregelung nicht berücksichtigt.
+- **Fehlende Ergebnisfeststellung übersehen:** Ohne festgestelltes Ergebnis ist die Anfechtungsklage unstatthaft; dann allgemeine Feststellungsklage.
+
 ## Quellen
 
 ### Statute
@@ -119,4 +126,8 @@ Empfehlung: <…>
 
 ### Rechtsprechung
 
-- Zur analogen Anwendung der §§ 241 ff. AktG auf die GmbH und zur Monatsfrist als Leitbild besteht gefestigte BGH-Rechtsprechung (gesonderte Verifizierung des Aktenzeichens vor Zitat erforderlich).
+Verifiziert über dejure.org, Stand 12/2026:
+
+- BGH, Urt. v. 04.04.2017 – II ZR 77/16 (Stimmverbot bei Abberufung aus wichtigem Grund) ([dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=04.04.2017&Aktenzeichen=II%20ZR%2077/16))
+- BGH, Urt. v. 14.03.2005 – II ZR 153/03 (kein Nachschieben von Anfechtungsgründen nach Fristablauf) ([dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=14.03.2005&Aktenzeichen=II%20ZR%20153/03))
+- BGH, Urt. v. 14.05.1990 – II ZR 126/89, BGHZ 111, 224 (Monatsfrist des § 246 AktG als Leitbild) ([dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=14.05.1990&Aktenzeichen=II%20ZR%20126/89))

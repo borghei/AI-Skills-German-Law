@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Orchestration - AI Skills German Law</title>
-  <meta name="description" content="How researcher, drafter, and reviewer agents work together inside every skill.">
+  <meta name="description" content="The researcher, drafter and reviewer subagents each area ships, and when Claude uses them.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/orchestration/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <meta property="og:title" content="Orchestration - AI Skills German Law">
-  <meta property="og:description" content="How researcher, drafter, and reviewer agents work together inside every skill.">
+  <meta property="og:description" content="The researcher, drafter and reviewer subagents each area ships, and when Claude uses them.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -353,23 +353,18 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Orchestration</h1>
-    <p class="page-subtitle">How researcher, drafter, and reviewer agents work together inside every skill.</p>
+    <p class="page-subtitle">The researcher, drafter and reviewer subagents each area ships, and when Claude uses them.</p>
   </div>
-  <p>Skills in this repository follow a three-role sub-agent architecture: <strong>researcher</strong>, <strong>drafter</strong>, <strong>reviewer</strong>.</p>
-<h3>The three agents</h3>
-<ul><li><strong>Researcher</strong> (<code>agents/researcher.md</code>) — finds statutes, Kommentar passages, and case-law. Output is a citation pack with links.</li><li><strong>Drafter</strong> (<code>agents/drafter.md</code>) — writes the client deliverable (letter, memo, motion, output template).</li><li><strong>Reviewer</strong> (<code>agents/reviewer.md</code>) — checks for Bestimmtheit, Verhältnismäßigkeit, missing citations, and risk flags.</li></ul>
-<h3>How orchestration works</h3>
-<p>Each <code>SKILL.md</code> declares the three agents in its frontmatter:</p>
-<pre><code>agents:
-  researcher: ../../agents/researcher.md
-  drafter: ../../agents/drafter.md
-  reviewer: ../../agents/reviewer.md</code></pre>
-<p>The skill body then describes which agent does what under <code>## Sub-Agent-Architektur</code>. At runtime:</p>
-<ol><li>The skill is loaded.</li><li>The provider runs <code>researcher</code> first against the user input.</li><li>The <code>drafter</code> consumes the research pack and produces the deliverable.</li><li>The <code>reviewer</code> evaluates the deliverable, surfaces flags, and the final output is the deliverable + reviewer notes.</li></ol>
-<h3>Why this matters</h3>
-<ul><li><strong>Citations are produced before the deliverable</strong>, so the drafter cannot hallucinate Fundstellen.</li><li><strong>The reviewer is the last word</strong> — it sees both the input and the deliverable and can refuse to ship.</li><li><strong>Errors are localized</strong> — if a citation is wrong, you fix it in the researcher; if tone is wrong, you fix the drafter.</li></ul>
-<h3>Customising the agents</h3>
-<p>Edit <code>agents/researcher.md</code>, <code>agents/drafter.md</code>, <code>agents/reviewer.md</code> in your fork. The change applies to every skill that imports them.</p>
+  <p>Each area ships three Claude Code subagents in <code>plugins/&lt;area&gt;/agents/</code>: a <strong>researcher</strong>, a <strong>drafter</strong> and a <strong>reviewer</strong>. They are ordinary subagent files with <code>name</code>, <code>description</code> and <code>tools</code> in the frontmatter, e.g. <code>arbeitsrecht-researcher</code>.</p>
+<h3>Who does what</h3>
+<ul><li><strong>The skill drafts in the main conversation.</strong> For most questions that is all that runs: the skill asks what decides the result, checks, and answers.</li><li><strong>Researcher</strong> (<code>Read, Grep, Glob, WebFetch, WebSearch</code>): finds and checks statutes, case law and Kommentar passages in a clean context, so source hunting does not flood the conversation. It returns a citation pack with every source classified.</li><li><strong>Drafter</strong> (<code>Read, Grep, Glob, Write</code>): writes a long deliverable (Schriftsatz, Gutachten, contract) from the facts and the citation pack.</li><li><strong>Reviewer</strong> (<code>Read, Grep, Glob, WebFetch</code>): checks a draft it did not write: deadlines, Formerfordernisse, citation markers, Berufsrecht. Because it is not anchored on the draft's reasoning, it catches what the author misses.</li></ul>
+<h3>How Claude picks an agent</h3>
+<p>Claude reads each agent's <code>description</code> and starts one when the task fits, for example <em>"Use proactively before drafting a Kündigung … when sources must be checked."</em> You can also ask for one by name: <em>"Lass den arbeitsrecht-reviewer über den Entwurf gehen."</em></p>
+<p>Agents never start other agents, and they run on your model.</p>
+<h3>Other providers</h3>
+<p>Gemini and ChatGPT have no subagents. There the skill runs on its own; you can paste the reviewer's text into a second chat for an independent check.</p>
+<h3>Customise</h3>
+<p>Edit <code>plugins/&lt;area&gt;/agents/*.md</code> in your fork. The format is in <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md"><code>docs/AUTHORING.md</code></a>.</p>
 </article>
 </main>
 <footer class="footer">

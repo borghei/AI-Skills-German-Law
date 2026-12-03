@@ -1,7 +1,11 @@
 ---
 name: widerspruchsverfahren-vwgo
-description: "Widerspruchsverfahren gegen Verwaltungsakte nach §§ 68 ff. VwGO. Statthaftigkeit, Form, Frist (1 Monat ab Bekanntgabe § 70 VwGO), aufschiebende Wirkung § 80 VwGO, Widerspruchsbescheid und Klagevoraussetzung. Use when ein Mandant einen belastenden Verwaltungsakt erhalten hat und Rechtsschutz im Vorverfahren begehrt."
+description: "Führt durch das Widerspruchsverfahren gegen einen Bescheid: Statthaftigkeit (§ 68 VwGO), Form und Monatsfrist (§ 70 VwGO), Jahresfrist bei falscher Belehrung (§ 58 VwGO), aufschiebende Wirkung (§ 80 VwGO). Use when gerade ein Bescheid gekommen ist und jemand Widerspruch einlegen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,13 +16,18 @@ test: ./test.md
 
 Das Widerspruchsverfahren ist häufig Zugangsvoraussetzung zur verwaltungsgerichtlichen Klage und gleichzeitig die wirtschaftlichste Korrekturchance vor Klageweg. Frist- und Formfehler schließen ohne Wiedereinsetzung jeden weiteren Rechtsschutz aus.
 
-## Eingaben
+## Zuerst klären
 
-- Verwaltungsakt (Adressat, Behörde, Datum, Inhalt, Rechtsbehelfsbelehrung)
-- Bekanntgabedatum (Zustellung mit PZU vs. einfacher Brief, vs. elektronisch)
-- Hauptanliegen (Anfechtung / Verpflichtung / Feststellung)
-- Verfahrensvorgeschichte (Anhörung erfolgt?)
-- Eilbedürftigkeit (Vollziehbarkeit?)
+Am stärksten bestimmt das Ergebnis das Bekanntgabedatum, weil daran die Monatsfrist hängt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Bekanntgabedatum und Art (PZU, einfacher Brief, elektronisch):** die Zustellungsart bestimmt, wann der Bescheid als bekanntgegeben gilt und wann die Frist endet.
+- **Rechtsbehelfsbelehrung:** ist sie fehlerhaft, verlängert sich die Frist auf ein Jahr (§ 58 Abs. 2 VwGO).
+- **Statthaftigkeit im Land und Rechtsgebiet:** ist das Vorverfahren abgeschafft, muss direkt geklagt werden.
+- **Vollziehbarkeit:** bei sofortiger Vollziehung schützt der Widerspruch nicht, dann braucht es einen Eilantrag.
+
+Hilfreich, aber nicht entscheidend: Verwaltungsakt (Adressat, Behörde, Datum, Inhalt), Hauptanliegen (Anfechtung, Verpflichtung, Feststellung), Verfahrensvorgeschichte (Anhörung erfolgt).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

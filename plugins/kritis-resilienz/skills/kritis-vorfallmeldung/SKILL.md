@@ -1,6 +1,6 @@
 ---
 name: kritis-vorfallmeldung
-description: "Vorfallmeldung nach § 18 KRITIS-Dachgesetz – Meldepflicht des Betreibers kritischer Anlagen gegenüber dem BBK unverzüglich, spätestens 24 Stunden nach Kenntnis, über die gemeinsame Meldestelle von BSI und BBK, Aktualisierung der Erstmeldung bei andauerndem Vorfall, ausführlicher Bericht spätestens einen Monat nach Kenntnis, Pflichtinhalte nach Abs. 2 mit Zahl und Anteil der Betroffenen, bisheriger und voraussichtlicher Dauer sowie betroffenem Gebiet, Unberührtheit sonstiger gesetzlicher Meldepflichten, Abgrenzung und Parallelität zur Cybervorfallmeldung nach dem BSIG/NIS2 und zur Datenschutzmeldung nach Art. 33 DSGVO sowie Bußgeldrisiko § 24. Use when ein Vorfall an einer kritischen Anlage eingetreten ist und die Meldelage zu klären oder eine Meldung zu entwerfen ist."
+description: "Vorfallmeldung nach § 18 KRITIS-Dachgesetz: Erstmeldung binnen 24 Stunden an die gemeinsame Meldestelle von BSI und BBK, Aktualisierung, Bericht nach einem Monat, parallele NIS2- und DSGVO-Meldungen. Use when bei einem Betreiber kritischer Anlagen ein Störfall oder Vorfall eingetreten ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill steuert die Meldung eines Vorfalls an einer kritischen Anlage unter Zeitdruck. Er klärt zuerst, **welche** Meldepflichten parallel laufen — KRITIS-DachG, BSIG/NIS2, DSGVO und sektorspezifische Pflichten sind eigenständig und verdrängen einander nicht — und liefert dann die Fristenkette und den Meldungsentwurf.
 
-## Eingaben
+## Zuerst klären
 
-- Beschreibung des Vorfalls: Art, Ursache soweit bekannt, betroffene Anlage und Dienstleistung
-- **Zeitpunkt der Kenntnis** — nicht des Eintritts
-- Auswirkungen: Zahl und Anteil der Betroffenen, betroffenes Gebiet, Dauer bisher und voraussichtlich
-- Ob der Vorfall andauert
-- Ob zugleich ein IT-Sicherheitsvorfall (BSIG/NIS2) oder eine Verletzung des Schutzes personenbezogener Daten (Art. 33 DSGVO) vorliegt
-- Sektorspezifische Meldepflichten (EnWG, AtG, WHG, StörfallV, TKG, LuftSiG u. a.)
-- Ob eine Bereichsausnahme nach § 4 Abs. 2 greift
+Die Fristen laufen ab Kenntnis; deshalb bestimmen Zeitpunkt und parallele Meldepflichten das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitpunkt der Kenntnis, nicht des Eintritts:** ab ihm laufen 24 Stunden und ein Monat.
+- **Auswirkungen:** Zahl und Anteil der Betroffenen, Gebiet und Dauer entscheiden über die Erheblichkeit und sind Pflichtinhalt.
+- **Parallele Meldepflichten:** ein IT-Sicherheitsvorfall nach BSIG oder eine Datenschutzverletzung nach Art. 33 DSGVO laufen mit eigenen Fristen.
+- **Bereichsausnahme nach § 4 Abs. 2:** sie kann die Meldepflicht entfallen lassen.
 
-Der Researcher beschafft § 18 KRITISDachG, die Verordnung nach § 18, das BSIG, Art. 33 DSGVO und die sektorspezifischen Meldenormen. Der Drafter erstellt die Meldelagekarte und den Meldungsentwurf. Der Reviewer rechnet die 24-Stunden- und die Monatsfrist nach, prüft die Pflichtinhalte des Abs. 2 und kontrolliert, dass keine parallele Meldepflicht übersehen wurde.
+Hilfreich, aber nicht entscheidend: Beschreibung von Art, Ursache, Anlage und Dienstleistung; ob der Vorfall andauert; sektorspezifische Meldepflichten (EnWG, AtG, WHG, StörfallV, TKG, LuftSiG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: nachpruefungsverfahren-vergabekammer
-description: "Nachprüfungsverfahren vor der Vergabekammer §§ 155 ff. GWB – Antragsbefugnis § 160 Abs. 2 GWB (Interesse, Rechtsverletzung, Schadensgefahr), Rügeobliegenheit § 160 Abs. 3 GWB (10-Kalendertage-Frist), Suspensiveffekt § 169 GWB, Entscheidung § 168 GWB, Kostenfolgen § 182 GWB. Use when ein Bieter wegen drohender oder erfolgter Rechtsverletzung im Vergabeverfahren Eilrechtsschutz vor der zuständigen Vergabekammer (Bund: BKartA, Land: VK des jeweiligen Landes) sucht."
+description: "Führt das Nachprüfungsverfahren vor der Vergabekammer (§§ 155 ff. GWB): Rüge binnen 10 Tagen (§ 160 III), Antragsbefugnis, Zuschlagsverbot (§ 169), Kosten. Use when ein Bieter ausgeschlossen wurde, ein Konkurrent den Zuschlag erhalten soll oder ein Vergabefehler gestoppt werden muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Das Nachprüfungsverfahren ist der zentrale Primärrechtsschutz im Oberschwellenbereich. Es wird durch Antrag vor der Vergabekammer eingeleitet (§ 160 GWB), löst einen automatischen Zuschlagsverbots-Suspensiveffekt aus (§ 169 GWB) und führt zur Entscheidung durch Beschluss innerhalb von fünf Wochen (§ 167 GWB). Dieser Skill prüft Antragsbefugnis, Rügeobliegenheit, Fristen und entwirft den Nachprüfungsantrag.
 
-## Eingaben
+## Zuerst klären
 
-- Bezeichnung des Vergabeverfahrens (Auftraggeber, Bekanntmachungs-/Vergabe-Nr., Verfahrensart, Vergabegegenstand, geschätzter Wert)
-- Stellung des Mandanten (Bieter / Bewerber / Interessent)
-- Konkrete vermutete Rechtsverletzung (Ausschluss, Eignung, Zuschlag, intransparente Wertung, diskriminierende Anforderung, Lossplitting, falsche Verfahrensart)
-- Zeitpunkt der Kenntnis vom Verstoß (Datum + Anlass; Bekanntmachung, Vergabeunterlagen, § 134-Information, Verfahrenshandlung)
-- Bereits ausgesprochene Rüge an Auftraggeber (Datum, Inhalt) und Reaktion
-- Status des Zuschlags (Stillhaltefrist § 134 Abs. 2 GWB läuft? bereits erteilt?)
+Das Ergebnis hängt vor allem davon ab, ob rechtzeitig gerügt wurde und ob der Zuschlag schon erteilt ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitpunkt der Kenntnis vom Verstoß (Datum und Anlass: Bekanntmachung, Vergabeunterlagen, § 134-Information, Verfahrenshandlung) und bereits ausgesprochene Rüge (Datum, Inhalt, Reaktion):** entscheiden über die Präklusion nach § 160 Abs. 3 GWB.
+- **Status des Zuschlags (Stillhaltefrist § 134 Abs. 2 GWB läuft? bereits erteilt?):** ein wirksam erteilter Zuschlag kann nicht mehr aufgehoben werden; dann bleibt nur die Unwirksamkeit nach § 135 GWB.
+- **Konkrete vermutete Rechtsverletzung (Ausschluss, Eignung, Zuschlag, intransparente Wertung, diskriminierende Anforderung, Lossplitting, falsche Verfahrensart):** trägt Antragsbefugnis und Begründetheit.
 
-Researcher liefert die Normen §§ 155–184 GWB, einschlägige OLG-Vergabesenate-Entscheidungen und BGH-Vergabesenat-Rspr. zur Antragsbefugnis sowie zur Rügeobliegenheit. Drafter entwirft den Nachprüfungsantrag mit klarer Zulässigkeits-/Begründetheitsgliederung. Reviewer prüft Frist-Kalender (Rüge, Stillhalte, Beschwerde), Antragsbefugnis und Anhängigkeit/Zuständigkeit.
+Hilfreich, aber nicht entscheidend: Bezeichnung des Vergabeverfahrens (Auftraggeber, Vergabe-Nr., Verfahrensart, Gegenstand, geschätzter Wert), Stellung des Mandanten (Bieter / Bewerber / Interessent).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

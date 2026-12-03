@@ -1,6 +1,6 @@
 ---
 name: aufhebungsvertrag
-description: "Erstellung und Prüfung eines Aufhebungsvertrags inkl. Sperrzeit § 159 SGB III, Schriftform § 623 BGB und steuerlicher Behandlung der Abfindung § 34 EStG. Use when ein Arbeitsverhältnis einvernehmlich beendet wird oder eine Sperrzeit-Risikobewertung benötigt wird."
+description: "Entwirft und prüft Aufhebungsverträge mit Schriftform (§ 623 BGB), Sperrzeitrisiko (§ 159 SGB III) und Abfindungsbesteuerung (§ 34 EStG). Use when ein Arbeitsverhältnis einvernehmlich beendet werden soll oder ein angebotener Aufhebungsvertrag vor Unterschrift geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -20,19 +20,18 @@ test: ./test.md
 Aufhebungsverträge sind das stille Risiko des Arbeitsrechts: technisch ein BGB-Vertrag, praktisch eine Falle, weil **Sperrzeit nach [§ 159 SGB III](https://www.gesetze-im-internet.de/sgb_3/__159.html)** den AN materiell trifft, ohne dass das im Vertragstext steht. Dieser Skill erstellt einen rechtssicheren Entwurf und führt die Sperrzeit-Risikoprüfung **vor** Unterschrift durch.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Fünftelregelung nur noch in der Veranlagung (seit VZ 2025) und Verzichtsverbot beim Mindesturlaub (BAG 03.06.2025).
-## Eingaben
 
-- Beendigungszeitpunkt
-- Höhe der Abfindung (BMG × Faktor)
-- Beschäftigungsdauer
-- Grund der Beendigung (AG-Wunsch / AN-Wunsch / Vergleich nach KSchG-Klage)
-- Steuerliche Wünsche (Einmal- vs. Mehrjahresauszahlung)
-- Resturlaubs- und Überstundenstatus
-- Wettbewerbsverbot?
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Sperrzeitrisiko und die Steuerlast hängen vor allem vom Beendigungsgrund und vom Zeitpunkt ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Researcher liefert Statute, Sperrzeit-Rechtsprechung des BSG / BAG, Kommentarstellen. Drafter erstellt den Vertragstext + Sperrzeit-Analyse-Memo. Reviewer prüft Schriftform, Vollständigkeit und Sperrzeit-Mitigation.
+- **Grund der Beendigung (AG-Wunsch / AN-Wunsch / Vergleich nach KSchG-Klage):** entscheidet, ob ein wichtiger Grund die Sperrzeit nach § 159 SGB III ausschließt.
+- **Beendigungszeitpunkt und Beschäftigungsdauer:** ein Termin vor Ablauf der Kündigungsfrist löst Sperrzeit und Ruhen des Arbeitslosengeldes aus.
+- **Höhe der Abfindung (BMG × Faktor) und steuerliche Wünsche (Einmal- vs. Mehrjahresauszahlung):** nur die Zusammenballung in einem Jahr eröffnet die Fünftelregelung des § 34 EStG.
+
+Hilfreich, aber nicht entscheidend: Resturlaubs- und Überstundenstatus, Wettbewerbsverbot.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

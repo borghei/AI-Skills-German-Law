@@ -1,7 +1,11 @@
 ---
 name: fristlose-kuendigung-543
-description: "Außerordentliche fristlose Kündigung des Mietverhältnisses aus wichtigem Grund – wichtiger Grund und Regelbeispiele § 543 Abs. 2 BGB, Zahlungsverzug § 543 Abs. 2 S. 1 Nr. 3 BGB, Abmahnung und Fristsetzung § 543 Abs. 3 BGB, ergänzende Wohnraumtatbestände § 569 BGB, Schonfristzahlung § 569 Abs. 3 Nr. 2 BGB, Form und Begründung § 569 Abs. 4, § 568 BGB, Verhältnis zur hilfsweise erklärten ordentlichen Kündigung § 573 Abs. 2 Nr. 1 BGB (Bestätigung durch den BGH am 30.09.2026; anhängige Erstreckung der Schonfrist, BT-Drs. 21/6807). Rechtsstand: Oktober 2026. Use when ein Vermieter wegen Zahlungsverzugs oder Pflichtverletzung fristlos kündigen will oder ein Mieter eine erhaltene fristlose Kündigung prüft."
+description: "Prüft oder entwirft die fristlose Kündigung des Mietverhältnisses aus wichtigem Grund (§§ 543, 569 BGB), rechnet den Zahlungsrückstand nach und klärt die Schonfristzahlung. Use when ein Mieter mit der Miete im Rückstand ist, den Hausfrieden stört oder eine fristlose Kündigung erhalten hat."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,18 @@ test: ./test.md
 
 Die fristlose Kündigung beendet das Mietverhältnis sofort — und scheitert in der Praxis überwiegend an Formalien: fehlende Abmahnung, falsch gerechneter Rückstand, unvollständige Begründung. Diese Skill prüft den wichtigen Grund nach § 543 BGB, rechnet den Zahlungsrückstand deterministisch nach, klärt die Wirkung einer **Schonfristzahlung** und ordnet die praktisch stets mitzuerklärende **hilfsweise ordentliche Kündigung** ein.
 
-## Eingaben
+## Zuerst klären
 
-- **Kündigungsgrund**: Zahlungsverzug / unbefugte Gebrauchsüberlassung / erhebliche Gefährdung der Mietsache / nachhaltige Störung des Hausfriedens / sonstiges
-- Bei Zahlungsverzug: **Mietkonto** mit Sollstellungen, Zahlungseingängen und Verrechnungsangaben; vereinbarter Fälligkeitstag
-- **Abmahnungen** (Datum, Inhalt, Zugangsnachweis)
-- **Kündigungsschreiben** (Wortlaut, Unterschriften, Zugangsdatum) bzw. Entwurf
-- Ob eine **Schonfristzahlung** erfolgt oder eine Übernahmeerklärung des Sozialleistungsträgers vorliegt
-- Ob **hilfsweise ordentlich** gekündigt wurde; Mietdauer für § 573c BGB
+Die fristlose Kündigung scheitert meist an Rückstandsberechnung, Abmahnung oder Begründung, nicht am Grund selbst. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kündigungsgrund:** Zahlungsverzug / unbefugte Gebrauchsüberlassung / erhebliche Gefährdung der Mietsache / nachhaltige Störung des Hausfriedens / sonstiges bestimmt, ob eine Abmahnung nötig ist.
+- **Bei Zahlungsverzug: Mietkonto mit Sollstellungen, Zahlungseingängen und Verrechnungsangaben; vereinbarter Fälligkeitstag:** der Rückstand muss die Schwellen des § 543 Abs. 2 S. 1 Nr. 3 BGB genau erreichen.
+- **Ob eine Schonfristzahlung erfolgt oder eine Übernahmeerklärung des Sozialleistungsträgers vorliegt:** sie macht eine auf Zahlungsverzug gestützte fristlose Kündigung unwirksam.
+- **Ob hilfsweise ordentlich gekündigt wurde; Mietdauer für § 573c BGB:** die hilfsweise Kündigung überlebt die Schonfristzahlung.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Rückstands-Rechner** ermittelt zuerst rein arithmetisch, welcher Betrag zu welchem Stichtag offen war, und ordnet Zahlungen nach § 366 BGB zu. Ein **Tatbestands-Prüfer** subsumiert unter § 543 Abs. 2 BGB und § 569 BGB. Ein **Abmahnungs-Prüfer** klärt, ob eine Abmahnung erforderlich war und ob sie inhaltlich und im Zugang trägt. Ein **Form-Prüfer** kontrolliert Schriftform, Begründung und Vertretungsnachweis. Ein **Heilungs-Prüfer** bewertet Schonfristzahlung und Aufrechnung sowie die Fortwirkung auf die hilfsweise ordentliche Kündigung. Erst die Zusammenschau ergibt das Beendigungsdatum.
+Hilfreich, aber nicht entscheidend: **Abmahnungen** (Datum, Inhalt, Zugangsnachweis), **Kündigungsschreiben** (Wortlaut, Unterschriften, Zugangsdatum) bzw. Entwurf.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

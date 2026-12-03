@@ -1,7 +1,11 @@
 ---
 name: aussetzung-der-vollziehung
-description: "Antrag auf Aussetzung (und Aufhebung) der Vollziehung eines Steuerbescheids bei Finanzamt und Finanzgericht – ernstliche Zweifel und unbillige Härte § 361 Abs. 2 AO, Begrenzung auf die Abschlusszahlung § 361 Abs. 2 S. 4 AO, Folgebescheide § 361 Abs. 3 AO, Sicherheitsleistung, Zugangsvoraussetzung § 69 Abs. 4 FGO, Beschwerde § 128 Abs. 3 FGO, Aussetzungszinsen § 237 AO (anhängige BFH-Vorlage an das BVerfG), Abwägung gegen Säumniszuschläge § 240 AO. Rechtsstand Oktober 2026. Use when nach Einspruch oder Klage die Zahlung einer streitigen Steuer bis zur Entscheidung abgewendet werden soll."
+description: "Beantragt die Aussetzung der Vollziehung eines Steuerbescheids bei Finanzamt und Finanzgericht (§ 361 AO, § 69 FGO) und wägt AdV-Zinsen gegen Zahlung ab. Use when nach Einspruch oder Klage die streitige Steuer trotzdem fällig ist und Zahlung oder Vollstreckung abgewendet werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,24 @@ test: ./test.md
 
 # /steuerrecht:aussetzung-der-vollziehung
 
-> **Rechtsstand: Oktober 2026.** Geltendes Recht: § 361 AO, § 69 FGO, § 237 AO unverändert. Anhängig: BVerfG – 1 BvL 8/24 zur Höhe der Aussetzungszinsen `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): Die Begrenzung des § 361 Abs. 2 S. 4 AO soll über § 1 Abs. 2 Nr. 7 AO auch für Gemeinden (Grundsteuer, Gewerbesteuer) gelten.
+> **Rechtsstand: Oktober 2026.** Geltendes Recht: § 361 AO, § 69 FGO, § 237 AO unverändert. Anhängig: BVerfG – 1 BvL 8/24 zur Höhe der Aussetzungszinsen `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Die Begrenzung des § 361 Abs. 2 S. 4 AO soll über § 1 Abs. 2 Nr. 7 AO auch für Gemeinden (Grundsteuer, Gewerbesteuer) gelten.
 
 ## Zweck
 
-Einspruch und Klage haben keine aufschiebende Wirkung (§ 361 Abs. 1 AO, § 69 Abs. 1 FGO): Die streitige Steuer bleibt fällig, Säumniszuschläge laufen, die Vollstreckung droht. Die Aussetzung der Vollziehung (AdV) ist deshalb nach jeder Außenprüfung und jedem streitigen Bescheid die erste praktische Frage des Mandanten. Dieser Skill prüft Zulässigkeit, Begründetheit und Umfang eines AdV-Antrags beim Finanzamt und beim Finanzgericht, kalkuliert das Zinsrisiko und formuliert die Anträge.
+Einspruch und Klage haben keine aufschiebende Wirkung (§ 361 Abs. 1 AO, § 69 Abs. 1 FGO): Die streitige Steuer bleibt fällig, Säumniszuschläge laufen, die Vollstreckung droht. Die Aussetzung der Vollziehung (AdV) ist deshalb nach jeder Außenprüfung und jedem streitigen Bescheid die erste praktische Frage des Mandanten.
 
-## Eingaben
+## Zuerst klären
 
-- Angefochtener Verwaltungsakt (Art, Datum, Steuerart, Betrag), Stand des Einspruchs- oder Klageverfahrens
-- Fälligkeit, bereits gezahlte Beträge, laufende Vollstreckung
-- Streitpunkte und ihre Begründung (Rechtsfrage / Tatsachenfrage / Schätzung)
-- Anzurechnende Steuerabzugsbeträge und festgesetzte Vorauszahlungen (für § 361 Abs. 2 S. 4 AO)
-- Wirtschaftliche Lage (Liquidität, drohende Existenzgefährdung, Sicherheiten)
-- Grundlagenbescheid / Folgebescheid-Verhältnis
+Der Erfolg hängt an ernstlichen Zweifeln oder unbilliger Härte; der Umfang an Vorauszahlungen und Abzugsbeträgen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Angefochtener Verwaltungsakt (Art, Datum, Steuerart, Betrag), Stand des Einspruchs- oder Klageverfahrens:** ohne Anfechtung keine AdV; beim Gericht ist zuerst ein Antrag beim Finanzamt nötig (§ 69 Abs. 4 FGO).
+- **Streitpunkte und ihre Begründung (Rechtsfrage / Tatsachenfrage / Schätzung):** tragen die ernstlichen Zweifel.
+- **Anzurechnende Steuerabzugsbeträge und festgesetzte Vorauszahlungen (für § 361 Abs. 2 S. 4 AO):** begrenzen die AdV auf die Abschlusszahlung.
+- **Wirtschaftliche Lage (Liquidität, drohende Existenzgefährdung, Sicherheiten):** entscheidet über unbillige Härte und Sicherheitsleistung.
 
-Ein **Zulässigkeits-Prüfer** klärt, ob ein vollziehbarer Verwaltungsakt angefochten ist und welche Stelle zuständig ist. Ein **Zweifels-Prüfer** baut die ernstlichen Zweifel auf (Rechts- und Tatsachenebene). Ein **Umfangs-Prüfer** berechnet den aussetzbaren Betrag nach § 361 Abs. 2 S. 4 AO und prüft Folgebescheide. Ein **Kosten-Prüfer** vergleicht Aussetzungszinsen, Säumniszuschläge und Erstattungszinsen und empfiehlt AdV oder Zahlung unter Vorbehalt.
+Hilfreich, aber nicht entscheidend: Fälligkeit, bereits gezahlte Beträge, laufende Vollstreckung, Grundlagenbescheid / Folgebescheid-Verhältnis.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -65,7 +69,7 @@ Die AdV **soll** auf Antrag gewährt werden, wenn
 - **Begrenzung bei Steuerbescheiden**: AdV und Aufhebung sind auf die festgesetzte Steuer, **vermindert um anzurechnende Steuerabzugsbeträge, anzurechnende Körperschaftsteuer und festgesetzte Vorauszahlungen**, beschränkt — praktisch auf die **Abschlusszahlung**. Ausnahme: wenn die Aussetzung zur Abwendung **wesentlicher Nachteile** nötig erscheint (§ 361 Abs. 2 S. 4 AO; inhaltsgleich § 69 Abs. 2 FGO). Die Ausnahme wird von der Rspr. eng ausgelegt (Existenzgefährdung) `[unverifiziert – prüfen]`.
 - **Sicherheitsleistung** (§ 361 Abs. 2 S. 5 AO): Ermessen; regelmäßig nicht, wenn die Rechtswidrigkeit offensichtlich ist oder der Steuerpflichtige die Sicherheit nicht leisten kann; bei Gefährdung des Steueranspruchs (z. B. Wegzug, Vermögensverlagerung) üblich.
 - **Folgebescheide** (§ 361 Abs. 3 AO): Wird ein Grundlagenbescheid (Feststellungs-, Messbescheid) ausgesetzt, ist auch der Folgebescheid **von Amts wegen** auszusetzen. Daher AdV gegen den **Grundlagenbescheid** beantragen, nicht gegen den Folgebescheid (§ 351 Abs. 2 AO).
-- **Entwurf JStG 2026**: § 1 Abs. 2 Nr. 7 AO soll für die Gemeinden auch auf § 361 Abs. 2 S. 4 und Abs. 3 AO verweisen — wirkt sich bei Grund- und Gewerbesteuer aus.
+- **Entwurf JStG 2026** (vom Bundestag beschlossen, Bundesrat und Verkündung ausstehend): § 1 Abs. 2 Nr. 7 AO soll für die Gemeinden auch auf § 361 Abs. 2 S. 4 und Abs. 3 AO verweisen — wirkt sich bei Grund- und Gewerbesteuer aus.
 
 ### 5. Zinsen und Kosten: AdV oder zahlen?
 
@@ -144,7 +148,8 @@ Nach einer Betriebsprüfung setzte das Finanzamt die ESt 2023 auf 84.000 EUR fes
 
 ### Gesetzgebung (nicht in Kraft)
 
-- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 2 (§ 1 Abs. 2 Nr. 7 AO)
+- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 2 (§ 1 Abs. 2 Nr. 7 AO); in der Ausschussfassung unverändert als Art. 20 Nr. 2
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

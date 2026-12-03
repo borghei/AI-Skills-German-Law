@@ -1,6 +1,6 @@
 ---
 name: dopingverfahren-verteidigung
-description: "Verteidigung der Athletin/des Athleten im sportrechtlichen Dopingverfahren – Anhörung bei NADA, Verbandsschiedsgericht, CAS-Berufung; WADC Art. 2.1 verschuldensunabhängige Anwesenheit, Sanktionsmilderung Art. 10.5/10.6 (No Significant Fault); Parallelverfahren § 4 IV AntiDopG (Selbstdoping Spitzensportler) und Verhältnis Sport-/Strafrecht; Whereabouts, B-Probe, Berufsverbot Art. 12 GG. Use when eine positive Probe gemeldet wurde, die NADA zur Anhörung lädt, ein Verband eine Sperre aussprechen oder bereits ausgesprochen hat, oder eine CAS-Berufung vorbereitet werden muss."
+description: "Verteidigt Athleten im Dopingverfahren vor NADA, Verbandsschiedsgericht und CAS: strikte Haftung (Art. 2.1 WADC), Milderung (Art. 10.5/10.6 WADC), B-Probe, § 4 AntiDopG. Use when eine positive Dopingprobe gemeldet wurde, die NADA zur Anhörung lädt oder eine Sperre angefochten werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill begleitet die Verteidigung im sportrechtlichen Dopingverfahren von der ersten Mitteilung der A-Probe bis zur CAS-Berufung. Er identifiziert das anwendbare Regelwerk (WADC + NADC + Verbandsstatut), prüft die Voraussetzungen verschuldensunabhängiger Verstöße (WADC Art. 2.1) und entwickelt eine Verteidigungslinie über Art. 10.5/10.6 WADC (No (Significant) Fault). Er adressiert zugleich das parallele Strafverfahren nach § 4 IV AntiDopG (Selbstdoping Spitzensportler) und die grundrechtliche Folgenseite (Art. 12 GG, Sperre als Berufsverbot).
 
-## Eingaben
+## Zuerst klären
 
-- Sportart, Verband, Wettkampfklasse (Spitzensport iSv § 4 VII AntiDopG `[unverifiziert]`?)
-- Substanz / Methode der WADA-Verbotsliste (S0–S9, M1–M3)
-- A-Probe-Mitteilung: Datum, Frist B-Probe, NADA-Anschreiben
-- Verfahrensstand (Anhörung anberaumt? Verbandsentscheidung ergangen? CAS-Frist läuft?)
-- Verteidigungsthese (Kontamination NEM, Verschreibungsfehler, TUE-Antrag, Verfahrensmangel)
-- bisherige Whereabouts-Compliance, frühere Doping-Verstöße
-- ggf. Parallelermittlungen StA nach AntiDopG
+Das Ergebnis hängt vor allem von Substanz, Verteidigungsthese und laufenden Fristen ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Substanz / Methode der WADA-Verbotsliste (S0–S9, M1–M3):** bestimmt den Verstoßtatbestand und den Sanktionsrahmen nach WADC Art. 10.
+- **A-Probe-Mitteilung (Datum, Frist B-Probe, NADA-Anschreiben) und Verfahrensstand (Anhörung anberaumt? Verbandsentscheidung ergangen? CAS-Frist läuft?):** entscheiden, welche Frist gerade läuft und welches Forum zuständig ist.
+- **Verteidigungsthese (Kontamination NEM, Verschreibungsfehler, TUE-Antrag, Verfahrensmangel):** trägt die Herkunftsnachweise für No (Significant) Fault.
+- **Sportart, Verband, Wettkampfklasse (Spitzensport iSv § 4 VII AntiDopG `[unverifiziert]`?):** entscheidet, ob ein paralleles Strafverfahren wegen Selbstdopings droht.
 
-Researcher liefert WADC-Artikel, NADC-Bestimmungen, einschlägiges Verbandsstatut, CAS- und BGH-Leitentscheidungen (Pechstein, Mutu) sowie Standardliteratur (Adolphsen, Pfister/Steiner zu AntiDopG, Holla). Drafter entwirft Anhörungsstellungnahme an NADA und – soweit erforderlich – CAS-Berufungsskizze in Urteilsstil; adressiert Parallelverfahren § 4 IV AntiDopG. Reviewer prüft 21-Tage-Berufungsfrist, Anhörungsrecht, B-Probe-Frist und Berufsfreiheits-Verhältnismäßigkeit.
+Hilfreich, aber nicht entscheidend: bisherige Whereabouts-Compliance, frühere Doping-Verstöße, Parallelermittlungen der StA nach AntiDopG.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

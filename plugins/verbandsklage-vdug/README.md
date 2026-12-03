@@ -26,7 +26,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install verbandsklage-vdug
+/plugin install verbandsklage-vdug@ai-skills-german-law
 ```
 
 ### Gemini Gems

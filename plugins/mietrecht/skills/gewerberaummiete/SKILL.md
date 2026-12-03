@@ -1,7 +1,11 @@
 ---
 name: gewerberaummiete
-description: "Gewerberaummiete – Form langfristiger Mietverträge §§ 550, 578 Abs. 1 S. 2 BGB (seit BEG IV Textform; Übergang Art. 229 § 70 EGBGB) und die Unwirksamkeit von Schriftformheilungsklauseln, Index- und Staffelmiete §§ 557a, 557b BGB, vertragsimmanenter Konkurrenzschutz und Sortimentsbindung, Betriebspflicht und Offenhaltungsklausel, AGB-Kontrolle §§ 305 ff. BGB, Störung der Geschäftsgrundlage § 313 BGB und Art. 240 § 7 EGBGB, Kündigungsfristen § 580a BGB, Vermieterpfandrecht § 562 BGB. Use when ein Gewerberaummietvertrag gestaltet, geprüft, beendet oder eine Anpassung wegen veränderter Umstände verlangt wird."
+description: "Prüft Gewerbemietverträge auf Formmängel (§§ 550, 578 BGB) mit vorzeitiger Kündbarkeit, Wertsicherung, Konkurrenzschutz, Betriebspflicht und Anpassung nach § 313 BGB. Use when ein Laden-, Büro- oder Praxismietvertrag geschlossen, geprüft, angepasst oder vorzeitig beendet werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,23 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Die Gewerberaummiete kennt keinen sozialen Bestandsschutz — dafür ein anderes zentrales Risiko: **§ 550 BGB**. Ein Schriftformmangel macht den auf zehn Jahre geschlossenen Vertrag ordentlich kündbar, und die dagegen üblichen Heilungsklauseln tragen nicht. Diese Skill prüft Schriftform, Wertsicherung, Konkurrenzschutz und Betriebspflicht, kontrolliert die AGB und behandelt die Anpassung wegen Störung der Geschäftsgrundlage.
+Die Gewerberaummiete kennt keinen sozialen Bestandsschutz — dafür ein anderes zentrales Risiko: **§ 550 BGB**. Ein Schriftformmangel macht den auf zehn Jahre geschlossenen Vertrag ordentlich kündbar, und die dagegen üblichen Heilungsklauseln tragen nicht.
 
 **Rechtsstand: Oktober 2026.** Seit dem Vierten Bürokratieentlastungsgesetz (BEG IV) genügt für Gewerberaummietverträge die **Textform** (§ 578 Abs. 1 S. 2 BGB); für Altverträge galt die Schriftform nach Art. 229 § 70 Abs. 1 EGBGB nur noch bis einschließlich 01.01.2026. Für **Wohnraum** bleibt § 550 BGB bei der Schriftform. Zuständig beim BGH ist der **XII. Zivilsenat**.
 
-## Eingaben
+## Zuerst klären
 
-- **Mietvertrag** mit allen Anlagen, Nachträgen und Nebenabreden — vollständig, mit Datumsangaben
-- **Laufzeit**, Verlängerungsoptionen, vereinbarte Kündigungsfristen
-- **Mietstruktur**: Festmiete, Staffel, Index, Umsatzmiete; Wertsicherungsklausel im Wortlaut
-- **Mietzweck / Sortimentsbeschreibung**, Konkurrenzschutz- und Betriebspflichtklauseln
-- **Mitbewerber** im Objekt (bei Einkaufszentren: Mieterstruktur, Centermanagement)
-- Bei Anpassungsverlangen: Umsatzentwicklung, staatliche Maßnahmen, Hilfen, Versicherungsleistungen
-- Ob Verbraucher- oder Unternehmereigenschaft, AGB oder Individualvereinbarung
+Ob ein langfristiger Vertrag hält, entscheidet die Form aller Vertragsbestandteile; danach die Wirksamkeit der Klauseln. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Mietvertrag mit allen Anlagen, Nachträgen und Nebenabreden — vollständig, mit Datumsangaben:** ein einziger formlos geänderter wesentlicher Punkt macht den Vertrag ordentlich kündbar.
+- **Laufzeit, Verlängerungsoptionen, vereinbarte Kündigungsfristen:** die Formfrage stellt sich nur bei Verträgen über mehr als ein Jahr.
+- **Ob Verbraucher- oder Unternehmereigenschaft, AGB oder Individualvereinbarung:** bestimmt den Maßstab der Klauselkontrolle.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Schriftform-Prüfer** arbeitet den gesamten Vertrag samt Nachträgen auf § 550 BGB durch — dieser Schritt entscheidet über die Laufzeitsicherheit und steht deshalb am Anfang. Ein **Entgelt-Prüfer** kontrolliert Wertsicherung, Staffel und Umsatzmiete. Ein **Nutzungs-Prüfer** klärt Mietzweck, Konkurrenzschutz und Betriebspflicht. Ein **AGB-Prüfer** unterzieht die Klauseln der Inhaltskontrolle nach §§ 305 ff. BGB im unternehmerischen Verkehr. Ein **Anpassungs-Prüfer** bewertet § 313 BGB und Art. 240 § 7 EGBGB.
+Hilfreich, aber nicht entscheidend: **Mietstruktur** (Festmiete, Staffel, Index, Umsatzmiete; Wertsicherungsklausel im Wortlaut), **Mietzweck / Sortimentsbeschreibung**, Konkurrenzschutz- und Betriebspflichtklauseln, **Mitbewerber** im Objekt (bei Einkaufszentren: Mieterstruktur, Centermanagement), bei Anpassungsverlangen Umsatzentwicklung, staatliche Maßnahmen, Hilfen, Versicherungsleistungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

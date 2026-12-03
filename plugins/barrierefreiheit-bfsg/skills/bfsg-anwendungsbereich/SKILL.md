@@ -1,6 +1,6 @@
 ---
 name: bfsg-anwendungsbereich
-description: "Anwendungsbereich des Barrierefreiheitsstärkungsgesetzes – abschließender Produktkatalog § 1 Abs. 2 BFSG und Dienstleistungskatalog § 1 Abs. 3 BFSG, Stichtag 28.06.2025, Inhaltsausnahmen § 1 Abs. 4, Kleinstunternehmensausnahme § 3 Abs. 3 iVm der Legaldefinition in § 2 Nr. 17 (weniger als zehn Beschäftigte und höchstens 2 Mio. EUR Umsatz oder Bilanzsumme), Beschränkung auf Verbraucherangebote, Übergangsbestimmungen § 38 mit der Frist 27.06.2030 und der Fünfzehnjahresgrenze für Selbstbedienungsterminals sowie die Abgrenzung zum Recht öffentlicher Stellen nach BGG und BITV 2.0. Use when zu klären ist, ob ein Produkt oder eine Dienstleistung überhaupt dem BFSG unterfällt und ab wann."
+description: "Prüft, ob ein Produkt oder eine Dienstleistung unter das BFSG fällt und ab wann: Kataloge § 1 Abs. 2 und 3 BFSG, Kleinstunternehmen § 3 Abs. 3, Übergang § 38 BFSG, Abgrenzung zu BGG/BITV 2.0. Use when wir klären müssen, ob das Barrierefreiheitsstärkungsgesetz für unser Angebot überhaupt gilt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Der Skill beantwortet die Eingangsfrage jedes Barrierefreiheitsmandats: Ist das Angebot überhaupt erfasst, in welcher Rolle und ab wann. Er arbeitet die beiden **abschließenden** Kataloge des § 1 BFSG ab, prüft die Kleinstunternehmensausnahme in ihrer engen gesetzlichen Fassung und ordnet Altbestände den Übergangsbestimmungen des § 38 zu. Er grenzt außerdem das BFSG vom Recht der öffentlichen Stellen ab, das einem völlig anderen Regime folgt.
 
-## Eingaben
+## Zuerst klären
 
-- Produkt- oder Dienstleistungsbeschreibung, Vertriebsweg, Zielgruppe
-- Rolle: Hersteller, Bevollmächtigter, Einführer, Händler, Dienstleistungserbringer
-- Datum des Inverkehrbringens der Produkte bzw. Beginn der Dienstleistungserbringung
-- Unternehmenskennzahlen: Beschäftigtenzahl, Jahresumsatz, Bilanzsumme
-- Ob sich das Angebot an Verbraucher richtet oder ausschließlich an Unternehmen
-- Bei Websites und Apps: Veröffentlichungsdatum von Medien, Dokumenten, Archivinhalten
-- Bei Selbstbedienungsterminals: Datum der Ingebrauchnahme
-- Bestehende Dienstleistungsverträge mit Datum des Vertragsschlusses
+Ob das BFSG greift, hängt an der Katalogzugehörigkeit, am Verbraucherbezug, an der Unternehmensgröße und an Stichtagen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Produkt- oder Dienstleistungsbeschreibung:** nur die abschließenden Kataloge in § 1 Abs. 2 und 3 BFSG sind erfasst.
+- **Verbraucher- oder reines B2B-Angebot:** Dienstleistungen nur für Unternehmen fallen nicht unter das Gesetz.
+- **Beschäftigte, Umsatz, Bilanzsumme:** die Kleinstunternehmensausnahme des § 3 Abs. 3 BFSG kann Dienstleistungserbringer ganz befreien.
+- **Maßgebliche Daten:** Inverkehrbringen, Vertragsschluss, Ingebrauchnahme von Terminals oder Veröffentlichung von Medien entscheiden über die Übergangsregeln des § 38 BFSG.
 
-Der Researcher beschafft BFSG, BFSGV, die zugrunde liegende Richtlinie (EU) 2019/882 sowie die Leitlinien für Kleinstunternehmen nach § 3 Abs. 3 S. 2 BFSG und die Veröffentlichungen der Bundesfachstelle für Barrierefreiheit. Der Drafter ordnet das Angebot den Katalogen zu und rechnet die Übergangsfristen. Der Reviewer prüft, ob die Kleinstunternehmensausnahme nicht auf Produkte erstreckt wurde, ob der B2C-Bezug tatsächlich vorliegt und ob die Abgrenzung zum BGG sauber gezogen ist.
+Hilfreich, aber nicht entscheidend: Vertriebsweg, Zielgruppe, Rolle in der Lieferkette (Hersteller, Bevollmächtigter, Einführer, Händler, Dienstleistungserbringer).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

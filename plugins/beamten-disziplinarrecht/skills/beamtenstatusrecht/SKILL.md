@@ -1,6 +1,6 @@
 ---
 name: beamtenstatusrecht
-description: "Statusfragen des Beamtenverhältnisses – Ernennung und ihre Fehler §§ 11, 12 BeamtStG, Probezeit, Abgrenzung Umsetzung / Abordnung § 14 BeamtStG / Versetzung § 15 BeamtStG, Dienstunfähigkeit und Zurruhesetzung § 26 BeamtStG, Dienstunfall § 45 BeamtVG und die Meldefrist, Beihilfe, Nebentätigkeit § 40 BeamtStG, Fürsorgepflicht § 45 BeamtStG, Remonstration § 36 BeamtStG. Use when eine beamtenrechtliche Statusmaßnahme (Ernennung, Versetzung, Zurruhesetzung, Nebentätigkeitsversagung, Dienstunfallanerkennung) geprüft oder angegriffen werden soll."
+description: "Prüft beamtenrechtliche Statusmaßnahmen: Ernennung (§§ 11, 12 BeamtStG), Abordnung und Versetzung (§§ 14, 15 BeamtStG), Zurruhesetzung (§ 26 BeamtStG), Dienstunfall (§ 45 BeamtVG), Nebentätigkeit. Use when ein Beamter gegen Versetzung, Zurruhesetzung oder Ablehnung eines Dienstunfalls vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Der Skill ordnet eine beamtenrechtliche Maßnahme statusrechtlich ein und bestimmt den zutreffenden Rechtsbehelf. Die entscheidende Vorfrage ist stets dieselbe: **Handelt es sich um einen Verwaltungsakt?** Von ihrer Beantwortung hängen Klageart, Frist und Eilrechtsschutz ab — und an ihr scheitern die meisten Verfahren, insbesondere bei der Umsetzung. Der Skill deckt Ernennung, ortsbezogene Maßnahmen, Dienstunfähigkeit, Unfallfürsorge, Nebentätigkeit, Fürsorge und Remonstration ab.
 
-## Eingaben
+## Zuerst klären
 
-- Dienstherr (Bund / Land / Kommune), Statusamt, Dienstzeit
-- Konkrete Maßnahme mit Datum, Wortlaut und Rechtsbehelfsbelehrung
-- Bei Ernennung: Urkundeninhalt, Aushändigung, etwaige Fehler (Zuständigkeit, Form, Rückwirkung)
-- Bei ortsbezogener Maßnahme: bisheriger und neuer Dienstposten, Amt im abstrakt-funktionellen Sinn, Behördenwechsel, Ortswechsel
-- Bei Dienstunfähigkeit: amtsärztliches Gutachten, Untersuchungsanordnung, Restleistungsfähigkeit
-- Bei Dienstunfall: Ereignis, Meldedatum, Kausalverlauf, Vorschäden
-- Bei Nebentätigkeit: Art, Umfang, Vergütung, Genehmigungsantrag und Bescheid
-- Bevorstehende Fristen
+Das Ergebnis hängt an der konkreten Maßnahme und daran, welches Recht und welche Fristen gelten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Dienstherr und Statusamt:** Bund, Land oder Kommune entscheiden über BBG oder Landesbeamtengesetz neben dem BeamtStG.
+- **Konkrete Maßnahme mit Datum, Wortlaut und Rechtsbehelfsbelehrung:** erst sie zeigt, ob Umsetzung, Abordnung oder Versetzung vorliegt und welcher Rechtsbehelf binnen welcher Frist statthaft ist.
+- **Bevorstehende Fristen:** Widerspruchs-, Klage- und die Meldefrist beim Dienstunfall sind Ausschlussfristen.
 
-Ein Researcher bestimmt den Rechtskreis (BeamtStG plus Landesbeamtengesetz oder BBG) und beschafft die Normen, das einschlägige Versorgungs- und Beihilferecht sowie die Rechtsprechung des 2. Senats des BVerwG. Ein Drafter ordnet die Maßnahme als Verwaltungsakt oder innerdienstliche Weisung ein, wählt Klageart und Rechtsbehelf und entwirft Widerspruch, Klage oder Remonstration. Ein Reviewer prüft Fristen — insbesondere § 74 VwGO und die Meldefrist des § 45 BeamtVG —, die Klageartwahl und jede Fundstelle; nicht bestätigte Entscheidungen werden mit `[unverifiziert - prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: je nach Maßnahme: Ernennungsurkunde und Aushändigung, bisheriger und neuer Dienstposten mit Ortswechsel, amtsärztliches Gutachten und Untersuchungsanordnung, Unfallhergang mit Meldedatum und Vorschäden, Nebentätigkeitsantrag und Bescheid.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

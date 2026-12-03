@@ -1,7 +1,7 @@
 {
   "name": "urheber-medienrecht",
-  "version": "0.5.0",
-  "description": "Deutsches Urheber- und Medienrecht – Urheberrechtsverletzung mit § 97a UrhG-Abmahnung und dreifacher Schadensberechnung, Lizenzvertrag mit Zweckübertragungslehre und angemessener Vergütung §§ 32, 32a UrhG, medienrechtliche Pflichtenprüfung nach MStV (Impressum § 18, Trennungsgebot, journalistisch-redaktionelle Sorgfaltspflichten, Gegendarstellung). Mit Researcher/Drafter/Reviewer-Subagenten. Schnittstellen UrhDaG, VGG, DSA, Landespressegesetze.",
+  "version": "1.0.0",
+  "description": "Urheber- und Medienrecht: Abmahnung § 97a UrhG und dreifache Schadensberechnung, Lizenzverträge und angemessene Vergütung §§ 32, 32a UrhG, Pflichten nach MStV (Impressum § 18, Gegendarstellung).",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

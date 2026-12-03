@@ -1,6 +1,6 @@
 ---
 name: prodhaftg-herstellerhaftung
-description: "Parallele Anspruchsprüfung verschuldensunabhängige Herstellerhaftung nach §§ 1, 3 ProdHaftG und Produzentenhaftung § 823 I BGB mit Fehlertypologie (Konstruktion, Fabrikation, Instruktion, Produktbeobachtung) und BGH-Beweislastumkehr „Hühnerpest"; einschließlich Weichenstellung zum neuen Produkthaftungsrecht der RL (EU) 2024/2853 (Stichtag Inverkehrbringen 08.12.2026, Software als Produkt, Wegfall der 85-Mio.-EUR-Höchstgrenze). Use when ein Verbraucher durch ein fehlerhaftes Produkt geschädigt wurde oder ein Hersteller die Haftungsexposition für einen Schadensfall einschätzen muss."
+description: "Prüft Schadensersatz für fehlerhafte Produkte nach § 1 ProdHaftG und § 823 I BGB mit Fehlertypen und Beweislast, samt Weiche zur neuen Produkthaftungs-RL (EU) 2024/2853. Use when jemand durch ein fehlerhaftes Produkt geschädigt wurde oder ein Hersteller seine Haftung einschätzen muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -35,19 +35,17 @@ Der Skill prüft Ansprüche aus einem Produktschaden **parallel** auf beiden tra
 >
 > Die Nummerierung der Paragraphen des Ablösegesetzes ist noch nicht endgültig; im Mandat ist auf die Richtlinienartikel abzustellen `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Schadensbild (Personenschaden, Sachschaden privat / gewerblich, Vermögensschaden)
-- Produkt (Bezeichnung, Charge, **Inverkehrbringdatum — Stichtag 08.12.2026**, Zielnutzer)
-- Software-, Cloud- oder KI-Anteil des Produkts; nachträgliche wesentliche Änderungen/Updates
-- Hersteller / Importeur / Quasi-Hersteller (§ 4 ProdHaftG)
-- mutmaßlicher Fehlertyp (Konstruktion, Fabrikation, Instruktion, Produktbeobachtung)
-- Sachverhalt zur Kausalität (Schadenshergang, Beweislage)
-- Position des Mandanten: Geschädigte / Hersteller / Versicherer
+Das Ergebnis hängt vor allem vom Schadensbild, vom Inverkehrbringungsdatum und vom Fehlertyp ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Inverkehrbringdatum (Stichtag 08.12.2026) und Software-, Cloud- oder KI-Anteil mit nachträglichen wesentlichen Änderungen/Updates:** entscheiden, ob altes ProdHaftG oder das neue Recht nach RL (EU) 2024/2853 gilt.
+- **Schadensbild (Personenschaden, Sachschaden privat / gewerblich, Vermögensschaden):** gewerbliche Sachschäden sind nach § 1 I ProdHaftG ausgeschlossen; dann bleibt nur § 823 I BGB.
+- **Mutmaßlicher Fehlertyp (Konstruktion, Fabrikation, Instruktion, Produktbeobachtung) und Sachverhalt zur Kausalität:** bestimmen Haftungsgrundlage, Entlastungsmöglichkeiten und Beweislast.
 
-Researcher liefert ProdHaftG-Statute, § 823 BGB, BGH-Leitentscheidungen („Hühnerpest", „Honda", „Pflegebetten") sowie Kommentarstellen (Foerste/Graf von Westphalen, Kullmann, MüKoBGB Wagner). Drafter erstellt parallele Anspruchsprüfung in Gutachtenstil mit Fehlerzuordnung und Schadensbegründung. Reviewer prüft zuerst die **Regime-Weichenstellung nach dem Stichtag 08.12.2026** (Nr. 7), sodann Fristen (§§ 12, 13 ProdHaftG, §§ 195, 199 BGB), Personenschadens-Blocker und Vollständigkeit der Beweislastdiskussion.
+Hilfreich, aber nicht entscheidend: Produkt (Bezeichnung, Charge, Zielnutzer), Hersteller / Importeur / Quasi-Hersteller (§ 4 ProdHaftG), Position des Mandanten (Geschädigte / Hersteller / Versicherer).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

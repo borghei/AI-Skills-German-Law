@@ -1,6 +1,6 @@
 ---
 name: werkvertrag-maengel
-description: "Prüfung werkvertraglicher Mängelrechte und Beendigungsrechte nach §§ 631–650v BGB – Abnahme § 640 BGB einschließlich fiktiver Abnahme § 640 Abs. 2 BGB, Rechtekatalog § 634 BGB, Selbstvornahme und Vorschuss § 637 BGB, Verjährung § 634a BGB, freie Kündigung § 648 BGB und Kündigung aus wichtigem Grund § 648a BGB sowie Verbraucherbauvertrag §§ 650i ff. BGB mit Widerrufsrecht § 650l BGB. Use when ein Werk mangelhaft ist, die Abnahme streitig ist oder ein Werk- oder Bauvertrag vorzeitig beendet werden soll."
+description: "Prüft Abnahme einschließlich fiktiver Abnahme (§ 640 BGB), Mängelrechte und Selbstvornahme (§§ 634, 637 BGB) und Kündigung (§§ 648, 648a BGB) bei Werk- und Bauverträgen. Use when Handwerker oder Bauunternehmer mangelhaft oder unvollständig geleistet haben oder ein Werkvertrag beendet werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Im Werkvertragsrecht entscheidet ein einziger Zeitpunkt fast alles: die **Abnahme**. Sie bewirkt Fälligkeit der Vergütung, Gefahrübergang, Beweislastumkehr zulasten des Bestellers und Verjährungsbeginn. Dieser Skill bestimmt zuerst den Abnahmestatus — einschließlich der oft übersehenen **fiktiven Abnahme** nach [§ 640 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__640.html) — und arbeitet dann den Rechtekatalog des [§ 634 BGB](https://www.gesetze-im-internet.de/bgb/__634.html) sowie die Beendigungsrechte ab.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp: allgemeiner Werkvertrag, Bauvertrag (§§ 650a ff. BGB), Verbraucherbauvertrag (§§ 650i ff. BGB), Architekten-/Ingenieurvertrag (§§ 650p ff. BGB), Bauträgervertrag (§§ 650u, 650v BGB); VOB/B einbezogen?
-- Leistungsbeschreibung, Vergütung (Pauschale / Einheitspreise / Stundenlohn), Fertigstellungstermin
-- Abnahmestatus: förmliche Abnahme, konkludente Abnahme, Abnahmeverweigerung, Fertigstellungsanzeige mit Datum
-- Mangelbeschreibung; Wesentlichkeit; Vorbehalt bei Abnahme erklärt?
-- Bereits gesetzte Fristen, Zahlungen, Abschlagszahlungen (§ 632a BGB), Sicherheiten
-- Bei Beendigungsabsicht: Kündigungsgrund, bereits erbrachte Leistungen, ersparte Aufwendungen
+Die Abnahme entscheidet fast alles: Fälligkeit, Beweislast, Gefahrübergang, Verjährungsbeginn. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Abnahmestatus:** förmliche Abnahme, konkludente Abnahme, Abnahmeverweigerung, Fertigstellungsanzeige mit Datum; nach Fertigstellungsanzeige droht die fiktive Abnahme.
+- **Vertragstyp:** allgemeiner Werkvertrag, Bauvertrag (§§ 650a ff. BGB), Verbraucherbauvertrag (§§ 650i ff. BGB), Architekten-/Ingenieurvertrag (§§ 650p ff. BGB), Bauträgervertrag (§§ 650u, 650v BGB); VOB/B einbezogen? bestimmt das Regime.
+- **Mangelbeschreibung; Wesentlichkeit; Vorbehalt bei Abnahme erklärt?** wer einen bekannten Mangel ohne Vorbehalt abnimmt, verliert Nacherfüllung, Selbstvornahme, Rücktritt und Minderung (§ 640 Abs. 3 BGB).
+- **Bei Beendigungsabsicht: Kündigungsgrund, bereits erbrachte Leistungen, ersparte Aufwendungen:** entscheiden zwischen freier Kündigung mit Vergütungspflicht und Kündigung aus wichtigem Grund.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute (BGB Werkvertragsrecht, ggf. VOB/B als AGB), Kommentarstellen (Messerschmidt/Voit, Kniffka/Koeble, MüKoBGB) und Rechtsprechung mit Verifikationsmarker.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Abnahme → Mangel → Rechtekatalog → Fristsetzung → Sekundärrechte → Verjährung → Beendigung und entwirft Mängelrüge, Fristsetzung und Kündigung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Abnahmewirkungen, Verjährung § 634a BGB, Schriftform der Kündigung (§ 650h BGB) und Quellenmarker.
+Hilfreich, aber nicht entscheidend: Leistungsbeschreibung, Vergütung (Pauschale / Einheitspreise / Stundenlohn), Fertigstellungstermin, bereits gesetzte Fristen, Zahlungen, Abschlagszahlungen (§ 632a BGB), Sicherheiten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: esrs-berichtspflicht
-description: "Bestimmung der Nachhaltigkeitsberichtspflicht nach CSRD-RL (EU) 2022/2464 und ihrer HGB-Umsetzung – wer ab welchem Geschäftsjahr nach welchen ESRS-Standards berichtet (Anwendungsbereich, Größenkriterien, Konzernebene, Zeitplan). Use when geklärt werden muss, ob und ab wann ein Unternehmen einen Nachhaltigkeitsbericht erstellen muss und welchen Inhalt dieser hat."
+description: "Klärt, ob und ab welchem Geschäftsjahr ein Unternehmen nach CSRD-RL (EU) 2022/2464 und §§ 289b, 315b HGB nachhaltigkeitsberichtspflichtig ist: Schwellen, Konzernebene, Befreiungen, ESRS. Use when gefragt wird, ob und ab wann wir einen Nachhaltigkeitsbericht erstellen müssen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -28,17 +32,17 @@ Diese Skill klärt die Eingangsfrage jeder CSRD-Beratung: **Ist das Unternehmen 
 >
 > **Deutschland hat die CSRD bislang nicht umgesetzt** (Regierungsentwurf eines CSRD-Umsetzungsgesetzes vom 03.09.2025, Anhörung im Rechtsausschuss 13.04.2026). Bis zur Umsetzung gilt für das nationale Recht weiter das NFRD-Regime der §§ 289b ff. HGB. Der Stand des deutschen Verfahrens ist `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Rechtsform, Kapitalmarktorientierung
-- Beschäftigtenzahl (Jahresdurchschnitt), Bilanzsumme, Nettoumsatz — Einzel- und Konzernebene
-- Konzernstruktur (Mutter-/Tochterunternehmen, Befreiungstatbestände)
-- Bisherige Berichtspraxis (NFRD-Erklärung, freiwilliger Bericht)
-- Geschäftsjahr (kalender- oder abweichend)
+Das Ergebnis hängt an den Größenmerkmalen und an der Konzernstruktur. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beschäftigte und Nettoumsatz:** die Schwellen sind kumulativ zu prüfen und entscheiden über Pflicht oder Herausfallen.
+- **Konzernstruktur:** Mutter- oder Tochterstellung und Befreiungstatbestände nach § 315b HGB können die Einzelpflicht verdrängen.
+- **Kapitalmarktorientierung und Rechtsform:** bestimmen, ob das Unternehmen überhaupt in den Anwendungsbereich fällt.
 
-Die Bearbeitung folgt einer Kette spezialisierter Rollen. Ein **Scoping-Agent** prüft den Anwendungsbereich und die Größenkriterien auf Einzel- und Konzernebene und ermittelt das maßgebliche Erstanwendungs-Geschäftsjahr. Ein **Inhalts-Agent** leitet aus der Wesentlichkeitsanalyse die zu berichtenden ESRS-Datenpunkte ab und ordnet sie den §§ 289b–289e HGB (bzw. künftig den neuen HGB-Vorschriften) zu. Ein **Konzern-Agent** prüft Befreiungs- und Einbeziehungstatbestände nach § 315b HGB. Ein **Verifikations-Agent** gleicht jede Schwellenwert- und Datumsangabe gegen EUR-Lex und den aktuellen Gesetzesstand ab und markiert Unsicheres mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: Bilanzsumme, bisherige Berichtspraxis (NFRD-Erklärung, freiwilliger Bericht), Geschäftsjahr (kalendergleich oder abweichend).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

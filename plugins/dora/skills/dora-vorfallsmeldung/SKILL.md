@@ -1,7 +1,11 @@
 ---
 name: dora-vorfallsmeldung
-description: "Klassifizierung und Meldung IKT-bezogener Vorfälle nach DORA – Behandlungsprozess Art. 17 DORA, Klassifizierung Art. 18 DORA, Meldung schwerwiegender Vorfälle Art. 19 DORA mit der Fristenkaskade 4h/72h/1 Monat. Use when ein Finanzunternehmen einen IKT-Vorfall klassifizieren und die Meldekette an die zuständige Behörde aufsetzen muss."
+description: "Klassifiziert IKT-Vorfälle nach DORA und steuert die Meldekette an BaFin/Bundesbank: Klassifizierung (Art. 18 DORA), Meldung schwerwiegender Vorfälle (Art. 19 DORA) mit 4h/72h/1 Monat. Use when bei einer Bank, Versicherung oder einem Zahlungsinstitut gerade ein IT-Ausfall oder Cyberangriff läuft."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-DORA verlangt von Finanzunternehmen einen geschlossenen Prozess zur **Behandlung, Klassifizierung und Meldung** IKT-bezogener Vorfälle. Anders als bei einer freien Risikoabwägung sind die **Schwellen** (RTS 2024/1772) und die **Meldefristen** rechtlich determiniert. Dieser Skill prüft die Erheblichkeit, klassifiziert den Vorfall und orchestriert die Meldekette an die zuständige Behörde (in DE: BaFin/Deutsche Bundesbank).
+DORA verlangt von Finanzunternehmen einen geschlossenen Prozess zur **Behandlung, Klassifizierung und Meldung** IKT-bezogener Vorfälle. Anders als bei einer freien Risikoabwägung sind die **Schwellen** (RTS 2024/1772) und die **Meldefristen** rechtlich determiniert. Zuständige Behörde in DE: BaFin/Deutsche Bundesbank.
 
-## Eingaben
+## Zuerst klären
 
-- Art des Finanzunternehmens (CRR-Institut, Versicherer, KVG, Zahlungsinstitut, CASP)
-- Vorfallsbeschreibung (Ausfall, Cyberangriff, Datenintegritätsverlust, Drittparteienvorfall)
-- Zeitpunkt der **Entdeckung** des Vorfalls
-- Betroffene kritische oder wichtige Funktionen, Anzahl betroffener Kunden, geografische Ausbreitung
-- Dauer der Betriebsunterbrechung, Datenverlust, wirtschaftliche Auswirkungen
-- Bereits informierte Stellen (BaFin, Bundesbank, andere Aufsicht)
+Am stärksten bestimmt das Ergebnis, ob der Vorfall die Klassifizierungsschwellen der RTS 2024/1772 überschreitet, denn nur dann läuft die Fristenkaskade. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitpunkt der Entdeckung und der Klassifizierung:** an ihm hängen die 4-Stunden- und 24-Stunden-Frist der Erstmeldung.
+- **Auswirkungen (Kunden, Dauer, Datenverlust, Geografie, wirtschaftlicher Schaden):** das sind die Kriterien, nach denen der Vorfall als schwerwiegend gilt oder nicht.
+- **Betroffene kritische oder wichtige Funktionen:** ein Treffer hier macht die Schwerwiegend-Einstufung deutlich wahrscheinlicher.
+- **Art des Finanzunternehmens:** bestimmt die zuständige Behörde und mögliche Parallelmeldungen.
 
-Der Skill arbeitet in drei gedanklichen Rollen. Ein **Klassifizierungs-Agent** misst den Vorfall an den Primär- und Sekundärkriterien des Art. 18 DORA und der RTS 2024/1772 (betroffene Kunden, Reputationswirkung, Dauer/Ausfallzeit, geografische Ausbreitung, Datenverlust, wirtschaftliche Auswirkungen) und entscheidet, ob „schwerwiegend". Ein **Fristen-Agent** legt aus dem Entdeckungszeitpunkt die drei Meldetermine fest und überwacht sie. Ein **Verzahnungs-Agent** prüft, ob parallel eine NIS2- (§ 32 BSIG) oder DSGVO-Meldung (Art. 33 DSGVO) ausgelöst wird. Die Rollen schreiben in ein gemeinsames Meldedossier; der Mensch (Leitungsorgan) gibt frei.
+Hilfreich, aber nicht entscheidend: Vorfallsbeschreibung (Ausfall, Cyberangriff, Integritätsverlust, Drittparteienvorfall), bereits informierte Stellen (BaFin, Bundesbank, andere Aufsicht).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

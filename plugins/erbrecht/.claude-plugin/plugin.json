@@ -1,7 +1,7 @@
 {
   "name": "erbrecht",
-  "version": "0.5.0",
-  "description": "Erbrecht (Fachanwaltschaft). Testament und Erbvertrag §§ 1937 ff., 2274 ff. BGB, Pflichtteil §§ 2303 ff. BGB, Erbschein, Erbengemeinschaft, Erbschaftsteuer.",
+  "version": "1.0.0",
+  "description": "Erbrecht (Fachanwaltschaft): gesetzliche Erbfolge, Testament prüfen und gestalten (Berliner Testament, Erbvertrag), Pflichtteil, Ausschlagung, Erbschein und ENZ, Erbengemeinschaft, Testamentsvollstreckung, Erbschaftsteuer.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

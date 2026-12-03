@@ -1,7 +1,11 @@
 ---
 name: akteneinsicht-verteidiger
-description: "Prüfung des Akteneinsichtsrechts des Verteidigers nach § 147 StPO – Umfang, Versagung bei Gefährdung des Untersuchungszwecks (§ 147 Abs. 2), Akteneinsicht des unverteidigten Beschuldigten (§ 147 Abs. 4), Form der Gewährung § 32f StPO. Use when Akteneinsicht beantragt, verweigert oder beschränkt wurde und Umfang, Zeitpunkt und Rechtsschutz zu klären sind."
+description: "Prüft und erzwingt Akteneinsicht im Strafverfahren: Umfang und Versagung wegen Gefährdung des Untersuchungszwecks (§ 147 StPO), unverteidigter Beschuldigter, Form nach § 32f StPO, Rechtsschutz. Use when die Staatsanwaltschaft Akteneinsicht verweigert, verzögert oder nur teilweise gewährt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,17 @@ test: ./test.md
 
 Effektive Verteidigung setzt Aktenkenntnis voraus (Grundsatz des fairen Verfahrens, Art. 6 EMRK; rechtliches Gehör). Dieser Skill prüft das **Akteneinsichtsrecht des Verteidigers** nach [§ 147 StPO](https://www.gesetze-im-internet.de/stpo/__147.html): **Umfang**, die **Versagungsgründe** im laufenden Ermittlungsverfahren, den **Zeitpunkt** und die Sonderlage des unverteidigten Beschuldigten.
 
-## Eingaben
+## Zuerst klären
 
-- Verfahrensstand (Ermittlungsverfahren / Abschlussvermerk erfolgt / nach Anklage)
-- Ist der Beschuldigte verteidigt oder unverteidigt?
-- Wurde Akteneinsicht beantragt? Datum, Reaktion der StA
-- Begründung einer etwaigen Versagung?
-- Untersuchungshaft anhängig?
-- Betroffene besonders sensible Aktenteile?
+Am stärksten bestimmt das Ergebnis der Verfahrensstand, weil die Staatsanwaltschaft nur bis zum Abschluss der Ermittlungen versagen darf. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verfahrensstand (Ermittlungsverfahren, Abschlussvermerk, Anklage):** nach dem Abschlussvermerk entfällt die Versagung nach § 147 Abs. 2 StPO.
+- **Untersuchungshaft:** bei Haft müssen die für die Haftfrage wesentlichen Aktenteile trotz Gefährdung des Untersuchungszwecks zugänglich sein.
+- **Verteidigt oder unverteidigt:** der unverteidigte Beschuldigte hat nur das eingeschränkte Recht nach § 147 Abs. 4 StPO.
 
-Der **Researcher** ordnet den Sachverhalt den Absätzen des § 147 StPO zu (Umfang, Versagung, unverteidigter Beschuldigter) und verifiziert jede Norm gegen gesetze-im-internet.de; er erfindet keine Aktenzeichen. Der **Drafter** formuliert den Antrag auf Akteneinsicht bzw. den Antrag auf gerichtliche Entscheidung und arbeitet Umfang und Versagungsgründe heraus. Der **Reviewer** prüft gegenläufig, ob die Versagung „Gefährdung des Untersuchungszwecks" trägt, ob bei Untersuchungshaft die haftrelevanten Informationen offenzulegen sind und ob der Zeitpunkt gewahrt ist; unbestätigte Rechtsprechung kennzeichnet er mit `[unverifiziert – prüfen]`.
+Hilfreich, aber nicht entscheidend: Datum des Antrags und Reaktion der StA, Begründung einer Versagung, besonders sensible Aktenteile.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,7 @@
 {
   "name": "versicherungsrecht",
-  "version": "0.5.0",
-  "description": "Deutsches Versicherungsvertragsrecht (VVG) aus Praxisperspektive – Deckungsprüfung in drei Stufen (Versicherungsfall unter AVB, kein Risikoausschluss, keine Leistungsfreiheit) mit Unklarheitenregel § 305c II BGB und AGB-Kontrolle §§ 307 ff. BGB; vorvertragliche Anzeigepflicht §§ 19–22 VVG und Obliegenheiten §§ 28 ff. VVG inkl. Quotelung, Kausalitätsgegenbeweis und Belehrungspflichten; Haftung des Versicherungsmaklers §§ 60–63 VVG mit Marktauswahl, Beratungsdokumentation und Schadensersatz. Mit Researcher/Drafter/Reviewer-Subagenten.",
+  "version": "1.0.0",
+  "description": "Versicherungsrecht: Deckungsprüfung nach VVG und AVB, Anzeigepflicht §§ 19–22 VVG, Obliegenheiten § 28 VVG mit Quotelung, Maklerhaftung §§ 60–63 VVG.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

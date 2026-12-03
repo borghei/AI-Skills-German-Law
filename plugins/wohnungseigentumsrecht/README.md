@@ -44,7 +44,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install wohnungseigentumsrecht
+/plugin install wohnungseigentumsrecht@ai-skills-german-law
 ```
 
 ### Gemini Gems

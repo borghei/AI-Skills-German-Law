@@ -1,7 +1,11 @@
 ---
 name: untersuchungshaft
-description: "Prüfung der Untersuchungshaft – dringender Tatverdacht und Haftgründe § 112 StPO (Flucht, Fluchtgefahr, Verdunkelungsgefahr), Wiederholungsgefahr § 112a StPO, Aussetzung des Vollzugs § 116 StPO, Sechs-Monats-Haftprüfung §§ 121, 122 StPO. Use when ein Haftbefehl auf Rechtmäßigkeit, Verhältnismäßigkeit und Außervollzugsetzung zu prüfen ist."
+description: "Prüft einen Haftbefehl und Wege aus der U-Haft: dringender Tatverdacht und Haftgründe (§§ 112, 112a StPO), Außervollzugsetzung (§ 116 StPO), Sechs-Monats-Haftprüfung (§§ 121, 122 StPO). Use when jemand festgenommen wurde oder in U-Haft sitzt und Haftprüfung oder Haftbeschwerde ansteht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,18 @@ test: ./test.md
 
 Untersuchungshaft ist der schwerste Eingriff im Ermittlungsverfahren (Art. 2 Abs. 2, Art. 104 GG; Unschuldsvermutung). Dieser Skill prüft den Haftbefehl auf **dringenden Tatverdacht**, das Vorliegen eines **Haftgrundes**, die **Verhältnismäßigkeit** und die Möglichkeit der **Außervollzugsetzung** sowie die Fristen der besonderen Haftprüfung nach sechs Monaten.
 
-## Eingaben
+## Zuerst klären
 
-- Tatvorwurf, einschlägige Norm, Straferwartung
-- Datum des Haftbefehls / Beginn der Untersuchungshaft
-- Im Haftbefehl genannter Haftgrund
-- Persönliche Verhältnisse (Wohnsitz, soziale Bindungen, Arbeit, Pass)
-- Frühere Verstöße / einschlägige Vorstrafen
-- Bereits gestellte Haftprüfungs- oder Beschwerdeanträge?
+Am stärksten bestimmt das Ergebnis der im Haftbefehl genannte Haftgrund im Verhältnis zu den persönlichen Bindungen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Haftgrund laut Haftbefehl:** an ihm setzt die Verteidigung an; Fluchtgefahr lässt sich oft mit Auflagen nach § 116 StPO auffangen.
+- **Persönliche Verhältnisse (Wohnsitz, Bindungen, Arbeit, Pass):** sie sind das Hauptargument gegen Fluchtgefahr.
+- **Tatvorwurf und Straferwartung:** eine hohe Straferwartung stützt Fluchtgefahr, eine niedrige macht die Haft unverhältnismäßig.
+- **Beginn der Untersuchungshaft:** ab ihm läuft die Sechs-Monats-Frist bis zur Haftprüfung durch das OLG.
 
-Der **Researcher** ordnet den im Haftbefehl genannten Haftgrund den Tatbeständen des § 112 bzw. § 112a StPO zu und verifiziert jede Norm gegen gesetze-im-internet.de; er erfindet keine Aktenzeichen. Der **Drafter** formuliert den Haftprüfungs- oder Haftbeschwerdeantrag und arbeitet Verhältnismäßigkeit sowie mildere Mittel nach § 116 StPO heraus. Der **Reviewer** prüft gegenläufig, ob der dringende Tatverdacht trägt, ob die Fluchtgefahr substantiiert ist und ob die Sechs-Monats-Frist läuft; unbestätigte Rechtsprechung kennzeichnet er mit `[unverifiziert – prüfen]`.
+Hilfreich, aber nicht entscheidend: Datum des Haftbefehls, einschlägige Vorstrafen oder frühere Verstöße, bereits gestellte Haftprüfungs- oder Beschwerdeanträge.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: wphg-marktmissbrauch
-description: "Prüfung von Insiderhandel und Marktmanipulation nach MAR (VO (EU) 596/2014) iVm WpHG – Insiderinformation Art. 7, Verbote Art. 14/15, Ausnahme Legitimate Behaviour Art. 9, Ad-hoc-Publizität Art. 17 (inkl. Selbstaufschub Abs. 4), Insiderliste Art. 18, Directors' Dealings Art. 19, Sanktionen Art. 30 MAR und §§ 38, 119 WpHG. Use when ein Emittent vor einer transaktions- oder informationsbedingten Marktmissbrauchsfrage steht (M&A, Restrukturierung, vorzeitige Bilanzdaten, Vorstandsgeschäfte)."
+description: "Prüft Insiderinformation, Insiderhandel und Marktmanipulation nach MAR (VO (EU) 596/2014): Ad-hoc-Pflicht und Aufschub (Art. 17 MAR), Insiderliste, Directors' Dealings. Use when ein börsennotierter Emittent klären muss, ob er etwas ad hoc melden muss oder ein Geschäft Insiderrecht berührt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -29,17 +29,17 @@ Der Skill prüft die zentralen Marktmissbrauchstatbestände nach der **Marktmiss
 >
 > Weiter im Paket enthalten: ESG-Angaben im Prospekt, ein **verbindliches standardisiertes Prospektformat mit vorgegebener Reihenfolge**, Reduzierung der geprüften Historienabschlüsse auf **ein Jahr**, neue gesetzliche Prüfungs- und Billigungsfristen sowie angepasste Meldungen zu Eigengeschäften von Führungskräften und zu Rückkauf-/Stabilisierungsmaßnahmen.
 
-## Eingaben
+## Zuerst klären
 
-- Emittent (idR börsennotierte AG / SE) und ISIN / Handelsplatz (regulierter Markt iSv § 32 BörsG, Freiverkehr, MTF)
-- konkrete Information / Vorhaben (M&A, Restrukturierung, Bilanzkennzahlen, Vorstandswechsel, behördliche Verfahren)
-- Stand der Information (Verhandlungsstufe, Term Sheet, LOI, Vertragsschluss, Closing)
-- bekannter Personenkreis (Vorstand, Aufsichtsrat, Berater) und ggf. bestehende Insiderliste
-- Zweck der Anfrage: präventive Compliance-Beratung, Aufschub-Entscheidung, Reaktion auf BaFin-Verfahren, Verteidigung gegen Anlegerklagen
+Das Ergebnis hängt vor allem davon ab, wie weit das Vorhaben fortgeschritten ist und wo die Wertpapiere gehandelt werden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Emittent mit ISIN und Handelsplatz (regulierter Markt iSv § 32 BörsG, Freiverkehr, MTF):** entscheidet, ob die MAR nach Art. 2 überhaupt anwendbar ist.
+- **Konkrete Information und ihr Stand (M&A, Restrukturierung, Bilanzkennzahlen, Vorstandswechsel, behördliche Verfahren; Verhandlungsstufe, Term Sheet, LOI, Vertragsschluss, Closing):** trägt die Prüfung der Kursrelevanz und ob schon ein Zwischenschritt eine Insiderinformation ist.
+- **Zweck der Anfrage (präventive Compliance-Beratung, Aufschub-Entscheidung, Reaktion auf BaFin-Verfahren, Verteidigung gegen Anlegerklagen):** wählt zwischen Veröffentlichungs- oder Aufschubentscheidung und Verteidigung.
 
-Researcher liefert MAR-Artikel in der seit dem 05.06.2026 geltenden Fassung, die Delegierte Verordnung mit dem Katalog der zeitlich gestreckten Vorgänge, WpHG-Sanktionsnormen, EuGH-Rspr. (Geltl/Daimler zur "präzisen Information" in mehrstufigen Prozessen — **nur noch für Art. 7 MAR**, Lafonta zur Kursrelevanz), BGH-Rspr. (IKB, EM.TV) und BaFin-Emittentenleitfaden. Drafter prüft im Gutachtenstil, entwirft ggf. Ad-hoc-Mitteilung und Aufschub-Dokumentation. Reviewer prüft, ob das maßgebliche **Endereignis** zutreffend bestimmt, der Aufschub Art. 17 IV dokumentiert und die Insiderliste angesprochen wurde.
+Hilfreich, aber nicht entscheidend: bekannter Personenkreis (Vorstand, Aufsichtsrat, Berater) und bestehende Insiderliste.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -105,15 +105,14 @@ Führungskräfte (Vorstand, Aufsichtsrat sowie ihnen "eng verbundene Personen" i
 
 | Norm | Sanktion |
 |---|---|
-| Art. 30 MAR + § 120 WpHG | Verwaltungssanktion: natP bis 5 Mio. EUR bzw. dreifacher Gewinn; jurP bis 15 Mio. EUR / 15 % Jahresumsatz Konzern |
-| § 119 WpHG | Ordnungswidrigkeit (Bußgeld) |
-| § 38 WpHG | Strafvorschrift Insiderhandel / Manipulation – Freiheitsstrafe bis 5 Jahre (qualifiziert nach § 38 V WpHG) |
-| §§ 826, 823 II BGB iVm § 38 WpHG / Art. 17 MAR | Anlegerschadensersatz – BGH-Linie IKB, EM.TV `[unverifiziert]` |
+| Art. 30 MAR + § 120 WpHG | Ordnungswidrigkeit (Bußgeld), u. a. Marktmanipulation (§ 120 Abs. 2 Nr. 3, Abs. 15 Nr. 2): natP bis 5 Mio. EUR (Abs. 18) bzw. dreifacher Gewinn (Abs. 18d); jurP bis 15 Mio. EUR (Abs. 18a) / 15 % Jahresumsatz Konzern (Abs. 18b) |
+| § 119 WpHG | Straftat: Marktmanipulation mit Preiseinwirkung (Abs. 1) und Insidergeschäfte nach Art. 14 MAR (Abs. 3) – Freiheitsstrafe bis 5 Jahre oder Geldstrafe; qualifiziert (u. a. gewerbs- oder bandenmäßig) 1 bis 10 Jahre (§ 119 Abs. 5 WpHG) |
+| §§ 826, 823 II BGB iVm § 119 WpHG / Art. 17 MAR | Anlegerschadensersatz – BGH-Linie IKB, EM.TV `[unverifiziert]` |
 | BaFin Naming and Shaming, Art. 34 MAR | Veröffentlichung der Sanktion auf bafin.de |
 
-### 9. Strafrechtliche Schwelle § 38 WpHG
+### 9. Strafrechtliche Schwelle § 119 WpHG
 
-Die strafrechtliche Sanktion setzt nach BGH-Rspr. einen wirtschaftlichen Vorteil bzw. ein bedeutendes Umsatzvolumen voraus; bei geringfügigen Verstößen verbleibt es bei der Ordnungswidrigkeit nach § 119 WpHG. Im Mandat: subjektiver Tatbestand (Vorsatz / Leichtfertigkeit) sorgfältig prüfen.
+Strafbar ist Marktmanipulation nur, wenn die vorsätzliche Handlung tatsächlich auf den Preis einwirkt (§ 119 Abs. 1 WpHG); fehlt die Preiseinwirkung, bleibt es bei der Ordnungswidrigkeit nach § 120 Abs. 2 Nr. 3, Abs. 15 Nr. 2 WpHG. Insidergeschäfte sind nach § 119 Abs. 3 WpHG strafbar. § 38 WpHG regelt seit der Neunummerierung 2018 Mitteilungspflichten beim Halten von Instrumenten, nicht mehr Straftaten. Im Mandat: subjektiver Tatbestand (Vorsatz / Leichtfertigkeit) sorgfältig prüfen.
 
 ## Quellen und Zitierweise
 
@@ -131,9 +130,8 @@ Verbindlich: [`../../../references/zitierweise.md`](https://github.com/borghei/A
 ### Deutsches Recht
 
 - [§§ 33 ff. WpHG](https://www.gesetze-im-internet.de/wphg/__33.html) (Stimmrechtsmeldungen)
-- [§ 38 WpHG](https://www.gesetze-im-internet.de/wphg/__38.html) (Strafvorschriften)
-- [§ 119 WpHG](https://www.gesetze-im-internet.de/wphg/__119.html) (Bußgeldvorschriften)
-- [§ 120 WpHG](https://www.gesetze-im-internet.de/wphg/__120.html) (Bußgeldhöhe)
+- [§ 119 WpHG](https://www.gesetze-im-internet.de/wphg/__119.html) (Strafvorschriften)
+- [§ 120 WpHG](https://www.gesetze-im-internet.de/wphg/__120.html) (Bußgeldvorschriften)
 - BaFin-Emittentenleitfaden Modul C (Marktmissbrauch / Ad-hoc-Publizität)
 
 ### Kommentare
@@ -141,7 +139,7 @@ Verbindlich: [`../../../references/zitierweise.md`](https://github.com/borghei/A
 - Klöhn, in: Klöhn, MAR, 1. Aufl. 2018, Art. 7 Rn. 1 ff.; Art. 17 Rn. 1 ff.
 - Mülbert/Sajnovits, in: Assmann/Schneider/Mülbert, WpHG/MAR, 8. Aufl. 2024, Art. 7 MAR Rn. 1 ff.
 - Pawlik, in: KapMRK (Schwark/Zimmer), 5. Aufl. 2020, Art. 17 MAR Rn. 1 ff.
-- Just, in: Just/Voß/Ritz/Becker, WpHG, 1. Aufl. 2015, § 38 Rn. 1 ff.
+- Just, in: Just/Voß/Ritz/Becker, WpHG, 1. Aufl. 2015, § 38 aF Rn. 1 ff. (vor der Neunummerierung; heute § 119 WpHG)
 
 ### Rechtsprechung (`[unverifiziert – prüfen in curia.europa.eu / juris / bafin.de]`)
 
@@ -176,7 +174,7 @@ IV. Rechtliche Bewertung
        d) Aufschub (Art. 17 IV) – drei Voraussetzungen
     5. Insiderliste (Art. 18) – Pflichten Emittent (auch für Zwischenschritte!)
     6. Directors' Dealings (Art. 19) – Closed Period
-    7. Sanktionsrisiko (Art. 30 MAR, §§ 119, 38 WpHG)
+    7. Sanktionsrisiko (Art. 30 MAR, §§ 119, 120 WpHG)
 
 V. Fristtabelle
    - Ad-hoc unverzüglich               (Art. 17 I MAR)

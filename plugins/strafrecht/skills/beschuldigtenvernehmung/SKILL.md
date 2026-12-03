@@ -1,7 +1,11 @@
 ---
 name: beschuldigtenvernehmung
-description: "Prüfung der Beschuldigtenvernehmung – Belehrung über Schweigerecht und Verteidigerkonsultation § 136 StPO, verbotene Vernehmungsmethoden und Verwertungsverbot § 136a StPO, polizeiliche Vernehmung im Ermittlungsverfahren § 163a StPO. Use when ein Belehrungsfehler oder eine verbotene Vernehmungsmethode auf ein Beweisverwertungsverbot zu prüfen ist."
+description: "Prüft eine konkrete Beschuldigtenvernehmung auf Fehler: Belehrung über Schweigerecht und Verteidigerkonsultation (§§ 136, 163a StPO), verbotene Vernehmungsmethoden (§ 136a StPO), Widerspruch. Use when jemand bei Polizei oder Staatsanwaltschaft ausgesagt hat und die Aussage angegriffen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,18 @@ test: ./test.md
 
 Die Aussage des Beschuldigten ist nur verwertbar, wenn die Vernehmung **ordnungsgemäß** war. Dieser Skill prüft die **Belehrung** nach [§ 136 StPO](https://www.gesetze-im-internet.de/stpo/__136.html) (Schweigerecht, Verteidigerkonsultation), das Verbot bestimmter Methoden nach [§ 136a StPO](https://www.gesetze-im-internet.de/stpo/__136a.html) und die Übertragung dieser Garantien auf die polizeiliche Vernehmung ([§ 163a StPO](https://www.gesetze-im-internet.de/stpo/__163a.html)). Im Mittelpunkt steht die Frage, ob ein **Belehrungsfehler** oder eine verbotene Methode zu einem **Beweisverwertungsverbot** führt.
 
-## Eingaben
+## Zuerst klären
 
-- Wer hat vernommen (Polizei / StA / Richter)?
-- Wurde belehrt? Wortlaut/Protokoll vorhanden?
-- Wurde auf das **Schweigerecht** und die **Verteidigerkonsultation** hingewiesen?
-- Hat der Beschuldigte einen Verteidiger verlangt? Reaktion?
-- Anhaltspunkte für Täuschung, Drohung, Zwang, Ermüdung?
-- Wurde der Aussage in der Hauptverhandlung widersprochen?
+Am stärksten bestimmt das Ergebnis, ob und wie belehrt wurde und was nach einem Verteidigerwunsch geschah. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Belehrung über Schweigerecht und Verteidigerkonsultation (Wortlaut, Protokoll):** ein Belehrungsfehler führt grundsätzlich zum Verwertungsverbot, aber nur bei rechtzeitigem Widerspruch.
+- **Verteidigerwunsch und Reaktion:** eine fortgesetzte Vernehmung trotz Verteidigerwunsch ist ein eigenständiger Verfahrensfehler.
+- **Anhaltspunkte für Täuschung, Drohung, Zwang oder Ermüdung:** verbotene Vernehmungsmethoden nach § 136a StPO führen zu einem Verwertungsverbot, das nicht von einem Widerspruch abhängt.
+- **Widerspruch in der Hauptverhandlung:** ohne ihn ist ein Belehrungsfehler nach der Widerspruchslösung verloren.
 
-Der **Researcher** ordnet den Ablauf den Vorgaben der §§ 136, 136a, 163a StPO zu und verifiziert jede Norm gegen gesetze-im-internet.de; konkrete BGH-Aktenzeichen werden nicht erfunden, sondern generisch beschrieben oder mit `[unverifiziert – prüfen]` markiert. Der **Drafter** formuliert die Widerspruchsbegründung bzw. den Verwertungswiderspruch und arbeitet Belehrungsfehler und Methodenverbot heraus. Der **Reviewer** prüft gegenläufig, ob die Belehrung vollständig war, ob ein Verwertungsverbot greift und ob rechtzeitig widersprochen wurde.
+Hilfreich, aber nicht entscheidend: vernehmende Stelle (Polizei, StA, Richter).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

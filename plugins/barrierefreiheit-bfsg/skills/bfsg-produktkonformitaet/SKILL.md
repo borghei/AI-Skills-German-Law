@@ -1,6 +1,6 @@
 ---
 name: bfsg-produktkonformitaet
-description: "Produktkonformität nach dem BFSG – Herstellerpflichten § 6 mit technischer Dokumentation nach Anlage 2, Konformitätsbewertungsverfahren, EU-Konformitätserklärung § 18 und CE-Kennzeichnung § 19, Kennzeichnungs- und Informationspflichten § 7, Bevollmächtigter § 8, Einführerpflichten §§ 9, 10, Händlerpflichten § 11, Rollenwechsel § 12, Wirtschaftsakteursangabe § 13, Konformitätsvermutung durch harmonisierte Normen § 4 und technische Spezifikationen § 5, Ausnahmen §§ 16, 17 nebst Anlage 4, Marktüberwachung §§ 20–27 mit Anhörungsfrist von mindestens zehn Tagen nach § 22 Abs. 2 sowie Bußgelder bis 100.000 EUR nach § 37. Use when ein erfasstes Produkt in Verkehr gebracht, eingeführt oder vertrieben wird oder eine Marktüberwachungsbehörde beanstandet."
+description: "Produktkonformität nach BFSG: Pflichten von Hersteller, Einführer und Händler (§§ 6–12 BFSG), Konformitätserklärung und CE (§§ 18, 19 BFSG), Marktüberwachung. Use when ein erfasstes Produkt in Verkehr gebracht, eingeführt oder vertrieben wird oder die Marktüberwachung beanstandet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill führt die Produktseite des BFSG von der Konformitätsplanung bis zur behördlichen Beanstandung. Er ordnet dem Mandanten seine Rolle in der Lieferkette zu, arbeitet die jeweiligen Pflichtenkataloge ab, prüft die beiden Ausnahmetatbestände in ihrer richtigen Reihenfolge und entwirft die Reaktion auf ein Marktüberwachungsverfahren.
 
-## Eingaben
+## Zuerst klären
 
-- Produkt und Zuordnung zum Katalog des § 1 Abs. 2 BFSG
-- Rolle: Hersteller, Bevollmächtigter, Einführer, Händler — und ob eine Rolle nach § 12 BFSG wechselt
-- Datum des Inverkehrbringens; bei Serienfertigung: Änderungen an Entwurf oder Merkmalen
-- Vorhandene technische Dokumentation, EU-Konformitätserklärung, CE-Kennzeichnung
-- Herangezogene harmonisierte Normen oder technische Spezifikationen
-- Etwaige Beurteilungen nach § 16 (grundlegende Veränderung) oder § 17 (unverhältnismäßige Belastung)
-- Bei behördlichem Verfahren: Schreiben der Marktüberwachungsbehörde, Fristsetzung, Anhörung
+Die Rolle in der Lieferkette bestimmt, welche Pflichten überhaupt geschuldet sind. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle und möglicher Rollenwechsel:** Hersteller, Bevollmächtigter, Einführer und Händler haben unterschiedliche Pflichten, und § 12 BFSG kann Herstellerpflichten auslösen.
+- **Produkt und Katalogzuordnung:** nur Produkte nach § 1 Abs. 2 BFSG sind erfasst.
+- **Datum des Inverkehrbringens:** es entscheidet über Bestandsschutz und bei Serienfertigung über die Folgen späterer Änderungen.
+- **Behördliches Verfahren:** Schreiben, Fristsetzung und Anhörung nach § 22 Abs. 2 BFSG geben den Zeitplan vor.
 
-Der Researcher beschafft BFSG, BFSGV, Anlagen 1 bis 4, die Richtlinie (EU) 2019/882 samt Anhang I, die VO (EU) 2019/1020 und die von der Bundesfachstelle für Barrierefreiheit nach § 3 Abs. 2 BFSGV veröffentlichten Standards und Konformitätstabellen. Der Drafter erstellt die Pflichtenmatrix und den Entwurf gegenüber der Behörde. Der Reviewer prüft die Vollständigkeit der Dokumentation, die Reihenfolge der Ausnahmeprüfung und die Einhaltung der Anhörungsfrist.
+Hilfreich, aber nicht entscheidend: vorhandene technische Dokumentation, EU-Konformitätserklärung und CE-Kennzeichnung, herangezogene harmonisierte Normen, frühere Beurteilungen nach § 16 oder § 17 BFSG.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

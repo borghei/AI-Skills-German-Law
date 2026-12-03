@@ -1,6 +1,6 @@
 ---
 name: reiseruecktritt-insolvenzschutz
-description: "Rücktritt vor Reisebeginn und Absicherung der Vorauszahlungen – Rücktrittsrecht des Reisenden § 651h Abs. 1 BGB, Entschädigungspauschalen § 651h Abs. 2 BGB und ihre AGB-Kontrolle, kostenfreier Rücktritt bei unvermeidbaren außergewöhnlichen Umständen § 651h Abs. 3 BGB, Rücktritt des Veranstalters § 651h Abs. 4 BGB, Umbuchung, Preiserhöhung § 651f BGB mit der 8-Prozent-Grenze und dem Kündigungsrecht § 651g BGB, Insolvenzabsicherung § 651r BGB und Sicherungsschein § 651s BGB, Reisesicherungsfonds. Use when ein Reisender vor Reisebeginn zurücktreten will, eine Preiserhöhung oder Vertragsänderung erhält oder die Insolvenzsicherung des Veranstalters zu prüfen ist."
+description: "Rücktritt vor Reisebeginn (§ 651h BGB) mit Pauschalen und kostenfreiem Rücktritt, Preiserhöhung (§ 651f BGB), Insolvenzabsicherung und Sicherungsschein (§ 651r BGB). Use when jemand eine Pauschalreise stornieren will oder der Veranstalter absagt, den Preis erhöht oder insolvent ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill klärt die teuerste Frage vor Reisebeginn: Kostet der Rücktritt eine Entschädigung — oder ist er nach § 651h Abs. 3 BGB kostenfrei? Er prüft daneben Preiserhöhung und Vertragsänderung als eigenständige Ausstiegswege und sichert die Absicherung der Vorauszahlungen über Sicherungsschein und Insolvenzschutz. Die Kasuistik zu den unvermeidbaren außergewöhnlichen Umständen ist streitig; der Skill markiert sie entsprechend, statt Scheinsicherheit zu erzeugen.
 
-## Eingaben
+## Zuerst klären
 
-- Reiseveranstalter, Buchungsnummer, Buchungsdatum, Reisezeitraum, Gesamtreisepreis
-- Reiseziel und geplante Reiseroute
-- Reisebedingungen mit Staffel der Entschädigungspauschalen
-- Anlass des Rücktritts mit Datum, Quelle und Reichweite (behördliche Warnung, Ereignis vor Ort, persönlicher Grund)
-- Etwaige Preiserhöhung oder Vertragsänderung mit Datum, Höhe und Begründung
-- Geleistete Anzahlungen und vorliegender Sicherungsschein
-- Reiserücktrittsversicherung vorhanden?
+Das Ergebnis hängt am Anlass des Rücktritts und an seinem Zeitpunkt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlass mit Datum, Quelle und Reichweite:** nur unvermeidbare außergewöhnliche Umstände am Bestimmungsort tragen den kostenfreien Rücktritt nach § 651h Abs. 3 BGB.
+- **Reisebedingungen mit Stornostaffel:** die Pauschalen unterliegen der AGB-Kontrolle.
+- **Preiserhöhung mit Datum und Höhe:** über 8 Prozent besteht ein Rücktrittsrecht.
+- **Anzahlungen und Sicherungsschein:** sie entscheiden über den Schutz in der Insolvenz des Veranstalters.
 
-Ein Researcher bestimmt den Vertragstyp, beschafft die Reisebedingungen und sammelt Normen sowie EuGH- und BGH-Rechtsprechung zum Rücktrittsrecht. Ein Drafter trennt den Rücktritt gegen Entschädigung von dem kostenfreien Rücktritt, bestimmt den Prognosezeitpunkt und entwirft die Rücktrittserklärung. Ein Reviewer prüft die Fristen, die AGB-Kontrolle der Pauschalen, den Sicherungsschein und jede Fundstelle; Streitiges wird mit `[unverifiziert - prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: Veranstalter, Buchungs- und Reisedaten, Gesamtpreis, Reiseziel und Route, Reiserücktrittsversicherung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

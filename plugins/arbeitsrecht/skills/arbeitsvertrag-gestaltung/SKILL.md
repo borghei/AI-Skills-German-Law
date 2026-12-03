@@ -1,6 +1,6 @@
 ---
 name: arbeitsvertrag-gestaltung
-description: "Gestaltung und AGB-Kontrolle des Arbeitsvertrages – Anwendung der §§ 305–310 BGB im Arbeitsrecht mit der Besonderheit des § 310 Abs. 4 S. 2 BGB, Transparenzgebot § 307 Abs. 1 S. 2 BGB und Verbot der geltungserhaltenden Reduktion, zweistufige Ausschlussfrist mit der zwingenden Ausnahme für den Mindestlohn (§ 3 MiLoG) und weitere unabdingbare Ansprüche, Widerrufs- und Freiwilligkeitsvorbehalte, Vertragsstrafe, Nachweispflichten § 2 NachwG in der Fassung seit 01.08.2022 samt Bußgeld § 4 NachwG, Verhältnis von Textform (Nachweis) und Schriftform (§ 623 BGB, § 14 Abs. 4 TzBfG). Use when ein Arbeitsvertrag oder ein Vertragsmuster entworfen, überarbeitet oder auf Unwirksamkeit einzelner Klauseln geprüft wird."
+description: "Entwirft Arbeitsverträge und prüft Klauseln in der AGB-Kontrolle (§§ 305–310 BGB) samt Ausschlussfrist, Widerrufsvorbehalt und Nachweispflicht (§ 2 NachwG). Use when ein Arbeitsvertrag oder Vertragsmuster erstellt, überarbeitet oder eine einzelne Klausel auf Wirksamkeit geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,22 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Arbeitsverträge sind Allgemeine Geschäftsbedingungen. Seit der Schuldrechtsreform unterliegen sie der Inhaltskontrolle der §§ 305 ff. BGB — mit der für den Verwender unangenehmsten aller Rechtsfolgen: Eine unwirksame Klausel wird **nicht** auf das zulässige Maß zurückgeführt, sondern ersatzlos gestrichen. Dieser Skill entwirft Klauseln, die diese Kontrolle überstehen, und prüft bestehende Verträge auf die Klauseln, die es typischerweise nicht tun.
+Arbeitsverträge sind Allgemeine Geschäftsbedingungen. Seit der Schuldrechtsreform unterliegen sie der Inhaltskontrolle der §§ 305 ff. BGB — mit der für den Verwender unangenehmsten aller Rechtsfolgen: Eine unwirksame Klausel wird **nicht** auf das zulässige Maß zurückgeführt, sondern ersatzlos gestrichen.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Mindestlohn 13,90 EUR (2026) / 14,60 EUR (2027), Minijob-Grenze 603 / 633 EUR, NachwG-Textform seit 01.01.2025.
-## Eingaben
 
-- Vertragstyp: unbefristet / befristet / Teilzeit / geringfügig / leitender Angestellter
-- Tarifbindung (beiderseits, OT-Mitgliedschaft, Bezugnahmeklausel?), Betriebsvereinbarungen
-- Vergütungsstruktur: Fixum, variable Bestandteile, Boni, Sonderzahlungen, Sachbezüge
-- Gewünschte Flexibilisierungen: Versetzung, Widerruf von Zulagen, Überstundenabgeltung, Vertragsstrafe, nachvertragliches Wettbewerbsverbot
-- Verwendungsabsicht: Einzelvertrag oder **Vertragsmuster** (dann ist die AGB-Kontrolle in jedem Fall eröffnet)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Ergebnis hängt davon ab, ob die AGB-Kontrolle eröffnet ist und welche Flexibilisierungen der Vertrag tragen soll. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 305–310 BGB, NachwG, MiLoG mit URL sowie die BAG-Linien zu Ausschlussfristen und Widerrufsvorbehalten.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) formuliert die Klauseln und die Nachweis-Checkliste.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Transparenz, Unabdingbarkeitsgrenzen und Formerfordernisse.
+- **Verwendungsabsicht: Einzelvertrag oder Vertragsmuster:** beim Muster ist die AGB-Kontrolle in jedem Fall eröffnet, unwirksame Klauseln fallen ersatzlos weg.
+- **Tarifbindung und Betriebsvereinbarungen:** beiderseitige Bindung, OT-Mitgliedschaft oder Bezugnahmeklausel verschieben den Kontrollmaßstab (§ 310 Abs. 4 BGB).
+- **Gewünschte Flexibilisierungen:** Versetzung, Widerruf von Zulagen, Überstundenabgeltung, Vertragsstrafe, nachvertragliches Wettbewerbsverbot sind die typischen Unwirksamkeitsquellen.
+
+Hilfreich, aber nicht entscheidend: Vertragstyp (unbefristet, befristet, Teilzeit, geringfügig, leitender Angestellter), Vergütungsstruktur (Fixum, variable Bestandteile, Boni, Sonderzahlungen, Sachbezüge).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

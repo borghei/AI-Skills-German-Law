@@ -1,6 +1,6 @@
 ---
 name: arbeitszeit-zeiterfassung
-description: "Arbeitszeitrecht und Pflicht zur Arbeitszeiterfassung – Höchstarbeitszeit und Ausgleichszeitraum § 3 ArbZG, Ruhepausen § 4 ArbZG, Ruhezeit § 5 ArbZG, Nachtarbeit § 6 ArbZG, tarifliche Abweichungen § 7 ArbZG, Sonn- und Feiertagsruhe §§ 9–11 ArbZG, Aufzeichnungspflicht § 16 Abs. 2 ArbZG, unionsrechtlich begründete Pflicht zur Erfassung der gesamten Arbeitszeit aus § 3 Abs. 2 Nr. 1 ArbSchG nach BAG 2022 und EuGH 2019, Mitbestimmung § 87 Abs. 1 Nr. 2, 3, 6 BetrVG, Überstundenprozess und Bußgelder § 22 ArbZG; Abgrenzung zum Referentenentwurf BMAS vom 18.06.2026. Use when ein Arbeitszeitmodell oder ein Zeiterfassungssystem geprüft, eingeführt oder ein Überstundenanspruch bewertet wird."
+description: "Prüft Arbeitszeitmodelle und die Pflicht zur Erfassung der gesamten Arbeitszeit (§§ 3–6, 16 ArbZG, § 3 Abs. 2 Nr. 1 ArbSchG) getrennt von der geplanten ArbZG-Reform. Use when ein Zeiterfassungssystem eingeführt, ein Arbeitszeitmodell geprüft oder Überstunden eingeklagt oder abgewehrt werden."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -18,20 +18,18 @@ Die Pflicht, die **gesamte** Arbeitszeit zu erfassen, gilt in Deutschland bereit
 
 > **Rechtsstand: Oktober 2026.** Das ArbZG ist seit 2024 inhaltlich unverändert. Alle Aussagen zum Referentenentwurf sind als `[unverifiziert – prüfen]` gekennzeichnet; der Primärtext lag bei Erstellung nicht vor.
 
-## Eingaben
+## Zuerst klären
 
-- Branche, Tarifbindung, Betriebsrat vorhanden?
-- Arbeitszeitmodell: feste Zeiten, Gleitzeit, Vertrauensarbeitszeit, Schicht, Rufbereitschaft, Bereitschaftsdienst, mobiles Arbeiten
-- Personenkreis: leitende Angestellte (§ 18 Abs. 1 Nr. 1 ArbZG), Chefärzte, Jugendliche (JArbSchG), Schwangere (MuSchG)
-- Tatsächliche Arbeitszeiten (Stichprobe, Systemauswertung), Überschreitungen > 10 Stunden, Ruhezeitverstöße
-- Vorhandenes Erfassungssystem (Papier, Excel, App, Terminal), Löschfristen, Zugriffsrechte
-- Bei Streit: geltend gemachte Überstunden, Anordnung/Duldung durch den Arbeitgeber, Ausschlussfristen
+Was zulässig ist, hängt vom Personenkreis, vom Modell und von Tarif und Betriebsrat ab; bei Überstunden zusätzlich von Anordnung und Ausschlussfristen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Personenkreis:** leitende Angestellte (§ 18 Abs. 1 Nr. 1 ArbZG), Chefärzte, Jugendliche (JArbSchG), Schwangere (MuSchG) fallen aus dem ArbZG oder unter Sonderrecht.
+- **Arbeitszeitmodell:** feste Zeiten, Gleitzeit, Vertrauensarbeitszeit, Schicht, Rufbereitschaft, Bereitschaftsdienst oder mobiles Arbeiten bestimmen, was als Arbeitszeit zählt und wie erfasst werden muss.
+- **Tarifbindung und Betriebsrat:** tarifliche Abweichungen nach § 7 ArbZG und Mitbestimmung nach § 87 BetrVG ändern Grenzen und Einführungsweg.
+- **Bei Streit: geltend gemachte Überstunden, Anordnung/Duldung durch den Arbeitgeber, Ausschlussfristen:** entscheiden über Darlegungslast und Verfall.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert ArbZG-, ArbSchG- und BetrVG-Normen mit URL, die RL 2003/88/EG, die Leitentscheidungen von EuGH und BAG sowie den aktuellen Stand des Gesetzgebungsverfahrens.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Prüfvermerk, Betriebsvereinbarung „Arbeitszeiterfassung" oder Klageerwiderung im Überstundenprozess.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Höchstgrenzen, Ausgleichszeitraum, Mitbestimmung, Datenschutz und die saubere Trennung von geltendem Recht und Entwurf.
+Hilfreich, aber nicht entscheidend: Branche, tatsächliche Arbeitszeiten (Stichprobe, Systemauswertung, Überschreitungen > 10 Stunden, Ruhezeitverstöße), vorhandenes Erfassungssystem (Papier, Excel, App, Terminal), Löschfristen, Zugriffsrechte.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

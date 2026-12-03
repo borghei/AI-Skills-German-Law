@@ -1,6 +1,6 @@
 ---
 name: entgeltfortzahlung-bem
-description: "Entgeltfortzahlung im Krankheitsfall und Betriebliches Eingliederungsmanagement – Anspruch und Sechs-Wochen-Zeitraum § 3 EFZG mit Wartezeit, Fortsetzungserkrankung und Einheit des Verhinderungsfalls, Entgeltausfallprinzip § 4 EFZG, Anzeige- und Nachweispflicht einschließlich eAU § 5 EFZG, Leistungsverweigerungsrecht § 7 EFZG, Erschütterung des Beweiswerts der Arbeitsunfähigkeitsbescheinigung nach der BAG-Rechtsprechung, BEM § 167 Abs. 2 SGB IX und seine Bedeutung für die krankheitsbedingte Kündigung (Drei-Stufen-Prüfung). Use when Entgeltfortzahlung verweigert oder verlangt, eine AU-Bescheinigung angezweifelt, ein BEM durchgeführt oder eine krankheitsbedingte Kündigung vorbereitet wird."
+description: "Prüft Entgeltfortzahlung im Krankheitsfall und den Beweiswert der AU-Bescheinigung (§§ 3–7 EFZG) sowie das BEM (§ 167 Abs. 2 SGB IX) vor krankheitsbedingter Kündigung. Use when Lohnfortzahlung verweigert, eine Krankschreibung angezweifelt oder ein BEM durchgeführt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,24 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Krankheit ist der häufigste Anlass arbeitsrechtlicher Auseinandersetzungen unterhalb der Kündigungsschwelle — und der häufigste Grund, warum krankheitsbedingte Kündigungen scheitern. Zwei Fragen stehen im Vordergrund: Muss der Arbeitgeber zahlen (EFZG), und hat er vor einer Kündigung alles getan, was § 167 Abs. 2 SGB IX verlangt? Dieser Skill prüft beide Stränge, bewertet den Beweiswert von Arbeitsunfähigkeitsbescheinigungen nach der verschärften BAG-Linie und dokumentiert das BEM prüffest.
+Krankheit ist der häufigste Anlass arbeitsrechtlicher Auseinandersetzungen unterhalb der Kündigungsschwelle — und der häufigste Grund, warum krankheitsbedingte Kündigungen scheitern. Zwei Fragen stehen im Vordergrund: Muss der Arbeitgeber zahlen (EFZG), und hat er vor einer Kündigung alles getan, was § 167 Abs. 2 SGB IX verlangt?
 
 > **Rechtsstand: Oktober 2026.** EFZG und § 167 SGB IX sind 2025/2026 inhaltlich unverändert; die Rechtsprechung zur Erschütterung des Beweiswerts hat sich seit 2021 fortentwickelt.
 
-## Eingaben
+## Zuerst klären
 
-- Beginn des Arbeitsverhältnisses (Wartezeit § 3 Abs. 3 EFZG), regelmäßige Arbeitszeit, Vergütungsbestandteile
-- AU-Zeiträume der letzten 12 Monate (bzw. drei Jahre für die Prognose) mit Diagnosen, soweit bekannt, und Bescheinigungsart (eAU, Privatarzt, Ausland, Telefon-AU)
-- Zeitlicher Zusammenhang mit Kündigung, Urlaubsablehnung, Konflikt, Nebentätigkeit
-- Kosten: gezahlte Entgeltfortzahlung je Jahr, Betriebsablaufstörungen
-- BEM: Einladung (Datum, Inhalt, Datenschutzhinweis), Reaktion, Gespräche, Maßnahmen
-- Betriebsrat, Schwerbehindertenvertretung, schwerbehinderte oder gleichgestellte Person?
+Zahlungspflicht und Kündbarkeit hängen an der Struktur der AU-Zeiten und daran, ob ein ordnungsgemäßes BEM angeboten wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **AU-Zeiträume der letzten 12 Monate (bzw. drei Jahre für die Prognose):** mit Diagnosen, soweit bekannt; entscheiden über Fortsetzungserkrankung, Sechs-Wochen-Zeitraum und negative Prognose.
+- **Zeitlicher Zusammenhang mit Kündigung, Urlaubsablehnung, Konflikt, Nebentätigkeit:** und Bescheinigungsart (eAU, Privatarzt, Ausland, Telefon-AU) kann den Beweiswert der AU erschüttern.
+- **BEM:** Einladung (Datum, Inhalt, Datenschutzhinweis), Reaktion, Gespräche, Maßnahmen; ein fehlendes oder fehlerhaftes BEM verschiebt die Darlegungslast bei der Kündigung auf den Arbeitgeber.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert EFZG- und SGB-IX-Normen mit URL sowie die BAG-Linien zur Fortsetzungserkrankung, zum Beweiswert der AU und zum BEM.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Zahlungsverweigerung, BEM-Einladung, BEM-Protokoll oder Kündigungsvermerk.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Zeiträume, Beweislast, Datenschutz und die Kündigungsreife.
+Hilfreich, aber nicht entscheidend: Beginn des Arbeitsverhältnisses (Wartezeit § 3 Abs. 3 EFZG), regelmäßige Arbeitszeit, Vergütungsbestandteile, Kosten (gezahlte Entgeltfortzahlung je Jahr, Betriebsablaufstörungen), Betriebsrat, Schwerbehindertenvertretung, schwerbehinderte oder gleichgestellte Person.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: lizenzvertrag-urhg
-description: "Entwurf und Review eines urheberrechtlichen Lizenzvertrags mit präziser Nutzungsrechtseinräumung nach §§ 31–37 UrhG, Zweckübertragungsregel § 31 V UrhG und Angemessenheits-Check nach §§ 32, 32a, 32d UrhG (Bestseller-Klausel, Auskunftspflicht). Use when ein Lizenzvertrag — insb. Total-/Buy-Out-, Filmproduktions- oder Verlagsvertrag — gestaltet oder eine vorgelegte Klausel auf angemessene Vergütung und AGB-Wirksamkeit geprüft werden soll."
+description: "Entwirft und prüft urheberrechtliche Lizenzverträge: Nutzungsrechte (§§ 31–37 UrhG), Zweckübertragungsregel (§ 31 V UrhG), angemessene Vergütung (§§ 32, 32a UrhG). Use when ein Lizenz-, Verlags- oder Filmvertrag aufgesetzt oder eine Buy-out-Klausel auf faire Vergütung geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,20 +19,17 @@ test: ./test.md
 
 Der Skill prüft und entwirft Urheberrechtslizenzverträge mit Schwerpunkt auf präziser Nutzungsrechtseinräumung (§§ 31–37 UrhG), Zweckübertragungslehre (§ 31 V UrhG) und angemessener Vergütung (§§ 32, 32a, 32d UrhG). Er deckt Total-Buy-Out-, Verlags- und Filmproduktionsverträge, AGB-Kontrolle bei Standardklauseln, Rückrufrechte (§§ 40, 41, 42 UrhG) sowie die UrhDaG-Schnittstelle bei Online-Plattformlizenzen.
 
-## Eingaben
+## Zuerst klären
 
-- Art des Vertrags (Lizenzvertrag, Verlagsvertrag, Filmproduktionsvertrag, Total-Buy-Out, GbR-Beitritt)
-- Vertragsparteien (Urheber/Rechtsinhaber – Verwerter)
-- Werk(e), ggf. künftige Werke (§ 40 UrhG)
-- Vorgesehene Nutzungsrechte (einfach/ausschließlich; räumlich/zeitlich/inhaltlich)
-- Vergütungsmodell (Einmalpauschale / Stücklizenz / Umsatzbeteiligung / Hybrid)
-- Vertragsstil: Erstentwurf oder Review eines vorgelegten Drittentwurfs
-- Bei Filmproduktion: § 89 UrhG-Vermutung Filmhersteller einbeziehen
-- Bei Verlag: VerlG-Pflichten
+Das Ergebnis hängt vor allem davon ab, welche Rechte in welchem Umfang eingeräumt werden sollen und wie vergütet wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorgesehene Nutzungsrechte (einfach/ausschließlich; räumlich/zeitlich/inhaltlich):** ohne präzise Bezeichnung fällt nach der Zweckübertragungsregel nur das Nötigste an den Verwerter.
+- **Vergütungsmodell (Einmalpauschale / Stücklizenz / Umsatzbeteiligung / Hybrid):** bestimmt das Risiko aus §§ 32, 32a UrhG und die Auskunftspflicht nach § 32d UrhG.
+- **Art des Vertrags (Lizenzvertrag, Verlagsvertrag, Filmproduktionsvertrag, Total-Buy-Out, GbR-Beitritt):** zieht Sonderrecht wie die Vermutung des § 89 UrhG für Filmhersteller oder die VerlG-Pflichten heran.
 
-Researcher liefert §§ 31–43 UrhG, §§ 88–94 UrhG (Filmrecht), VerlG sowie BGH I. ZS-Rspr. zu Zweckübertragung („Talking to Addison", „Das Boot II") und angemessener Vergütung („GVR Tageszeitungen"). Drafter erstellt den Vertragsentwurf bzw. die Klausel-Anmerkungen mit AGB-Kontrolle. Reviewer prüft Zweckübertragung, § 32-Angemessenheit, § 32a-Bestseller-Klausel und § 32d-Auskunftspflicht — alle drei zwingend.
+Hilfreich, aber nicht entscheidend: Vertragsparteien (Urheber/Rechtsinhaber – Verwerter), Werk(e) und ggf. künftige Werke (§ 40 UrhG), Vertragsstil (Erstentwurf oder Review eines Drittentwurfs).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

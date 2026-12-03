@@ -1,6 +1,6 @@
 ---
 name: vereinsgruendung-satzung
-description: "Gründung des eingetragenen Vereins und Gestaltung der Satzung – Abgrenzung Idealverein § 21 BGB zum wirtschaftlichen Verein § 22 BGB einschließlich Nebenzweckprivileg, Mindest- und Sollinhalt der Satzung §§ 57, 58 BGB, Mindestmitgliederzahl § 56 BGB, Anmeldung zum Vereinsregister §§ 59, 60 BGB in öffentlich beglaubigter Form § 77 BGB, Vorstand und Vertretungsmacht § 26 BGB, besonderer Vertreter § 30 BGB, Mitgliederversammlung §§ 32, 36, 37 BGB mit hybrider und virtueller Versammlung, Beschlussmängel, Satzungsänderung §§ 33, 71 BGB sowie die Haftungsprivilegien §§ 31a, 31b BGB. Use when ein Verein gegründet, eine Satzung entworfen oder geändert, eine Registeranmeldung vorbereitet oder ein Vereinsbeschluss auf Mängel geprüft werden soll."
+description: "Gründung des e.V. und Satzungsgestaltung: Idealverein oder wirtschaftlicher Verein (§§ 21, 22 BGB), Satzungsinhalt (§§ 57, 58 BGB), Registeranmeldung, Vorstand (§ 26 BGB), Beschlussmängel. Use when ein Verein gegründet, seine Satzung geändert oder ein Vereinsbeschluss angegriffen wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Rund 615.000 eingetragene Vereine machen das Vereinsrecht zum meistgenutzten Organisationsrecht Deutschlands — und zum am häufigsten fehlerhaft angewandten. Dieser Skill baut die Satzung so, dass sie **registerfest** ist, führt die Anmeldung durch §§ 59, 77 BGB und prüft Beschlüsse auf Mängel. Soll der Verein gemeinnützig sein, ist die Satzung zusätzlich gegen `/vereins-stiftungs-gemeinnuetzigkeitsrecht:gemeinnuetzigkeit-ao` zu spiegeln.
 
-## Eingaben
+## Zuerst klären
 
-- Zweck des Vereins in eigenen Worten und die geplanten Tätigkeiten zur Zweckverwirklichung
-- Geplante wirtschaftliche Aktivitäten: Art, geschätzter Umfang, Verhältnis zum Idealzweck
-- Zahl der Gründungsmitglieder (mindestens sieben, § 56 BGB), Name und Sitz
-- Gewünschte Organstruktur: Vorstandsgröße, Vertretungsregelung, weitere Organe, Beirat, Abteilungen
-- Soll Gemeinnützigkeit angestrebt werden? Dann Mustersatzung Anlage 1 zu § 60 AO zwingend mitdenken
-- Bei Änderung: geltende Satzungsfassung, Beschlussprotokoll, Registerstand
-- Bei Beschlussstreit: Einladung, Tagesordnung, Teilnehmerliste, Abstimmungsergebnis, Protokoll
+Das Ergebnis hängt an Zweck und wirtschaftlicher Betätigung des Vereins. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zweck und geplante Tätigkeiten:** sie entscheiden über die Eintragungsfähigkeit als Idealverein.
+- **Wirtschaftliche Aktivitäten mit Umfang:** sie müssen vom Nebenzweckprivileg gedeckt sein, sonst droht die Zurückweisung.
+- **Angestrebte Gemeinnützigkeit:** dann ist die Mustersatzung nach Anlage 1 zu § 60 AO zwingend mitzudenken.
+- **Bei Beschlussstreit Einladung, Tagesordnung und Protokoll:** Ladungs- und Beschlussfehler entscheiden über die Nichtigkeit.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 21–79 BGB, die Registerpraxis zur Eintragungsfähigkeit und Kommentarstellen zum Nebenzweckprivileg.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft Satzung, Gründungsprotokoll und Registeranmeldung und formuliert Änderungsbeschlüsse.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Mindestinhalt, Form der Anmeldung, Widerspruchsfreiheit zwischen Satzung und Mustersatzung und die Einhaltung der Einladungsregeln.
+Hilfreich, aber nicht entscheidend: Zahl der Gründungsmitglieder (mindestens sieben, § 56 BGB), Name und Sitz, gewünschte Organstruktur, bei Änderung geltende Satzung und Registerstand.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

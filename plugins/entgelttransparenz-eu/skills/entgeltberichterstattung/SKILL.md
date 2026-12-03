@@ -1,6 +1,6 @@
 ---
 name: entgeltberichterstattung
-description: "Entgeltberichterstattung und gemeinsame Entgeltbewertung – sieben Berichtsinhalte nach Art. 9 Abs. 1 RL (EU) 2023/970 einschließlich Entgeltgefälle bei ergänzenden und variablen Bestandteilen, Median-Gefälle, Anteil der Beschäftigten mit variablen Bestandteilen, Verteilung über die Entgeltquartile und Gefälle je Arbeitnehmergruppe, gestaffelte Schwellen und Stichtage nach Art. 9 Abs. 2 bis 4 (ab 250 Beschäftigten jährlich ab 07.06.2027, 150 bis 249 dreijährlich ab 07.06.2027, 100 bis 149 dreijährlich ab 07.06.2031), Unterstützung kleinerer Arbeitgeber Art. 11, gemeinsame Entgeltbewertung Art. 10 bei mindestens 5 Prozent ungerechtfertigtem Gefälle in einer Arbeitnehmergruppe ohne Korrektur binnen sechs Monaten sowie das Verhältnis zum Entgeltbericht nach §§ 21, 22 EntgTranspG und zum betrieblichen Prüfverfahren §§ 17 bis 20 EntgTranspG. Use when Berichtspflichten vorzubereiten, Datenmodelle aufzubauen oder eine gemeinsame Entgeltbewertung durchzuführen ist."
+description: "Bereitet die Entgeltberichterstattung nach Art. 9 RL (EU) 2023/970 vor (sieben Kennzahlen, Schwellen und Stichtage ab 07.06.2027) und die gemeinsame Entgeltbewertung nach Art. 10. Use when wir wissen müssen, ob und ab wann wir einen Gender-Pay-Gap-Bericht erstellen müssen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,19 @@ test: ./test.md
 
 Der Skill bereitet die Berichtspflichten vor, deren erster Stichtag der **07.06.2027** ist — und deren Datengrundlage **jetzt** aufgebaut werden muss, weil berichtet wird über das **vorangehende Kalenderjahr**. Er liefert die sieben Kennzahlen, die Schwellen- und Fristenmatrix und den Auslöser der gemeinsamen Entgeltbewertung.
 
-## Eingaben
-
-- Beschäftigtenzahl (Berechnungsmethode und Stichtag), Konzernstruktur, Betriebe
-- Entgeltdaten: Grundentgelt, ergänzende und variable Bestandteile, Zulagen, Sachbezüge
-- Gruppenbildung: Arbeitnehmergruppen gleicher oder gleichwertiger Arbeit
-- Bestehende Berichte nach §§ 21, 22 EntgTranspG und Ergebnisse betrieblicher Prüfverfahren
-- Vorhandene Systeme (HR, Payroll) und deren Auswertbarkeit nach Geschlecht und Gruppe
-- Ob ein Umsetzungsgesetz verkündet ist und welche Überwachungsstelle benannt wurde
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft die RL (EU) 2023/970, das EntgTranspG und den Umsetzungsstand einschließlich der benannten Überwachungsstelle. Der Drafter baut die Kennzahlendefinition, die Gruppenbildung und den Zeitplan. Der Reviewer prüft Schwellen, Stichtage und ob die 5-Prozent-Schwelle des Art. 10 mit der Sechsmonatsfrist korrekt verknüpft ist.
-
 > **Rechtsstand.** Die Berichtspflichten des Art. 9 setzen nationale Umsetzung voraus — Meldeweg, Überwachungsstelle und Sanktionen bestimmt der deutsche Gesetzgeber. Die Umsetzungsfrist lief am **07.06.2026** ab; ein Umsetzungsgesetz ist vor jeder Verwendung gegen das Bundesgesetzblatt zu prüfen `[unverifiziert – prüfen]` (`/entgelttransparenz-eu:entgelttransparenz-umsetzungsstand`).
+
+## Zuerst klären
+
+Das Ergebnis bestimmen die Beschäftigtenzahl und die Auswertbarkeit der Entgeltdaten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Beschäftigtenzahl mit Berechnungsmethode und Stichtag:** sie entscheidet nach Art. 9 Abs. 2 bis 4 über Pflicht, Rhythmus und ersten Berichtszeitpunkt.
+- **Gruppenbildung:** Arbeitnehmergruppen gleicher oder gleichwertiger Arbeit tragen das Gefälle je Gruppe und können eine gemeinsame Entgeltbewertung auslösen.
+- **Entgeltdaten nach Bestandteilen:** Grundentgelt, ergänzende und variable Bestandteile sind getrennt auszuweisen.
+
+Hilfreich, aber nicht entscheidend: Konzernstruktur und Betriebe, Berichte nach §§ 21, 22 EntgTranspG, HR- und Payroll-Systeme, Stand des Umsetzungsgesetzes und benannte Überwachungsstelle.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

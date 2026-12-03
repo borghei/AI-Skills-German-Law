@@ -1,6 +1,6 @@
 ---
 name: gap-foerderantrag
-description: "Begleitung und Verteidigung des Sammelantrags GAP 2023–2027 – Direktzahlungen (Einkommensgrundstützung, Umverteilung, Junglandwirteprämie, gekoppelte Stützung), Öko-Regelungen, Konditionalität (GLÖZ 1–9, GAB), Sanktionsbemessung, Widerspruch und Klage. Statutory anchors: VO (EU) 2021/2115, 2021/2116; GAP-DZG; GAPInVeKoSG; GAP-KondV; GAP-IntegrV. Use when ein Betriebsinhaber den Sammelantrag vorbereitet, eine Bewilligung erhält, eine Kürzung/Sanktion verteidigt oder Widerspruch/Klage erwägt."
+description: "Begleitet den GAP-Sammelantrag und verteidigt Kürzungen wegen Konditionalität (GLÖZ, GAB) nach VO (EU) 2021/2115 und 2021/2116, GAP-DZG und GAP-KondV. Use when ein Betrieb Direktzahlungen oder Öko-Regelungen beantragt oder gegen eine Kürzung, Sanktion oder Rücknahme vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill begleitet den **GAP-Sammelantrag** (Gemeinsame Agrarpolitik 2023–2027) und seine Verteidigung in Widerspruch und verwaltungsgerichtlicher Klage. Er deckt die Direktzahlungen der 1. Säule (Einkommensgrundstützung, ergänzende Umverteilungseinkommensstützung, Junglandwirteprämie, gekoppelte Einkommensstützung), die **Öko-Regelungen** (Eco-Schemes nach Art. 31 VO (EU) 2021/2115) und die **Konditionalität** (GLÖZ-Standards und GAB nach Anhang III VO (EU) 2021/2115) ab. Er adressiert Sanktionsbemessung und das Widerspruchs- und Klageverfahren gegen Bewilligungs- und Rücknahmebescheide.
 
-## Eingaben
+## Zuerst klären
 
-- Betriebsdaten (Betriebsnummer InVeKoS — als `[Betr.-Nr.]` redigieren; Bundesland; Hektar landwirtschaftliche Nutzfläche; Flurstückzuordnung als anonymisierte Liste)
-- Antragsjahr und konkreter Verfahrensstand (in Vorbereitung / bewilligt / Kürzung angedroht / Rücknahme nach § 48 VwVfG / Widerspruch / Klage)
-- Beantragte Förderkomponenten (Basisprämie, Umverteilung, Junglandwirte, gekoppelte Stützung, Öko-Regelungen 1–7)
-- Behauptete Konditionalitätsverstöße (welcher GLÖZ / GAB; Tatsachenbasis Vor-Ort-Kontrolle / Fernerkundung / Monitoring)
-- Frühere Bescheide und Kürzungshistorie
+Das Ergebnis hängt vor allem vom Verfahrensstand und vom konkret vorgeworfenen Verstoß ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verfahrensstand (in Vorbereitung / bewilligt / Kürzung angedroht / Rücknahme nach § 48 VwVfG / Widerspruch / Klage) und Zugang des Bescheids:** entscheidet, ob es um Antragsgestaltung oder Rechtsschutz geht und ob die Monatsfrist des § 70 VwGO läuft.
+- **Behaupteter Konditionalitätsverstoß (welcher GLÖZ / GAB) und Beweisgrundlage (Vor-Ort-Kontrolle, Fernerkundung, Monitoring):** trägt die Subsumtion und den Angriff auf die Beweislage.
+- **Kürzungshistorie aus früheren Bescheiden:** eine Wiederholung verdreifacht den Kürzungssatz und kann in den Vorsatzpfad führen.
 
-Researcher liefert die einschlägigen EU-VO-Vorschriften (insb. VO (EU) 2021/2115 und 2021/2116) mit CELEX-Links, das deutsche Durchführungsrecht (GAP-DZG, GAPInVeKoSG, GAP-KondV, GAP-IntegrV), BVerwG-/OVG-Linien zur Rücknahme und zur Sanktionsbemessung sowie die jährlichen Beträge mit `[unverifiziert – aktueller Stand prüfen]`. Drafter erstellt im Gutachtenstil eine Antragsbegleitung oder Widerspruchsbegründung, die Konditionalität, Verhältnismäßigkeit der Sanktion und Beweislast adressiert. Reviewer prüft Stichtag, Sanktionsbemessung, Anwendungsvorrang der EU-VO und das Risiko von Folgejahresausschlüssen.
+Hilfreich, aber nicht entscheidend: Bundesland, Hektar LN, anonymisierte Flurstücksliste, Betriebsnummer als `[Betr.-Nr.]`, beantragte Förderkomponenten (Basisprämie, Umverteilung, Junglandwirte, gekoppelte Stützung, Öko-Regelungen 1–7).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -176,6 +176,7 @@ VIII. Quellenverzeichnis
 ## Risiken / typische Fehler
 
 - **Verspäteter Sammelantrag**. Kürzung 1 % je Werktag nach Stichtag; nach 25 Werktagen Komplettausschluss `[unverifiziert – aktueller Stand prüfen]`.
+- **Anwendungsvorrang der EU-VO übersehen**: GAP-DZG und GAP-KondV sind im Licht der VO (EU) 2021/2115 und 2021/2116 auszulegen; bei Widerspruch gilt die Verordnung.
 - **Doppelförderung Öko-Regelung + ELER-Maßnahme** (Verstoß Art. 36 VO (EU) 2021/2116).
 - **Pauschale Übernahme der Behördensanktion** ohne Prüfung von Verschuldensgrad und Verhältnismäßigkeit (Art. 59 VO (EU) 2021/2116).
 - **Übersehen der unionsrechtlich determinierten Vertrauensschutzgrenzen** bei Rücknahme nach § 48 VwVfG (EuGH-Linie strenger als § 48 Abs. 2 VwVfG).

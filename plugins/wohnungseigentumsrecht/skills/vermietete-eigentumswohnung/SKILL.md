@@ -1,6 +1,6 @@
 ---
 name: vermietete-eigentumswohnung
-description: "Schnittstelle Wohnungseigentum und Mietrecht bei der vermieteten Eigentumswohnung – Betriebskostenumlage nach dem WEG-Verteilerschlüssel § 556a Abs. 3 BGB und Trennung von WEG-Jahresabrechnung und Betriebskostenabrechnung § 556 Abs. 3 BGB, Duldungspflicht des Mieters gegenüber der Gemeinschaft § 15 WEG, bauliche Veränderungen auf Wunsch des Mieters § 554 BGB und Gestattungsanspruch des Vermieters § 20 Abs. 2 WEG, Haftung des Vermieters für geduldete Veränderungen des Mieters, Mängel am Gemeinschaftseigentum mit Minderung im Mietverhältnis und Schadensersatz gegen die GdWE, Vorkaufsrecht § 577 BGB und Kündigungssperrfrist § 577a BGB nach Umwandlung. Rechtsstand: Oktober 2026. Use when eine Eigentumswohnung vermietet ist und Betriebskosten, Erhaltungsmaßnahmen, bauliche Veränderungen, Mängel oder Kündigung das Verhältnis zwischen Mieter, vermietendem Eigentümer und Gemeinschaft berühren."
+description: "Löst Konflikte zwischen WEG und Mietvertrag bei der vermieteten Eigentumswohnung: Betriebskosten nach WEG-Schlüssel (§ 556a Abs. 3 BGB), Duldungspflicht (§ 15 WEG), Umbauwünsche des Mieters (§ 554 BGB). Use when ein vermietender Wohnungseigentümer zwischen Gemeinschaft und Mieter steht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,20 +21,17 @@ Der vermietende Eigentümer steht in zwei getrennten Rechtsverhältnissen: zur *
 
 **Rechtsstand: Oktober 2026.** Seit dem WEMoG ist der Mieter unmittelbar der Gemeinschaft gegenüber duldungspflichtig ([§ 15 WEG](https://www.gesetze-im-internet.de/woeigg/__15.html)), und der Betriebskostenschlüssel folgt mangels Vereinbarung dem WEG-Schlüssel ([§ 556a Abs. 3 BGB](https://www.gesetze-im-internet.de/bgb/__556a.html)). Der anhängige Regierungsentwurf zum Mietrecht (BT-Drs. 21/6807, nicht verabschiedet) würde § 566 BGB auf Veräußerungen an Miteigentümer erstrecken; für die Schnittstellen dieses Skills ändert er sonst nichts. Für das Mietrecht im Übrigen: `/mietrecht:*`.
 
-## Eingaben
+## Zuerst klären
 
-- Mietvertrag (Betriebskostenvereinbarung, Umlageschlüssel, Klauseln zu baulichen Veränderungen, Hausordnung)
-- Gemeinschaftsordnung und Beschlüsse (Kostenschlüssel, Hausordnung, Gebrauchsregelungen)
-- WEG-Jahresabrechnung und Einzelabrechnung, Wirtschaftsplan
-- Ankündigungen der GdWE zu Erhaltungs- und Modernisierungsmaßnahmen
-- Mängelanzeigen des Mieters, Minderungsbeträge
-- Eigentumsgeschichte (Umwandlung nach Überlassung? Veräußerung wann?)
+Zuerst ist zu klären, in welchem der beiden Rechtsverhältnisse das Problem liegt, denn Schlüssel, Fristen und Ansprüche laufen auseinander. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Mietvertrag (Betriebskostenvereinbarung, Umlageschlüssel, Klauseln zu baulichen Veränderungen, Hausordnung):** bestimmt, was der Eigentümer an den Mieter weitergeben kann.
+- **Gemeinschaftsordnung und Beschlüsse (Kostenschlüssel, Hausordnung, Gebrauchsregelungen):** binden den Eigentümer, nicht automatisch den Mieter.
+- **Eigentumsgeschichte (Umwandlung nach Überlassung? Veräußerung wann?):** löst Kündigungssperrfrist und Vorkaufsrecht aus.
 
-- **Researcher** liefert §§ 15, 16, 20, 28 WEG und §§ 554, 556, 556a, 536, 577, 577a BGB sowie die Rechtsprechung des V. (WEG) und VIII. Zivilsenats (Wohnraummiete).
-- **Drafter** erstellt die Betriebskostenabrechnung aus der WEG-Abrechnung, Duldungsaufforderungen, Antrag auf Gestattung bei der GdWE oder Schadensersatzanspruch gegen die GdWE.
-- **Reviewer** prüft, ob jede Position dem richtigen Rechtsverhältnis zugeordnet und die Mietrechtsfrist eingehalten ist.
+Hilfreich, aber nicht entscheidend: WEG-Jahresabrechnung und Einzelabrechnung, Wirtschaftsplan, Ankündigungen der GdWE zu Erhaltungs- und Modernisierungsmaßnahmen, Mängelanzeigen des Mieters, Minderungsbeträge.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: bafa-bericht-lksg
-description: "Erfüllung der Dokumentationspflicht (§ 10 LkSG) und Berichtspflicht (§ 12 LkSG) sowie Vorbereitung auf die BAFA-Kontrolle und Anordnungen (§§ 14, 15 LkSG) und das Bußgeldrisiko (§ 24 LkSG), mit Ausblick auf die CSDDD-Schnittstelle. Use when ein Unternehmen seine Dokumentation/Berichterstattung an die BAFA aufsetzt oder sich auf eine behördliche Kontrolle oder ein Bußgeldverfahren vorbereitet."
+description: "Bereitet Dokumentation, BAFA-Kontrolle und Bußgeldverteidigung nach dem LkSG vor: Dokumentationspflicht (§ 10 LkSG), Kontrolle und Anordnungen (§§ 14, 15 LkSG), Bußgeld (§ 24 LkSG), Status der Berichtspflicht. Use when das BAFA anfragt oder ein Unternehmen seine LkSG-Nachweise ordnen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -20,16 +24,17 @@ Diese Skill bündelt die **Nachweis- und Durchsetzungsebene** des LkSG: die inte
 >
 > **Ablösung:** Das LkSG wird durch die **CSDDD**-Umsetzung abgelöst — Umsetzungsfrist **26.07.2028**, materielle Pflichten ab **26.07.2029** (Fassung nach Omnibus I). Mandanten sollten die bestehenden LkSG-Kontrollen bereits jetzt auf Art. 8–11 CSDDD mappen.
 
-## Eingaben
+## Zuerst klären
 
-- Risikoanalyse, Präventions-/Abhilfemaßnahmen, Beschwerdeverfahren (Vorgewerke)
-- Bisherige Dokumentation und (frühere) BAFA-Berichte
-- Anfragen/Auskunftsersuchen oder Anordnungen des BAFA
-- Umsatzkennzahlen (für Bußgeldbemessung § 24 Abs. 3 LkSG)
+Am stärksten bestimmt das Ergebnis, ob bereits ein Auskunftsersuchen, eine Anordnung oder ein Bußgeldverfahren des BAFA läuft. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Laufende BAFA-Anfragen oder Anordnungen:** sie setzen Fristen und verschieben die Arbeit von Vorsorge auf Verteidigung.
+- **Stand der Vorgewerke (Risikoanalyse, Präventions- und Abhilfemaßnahmen, Beschwerdeverfahren):** die Dokumentation nach § 10 LkSG kann nur nachweisen, was tatsächlich gemacht wurde; Lücken dort sind das eigentliche Bußgeldrisiko.
+- **Umsatzkennzahlen:** bestimmen die Bußgeldbemessung nach § 24 Abs. 3 LkSG.
 
-Ein **Dokumentations-Agent** stellt die fortlaufende interne Dokumentation nach § 10 Abs. 1 LkSG zusammen (Risikoanalyse, Maßnahmen, Wirksamkeitsprüfungen, Beschwerden) und sichert die siebenjährige Aufbewahrung. Ein **Berichts-Agent** prüft, ob und in welcher Form eine **Berichtspflicht** nach § 12 LkSG noch besteht (Novelle beachten). Ein **Aufsichts-Agent** bereitet auf die **BAFA**-Kontrolle nach §§ 14, 15 LkSG vor und prüft Auskunfts-, Duldungs- und Mitwirkungspflichten. Ein **Sanktions-Agent** bewertet das **Bußgeld**risiko nach § 24 LkSG und die CSDDD-Schnittstelle und markiert Unsicheres mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: bisherige Dokumentation und frühere BAFA-Berichte.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -88,7 +93,7 @@ Ein **Dokumentations-Agent** stellt die fortlaufende interne Dokumentation nach 
 
 ### BAFA
 
-- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/ueberblick_node.html) — Kontrolle, Anordnungen, Bußgeldverfahren
+- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html) — Kontrolle, Anordnungen, Bußgeldverfahren
 
 ## Ausgabeformat
 

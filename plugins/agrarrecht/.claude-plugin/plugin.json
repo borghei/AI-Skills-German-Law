@@ -1,7 +1,7 @@
 {
   "name": "agrarrecht",
-  "version": "0.5.0",
-  "description": "Deutsches Agrarrecht – GAP-Förderantrag 2023–2027 (VO (EU) 2021/2115, GAP-DZG, GAPInVeKoSG, GAP-KondV, Öko-Regelungen, GLÖZ/GAB-Konditionalität), Grundstücksverkehrsrecht (GrdstVG-Genehmigung, RSG-Siedlungsvorkaufsrecht, LPachtVG-Anzeige), LwAnpG-Vermögensauseinandersetzung der LPG-Nachfolgegesellschaften vor dem Landwirtschaftsgericht. Mit Researcher/Drafter/Reviewer-Subagenten.",
+  "version": "1.0.0",
+  "description": "Agrarrecht: GAP-Förderantrag 2023–2027 (VO (EU) 2021/2115, GAP-DZG, Konditionalität), Grundstücksverkehr (GrdstVG-Genehmigung, RSG-Vorkaufsrecht, LPachtVG) und LwAnpG-Vermögensauseinandersetzung.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

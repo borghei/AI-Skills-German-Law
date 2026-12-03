@@ -26,7 +26,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install entgelttransparenz-eu
+/plugin install entgelttransparenz-eu@ai-skills-german-law
 ```
 
 ### Gemini Gems

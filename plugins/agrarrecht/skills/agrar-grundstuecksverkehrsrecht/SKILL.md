@@ -1,6 +1,6 @@
 ---
 name: agrar-grundstuecksverkehrsrecht
-description: "Prüfung der Genehmigungspflicht eines Verkaufs landwirtschaftlicher Flächen nach GrdstVG, der Versagungsgründe nach § 9 GrdstVG, des siedlungsrechtlichen Vorkaufsrechts nach § 4 RSG und der Anzeige- und Beanstandungspflicht bei Landpachtverträgen nach LPachtVG. Statutory anchors: §§ 2, 6, 9, 22 GrdstVG; §§ 4, 6 RSG; §§ 2, 4 LPachtVG; §§ 463 ff., 581 ff. BGB; LwVG. Use when ein Kaufvertrag über landwirtschaftliche Flächen genehmigt werden soll, das Vorkaufsrecht ausgeübt wurde, ein Landpachtvertrag anzuzeigen ist oder eine Beschwerde gegen einen LwG-Beschluss erwogen wird."
+description: "Prüft Genehmigung und Versagung beim Verkauf landwirtschaftlicher Flächen (§ 9 GrdstVG), das Vorkaufsrecht nach § 4 RSG und die Anzeige von Landpachtverträgen. Use when ein Agrarflächenkauf genehmigt werden muss, die Siedlungsgesellschaft vorkauft oder eine Pacht beanstandet wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein Kaufvertrag über landwirtschaftliche Flächen nach dem **Grundstückverkehrsgesetz (GrdstVG)** genehmigungspflichtig ist und welche **Versagungsgründe** nach § 9 GrdstVG einer Genehmigung entgegenstehen können. Er behandelt das **siedlungsrechtliche Vorkaufsrecht** nach § 4 RSG, das die Genehmigungsbehörde an ein Siedlungsunternehmen ausübt, sowie die **Anzeige- und Beanstandungspflicht** bei Landpachtverträgen nach §§ 2, 4 LPachtVG. Reviewer-Blocker: Ohne GrdstVG-Genehmigung ist die Eigentumsübertragung schwebend unwirksam (§ 2 Abs. 1 GrdstVG).
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (Kaufvertrag, Schenkung, Tauschvertrag, Landpachtvertrag) und Vertragsdatum
-- Lage und Größe der Fläche (Flurstücksbezeichnung als `[Flurst.-Nr.]`, Hektar)
-- Nutzungsart (Acker, Grünland, Wald — Sonderfall, BWaldG/LandesWaldG, idR nicht GrdstVG)
-- Bundesland (Schwellenwerte landesspezifisch)
-- Status der Parteien (Landwirt iSv § 1 ALG / Nichtlandwirt; Mitbieter aus der Landwirtschaft vorhanden?)
-- Verfahrensstand (Notarvertrag geschlossen / Genehmigung beantragt / Versagungsbescheid erlassen / Vorkaufsrecht ausgeübt / Beschwerde erhoben)
+Das Ergebnis hängt vor allem davon ab, wer kauft und in welchem Verfahrensstadium der Vertrag steht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Status der Parteien (Landwirt iSv § 1 ALG oder Nichtlandwirt; aufstockungsbedürftiger Landwirt als Mitbieter?):** davon hängt ab, ob ein Versagungsgrund nach § 9 GrdstVG und das Vorkaufsrecht nach § 4 RSG überhaupt greifen.
+- **Verfahrensstand (Notarvertrag / Genehmigung beantragt / Versagung / Vorkauf ausgeübt / Beschwerde):** bestimmt, welche Frist läuft (Genehmigungsfrist, § 6 RSG, Beschwerdefrist) und ob der Vertrag noch schwebend unwirksam ist.
+- **Bundesland, Größe und Nutzungsart der Fläche:** die Freigrenzen sind landesrechtlich, und Wald fällt idR nicht unter das GrdstVG.
 
-Researcher liefert §§ 2–9, 22 GrdstVG, §§ 4, 6 RSG, §§ 2, 4 LPachtVG, BGB-Vorkaufs- und Pachtnormen, die landesrechtlichen Ausführungsbestimmungen sowie BGH-Landwirtschaftssenat- und OLG-Linien zu § 9 GrdstVG. Drafter erstellt im Gutachtenstil ein Memo zur Genehmigungsfähigkeit oder eine Beschwerdeschrift nach § 22 GrdstVG iVm § 9 LwVG. Reviewer prüft die Genehmigungsfrist, die Vorkaufsausübungsfrist § 6 RSG, die Anzeigefrist § 2 LPachtVG und die schwebende Unwirksamkeit des Vertrags ohne Genehmigung.
+Hilfreich, aber nicht entscheidend: Vertragstyp (Kauf, Schenkung, Tausch, Landpacht) und Vertragsdatum, Flurstücksbezeichnung als `[Flurst.-Nr.]`.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

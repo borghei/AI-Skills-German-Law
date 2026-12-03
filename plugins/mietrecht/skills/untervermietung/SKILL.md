@@ -1,7 +1,11 @@
 ---
 name: untervermietung
-description: "Untervermietung und Gebrauchsüberlassung an Dritte im Wohnraummietrecht – Erlaubnisvorbehalt § 540 BGB und Sonderkündigungsrecht des Mieters, Anspruch auf Gestattung der Teiluntervermietung bei berechtigtem Interesse § 553 Abs. 1 BGB, Untermietzuschlag § 553 Abs. 2 BGB, Abgrenzung zur Aufnahme von Angehörigen und Besuchern, Kurzzeitvermietung und Zweckentfremdung, Abmahnung und Kündigung bei unerlaubter Gebrauchsüberlassung §§ 543 Abs. 2 Nr. 2, 573 Abs. 2 Nr. 1 BGB, Rückgabeanspruch gegen den Untermieter § 546 Abs. 2 BGB, keine Untervermietung mit Gewinn (BGH 2026). Rechtsstand: Oktober 2026. Use when eine Untermieterlaubnis beantragt, erteilt, verweigert oder eine unerlaubte Gebrauchsüberlassung sanktioniert wird."
+description: "Prüft Untervermietung: Erlaubnis (§ 540 BGB), Anspruch auf Teiluntervermietung (§ 553 BGB), Zuschlag, Kurzzeitvermietung und Kündigung bei unerlaubter Überlassung. Use when ein Mieter untervermieten oder jemanden aufnehmen will oder ein Vermieter gegen eine Untervermietung vorgeht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,21 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Zwischen Erlaubnisvorbehalt und Gestattungsanspruch liegt der ganze Streit: § 540 BGB verbietet die Gebrauchsüberlassung ohne Erlaubnis, § 553 BGB gibt dem Mieter unter Voraussetzungen einen **Anspruch** auf sie. Wer die Erlaubnis zu Unrecht verweigert, haftet auf Schadensersatz; wer ohne Erlaubnis untervermietet, riskiert die Kündigung. Diese Skill bestimmt die Grenze, beziffert den Untermietzuschlag und behandelt die Sanktionen beider Richtungen.
+Zwischen Erlaubnisvorbehalt und Gestattungsanspruch liegt der ganze Streit: § 540 BGB verbietet die Gebrauchsüberlassung ohne Erlaubnis, § 553 BGB gibt dem Mieter unter Voraussetzungen einen **Anspruch** auf sie. Wer die Erlaubnis zu Unrecht verweigert, haftet auf Schadensersatz; wer ohne Erlaubnis untervermietet, riskiert die Kündigung.
 
-## Eingaben
+## Zuerst klären
 
-- **Mietvertrag**: Klauseln zur Gebrauchsüberlassung, Personenzahl, Nutzungsvorgaben
-- **Vorhaben**: Teil- oder Vollüberlassung, Zahl der Räume, Zeitraum, Person des Dritten
-- **Berechtigtes Interesse**: Anlass (Einkommensverlust, Auslandsaufenthalt, Partnerzuzug, Pflege)
-- **Wohnungsgröße** und aktuelle Belegung (für die Überbelegungsgrenze)
-- **Erlaubnisantrag**: Wortlaut, Datum, benannte Person, Reaktion des Vermieters
-- Bei Kurzzeitvermietung: landesrechtliches **Zweckentfremdungsrecht**, Registrierungspflichten
-- Bei Sanktion: Abmahnungen, Dauer und Umfang der unerlaubten Überlassung, Mieteinnahmen
+Ob ein Anspruch auf Erlaubnis besteht, hängt an Umfang der Überlassung und am berechtigten Interesse. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorhaben: Teil- oder Vollüberlassung, Zahl der Räume, Zeitraum, Person des Dritten:** nur für die Teiluntervermietung gibt § 553 BGB einen Anspruch.
+- **Berechtigtes Interesse: Anlass (Einkommensverlust, Auslandsaufenthalt, Partnerzuzug, Pflege):** muss nach Vertragsschluss entstanden sein.
+- **Erlaubnisantrag: Wortlaut, Datum, benannte Person, Reaktion des Vermieters:** eine unberechtigte Verweigerung löst Sonderkündigungsrecht und Schadensersatz aus.
+- **Bei Sanktion: Abmahnungen, Dauer und Umfang der unerlaubten Überlassung, Mieteinnahmen:** bestimmen, ob gekündigt werden kann.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Tatbestands-Prüfer** klärt zuerst, ob überhaupt eine erlaubnispflichtige Gebrauchsüberlassung vorliegt — die Aufnahme naher Angehöriger ist es nicht. Ein **Anspruchs-Prüfer** bewertet das berechtigte Interesse nach § 553 Abs. 1 BGB und die Verweigerungsgründe. Ein **Zuschlags-Rechner** bestimmt die Zumutbarkeitsgrenze und den angemessenen Untermietzuschlag. Ein **Sanktions-Prüfer** baut Abmahnung und Kündigung auf und prüft parallel den Anspruch gegen den Untermieter. Ein **Öffentlich-rechtlicher Prüfer** behandelt Zweckentfremdung und Registrierungspflichten.
+Hilfreich, aber nicht entscheidend: **Mietvertrag** (Klauseln zur Gebrauchsüberlassung, Personenzahl, Nutzungsvorgaben), **Wohnungsgröße** und aktuelle Belegung (für die Überbelegungsgrenze), bei Kurzzeitvermietung landesrechtliches **Zweckentfremdungsrecht** und Registrierungspflichten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

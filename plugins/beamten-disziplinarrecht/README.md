@@ -24,7 +24,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install beamten-disziplinarrecht
+/plugin install beamten-disziplinarrecht@ai-skills-german-law
 ```
 
 ### Gemini Gems

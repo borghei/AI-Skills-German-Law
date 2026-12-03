@@ -1,6 +1,6 @@
 ---
 name: steuerhinterziehung-370-ao
-description: "Prüfung der Steuerhinterziehung nach § 370 AO – Tathandlungen des Abs. 1 (unrichtige oder unvollständige Angaben, pflichtwidriges In-Unkenntnis-Lassen, Unterlassen der Verwendung von Steuerzeichen), Erfolg der Steuerverkürzung und des nicht gerechtfertigten Steuervorteils, Vollendung und Versuch § 370 Abs. 2 AO, besonders schwerer Fall § 370 Abs. 3 AO, Kompensationsverbot § 370 Abs. 4 S. 3 AO, Verfolgungsverjährung §§ 376 AO, 78 StGB mit der verlängerten Frist von 15 Jahren, leichtfertige Steuerverkürzung § 378 AO sowie das Verhältnis von Steuerfestsetzung und Strafverfahren. Use when ein steuerstrafrechtlicher Vorwurf zu prüfen, eine Einlassung vorzubereiten oder die Verjährung eines Veranlagungszeitraums zu bestimmen ist."
+description: "Prüft Steuerhinterziehung nach § 370 AO je Steuerart und Zeitraum: Tathandlung, Verkürzung, Vollendung, besonders schwerer Fall, Verjährung (§ 376 AO), Selbstanzeige. Use when ein Steuerstrafverfahren eingeleitet ist, eine Durchsuchung lief oder eine Selbstanzeige erwogen wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Das Steuerstrafverfahren wird in zwei Verfahren zugleich geführt: dem Strafverfahren und dem Besteuerungsverfahren. Wer nur eines von beiden bearbeitet, verliert im anderen. Dieser Skill prüft den Tatbestand des § 370 AO Veranlagungszeitraum für Veranlagungszeitraum, bestimmt Vollendungszeitpunkt und Verjährung und trennt sauber zwischen dem strafrechtlich relevanten Verkürzungsbetrag und der steuerlichen Festsetzung. Die strafbefreiende Selbstanzeige ist **nicht** Gegenstand dieses Skills — dafür ist [`steuerrecht/skills/selbstanzeige`](https://github.com/borghei/AI-Skills-German-Law/blob/main/plugins/steuerrecht/skills/selbstanzeige/SKILL.md) zuständig (§§ 371, 398a AO).
 
-## Eingaben
+## Zuerst klären
 
-- Steuerart und **jeder betroffene Veranlagungszeitraum einzeln** (jede Steuerart und jeder Zeitraum ist eine eigene Tat)
-- Erklärungsverhalten: abgegeben, unrichtig, unvollständig, gar nicht abgegeben
-- Bekanntgabedatum der jeweiligen Steuerbescheide (maßgeblich für die Vollendung)
-- Verkürzungsbetrag je Tat, getrennt nach Steuerart
-- Vorstellungsbild des Beschuldigten: Vorsatz, bedingter Vorsatz oder Leichtfertigkeit
-- Regelbeispiele des § 370 Abs. 3 AO: großes Ausmaß, Amtsträger, gefälschte Belege, Bande, Drittstaat-Gesellschaft
-- Verfahrensstand: Prüfungsanordnung, Einleitungsbekanntgabe, Durchsuchung, Selbstanzeige erwogen?
-- Parallel laufendes Besteuerungsverfahren, Einspruchsfristen, geänderte Bescheide
+Jede Steuerart in jedem Zeitraum ist eine eigene Tat; deshalb bestimmen Zeiträume und Daten das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Steuerart und Veranlagungszeitraum einzeln:** nur so lassen sich Tatbestand, Vollendung und Verjährung je Tat bestimmen.
+- **Bekanntgabedatum der Bescheide:** es ist maßgeblich für Vollendung und Verjährungsbeginn.
+- **Verkürzungsbetrag je Tat:** er entscheidet über das große Ausmaß nach § 370 Abs. 3 AO.
+- **Verfahrensstand:** Prüfungsanordnung oder Einleitungsbekanntgabe können die Selbstanzeige sperren.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet jeden Veranlagungszeitraum der einschlägigen Erklärungspflicht zu und belegt die Verjährungsregeln. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) subsumiert im Gutachtenstil je Tat und formuliert die Einlassung oder die Verteidigungsschrift. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft die Verjährungsberechnung, die Anwendung des Kompensationsverbots und die Abstimmung mit dem Besteuerungsverfahren.
+Hilfreich, aber nicht entscheidend: Erklärungsverhalten, Vorstellungsbild (Vorsatz oder Leichtfertigkeit), weitere Regelbeispiele, paralleles Besteuerungsverfahren mit Einspruchsfristen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

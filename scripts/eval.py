@@ -240,7 +240,7 @@ def find_skills(area: str | None, skill: str | None) -> list[Path]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Structural eval for ai-skills-german-law")
     parser.add_argument("--area", help="One area name")
-    parser.add_argument("--skill", help="Skill path relative to repo root")
+    parser.add_argument("--skill", help="Skill path relative to plugins/, e.g. arbeitsrecht/skills/kuendigungs-pruefung")
     parser.add_argument("--json", action="store_true", help="Output JSON to stdout")
     args = parser.parse_args()
 

@@ -21,7 +21,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install geldwaesche-aml-kyc
+/plugin install geldwaesche-aml-kyc@ai-skills-german-law
 ```
 
 ### Gemini Gems

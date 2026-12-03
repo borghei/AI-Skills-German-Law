@@ -1,7 +1,7 @@
 {
   "name": "insolvenzrecht",
-  "version": "0.5.0",
-  "description": "Insolvenzrecht und Sanierungsrahmen. Insolvenzantragspflicht § 15a InsO, StaRUG-Restrukturierungsplan, 13-Wochen-Liquiditätsplanung, positive Fortbestehensprognose, Zahlungsunfähigkeit und Überschuldung §§ 17, 19 InsO.",
+  "version": "1.0.0",
+  "description": "Insolvenzrecht: Antragspflicht § 15a InsO, Zahlungsunfähigkeit und Überschuldung §§ 17, 19 InsO, Fortbestehensprognose, 13-Wochen-Liquiditätsplan, StaRUG-Restrukturierungsplan.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

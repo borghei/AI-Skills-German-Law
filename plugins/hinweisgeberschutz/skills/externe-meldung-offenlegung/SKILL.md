@@ -1,7 +1,11 @@
 ---
 name: externe-meldung-offenlegung
-description: "Externe Meldung und Offenlegung nach §§ 7, 19, 28, 32 HinSchG – Wahlrecht zwischen interner und externer Meldung, externe Meldestelle des Bundes beim Bundesamt für Justiz, Verfahren der externen Meldestelle, Voraussetzungen des Schutzes bei Offenlegung an die Öffentlichkeit. Use when ein Hinweisgeber zwischen interner und externer Meldung wählt oder prüfen will, ob eine Offenlegung gegenüber der Öffentlichkeit geschützt ist."
+description: "Wählt den Meldeweg des Hinweisgebers und prüft den Schutz: Wahlrecht intern/extern (§ 7 HinSchG), externe Meldestelle beim Bundesamt für Justiz (§§ 19, 28 HinSchG), Offenlegung (§ 32 HinSchG). Use when jemand einen Missstand melden will und fragt, ob intern, an eine Behörde oder an die Presse."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Hinweisgeber haben ein **Wahlrecht** zwischen interner und externer Meldung — sie müssen nicht zuerst intern melden. Die **Offenlegung** gegenüber der Öffentlichkeit (Presse, Social Media) ist dagegen nur unter engen Voraussetzungen geschützt. Dieses Skill ordnet den richtigen Meldeweg, erläutert die externe Meldestelle des Bundes und prüft, ob eine geplante Offenlegung den Schutz des HinSchG behält.
+Hinweisgeber haben ein **Wahlrecht** zwischen interner und externer Meldung — sie müssen nicht zuerst intern melden. Die **Offenlegung** gegenüber der Öffentlichkeit (Presse, Social Media) ist dagegen nur unter engen Voraussetzungen geschützt.
 
-## Eingaben
+## Zuerst klären
 
-- Gegenstand des Verstoßes und sachlicher Anwendungsbereich (§ 2 HinSchG)
-- Bisheriger Meldeweg (noch keine Meldung / intern gemeldet / Frist verstrichen)
-- Risiko von Repressalien bei interner Meldung
-- Dringlichkeit (Gefahr für öffentliches Interesse, Beweisvernichtung)
-- Zuständige externe Meldestelle (Bund / Länder / spezialgesetzlich BaFin, BKartA)
+Am stärksten bestimmt das Ergebnis, ob eine Offenlegung an die Öffentlichkeit geplant ist, denn nur dort gelten enge Zusatzvoraussetzungen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gegenstand des Verstoßes (§ 2 HinSchG):** außerhalb des sachlichen Anwendungsbereichs greift kein Schutz, gleich auf welchem Weg gemeldet wird.
+- **Bisheriger Meldeweg:** ob schon extern gemeldet wurde und die Frist verstrichen ist, entscheidet über den Schutz einer Offenlegung nach § 32 HinSchG.
+- **Dringlichkeit und Repressalienrisiko:** eine Gefahr für das öffentliche Interesse oder drohende Beweisvernichtung kann eine sofortige Offenlegung rechtfertigen.
 
-Drei gedankliche Rollen arbeiten zusammen. Ein **Weg-Agent** wertet das Wahlrecht nach § 7 HinSchG aus und bestimmt die zuständige Meldestelle. Ein **Verfahrens-Agent** beschreibt das Verfahren der externen Meldestelle nach § 28 HinSchG (Eingangsbestätigung, Folgemaßnahmen) und die externe Meldestelle des Bundes nach § 19 HinSchG. Ein **Offenlegungs-Agent** prüft die strengen Voraussetzungen des Schutzes bei Offenlegung nach § 32 HinSchG. Der Weg-Agent ist vorgeschaltet; der Offenlegungs-Agent warnt vor verfrühter Veröffentlichung, wenn die Voraussetzungen des § 32 nicht erfüllt sind.
+Hilfreich, aber nicht entscheidend: zuständige externe Meldestelle (Bund, Länder, spezialgesetzlich BaFin oder BKartA).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

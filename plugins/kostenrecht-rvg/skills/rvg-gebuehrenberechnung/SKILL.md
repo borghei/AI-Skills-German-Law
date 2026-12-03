@@ -1,6 +1,6 @@
 ---
 name: rvg-gebuehrenberechnung
-description: "Berechnung der gesetzlichen Anwaltsvergütung nach dem RVG – Gegenstandswert §§ 22, 23 RVG i.V.m. §§ 3 ff. ZPO, Wertgebühr § 13 RVG und Anlage 2, Geschäftsgebühr VV 2300 im Rahmen 0,5 bis 2,5 mit Schwellengebühr 1,3 und den Bemessungskriterien des § 14 RVG, Verfahrensgebühr VV 3100, Terminsgebühr VV 3104, Einigungsgebühr VV 1000/1003, Anrechnung nach Vorbem. 3 Abs. 4 VV, Auslagen VV 7000 bis 7002 und Umsatzsteuer VV 7008, mit deterministischer Berechnung über scripts/legal_calc. Use when eine Kostennote, ein Kostenvoranschlag oder eine Gegenkontrolle einer fremden Gebührenrechnung zu erstellen ist."
+description: "Berechnet die gesetzliche Anwaltsvergütung nach RVG: Gegenstandswert (§§ 22, 23 RVG), Geschäftsgebühr VV 2300 mit § 14 RVG, Verfahrens-, Termins- und Einigungsgebühr, Anrechnung. Use when eine Anwaltsrechnung erstellt oder geprüft werden soll oder Anwaltskosten eines Streits zu schätzen sind."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Die Gebührenrechnung ist der Teil des Mandats, in dem ein Rechenfehler unmittelbar Geld kostet und ein Wertfehler den gesamten Ansatz verschiebt. Dieser Skill trennt die beiden Ebenen sauber: Der **Gegenstandswert** und die **Rahmengebührenbestimmung nach § 14 RVG** sind juristische Wertungen und bleiben Eingabe; die Tabellenlookups und die Arithmetik übernimmt der deterministische Rechner. Ergebnis ist eine prüffähige Kostennote nach § 10 RVG oder die Gegenkontrolle einer fremden Rechnung.
 
-## Eingaben
+## Zuerst klären
 
-- Angelegenheit: außergerichtlich, gerichtlich (Instanz), oder beides nacheinander
-- Gegenstand und bezifferter Wert; bei unbezifferten Ansprüchen die Schätzgrundlagen
-- Mehrere Gegenstände in derselben Angelegenheit? (§ 22 Abs. 1 RVG — Zusammenrechnung)
-- Umfang und Schwierigkeit der Tätigkeit, Bedeutung der Sache, Einkommens- und Vermögensverhältnisse, besonderes Haftungsrisiko (§ 14 Abs. 1 RVG)
-- Ist eine außergerichtliche Geschäftsgebühr angefallen, die anzurechnen ist? (Vorbem. 3 Abs. 4 VV)
-- Vergleich geschlossen? Gegenstand bereits anhängig? (VV 1000 vs. VV 1003)
-- Auslagen: Kopien, Reisen, Post; Vorsteuerabzugsberechtigung des Mandanten
-- Besteht eine Vergütungsvereinbarung? Dann greift dieser Skill nur als Vergleichsmaßstab
+Das Ergebnis hängt an Angelegenheit, Gegenstandswert und an den angefallenen Gebührentatbeständen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Angelegenheit:** außergerichtlich, gerichtlich oder nacheinander entscheidet über die Gebühren und die Anrechnung nach Vorbem. 3 Abs. 4 VV.
+- **Gegenstand und Wert:** er bestimmt die Wertgebühr; mehrere Gegenstände werden nach § 22 Abs. 1 RVG zusammengerechnet.
+- **Umfang und Schwierigkeit:** sie tragen eine Geschäftsgebühr über 1,3 nach § 14 RVG.
+- **Vergleich und Anhängigkeit:** entscheiden zwischen VV 1000 und VV 1003.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet den Gegenstand der einschlägigen Wertvorschrift zu (§ 23 RVG mit Verweis auf GKG/FamGKG, hilfsweise § 23 Abs. 3 RVG) und belegt die Gebührentatbestände aus dem VV RVG. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) bestimmt die Rahmengebühr nach § 14 RVG mit Begründung, ruft den Rechner auf und formuliert die Kostennote. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Wertansatz, Anrechnung, Abgeltungsbereich (§ 15 RVG) und die Formanforderungen des § 10 RVG.
+Hilfreich, aber nicht entscheidend: Auslagen und Vorsteuerabzugsberechtigung des Mandanten, eine bestehende Vergütungsvereinbarung (dann nur Vergleichsmaßstab).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

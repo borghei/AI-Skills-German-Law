@@ -1,7 +1,11 @@
 ---
 name: schoenheitsreparaturen-rueckgabe
-description: "Schönheitsreparaturen und Rückgabeabwicklung im Wohnraummietrecht – Erhaltungspflicht des Vermieters § 535 Abs. 1 S. 2 BGB, Rückgabepflicht § 546 BGB, AGB-Kontrolle starrer Fristenpläne und Endrenovierungsklauseln §§ 307, 309 BGB, unrenoviert übergebene Wohnung und hälftige Kostenteilung, Rückbau- und Wiederherstellungspflicht, Schadensersatz statt der Leistung §§ 280, 281 BGB, sechsmonatige Verjährung § 548 BGB. Use when eine Schönheitsreparaturklausel geprüft, eine Wohnung zurückgegeben oder eine Renovierungs- bzw. Schadensersatzforderung nach Mietende geltend gemacht oder abgewehrt wird."
+description: "Prüft Renovierungsklauseln in der AGB-Kontrolle (§§ 307, 309 BGB) und wickelt Rückgabe, Rückbau und Schadensersatz mit sechsmonatiger Verjährung (§ 548 BGB) ab. Use when beim Auszug renoviert werden soll, der Vermieter Renovierungskosten fordert oder die Kaution wegen Schäden einbehält."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,19 +16,17 @@ test: ./test.md
 
 Schönheitsreparaturen schuldet von Gesetzes wegen der **Vermieter** (§ 535 Abs. 1 S. 2 BGB). Nur eine wirksame formularvertragliche Abwälzung dreht das um — und ein erheblicher Teil der verwendeten Klauseln ist unwirksam, mit der Folge, dass die gesetzliche Lage vollständig wiederauflebt. Diese Skill prüft die Klausel, ordnet die Rückgabeabwicklung und stellt an den Anfang jeder Fristenplanung die **sechsmonatige Verjährung des § 548 BGB** — den schärfsten Fallstrick der Rückgabeabwicklung.
 
-## Eingaben
+## Zuerst klären
 
-- **Mietvertragsklauseln** im Wortlaut: Schönheitsreparaturen, Fristenplan, Endrenovierung, Quotenabgeltung, Farbwahl
-- **Zustand bei Übergabe**: renoviert / unrenoviert / renovierungsbedürftig; Übergabeprotokoll
-- Ob für die Übernahme einer unrenovierten Wohnung ein **angemessener Ausgleich** gewährt wurde
-- **Zustand bei Rückgabe**, Rückgabeprotokoll, Fotos, Datum des **Rückerhalts**
-- Vom Mieter vorgenommene **bauliche Veränderungen** (Einbauten, Wanddurchbrüche, Bodenbeläge, Farbwahl)
-- Geltend gemachte Forderungen: Renovierungskosten, Kostenvoranschlag, Schadensersatz
-- Kautionshöhe und -stand
+Zuerst die Verjährung, dann die Wirksamkeit der Klausel; erst danach der Zustand. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zustand bei Rückgabe, Rückgabeprotokoll, Fotos, Datum des Rückerhalts:** der Rückerhalt startet die sechsmonatige Verjährung der Vermieteransprüche.
+- **Mietvertragsklauseln im Wortlaut: Schönheitsreparaturen, Fristenplan, Endrenovierung, Quotenabgeltung, Farbwahl:** eine unwirksame Klausel lässt die Renovierungspflicht beim Vermieter.
+- **Zustand bei Übergabe: renoviert / unrenoviert / renovierungsbedürftig; Übergabeprotokoll:** bei unrenovierter Übergabe ohne Ausgleich ist die Abwälzung unwirksam.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Verjährungs-Wächter** ermittelt **zuerst** den Ablauf der Frist des § 548 BGB — ist sie abgelaufen, erübrigt sich jede weitere Prüfung. Ein **Klausel-Prüfer** unterzieht jede Klausel der Inhaltskontrolle nach §§ 307 ff. BGB und beachtet das Verbot der geltungserhaltenden Reduktion. Ein **Zustands-Prüfer** klärt Übergabe- und Rückgabezustand und trennt vertragsgemäße Abnutzung von Schäden. Ein **Anspruchs-Prüfer** baut den Schadensersatzanspruch nach §§ 280, 281 BGB auf und prüft die Fristsetzung. Ein **Rückbau-Prüfer** behandelt Einbauten und Wegnahmerecht.
+Hilfreich, aber nicht entscheidend: ob für die Übernahme einer unrenovierten Wohnung ein **angemessener Ausgleich** gewährt wurde, vom Mieter vorgenommene **bauliche Veränderungen** (Einbauten, Wanddurchbrüche, Bodenbeläge, Farbwahl), geltend gemachte Forderungen (Renovierungskosten, Kostenvoranschlag, Schadensersatz), Kautionshöhe und -stand.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

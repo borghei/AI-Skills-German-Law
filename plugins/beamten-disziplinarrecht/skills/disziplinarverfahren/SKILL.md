@@ -1,6 +1,6 @@
 ---
 name: disziplinarverfahren
-description: "Behördliches Disziplinarverfahren gegen Beamtinnen und Beamte – Dienstvergehen § 47 BeamtStG / § 77 BBG, Einleitung § 17 BDG, Unterrichtung und Belehrung § 20 BDG, Beweiserhebung § 24 BDG, Disziplinarmaßnahmen § 5 BDG, Bemessung § 13 BDG, Maßnahmeverbot wegen Zeitablaufs § 15 BDG, Verhältnis zum Strafverfahren §§ 22, 23 BDG, Abschluss durch Disziplinarverfügung § 33 BDG und Rechtsschutz §§ 41, 52 BDG. Use when gegen eine Beamtin oder einen Beamten ein Disziplinarverfahren eingeleitet ist oder droht und Maßnahmenprognose, Verfahrensrechte und Rechtsschutz zu klären sind."
+description: "Verteidigung im behördlichen Disziplinarverfahren: Dienstvergehen (§ 47 BeamtStG), Einleitung und Belehrung (§§ 17, 20 BDG), Maßnahmebemessung (§§ 5, 13 BDG), Zeitablauf (§ 15 BDG), Rechtsschutz. Use when gegen einen Beamten ein Disziplinarverfahren eingeleitet ist oder droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill führt ein Disziplinarverfahren von der Einleitung bis zur Abschlussentscheidung durch und liefert eine belastbare Maßnahmenprognose. Er sichert die Verfahrensrechte der beschuldigten Beamtin bzw. des beschuldigten Beamten und prüft die drei Sperren, die in der Praxis am häufigsten übersehen werden: Straf- und Bußgeldverfahren (§ 14 BDG), Zeitablauf (§ 15 BDG) und Verwertungsverbot (§ 16 BDG). Er entwirft die Stellungnahme nach § 20 BDG und den Rechtsbehelf gegen die Disziplinarverfügung.
 
-## Eingaben
+## Zuerst klären
 
-- Dienstherr (Bund / Land / Kommune) und Statusamt (Lebenszeit, Probe, Widerruf, Ruhestand)
-- Vorwurf mit Zeitpunkt und Ort der behaupteten Pflichtverletzung
-- Datum der Einleitung und der Unterrichtung, Wortlaut der Belehrung
-- Innerdienstlicher oder außerdienstlicher Bezug
-- Paralleles Straf-, Bußgeld- oder sonstiges Verfahren (Stand, Aktenzeichen)
-- Bisherige Disziplinarvorgänge, Beurteilungen, Dienstzeit, persönliche Umstände
-- Vorläufige Dienstenthebung oder Einbehaltung von Bezügen angeordnet?
+Das Ergebnis bestimmen der Vorwurf, der Zeitablauf und ein paralleles Strafverfahren. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorwurf mit Zeitpunkt und inner- oder außerdienstlichem Bezug:** daran hängt, ob ein Dienstvergehen vorliegt und welche Maßnahme droht.
+- **Datum von Einleitung, Unterrichtung und Belehrung:** Belehrungsfehler und das Maßnahmeverbot nach § 15 BDG hängen an diesen Daten.
+- **Paralleles Straf- oder Bußgeldverfahren:** es kann zur Aussetzung führen und bindet an tatsächliche Feststellungen.
+- **Statusamt:** Probe-, Widerrufs- und Ruhestandsbeamte unterliegen anderen Maßnahmen.
 
-Ein Researcher bestimmt zuerst den Rechtskreis (BBG/BDG oder BeamtStG plus Landesbeamten- und Landesdisziplinargesetz) und sammelt die Norm- und Kommentarbelege sowie die Rechtsprechung des 2. Senats des BVerwG. Ein Drafter subsumiert den Vorwurf unter die konkrete Pflichtnorm, prüft Vorwerfbarkeit und Milderungsgründe und entwirft die Stellungnahme oder den Rechtsbehelf. Ein Reviewer kontrolliert die Fristen des § 15 BDG, die Bindungswirkung nach § 23 BDG, die Zuständigkeit nach § 34 BDG und jede Fundstelle; nicht bestätigte Entscheidungen werden mit `[unverifiziert - prüfen]` markiert oder weggelassen. Keine Rolle erfindet ein Aktenzeichen.
+Hilfreich, aber nicht entscheidend: Dienstherr, bisherige Disziplinarvorgänge, Beurteilungen, Dienstzeit und persönliche Umstände, angeordnete vorläufige Dienstenthebung oder Einbehaltung von Bezügen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

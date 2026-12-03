@@ -1,6 +1,6 @@
 ---
 name: beschlussersetzungsklage
-description: "Durchsetzung eines Anspruchs auf ordnungsmäßige Verwaltung durch die Beschlussersetzungsklage nach WEG – Anspruch des Eigentümers gegen die Gemeinschaft der Wohnungseigentümer § 18 Abs. 2 WEG mit Katalog § 19 Abs. 2 WEG, Beschlussersetzungsklage § 44 Abs. 1 S. 2 WEG gegen die GdWE § 44 Abs. 2 WEG, Vorbefassung der Eigentümerversammlung als Rechtsschutzbedürfnis, Verbindung mit der Anfechtung des Negativbeschlusses und Monatsfrist § 45 WEG, Ermessen des Gerichts, typische Klageziele (Erhaltung, Herstellung, zertifizierter Verwalter, Gestattung nach § 20 Abs. 2 und 3 WEG, Kostenverteilung, Jahresabrechnung), einstweiliger Rechtsschutz, Zuständigkeit § 43 Abs. 2 WEG, Streitwert § 49 GKG. Rechtsstand: Oktober 2026. Use when die Eigentümerversammlung einen notwendigen Beschluss ablehnt oder nicht fasst und ein Eigentümer ihn gerichtlich ersetzen lassen will."
+description: "Setzt einen Anspruch auf ordnungsmäßige Verwaltung (§§ 18 Abs. 2, 19 WEG) per Beschlussersetzungsklage durch (§ 44 Abs. 1 S. 2 WEG), mit Vorbefassung und Anfechtung des Negativbeschlusses. Use when die Eigentümerversammlung eine notwendige Sanierung oder Maßnahme ablehnt oder gar nicht behandelt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,23 +17,21 @@ test: ./test.md
 
 ## Zweck
 
-Lehnt die Mehrheit einen Beschluss ab, den ordnungsmäßige Verwaltung verlangt, hilft die Anfechtung allein nicht: Sie beseitigt den Negativbeschluss, schafft aber keinen positiven. Dafür gibt es seit dem WEMoG die **Beschlussersetzungsklage**: Unterbleibt eine notwendige Beschlussfassung, kann das Gericht auf Klage eines Eigentümers **den Beschluss fassen** ([§ 44 Abs. 1 S. 2 WEG](https://www.gesetze-im-internet.de/woeigg/__44.html)). Dieser Skill prüft Anspruch, Vorbefassung, Antragsfassung, Kombination mit der Anfechtung und Kostenrisiko.
+Lehnt die Mehrheit einen Beschluss ab, den ordnungsmäßige Verwaltung verlangt, hilft die Anfechtung allein nicht: Sie beseitigt den Negativbeschluss, schafft aber keinen positiven. Dafür gibt es seit dem WEMoG die **Beschlussersetzungsklage**: Unterbleibt eine notwendige Beschlussfassung, kann das Gericht auf Klage eines Eigentümers **den Beschluss fassen** ([§ 44 Abs. 1 S. 2 WEG](https://www.gesetze-im-internet.de/woeigg/__44.html)).
 
 **Rechtsstand: Oktober 2026.** § 44 WEG ist seit dem WEMoG unverändert. Der V. Zivilsenat hat die **Vorbefassung** 2025 präzisiert (BGH V ZR 86/24) und die Ansprüche auf Erhaltung und Haftung der GdWE 2026 gestärkt (V ZR 102/24, V ZR 18/25). ([V ZR 86/24](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=2025-02-14&Aktenzeichen=V%20ZR%2086/24), [V ZR 102/24](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=2026-04-24&Aktenzeichen=V%20ZR%20102/24), [V ZR 18/25](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=2026-02-27&Aktenzeichen=V%20ZR%2018/25))
 
-## Eingaben
+## Zuerst klären
 
-- begehrter Beschluss (konkreter Inhalt: Maßnahme, Umfang, Kosten, Finanzierung, Ausführende)
-- Protokoll der Versammlung, in der der Antrag gestellt wurde: Antragstext, Abstimmungsergebnis (Negativbeschluss?) oder Nichtbefassung
-- Beschlussdatum (Monatsfrist für die Anfechtung des Negativbeschlusses)
-- Unterlagen zur Notwendigkeit (Gutachten, Angebote, Schadensbilder)
-- Eilbedürftigkeit (drohender Schaden, Fristablauf)
+Zulässig ist die Klage nur nach Vorbefassung der Versammlung; begründet nur, wenn ordnungsmäßige Verwaltung genau diesen Beschluss verlangt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Protokoll der Versammlung, in der der Antrag gestellt wurde:** Antragstext, Abstimmungsergebnis (Negativbeschluss?) oder Nichtbefassung entscheiden über Rechtsschutzbedürfnis und Klageantrag.
+- **Beschlussdatum (Monatsfrist für die Anfechtung des Negativbeschlusses):** ein bestandskräftiger Negativbeschluss steht der Ersetzung entgegen.
+- **Begehrter Beschluss (konkreter Inhalt: Maßnahme, Umfang, Kosten, Finanzierung, Ausführende):** je mehr Ermessen der Gemeinschaft bleibt, desto eher ersetzt das Gericht nur einen Grundlagenbeschluss.
 
-- **Researcher** liefert §§ 18, 19, 20, 44, 45 WEG und die Rechtsprechung zu Vorbefassung und Klagezielen.
-- **Drafter** formuliert den Beschlussantrag für die Versammlung und die Klageanträge (Anfechtung + Ersetzung, Haupt- und Hilfsanträge).
-- **Reviewer** prüft Vorbefassung, Bestimmtheit des Antrags, Frist und Kostenrisiko.
+Hilfreich, aber nicht entscheidend: Unterlagen zur Notwendigkeit (Gutachten, Angebote, Schadensbilder), Eilbedürftigkeit (drohender Schaden, Fristablauf).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: sachpfaendung-vermoegensauskunft
-description: "Zugriff auf bewegliche Sachen und Aufklärung der Vermögenslage – Sachpfändung §§ 803 ff. ZPO mit Pfändungspfandrecht und Verwertung, unpfändbare Sachen § 811 ZPO und Austauschpfändung § 811a ZPO, Taschenpfändung § 808 ZPO, Vermögensauskunft § 802c ZPO nebst Vermögensverzeichnis, Fremdauskünfte § 802l ZPO, Haftbefehl § 802g ZPO, Eintragung in das Schuldnerverzeichnis § 882b ZPO und Löschung § 882e ZPO sowie die Drittwiderspruchsklage § 771 ZPO. Use when ein Gerichtsvollzieherauftrag vorbereitet, eine Vermögensauskunft erzwungen oder abgegeben, eine Pfändung unpfändbarer Sachen gerügt oder das Eigentum eines Dritten an gepfändeten Sachen verteidigt wird."
+description: "Sachpfändung und Vermögensaufklärung: Pfändung beweglicher Sachen (§§ 803, 808 ZPO), Unpfändbarkeit (§ 811 ZPO), Vermögensauskunft (§ 802c ZPO), Schuldnerverzeichnis, Drittwiderspruch (§ 771 ZPO). Use when der Gerichtsvollzieher beim Schuldner pfänden oder eine Vermögensauskunft einholen soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Die Sachpfändung bringt selten Geld — sie bringt **Information**. Wirtschaftlich liegt der Wert des Gerichtsvollzieherauftrags in der Vermögensauskunft, in den Fremdauskünften und in dem Druck, den die Eintragung im Schuldnerverzeichnis erzeugt. Wer den Auftrag als reinen Verwertungsversuch begreift, verschenkt genau den Teil, der die Anschlussvollstreckung überhaupt erst möglich macht. Dieser Skill baut den Auftrag als Aufklärungs- und Zugriffsinstrument, prüft auf Schuldnerseite die Pfändungsverbote und ordnet die Drittwiderspruchsklage ein.
 
-## Eingaben
+## Zuerst klären
 
-- **Titel, Klausel, Zustellung** — geprüft nach `/zwangsvollstreckung:vollstreckungsvoraussetzungen`
-- **Forderungsaufstellung** mit Hauptforderung, Zinsen, Kosten und Teilzahlungen
-- Bekannte **Anschrift** des Schuldners; bei Firmen die ladungsfähige Anschrift und die Vertretungsverhältnisse
-- Bekannte **Vermögensgegenstände**: Fahrzeug (mit Kennzeichen), Wertgegenstände, Bargeld, Geschäftsausstattung
-- Bereits vorliegende **Vermögensauskunft**: Datum, Inhalt, Sperrfrist
-- Auf Schuldnerseite: Angaben zu **Berufsausübung**, Haushalt, Unterhaltsberechtigten, Behinderung
-- Bei Drittwiderspruch: **Eigentumsnachweis** des Dritten (Kaufvertrag, Sicherungsübereignung, Leasingvertrag, Eigentumsvorbehalt)
+Das Ergebnis hängt daran, was über das Vermögen des Schuldners bekannt ist und ob schon eine Auskunft vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bekannte Vermögensgegenstände:** sie bestimmen, ob gezielte Sachpfändung oder zuerst Aufklärung sinnvoll ist.
+- **Vorliegende Vermögensauskunft mit Datum:** eine Sperrfrist schließt eine neue Auskunft regelmäßig aus.
+- **Berufsausübung und Haushalt des Schuldners:** sie entscheiden über Unpfändbarkeit nach § 811 ZPO.
+- **Bei Drittwiderspruch der Eigentumsnachweis:** Sicherungsübereignung, Leasing oder Eigentumsvorbehalt tragen die Klage nach § 771 ZPO.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft §§ 802a–882h ZPO mit URL sowie Kommentarstellen (Zöller, Musielak/Voit, Kindl/Meller-Hannich) und die Rechtsprechung zu § 811 ZPO.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Gerichtsvollzieherauftrag, Erinnerung oder Drittwiderspruchsklage.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Pfändungsverbote, Sperrfristen, Haftbefehlsvoraussetzungen und die Zuordnung des Rechtsbehelfs.
+Hilfreich, aber nicht entscheidend: Titel, Klausel und Zustellung (geprüft nach `/zwangsvollstreckung:vollstreckungsvoraussetzungen`), Forderungsaufstellung, Anschrift und bei Firmen Vertretungsverhältnisse.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

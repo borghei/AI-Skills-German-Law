@@ -1,6 +1,6 @@
 ---
 name: data-act-vertragsklauseln
-description: "Vertragsgestaltung und Klauselkontrolle nach der EU-Datenverordnung – Bedingungen der Bereitstellung an Datenempfänger Art. 8 (fair, angemessen, diskriminierungsfrei, transparent), angemessene Gegenleistung Art. 9 mit Kostendeckelung für KMU und Forschungseinrichtungen Art. 9 Abs. 4, Streitbeilegung Art. 10, Unwirksamkeit einseitig auferlegter missbräuchlicher Klauseln Art. 13 mit schwarzer Liste Abs. 4 und grauer Liste Abs. 5, Unbeachtlichkeit abweichender Klauseln Art. 7 Abs. 2, Verhältnis zur AGB-Kontrolle §§ 305 ff. BGB und zeitliche Geltung nach Art. 50. Use when ein Datenlizenz-, Datenbereitstellungs- oder IoT-Vertrag zu entwerfen oder auf Data-Act-Konformität zu prüfen ist."
+description: "Kontrolliert Datenverträge nach Data Act: FRAND-Bedingungen (Art. 8), Gegenleistung mit KMU-Deckel (Art. 9), missbräuchliche Klauseln (Art. 13), Verhältnis zu §§ 305 ff. BGB. Use when ein Datenlizenz- oder Datenbereitstellungsvertrag entworfen oder auf unwirksame Klauseln geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,18 @@ test: ./test.md
 
 Der Skill prüft und entwirft die vertragliche Ebene der Datenwirtschaft: die Bedingungen, unter denen ein Dateninhaber Daten an einen Datenempfänger bereitstellt, die Berechnung der Gegenleistung und die Kontrolle einseitig auferlegter Klauseln nach Art. 13. Er hält die beiden deutschen Kontrollmaßstäbe auseinander — die unionsrechtliche Missbrauchskontrolle des Art. 13 und die AGB-Kontrolle der §§ 305 ff. BGB — und ordnet jede beanstandete Klausel dem richtigen Maßstab zu.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsentwurf oder Klauselwerk mit Bezeichnung der einseitig gestellten Klauseln
-- Rollen: Dateninhaber, Datenempfänger, Nutzer; Größenklasse jeder Partei
-- Datum des Vertragsschlusses; bei Altverträgen: Laufzeit, unbefristet oder Enddatum
-- Kalkulationsgrundlage der geforderten Gegenleistung (Kosten, Investitionen, Marge)
-- Ob der Datenempfänger KMU oder gemeinnützige Forschungseinrichtung ist
-- Ob die Bereitstellung auf Art. 5 (Verlangen des Nutzers) oder auf freiwilliger Vereinbarung beruht
+Das Ergebnis hängt davon ab, ob Art. 13 oder die AGB-Kontrolle der Maßstab ist und ob der Vertrag zeitlich erfasst ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Einseitig gestellte Klauseln:** nur sie unterliegen der Kontrolle nach Art. 13.
+- **Datum des Vertragsschlusses und Laufzeit:** Art. 50 bestimmt, ob Kapitel IV auf Altverträge anwendbar ist.
+- **Rechtsgrund der Bereitstellung:** Art. 8 und 9 gelten bei Bereitstellung auf Verlangen nach Art. 5, nicht bei rein freiwilliger Vereinbarung.
+- **KMU- oder Forschungsstatus des Datenempfängers:** er deckelt die Gegenleistung nach Art. 9 Abs. 4.
 
-Der Researcher beschafft Normtext, Erwägungsgründe, etwaige Mustervertragsklauseln nach Art. 41 und Kommissionsleitlinien zur Berechnung der Gegenleistung nach Art. 9 Abs. 5. Der Drafter ordnet jede Klausel den Katalogen des Art. 13 Abs. 4 und Abs. 5 zu und formuliert konforme Alternativen. Der Reviewer prüft die zeitliche Anwendbarkeit nach Art. 50, die Abgrenzung zur AGB-Kontrolle und ob die Behauptung „einseitig auferlegt" tatsächlich belegt ist.
+Hilfreich, aber nicht entscheidend: Rollen und Größenklassen der Parteien, Kalkulationsgrundlage der Gegenleistung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

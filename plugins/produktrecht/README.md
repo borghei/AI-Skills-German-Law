@@ -21,7 +21,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install produktrecht
+/plugin install produktrecht@ai-skills-german-law
 ```
 
 ### Gemini Gems

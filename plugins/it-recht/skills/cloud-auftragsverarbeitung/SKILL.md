@@ -1,7 +1,11 @@
 ---
 name: cloud-auftragsverarbeitung
-description: "Datenschutzkonforme Gestaltung der Cloud-Nutzung: Auftragsverarbeitung nach Art. 28 DSGVO, technische und organisatorische Maßnahmen nach Art. 32 DSGVO und Drittlandtransfer nach Kapitel V DSGVO (Art. 44 ff.). Use when ein Cloud- oder SaaS-Dienst eingesetzt wird und der AVV sowie der Datentransfer geprüft oder gestaltet werden sollen."
+description: "Prüft die Datenschutzseite einer Cloud- oder SaaS-Nutzung: AVV und Sub-Auftragsverarbeiter (Art. 28 DSGVO), TOM (Art. 32 DSGVO), Drittlandtransfer (Art. 44 ff. DSGVO), Anbieterwechsel nach Data Act. Use when ein US- oder sonstiger Cloud-Anbieter personenbezogene Daten verarbeiten soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -21,18 +25,17 @@ Wer einen Cloud-Dienst nutzt, lässt regelmäßig personenbezogene Daten durch d
 >
 > Einzelne Paragrafen des DADG sind vor mandantengerichteter Verwendung am verkündeten Text zu verifizieren. `[unverifiziert - prüfen]`
 
-## Eingaben
+## Zuerst klären
 
-- Cloud-Modell (IaaS, PaaS, SaaS) und Anbieter
-- Verarbeitete Datenkategorien (Standard, besondere Kategorien Art. 9, Beschäftigtendaten)
-- Standort der Verarbeitung / Speicherung (EU, USA, sonstiges Drittland)
-- Konzernzugehörigkeit des Anbieters (US-Mutter? Cloud Act-Zugriff?)
-- Vorliegender AVV-Entwurf und Liste der Sub-Auftragsverarbeiter
-- Vorhandene TOM-Dokumentation, Zertifikate (ISO 27001, C5)
+Am stärksten bestimmt das Ergebnis, wo die Daten verarbeitet werden und wer auf sie zugreifen kann. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Standort der Verarbeitung und Konzernzugehörigkeit des Anbieters:** ein Drittland oder eine US-Mutter mit Cloud-Act-Zugriff löst die Transferprüfung nach Kapitel V aus.
+- **Verarbeitete Datenkategorien:** besondere Kategorien nach Art. 9 oder Beschäftigtendaten erhöhen die Anforderungen an TOM und Transfer.
+- **AVV-Entwurf und Liste der Sub-Auftragsverarbeiter:** sie sind der Prüfgegenstand; ohne sie bleibt die AVV-Kontrolle abstrakt.
 
-Die Prüfung verteilt sich gedanklich auf drei Rollen. Ein **AVV-Agent** prüft den Auftragsverarbeitungsvertrag gegen den Pflichtenkatalog des Art. 28 Abs. 3 DSGVO (Gegenstand, Dauer, Weisungsbindung, Sub-Auftragsverarbeiter, Unterstützungspflichten, Löschung, Audit). Ein **TOM-Agent** bewertet die technischen und organisatorischen Maßnahmen nach Art. 32 DSGVO (Verschlüsselung, Pseudonymisierung, Verfügbarkeit, Belastbarkeit, regelmäßige Überprüfung) und gleicht sie mit dem Risiko der Datenkategorien ab. Ein **Transfer-Agent** prüft jeden Drittlandbezug nach Kapitel V (Angemessenheitsbeschluss, Standardvertragsklauseln, Transfer Impact Assessment, ergänzende Maßnahmen). Ein **Wechsel-Agent** prüft schließlich die Ausstiegs- und Wechselklauseln gegen Art. 23–31 Data Act (Wechselentgelte, Ausstiegsunterstützung, Exportformate) sowie Art. 13 Data Act (missbräuchliche Datenzugangsklauseln) — diese Achse ist von der DSGVO unabhängig und erfasst auch nicht-personenbezogene Daten. Die Rollen melden ihre Befunde an eine zusammenführende Bewertung; ein Mangel auf einer Achse blockiert die Konformität insgesamt. Rechtsprechung und Aufsichtsbeschlüsse werden nur verifiziert zitiert, sonst mit `[unverifiziert – prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: Cloud-Modell (IaaS, PaaS, SaaS) und Anbieter, vorhandene TOM-Dokumentation und Zertifikate (ISO 27001, C5).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: ausfuhr-dual-use-pruefung
-description: "4-Stufen-Prüfung der Ausfuhrgenehmigungspflicht nach VO (EU) 2021/821 – Güterklassifikation Anhang I, Einzelgenehmigung bzw. EU-Allgemeine Genehmigungen IIa–IIg, Catch-all Art. 4 (militärische Endverwendung) und Art. 5 (Cyber-Surveillance), BAFA-Antrag ELAN-K2 mit Endverbleibsdokumentation. Use when ein deutscher Exporteur Güter in ein Drittland liefern will und Listung, Genehmigungspflicht oder Catch-all-Risiko prüfen muss; berücksichtigt Vorrang länderspezifischer Sanktions-VOen (Russland VO 833/2014, Iran VO 267/2012, DVRK VO 2017/1509 u.a.)."
+description: "Prüft in vier Stufen, ob eine Ausfuhr nach der Dual-Use-VO (EU) 2021/821 genehmigungspflichtig ist: Sanktionsvorrang, Anhang-I-Listung, Catch-all Art. 4/5, BAFA-Antrag. Use when ein Exporteur Güter in ein Drittland liefern will und wissen muss, ob er eine Ausfuhrgenehmigung braucht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill strukturiert die ausfuhrkontrollrechtliche Prüfung eines konkreten Ausfuhrvorhabens nach der EU-Dual-Use-VO (VO (EU) 2021/821) in vier Stufen: Güterklassifikation, Listungs-/Genehmigungsfolge, Catch-all-Risiko, Antragsverfahren beim BAFA. Er stellt den Vorrang länderspezifischer Sanktions-VOen klar und liefert dem internen Exportkontroll-Beauftragten und dem zugelassenen Anwalt eine reproduzierbare Entscheidungsgrundlage.
 
-## Eingaben
+## Zuerst klären
 
-- Gut: Bezeichnung, technische Spezifikation, Verwendungszweck (zivil/dual/militärisch), Kennwerte (z.B. Genauigkeit, Frequenz, Material, Rechenleistung, Verschlüsselungsstandard)
-- Ausfuhrland (Drittland; bei Verbringung in andere EU-Mitgliedstaaten: gesonderter Prüfungsrahmen)
-- Endverwender und Endverwendung („End-Use Statement"); ggf. Endverbleibserklärung (EVE/EUC) verfügbar
-- Vermittler / Spediteur / Routing (Transitländer, insbesondere Risikoländer)
-- Bekannte Listungs-Hinweise: Anhang I VO 2021/821 (Kategorien 0–9), Anlage AL der AWV
-- Hinweise auf Sanktionsbezug (Russland, Iran, Syrien, DVRK, Belarus, Myanmar etc.)
-- Ggf. vorhandene Genehmigungen / Nullbescheide / vZTA-Klassifizierung
+Das Ergebnis hängt vor allem von den technischen Kennwerten des Guts sowie von Bestimmungsland und Endverwendung ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gut mit technischer Spezifikation und Kennwerten (Genauigkeit, Frequenz, Material, Rechenleistung, Verschlüsselungsstandard):** nur daran lässt sich die Listung in Anhang I VO 2021/821 (Kategorien 0–9) oder Anlage AL der AWV festmachen.
+- **Ausfuhrland und Routing (Transitländer):** länderspezifische Sanktions-VOen gehen vor; bei Verbringung in einen anderen EU-Mitgliedstaat gilt ein gesonderter Prüfungsrahmen.
+- **Endverwender und Endverwendung (End-Use Statement, EVE/EUC):** entscheiden über den Catch-all nach Art. 4 (militärische Endverwendung) und Art. 5 (Cyber-Surveillance), auch für ungelistete Güter.
 
-Researcher liefert die einschlägigen Statute (VO 2021/821, AWG/AWV, ggf. länderspezifische Sanktions-VOen), BAFA-Merkblätter, EuGH-Rspr. und Kommentarstellen (Friedrich/Lieser, Hocke/Sachs/Pelz, Krenzler/Herrmann/Niestedt). Drafter führt die 4-Stufen-Prüfung im Gutachtenstil durch und entwirft ggf. Begleitschreiben zum BAFA-Antrag (ELAN-K2). Reviewer prüft Sanktions-Vorrang, EU-AGG-Anwendbarkeit, Catch-all-Subjektivelement und Strafbarkeitsrisiko § 18 AWG.
+Hilfreich, aber nicht entscheidend: Vermittler / Spediteur, Hinweise auf Sanktionsbezug (Russland, Iran, Syrien, DVRK, Belarus, Myanmar etc.), vorhandene Genehmigungen, Nullbescheide oder vZTA-Klassifizierung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: mahnverfahren
-description: "Durchführung des gerichtlichen Mahnverfahrens – Zulässigkeit § 688 ZPO, Mahnantrag und Mahnbescheid § 690 ZPO, Widerspruch § 694 ZPO, Vollstreckungsbescheid § 699 ZPO, Einspruch § 700 ZPO, Verjährungshemmung. Use when eine bezifferte Geldforderung schnell und kostengünstig tituliert oder kurz vor Jahresende die Verjährung gehemmt werden soll."
+description: "Führt durch das gerichtliche Mahnverfahren: Zulässigkeit und Mahnantrag (§§ 688, 690 ZPO), Widerspruch (§ 694 ZPO), Vollstreckungsbescheid und Einspruch (§§ 699, 700 ZPO), Verjährungshemmung. Use when eine offene Geldforderung schnell tituliert werden soll oder zum Jahresende die Verjährung droht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Das gerichtliche Mahnverfahren titelt bezifferte Geldforderungen ohne mündliche Verhandlung und ohne Schlüssigkeitsprüfung. Es ist schnell, billig und automatisiert (zentrale Mahngerichte). Sein größter Wert liegt in der **Verjährungshemmung**: Die Zustellung des Mahnbescheids hemmt die Verjährung wie eine Klage. Dieser Skill prüft, ob das Mahnverfahren passt, formuliert den Mahnantrag und führt durch die Eskalationsstufen Mahnbescheid → Vollstreckungsbescheid bzw. die Übergangswege Widerspruch und Einspruch.
+Das gerichtliche Mahnverfahren titelt bezifferte Geldforderungen ohne mündliche Verhandlung und ohne Schlüssigkeitsprüfung. Es ist schnell, billig und automatisiert (zentrale Mahngerichte). Sein größter Wert liegt in der **Verjährungshemmung**: Die Zustellung des Mahnbescheids hemmt die Verjährung wie eine Klage. die Übergangswege Widerspruch und Einspruch.
 
-## Eingaben
+## Zuerst klären
 
-- **Forderung** (Grund, Höhe in EUR, Fälligkeit, Nebenforderungen)
-- **Gläubiger und Schuldner** (Name, ladungsfähige Anschrift, Rechtsform)
-- **Bisheriger Schriftverkehr** (außergerichtliche Mahnung, Teilzahlungen)
-- **Verjährungslage** (Verjährungsbeginn, drohender Fristablauf)
-- **Streitstand** (ist die Forderung voraussichtlich streitig?)
-- **Zinsen und Kosten** (Verzugszinssatz, vorgerichtliche Anwaltskosten)
+Am stärksten bestimmt das Ergebnis, ob die Forderung streitig ist und wann sie verjährt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verjährungslage:** droht der Fristablauf, ist die rechtzeitige Zustellung des Mahnbescheids das Ziel und die Hemmung der Hauptnutzen.
+- **Streitstand:** bei absehbarem Widerspruch geht das Verfahren ohnehin ins streitige Verfahren und eine Klage kann direkter sein.
+- **Ladungsfähige Anschrift des Schuldners:** ohne zustellbare Anschrift tritt keine Hemmung ein.
 
-Die Bearbeitung wird in drei gedankliche Prüfstränge zerlegt, die nacheinander zusammengeführt werden. Ein erster Strang klärt die **Eignung** des Verfahrens – ob eine bezifferte Geldforderung in EUR vorliegt (§ 688 ZPO) und ob der Gegner voraussichtlich kooperiert oder mit Widerspruch zu rechnen ist. Ein zweiter Strang erstellt den **Mahnantrag** – Parteibezeichnung, Forderungsindividualisierung, Zinsen und Nebenforderungen (§ 690 ZPO) – und prüft die Zustellbarkeit. Ein dritter Strang plant die **Eskalation** entlang der Fristen: Widerspruch (§ 694 ZPO), Vollstreckungsbescheid (§ 699 ZPO) und Einspruch (§ 700 ZPO). Die Synthese gleicht die gewählte Strategie mit der Verjährungslage ab und empfiehlt Mahnverfahren oder sofortige Klage.
+Hilfreich, aber nicht entscheidend: Forderung (Grund, Höhe in EUR, Fälligkeit, Nebenforderungen), Gläubiger (Rechtsform), bisheriger Schriftverkehr (außergerichtliche Mahnung, Teilzahlungen), Zinsen und Kosten (Verzugszinssatz, vorgerichtliche Anwaltskosten).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

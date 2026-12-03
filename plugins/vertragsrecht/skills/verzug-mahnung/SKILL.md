@@ -1,7 +1,11 @@
 ---
 name: verzug-mahnung
-description: "Prüfung von Schuldnerverzug und Mahnung – Verzugseintritt durch Mahnung § 286 Abs. 1 BGB, Entbehrlichkeit der Mahnung § 286 Abs. 2 BGB, 30-Tage-Regel für Entgeltforderungen § 286 Abs. 3 BGB, Verzugszinsen 5 und 9 Prozentpunkte über dem Basiszinssatz § 288 Abs. 1 und Abs. 2 BGB, Verzugspauschale § 288 Abs. 5 BGB, weiterer Verzögerungsschaden § 280 Abs. 2 BGB. Use when geprüft werden soll, ob und ab wann ein Schuldner in Verzug ist und welche Verzugsfolgen bestehen."
+description: "Bestimmt, ob und ab wann Schuldnerverzug eintritt (§ 286 BGB, 30-Tage-Regel), berechnet Verzugszinsen und Pauschale (§ 288 BGB) und entwirft die Mahnung. Use when eine Rechnung nicht bezahlt wurde und Zinsen, 40-Euro-Pauschale oder Verzugsschaden geltend gemacht werden sollen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,18 @@ test: ./test.md
 
 Schuldnerverzug ist der Schlüssel zu Verzugszinsen, Verzugspauschale und Verzögerungsschaden. In der Praxis wird der Verzugseintritt regelmäßig falsch berechnet — entweder zu früh (Mahnung übersehen) oder zu spät (Entbehrlichkeit der Mahnung oder 30-Tage-Regel verkannt). Dieser Skill prüft strukturiert, **ob** und **ab wann** ein Schuldner in Verzug ist und welche Rechtsfolgen daran knüpfen, mit Bezug auf §§ 286, 288, 280 BGB und Standardkommentare.
 
-## Eingaben
+## Zuerst klären
 
-- Forderung (Höhe, Rechtsgrund — Entgeltforderung ja/nein)
-- Fälligkeit (Leistungszeit vereinbart? kalendarisch bestimmt?)
-- Rechnungsdatum und Zugang der Rechnung (für die 30-Tage-Regel)
-- Verbraucher beteiligt? (B2C / B2B — entscheidet über Zinssatz, Pauschale, Hinweispflicht)
-- Mahnung erfolgt? (Datum, Zugang, Wortlaut) — oder Gründe für entbehrliche Mahnung
-- Arbeitsrechtlicher Kontext? (Sonderregel zur Verzugspauschale)
+Der Verzugsbeginn hängt an Fälligkeit, Mahnung oder deren Entbehrlichkeit; Zinssatz und Pauschale an der Verbraucherbeteiligung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Fälligkeit (Leistungszeit vereinbart? kalendarisch bestimmt?):** bei kalendarisch bestimmter Leistungszeit ist die Mahnung entbehrlich.
+- **Mahnung erfolgt? (Datum, Zugang, Wortlaut) — oder Gründe für entbehrliche Mahnung:** ohne Mahnung tritt Verzug erst nach § 286 Abs. 2 oder 3 BGB ein.
+- **Rechnungsdatum und Zugang der Rechnung (für die 30-Tage-Regel):** gegenüber Verbrauchern nur bei Hinweis in der Rechnung.
+- **Verbraucher beteiligt? (B2C / B2B):** entscheidet über Zinssatz, Pauschale, Hinweispflicht.
 
-Die Prüfung läuft als zweistufige Maker/Checker-Kette in Prosa, ohne eigenen `agents`-Block. Ein **Anspruchs-Agent** klärt Fälligkeit und Verzugseintritt (Mahnung, Entbehrlichkeit, 30-Tage-Regel) und legt den Verzugsbeginn taggenau fest. Ein **Rechtsfolgen-Agent** berechnet darauf aufbauend Verzugszinsen, prüft Verzugspauschale und weiteren Verzögerungsschaden und entwirft das Mahnschreiben. Ein abschließender **Checker** verifiziert jede Norm- und Datumsangabe gegen die Eingaben, kennzeichnet jede nicht aus den Eingaben belegbare Tatsache und erfindet **niemals** ein Aktenzeichen.
+Hilfreich, aber nicht entscheidend: Forderung (Höhe, Rechtsgrund — Entgeltforderung ja/nein), arbeitsrechtlicher Kontext (Sonderregel zur Verzugspauschale).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

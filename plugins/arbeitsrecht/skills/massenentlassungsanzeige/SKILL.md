@@ -1,6 +1,6 @@
 ---
 name: massenentlassungsanzeige
-description: "Massenentlassung nach §§ 17, 18 KSchG – Schwellenwerte § 17 Abs. 1 KSchG und Betriebsbegriff, Konsultationsverfahren mit dem Betriebsrat § 17 Abs. 2 KSchG, Abschrift an die Agentur für Arbeit § 17 Abs. 3 S. 1 KSchG, Muss- und Soll-Angaben der Anzeige § 17 Abs. 3 S. 4 und 5 KSchG, Entlassungssperre und Freifrist § 18 KSchG, Umsetzung der Richtlinie 98/59/EG, Rechtsfolgen von Konsultations- und Anzeigefehlern. Use when ein Arbeitgeber einen Personalabbau plant, der die Schwellen des § 17 KSchG erreichen könnte, oder wenn eine ausgesprochene Kündigung auf Massenentlassungsfehler geprüft wird."
+description: "Prüft Schwellenwerte, Konsultationsverfahren und Anzeige der Massenentlassung (§§ 17, 18 KSchG) und die Fehlerfolgen nach dem Drei-Stufen-Modell. Use when ein Personalabbau mehrere Kündigungen in 30 Tagen umfasst oder eine Kündigung auf Fehler bei der Massenentlassungsanzeige geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,20 +17,19 @@ test: ./test.md
 Die Massenentlassungsanzeige ist ein Verfahren mit zwei getrennten Strängen: das **Konsultationsverfahren** mit dem Betriebsrat (§ 17 Abs. 2 KSchG) und die **Anzeige** an die Agentur für Arbeit (§ 17 Abs. 1, 3 KSchG). Beide sind vor Ausspruch der Kündigungen abzuschließen, beide haben eigene Fehlerfolgen — und das BAG unterscheidet nach dem **Rechtsstand Oktober 2026** drei Fehlerstufen (EuGH v. 30.10.2025; BAG v. 19.03.2026, 01.04.2026 und 25.06.2026 — Nachweise unter Nr. 5): Konsultations- und Reihenfolgefehler sowie die fehlende Anzeige führen zur Unwirksamkeit, bloße Inhaltsfehler der Anzeige nur dann, wenn sie die Arbeitsverwaltung an ihrer Aufgabe hindern. Dieser Skill trennt die Stränge und dokumentiert den Ablauf prüffest.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: EuGH 30.10.2025, BAG 19.03.2026, 01.04.2026 und 25.06.2026.
-## Eingaben
 
-- **Betriebsbegriff:** Welche organisatorische Einheit ist „Betrieb" im Sinne der Richtlinie 98/59/EG? (unionsrechtlich autonom, nicht identisch mit § 1 BetrVG)
-- Regelmäßige Beschäftigtenzahl des Betriebs (§ 17 Abs. 5 KSchG: Organmitglieder, Geschäftsführer, Betriebsleiter zählen nicht)
-- Geplante Zahl der Entlassungen und **Zeitraum** (30 Kalendertage, rollierend)
-- Andere vom Arbeitgeber veranlasste Beendigungen (Aufhebungsverträge!) — § 17 Abs. 1 S. 2 KSchG
-- Betriebsrat vorhanden? Interessenausgleich und Sozialplan (§§ 111, 112 BetrVG) geplant?
-- Beherrschendes Unternehmen im Konzern beteiligt? (§ 17 Abs. 3a KSchG)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Ob das Verfahren überhaupt ausgelöst wird, hängt am Betriebsbegriff und an der Zählung im 30-Tage-Fenster. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 17, 18 KSchG mit URL, Richtlinie 98/59/EG, EuGH- und BAG-Linien zu Anzeige- und Konsultationsfehlern.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Unterrichtungsschreiben an den Betriebsrat, Anzeigetext und Zeitplan.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Schwellenberechnung, Reihenfolge der Verfahrensschritte und Vollständigkeit der Angaben.
+- **Betriebsbegriff:** welche organisatorische Einheit ist „Betrieb" im Sinne der Richtlinie 98/59/EG? Unionsrechtlich autonom, nicht identisch mit § 1 BetrVG; er bestimmt die Bezugsgröße der Schwellen.
+- **Geplante Zahl der Entlassungen und Zeitraum (30 Kalendertage, rollierend):** entscheidet, ob die Schwelle des § 17 Abs. 1 KSchG erreicht wird.
+- **Andere vom Arbeitgeber veranlasste Beendigungen (Aufhebungsverträge!):** zählen nach § 17 Abs. 1 S. 2 KSchG mit und werden oft übersehen.
+- **Betriebsrat vorhanden?** nur dann ist das Konsultationsverfahren durchzuführen; Interessenausgleich und Sozialplan (§§ 111, 112 BetrVG) laufen parallel.
+
+Hilfreich, aber nicht entscheidend: regelmäßige Beschäftigtenzahl des Betriebs (§ 17 Abs. 5 KSchG: Organmitglieder, Geschäftsführer, Betriebsleiter zählen nicht), beherrschendes Unternehmen im Konzern beteiligt (§ 17 Abs. 3a KSchG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

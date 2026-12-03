@@ -1,7 +1,11 @@
 ---
 name: it-vertragspruefung
-description: "Prüfung typischer IT-Verträge (SaaS, Cloud, Outsourcing, Werkvertrag/Dienstvertrag-Abgrenzung) auf AGB-Konformität, DSGVO-Verzahnung (Art. 28 AVV), Leistungsstandards (SLA), Haftungsbegrenzung, Migrations- und Beendigungsklauseln, Open-Source-Compliance. Use when ein IT-Dienstleistungsvertrag bewertet oder verhandelt wird."
+description: "Prüft IT-Verträge aller Art im Überblick: Vertragstyp, AGB-Kontrolle (§§ 305 ff. BGB), AVV (Art. 28 DSGVO), Data Act, SLA, Haftung, Exit, Open Source. Use when ein Outsourcing-, Hosting-, Wartungs- oder sonstiger IT-Vertrag verhandelt wird oder der Vertragstyp noch unklar ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,7 +14,7 @@ test: ./test.md
 
 ## Zweck
 
-IT-Verträge enthalten regelmäßig Klauseln, die in der AGB-Inhaltskontrolle (§§ 305 ff. BGB) scheitern, DSGVO-Pflichten missachten oder unverhältnismäßige Haftungsverteilungen schaffen. Dieser Skill identifiziert die typischen Bruchstellen entlang eines strukturierten Prüfschemas.
+IT-Verträge enthalten regelmäßig Klauseln, die in der AGB-Inhaltskontrolle (§§ 305 ff. BGB) scheitern, DSGVO-Pflichten missachten oder unverhältnismäßige Haftungsverteilungen schaffen.
 
 > **⚠️ Aktualität (Stand 2026-07):** Seit dem **12.09.2025** ist der **Data Act** ([VO (EU) 2023/2854](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023R2854)) anwendbar. Er ist bei **jeder** IT-Vertragsprüfung als eigener Prüfschritt abzuarbeiten (siehe Schritt 3a) und gilt **unabhängig davon, ob personenbezogene Daten betroffen sind**.
 >
@@ -23,15 +27,17 @@ IT-Verträge enthalten regelmäßig Klauseln, die in der AGB-Inhaltskontrolle (�
 >
 > Einzelnormen des DADG sind vor mandantengerichteter Verwendung am verkündeten Text zu verifizieren. `[unverifiziert - prüfen]`
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (SaaS, Cloud-Hosting, Outsourcing, Individual-Software-Entwicklung, Wartung)
-- Vertragsrolle (Anbieter / Kunde)
-- Größenklasse (B2B / B2C)
-- DSGVO-relevant (personenbezogene Daten verarbeitet?)
-- Vorhandene Vorlagen (EVB-IT, BVB, BITKOM, eigene)
-- Data-Act-Bezug: Betrifft der Vertrag ein **vernetztes Produkt** oder einen **verbundenen Dienst** (IoT)? Falls ja: **Datum des Inverkehrbringens** (vor oder nach 12.09.2026)
-- Data-Act-Bezug: Handelt es sich um einen **Datenverarbeitungsdienst** (Cloud/SaaS) iSd Art. 23 ff.?
+Am stärksten bestimmt das Ergebnis der Vertragstyp, weil er das Gewährleistungsrecht und die Leitbilder der AGB-Kontrolle vorgibt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Vertragstyp (SaaS, Cloud-Hosting, Outsourcing, Individualentwicklung, Wartung):** Miet-, Dienst- oder Werkvertragsrecht ändern Mängelrechte und AGB-Maßstab.
+- **Vertragsrolle und B2B oder B2C:** der Prüffokus kehrt sich um; gegenüber Verbrauchern gelten die Klauselverbote der §§ 308, 309 BGB direkt.
+- **Data-Act-Bezug:** bei einem vernetzten Produkt oder verbundenen Dienst (IoT) zählt das **Datum des Inverkehrbringens** (vor oder nach 12.09.2026); bei einem Datenverarbeitungsdienst (Cloud/SaaS) iSd Art. 23 ff. gelten die Wechselregeln.
+
+Hilfreich, aber nicht entscheidend: Verarbeitung personenbezogener Daten (DSGVO-Relevanz), vorhandene Vorlagen (EVB-IT, BVB, BITKOM, eigene).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

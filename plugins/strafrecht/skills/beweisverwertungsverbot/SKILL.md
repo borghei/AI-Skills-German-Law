@@ -1,7 +1,11 @@
 ---
 name: beweisverwertungsverbot
-description: "Prüfung von Beweisverwertungsverboten im Strafprozess – verbotene Vernehmungsmethoden § 136a Abs. 3 StPO, körperliche Untersuchung und Blutprobe § 81a StPO, Belehrungspflicht § 136 StPO; Widerspruchslösung, unselbständige vs. selbständige Verwertungsverbote. Use when ein rechtswidrig erlangtes Beweismittel auf seine Verwertbarkeit in der Hauptverhandlung zu prüfen ist."
+description: "Prüft, ob ein rechtswidrig erlangtes Beweismittel verwertbar ist: Verbote nach §§ 136, 136a StPO, Blutprobe (§ 81a StPO), selbständige und unselbständige Verbote, Widerspruchslösung. Use when ein Geständnis, eine Blutprobe oder ein Fund wegen eines Erhebungsfehlers angegriffen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -17,17 +21,17 @@ Nicht jeder Verfahrensfehler führt zum Beweisverwertungsverbot — aber wo eine
 
 > Zero-Fabrication: BGH-/BVerfG-Entscheidungen werden hier nur generisch beschrieben oder mit `[unverifiziert – prüfen]` markiert. Erfinde **kein** Aktenzeichen und **keine** Fundstelle.
 
-## Eingaben
+## Zuerst klären
 
-- betroffenes Beweismittel (Geständnis, Aussage, Blutprobe, Durchsuchungsfund …)
-- Art der Erlangung und behaupteter Fehler
-- Belehrung erfolgt? (§ 136 StPO, § 163a StPO)
-- richterliche Anordnung vorhanden / Gefahr im Verzug?
-- Verfahrensstand (vor / in Hauptverhandlung), verteidigt durch RA?
+Am stärksten bestimmt das Ergebnis, welcher Erhebungsfehler vorliegt und ob er rechtzeitig gerügt wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Betroffenes Beweismittel und Art der Erlangung:** das bestimmt, welche Norm verletzt ist und ob ein absolutes Verbot oder eine Abwägung greift.
+- **Richterliche Anordnung oder Gefahr im Verzug:** bei bewusster oder willkürlicher Umgehung des Richtervorbehalts kippt die Abwägung zum Verwertungsverbot.
+- **Verfahrensstand und Verteidigung:** in der Hauptverhandlung muss der verteidigte Angeklagte bis zum Zeitpunkt nach § 257 StPO widersprechen.
 
-Die Analyse läuft in drei Prosa-Schritten. Ein Erhebungs-Agent prüft, ob die Beweisgewinnung gegen eine konkrete Verfahrensnorm verstößt — Methodenverbot, fehlende Belehrung, fehlende Anordnung. Ein Verwertungs-Agent ordnet den Fehler ein: zwingendes selbständiges Verwertungsverbot, unselbständiges Verbot nach Abwägung (Schutzzweck der Norm, Schwere des Verstoßes, hypothetisch rechtmäßige Erlangung) oder kein Verbot. Ein Prozess-Agent sichert die Durchsetzung: Prüfung der Widerspruchsfrist und Formulierung des rechtzeitigen Widerspruchs bis zum Zeitpunkt nach § 257 StPO. Die Rollen sind gedankliche Arbeitsschritte, keine getrennten technischen Prozesse.
+Hilfreich, aber nicht entscheidend: Belehrung erfolgt (§ 136 StPO, § 163a StPO).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

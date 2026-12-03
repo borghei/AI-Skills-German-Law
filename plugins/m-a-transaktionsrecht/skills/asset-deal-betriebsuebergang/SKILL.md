@@ -1,6 +1,6 @@
 ---
 name: asset-deal-betriebsuebergang
-description: "Strukturierung des Asset Deals (Unternehmenskauf durch Einzelrechtsnachfolge) – sachenrechtlicher Bestimmtheitsgrundsatz bei der Übertragung des Assetkreises, Vertragsübernahme nur mit Zustimmung des Vertragspartners, Betriebsübergang § 613a BGB als zwingende Rechtsfolge, Firmenfortführungshaftung § 25 Abs. 1 HGB mit dem Enthaftungsvermerk § 25 Abs. 2 HGB, Betriebsübernehmerhaftung § 75 AO, Geschäftsveräußerung im Ganzen § 1 Abs. 1a UStG und Grunderwerbsteuer bei Grundstücken im Assetkreis. Use when zwischen Share Deal und Asset Deal entschieden, ein Asset-Kaufvertrag entworfen oder die Haftungs- und Steuerfolgen einer Betriebsübernahme geprüft werden sollen."
+description: "Strukturiert den Asset Deal: Bestimmtheit der Übertragung, Vertragsübernahme, Betriebsübergang (§ 613a BGB), Firmenfortführung (§ 25 HGB), Haftung nach § 75 AO, Geschäftsveräußerung im Ganzen. Use when ein Unternehmen oder Betriebsteil durch Kauf einzelner Wirtschaftsgüter übernommen werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Der Asset Deal überträgt das Unternehmen als Summe einzelner Vermögensgegenstände. Er erlaubt die gezielte Auswahl dessen, was übergeht — und produziert genau daraus seine typischen Fehler: vergessene Gegenstände, unwirksame Vertragsübernahmen und Haftungstatbestände, die unabhängig vom Parteiwillen eingreifen. Dieser Skill baut den Assetkreis, sichert die Übertragung und arbeitet die **gesetzlich zwingenden Haftungsfolgen** ab.
 
-## Eingaben
+## Zuerst klären
 
-- Zielobjekt: Betrieb, Betriebsteil oder einzelne Vermögensgegenstände; Verkäufer und dessen Rechtsform
-- Motiv für den Asset Deal: Verlustvorträge, Altlastenabschneidung, Erwerb aus der Insolvenz, steuerliche Abschreibungsbasis (Step-up)
-- Assetliste: Sachanlagen, Vorräte, Forderungen, Schutzrechte, Software, Domains, Kundenstamm, Verträge
-- Grundstücke im Assetkreis? Eigentum oder Miete/Pacht?
-- Arbeitnehmerbestand, Betriebsrat, Tarifbindung
-- Firmenfortführung geplant? Bisherige Firma, Registerstand
-- Steuerhistorie und offene Betriebssteuern; Insolvenznähe des Verkäufers
+Das Ergebnis hängt am Zielobjekt, an der Belegschaft und an der Haftungslage des Verkäufers. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zielobjekt:** Betrieb, Betriebsteil oder einzelne Wirtschaftsgüter entscheiden über § 613a BGB und die Geschäftsveräußerung im Ganzen.
+- **Arbeitnehmerbestand, Betriebsrat, Tarifbindung:** § 613a BGB ist zwingend und bestimmt Unterrichtung und Widerspruchsrisiko.
+- **Firmenfortführung:** sie löst die Haftung nach § 25 Abs. 1 HGB aus, wenn kein Enthaftungsvermerk eingetragen wird.
+- **Steuerhistorie und Insolvenznähe:** sie bestimmen das Risiko aus § 75 AO und eine mögliche Anfechtung.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 25, 27 HGB, § 613a BGB, § 75 AO, § 1 Abs. 1a UStG und die Kommentarliteratur zum Bestimmtheitsgrundsatz.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft Assetliste, Übertragungsklauseln, Vertragsübernahmemechanik und Haftungsfreistellungen.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft die Bestimmtheit jeder Übertragung, die Zustimmungslage bei Verträgen, den Enthaftungsvermerk und die Vollständigkeit der Steuerklauseln.
+Hilfreich, aber nicht entscheidend: Motiv für den Asset Deal, Assetliste (Anlagen, Vorräte, Forderungen, Schutzrechte, Software, Verträge), Grundstücke im Assetkreis.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

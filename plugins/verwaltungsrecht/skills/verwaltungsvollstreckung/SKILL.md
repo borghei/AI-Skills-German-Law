@@ -1,7 +1,11 @@
 ---
 name: verwaltungsvollstreckung
-description: "Prüfung der Durchsetzung von Verwaltungsakten im gestreckten Vollstreckungsverfahren nach dem VwVG: Zwangsmittel § 6 VwVG, Ersatzvornahme § 10 VwVG, Zwangsgeld § 11 VwVG, unmittelbarer Zwang § 12 VwVG und Androhung § 13 VwVG. Use when eine Behörde einen vollziehbaren Verwaltungsakt zwangsweise durchsetzen will oder ein Betroffener gegen Zwangsmittel vorgehen möchte."
+description: "Prüft die Vollstreckung von Verwaltungsakten nach dem VwVG: Voraussetzungen (§ 6 VwVG), Ersatzvornahme, Zwangsgeld, unmittelbarer Zwang (§§ 10–12 VwVG), Androhung (§ 13 VwVG). Use when eine Behörde mit Zwangsgeld oder Ersatzvornahme droht oder eine Anordnung zwangsweise durchsetzen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Befolgt ein Adressat eine durch Verwaltungsakt auferlegte Handlungs-, Duldungs- oder Unterlassungspflicht nicht, kann die Behörde sie mit Zwangsmitteln durchsetzen. Das Verwaltungsvollstreckungsgesetz (VwVG) regelt für den Bund das **gestreckte Verfahren**: Grundverwaltungsakt – Androhung – Festsetzung – Anwendung. Diese Skill prüft, ob die Vollstreckung rechtmäßig ist, ordnet das richtige Zwangsmittel zu und identifiziert Fehler in der Zwangsmittelkette. (Landesvollstreckungsrecht weicht ab; das jeweilige Landes-VwVG ist zu prüfen.)
+Befolgt ein Adressat eine durch Verwaltungsakt auferlegte Handlungs-, Duldungs- oder Unterlassungspflicht nicht, kann die Behörde sie mit Zwangsmitteln durchsetzen. Das Verwaltungsvollstreckungsgesetz (VwVG) regelt für den Bund das **gestreckte Verfahren**: Grundverwaltungsakt – Androhung – Festsetzung – Anwendung. (Landesvollstreckungsrecht weicht ab; das jeweilige Landes-VwVG ist zu prüfen.)
 
-## Eingaben
+## Zuerst klären
 
-- Grundverwaltungsakt (Inhalt: Handlung, Duldung, Unterlassung)
-- Vollziehbarkeit (bestandskräftig oder sofort vollziehbar, § 6 Abs. 1 VwVG)
-- Art der Pflicht (vertretbar / unvertretbar)
-- Bisherige Verfahrensschritte (Androhung, Festsetzung erfolgt?)
-- Verhältnis der Belastung zum verfolgten Zweck
+Am stärksten bestimmt das Ergebnis, ob der Grundverwaltungsakt vollziehbar ist und das Zwangsmittel ordnungsgemäß angedroht wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vollziehbarkeit (bestandskräftig oder sofort vollziehbar, § 6 Abs. 1 VwVG):** ohne sie ist jede Vollstreckungsmaßnahme rechtswidrig.
+- **Bisherige Verfahrensschritte (Androhung, Festsetzung):** fehlt die Androhung nach § 13 VwVG, ist das Zwangsmittel angreifbar.
+- **Art der Pflicht (vertretbar oder unvertretbar):** sie bestimmt, ob Ersatzvornahme oder Zwangsgeld das richtige Mittel ist.
 
-Drei Prüfstränge wirken in Prosa zusammen. Der **Grundlagen-Agent** prüft die allgemeinen Vollstreckungsvoraussetzungen nach § 6 VwVG (vollziehbarer Grundverwaltungsakt, auf Handlung/Duldung/Unterlassung gerichtet) und die Abgrenzung des gestreckten Verfahrens vom sofortigen Vollzug nach § 6 Abs. 2 VwVG. Der **Zwangsmittel-Agent** wählt zwischen Ersatzvornahme, Zwangsgeld und unmittelbarem Zwang und prüft deren Verhältnismäßigkeit (§ 9 VwVG). Der **Verfahrens-Agent** kontrolliert die Kette Androhung (§ 13 VwVG) – Festsetzung (§ 14 VwVG) – Anwendung auf formelle Fehler. Die Befunde werden zu einer Rechtmäßigkeitsbewertung zusammengeführt.
+Hilfreich, aber nicht entscheidend: Grundverwaltungsakt (Handlung, Duldung, Unterlassung), Verhältnis der Belastung zum verfolgten Zweck.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

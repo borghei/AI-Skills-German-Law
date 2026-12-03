@@ -1,7 +1,11 @@
 ---
 name: jahresbericht-1863-bgb
-description: "Jahresbericht des Betreuers an das Betreuungsgericht nach § 1863 BGB (Reform 2023). Pflichtinhalt: Bericht über persönliche Verhältnisse der betreuten Person, Vermögensentwicklung, geplante Maßnahmen. Pflichtbestandteile, Vorlagefrist, Abgrenzung zur Rechnungslegung § 1865 BGB. Use when ein beruflicher Betreuer den Jahresbericht erstellt oder die Vollständigkeit eines vorliegenden Berichts überprüft wird."
+description: "Erstellt oder prüft Anfangs- und Jahresbericht des Betreuers an das Betreuungsgericht (§ 1863 BGB): Kontakte, Ziele, Maßnahmen, Wünsche, Fortbestand der Betreuung, Abgrenzung zur Rechnungslegung (§ 1865 BGB). Use when ein Betreuer nach der Bestellung oder jährlich ans Gericht berichten muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,27 +14,43 @@ test: ./test.md
 
 ## Zweck
 
-Der Jahresbericht nach der Betreuungsrechtsreform 2023 (§ 1863 BGB) ist das zentrale Steuerungsdokument der gerichtlichen Aufsicht. Eine unvollständige oder verspätete Vorlage kann zu Anordnungen, im Wiederholungsfall zur Aufhebung der Betreuung führen. Dieser Skill strukturiert den Bericht entlang der Pflichtinhalte.
+Der Jahresbericht nach der Betreuungsrechtsreform 2023 (§ 1863 BGB) ist das zentrale Steuerungsdokument der gerichtlichen Aufsicht. Eine unvollständige oder verspätete Vorlage kann zu Anordnungen, im Wiederholungsfall zur Aufhebung der Betreuung führen.
 
-## Eingaben
+## Zuerst klären
 
-- Aufgabenkreis der Betreuung (Vermögenssorge, Gesundheitssorge, Aufenthaltsbestimmung, etc.)
-- Berichtszeitraum (in der Regel 12 Monate)
-- Persönliche Lebenssituation der betreuten Person
-- Wesentliche Maßnahmen im Berichtszeitraum
-- Vermögensentwicklung (Konten, Verträge, Forderungen)
-- Geplante Maßnahmen im Folgezeitraum
+Am stärksten bestimmt das Ergebnis der Aufgabenkreis der Betreuung, denn er legt fest, worüber berichtet werden muss. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Aufgabenkreis (Vermögenssorge, Gesundheitssorge, Aufenthaltsbestimmung usw.):** mit Vermögenssorge kommen Vermögensbericht und Rechnungslegung nach § 1865 BGB hinzu.
+- **Persönliche Lebenssituation und Wünsche der betreuten Person:** § 1863 BGB verlangt, wie ihre Wünsche umgesetzt wurden; das ist der Kern des Berichts.
+- **Wesentliche und genehmigungspflichtige Maßnahmen im Berichtszeitraum:** sie müssen offengelegt werden, fehlende Genehmigungen fallen hier auf.
+
+Hilfreich, aber nicht entscheidend: Berichtszeitraum (in der Regel 12 Monate), Vermögensentwicklung (Konten, Verträge, Forderungen), geplante Maßnahmen im Folgezeitraum.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
-### 1. Pflichtinhalt § 1863 Abs. 1 BGB
+### 1. Anfangsbericht (§ 1863 Abs. 1 BGB)
 
-Der Bericht enthält:
+Mit Übernahme der Betreuung erstellt der Betreuer einen **Anfangsbericht** über die persönlichen Verhältnisse. Er soll dem Betreuungsgericht **innerhalb von drei Monaten** nach der Bestellung übersandt werden und enthält Angaben zu:
 
-1. **Angaben zur Person**, einschließlich gesundheitlicher und sozialer Situation
-2. **Bericht über die persönlichen Verhältnisse** und über die Erledigung der Aufgaben des Betreuers
-3. **Bericht über das Vermögen**, einschließlich Veränderungen seit dem letzten Bericht
-4. **Mitteilung künftiger Maßnahmen**
+1. der persönlichen Situation des Betreuten,
+2. den Zielen der Betreuung, bereits durchgeführten und beabsichtigten Maßnahmen (auch nach § 1821 Abs. 6 BGB),
+3. den Wünschen des Betreuten hinsichtlich der Betreuung.
+
+Ist ein Vermögensverzeichnis nach § 1835 BGB zu erstellen, wird es beigefügt. Ehrenamtliche Betreuer mit familiärer Beziehung oder persönlicher Bindung sind ausgenommen; an die Stelle tritt ein Anfangsgespräch mit dem Gericht (§ 1863 Abs. 2 BGB).
+
+### 1a. Jahresbericht (§ 1863 Abs. 3 BGB)
+
+Mindestens **einmal jährlich** berichtet der Betreuer über die persönlichen Verhältnisse. Der Jahresbericht enthält Angaben zu:
+
+1. Art, Umfang und Anlass der persönlichen Kontakte und dem persönlichen Eindruck vom Betreuten,
+2. dem Stand der Umsetzung der Betreuungsziele und den durchgeführten und beabsichtigten Maßnahmen, auch gegen den Willen des Betreuten,
+3. den Gründen, warum die Betreuung und ein etwaiger Einwilligungsvorbehalt weiter erforderlich sind,
+4. bei beruflichen Betreuern: ob die Betreuung künftig ehrenamtlich geführt werden kann,
+5. der Sichtweise des Betreuten.
+
+Der Bericht ist mit dem Betreuten zu besprechen, außer bei erheblichen Gesundheitsnachteilen oder fehlender Verständnisfähigkeit. Praktisch gehören dazu auch **Angaben zur Person**, einschließlich gesundheitlicher und sozialer Situation.
 
 Der Bericht ist **schriftlich** vorzulegen.
 
@@ -57,16 +77,20 @@ Jährlich vorzulegen, Einnahmen und Ausgaben. **Separat vom Jahresbericht!**
 
 Im Berichtszeitraum durchgeführte oder geplante Maßnahmen, die Genehmigung erfordern (§§ 1848 ff. BGB):
 
-- **§ 1848 BGB** (Grundstücksgeschäfte)
-- **§ 1849 BGB** (Erbschaft annehmen / ausschlagen)
-- **§ 1850 BGB** (Schenkungen aus dem Vermögen)
-- **§ 1851 BGB** (Aufgabe von Sicherheiten)
-- **§ 1831 BGB** (Geschäfte über Wohnraum)
-- **§ 1832 BGB** (Anlage von Geld)
+- **§ 1848 BGB** (andere Anlegung von Geld)
+- **§ 1849 BGB** (Verfügung über Rechte und Wertpapiere)
+- **§ 1850 BGB** (Rechtsgeschäfte über Grundstücke und Schiffe)
+- **§ 1851 BGB** (erbrechtliche Rechtsgeschäfte)
+- **§ 1852 BGB** (handels- und gesellschaftsrechtliche Rechtsgeschäfte)
+- **§ 1853 BGB** (Verträge über wiederkehrende Leistungen)
+- **§ 1854 BGB** (sonstige Rechtsgeschäfte)
+
+In der Personensorge zusätzlich: **§ 1831 BGB** (freiheitsentziehende Unterbringung und Maßnahmen), **§ 1832 BGB** (ärztliche Zwangsmaßnahmen), **§ 1833 BGB** (Aufgabe von Wohnraum).
 
 ### 4. Vorlagepflicht
 
-- **Jährlich** bei laufender Betreuung (§ 1863 Abs. 2 BGB)
+- **Anfangsbericht** innerhalb von drei Monaten nach Bestellung (§ 1863 Abs. 1 BGB)
+- **Jährlich** bei laufender Betreuung (§ 1863 Abs. 3 BGB)
 - **Sofort** bei Beendigung (Schlussbericht) (§ 1872 BGB)
 - Versäumnis führt zu gerichtlichem Hinweis, gegebenenfalls Zwangsgeld
 
@@ -94,11 +118,11 @@ DSGVO-konforme Verarbeitung. Bericht ist intern beim Gericht, aber:
 
 ### Statute (Reform 2023)
 
-- [§ 1863 BGB](https://www.gesetze-im-internet.de/bgb/__1863.html) (Jahresbericht)
+- [§ 1863 BGB](https://www.gesetze-im-internet.de/bgb/__1863.html) (Anfangs- und Jahresbericht)
 - [§ 1865 BGB](https://www.gesetze-im-internet.de/bgb/__1865.html) (Rechnungslegung)
 - [§ 1835 BGB](https://www.gesetze-im-internet.de/bgb/__1835.html) (Vermögensverzeichnis)
-- [§§ 1848, 1849, 1850, 1851 BGB](https://www.gesetze-im-internet.de/bgb/__1848.html) (Genehmigungspflicht)
-- [§ 1831, § 1832 BGB](https://www.gesetze-im-internet.de/bgb/__1831.html)
+- [§§ 1848–1854 BGB](https://www.gesetze-im-internet.de/bgb/__1848.html) (Genehmigungspflichten Vermögenssorge)
+- [§§ 1831–1833 BGB](https://www.gesetze-im-internet.de/bgb/__1831.html) (Unterbringung, ärztliche Zwangsmaßnahmen, Aufgabe von Wohnraum)
 - [§ 1862 BGB](https://www.gesetze-im-internet.de/bgb/__1862.html) (Anhörung)
 - [§ 1864 BGB](https://www.gesetze-im-internet.de/bgb/__1864.html) (Mitteilung)
 - [§ 1872 BGB](https://www.gesetze-im-internet.de/bgb/__1872.html) (Schlussbericht)
@@ -150,5 +174,6 @@ Berichtsstelle, Datum, Unterschrift
 - **Eigener Wille der betreuten Person fehlt** — Reform 2023 verlangt aktive Berücksichtigung (§ 1821 BGB).
 - **Genehmigungspflichtige Geschäfte unerwähnt** — ist Aufsichtsfehler des Gerichts vorprogrammiert.
 - **Stigmatisierende Sprache** — DSGVO und Würde der Person.
+- **Anfangsbericht vergessen** — binnen drei Monaten nach Bestellung (§ 1863 Abs. 1 BGB), oft übersehen, weil sich die Praxis auf den Jahresbericht konzentriert.
 - **Schlussbericht bei Beendigung vergessen** — § 1872 BGB Pflicht.
 - **Verspätung** — gerichtliches Zwangsgeld, im Wiederholungsfall Aufhebung der Bestellung.

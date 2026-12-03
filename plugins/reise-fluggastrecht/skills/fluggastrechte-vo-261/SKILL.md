@@ -1,6 +1,6 @@
 ---
 name: fluggastrechte-vo-261
-description: "Ansprüche des Fluggastes nach der VO (EG) 261/2004 – Anwendungsbereich Art. 3, Ausgleichszahlung Art. 7 (250/400/600 EUR nach Entfernung), Annullierung Art. 5, große Verspätung am Endziel, Nichtbeförderung Art. 4, außergewöhnliche Umstände Art. 5 Abs. 3, Betreuungsleistungen Art. 9, Erstattung und anderweitige Beförderung Art. 8, Anrechnung Art. 12, Gerichtsstand Art. 7 Nr. 1 EuGVVO und Verjährung §§ 195, 199 BGB. Use when ein Flug annulliert, überbucht oder erheblich verspätet war und Ausgleichs-, Betreuungs- oder Erstattungsansprüche gegen das ausführende Luftfahrtunternehmen geprüft und beziffert werden sollen."
+description: "Fluggastrechte nach VO (EG) 261/2004: Ausgleichszahlung (Art. 7), Annullierung, große Verspätung, Nichtbeförderung, außergewöhnliche Umstände (Art. 5 Abs. 3), Betreuungsleistungen, Erstattung, Gerichtsstand, Verjährung. Use when ein Flug annulliert, stark verspätet oder überbucht war."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Der Skill prüft die Ansprüche eines Fluggastes gegen das ausführende Luftfahrtunternehmen vollständig — Anwendungsbereich, Störungsart, Ausgleich, Betreuung, Erstattung, Einwand außergewöhnlicher Umstände, Zuständigkeit und Verjährung — und erzeugt die bezifferte Zahlungsaufforderung. Er ist bewusst gegen die Massenpraxis gebaut: Serienbriefe ohne Prüfung des Art. 3 und ohne Verjährungsrechnung erzeugen unbegründete Forderungen und Kostenrisiken.
 
-## Eingaben
+## Zuerst klären
 
-- Flugdaten: Flugnummer, Datum, Abflug- und Ankunftsflughafen, ausführendes Luftfahrtunternehmen
-- Buchungsart: einheitliche Buchung mit Anschlussflügen? Codeshare? Endziel
-- Bestätigte Buchung und rechtzeitige Abfertigung nachgewiesen (Bordkarte, Buchungsbestätigung)?
-- Störung: Annullierung, Nichtbeförderung, Verspätung — mit Ist-Ankunftszeit am Endziel
-- Vom Luftfahrtunternehmen genannter Grund und angebotene Ersatzbeförderung
-- Erbrachte Betreuungsleistungen (Verpflegung, Hotel, Transfer, Kommunikation)
-- Angefallene Zusatzkosten und Belege
-- Anzahl der Fluggäste und etwaige Abtretungen an Dritte
+Das Ergebnis hängt an Flugdaten, Störungsart und dem Grund, den die Airline nennt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Flugdaten mit ausführendem Luftfahrtunternehmen:** Abflugort und Airline entscheiden über den Anwendungsbereich nach Art. 3, die Entfernung über die Höhe der Ausgleichszahlung.
+- **Buchungsart und Endziel:** bei einheitlicher Buchung zählt die Verspätung am Endziel.
+- **Störung mit Ist-Ankunftszeit:** drei Stunden Verspätung am Endziel sind die Schwelle für den Ausgleich.
+- **Von der Airline genannter Grund:** er ist auf außergewöhnliche Umstände nach Art. 5 Abs. 3 zu prüfen.
 
-Ein Researcher bestimmt Vertragstyp und Anspruchsgegner, holt Verordnungstext und EuGH-Rechtsprechung und markiert die streitige Kasuistik. Ein Drafter prüft in fester Reihenfolge Anwendungsbereich, Störungsart, Ausgleich, Einwand und Nebenansprüche, beziffert und entwirft die Zahlungsaufforderung. Ein Reviewer kontrolliert die Verjährung nach der Ultimo-Regel, die Zuständigkeit und die Beweislastverteilung des Art. 5 Abs. 3 und markiert jede nicht bestätigte Entscheidung mit `[unverifiziert - prüfen]`. Keine Rolle erfindet ein Aktenzeichen.
+Hilfreich, aber nicht entscheidend: Nachweis von Buchung und Abfertigung, angebotene Ersatzbeförderung, erbrachte Betreuungsleistungen, Zusatzkosten mit Belegen, Zahl der Fluggäste und Abtretungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -22,7 +22,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install medizinrecht
+/plugin install medizinrecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → medizinrecht.zip

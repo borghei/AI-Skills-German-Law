@@ -1,6 +1,6 @@
 ---
 name: einstweilige-verfuegung-uwg
-description: "Einstweiliger Rechtsschutz nach §§ 12 ff. UWG iVm §§ 935, 940 ZPO – Verfügungsanspruch (UWG-Verstoß glaubhaft) und Verfügungsgrund (Dringlichkeitsvermutung § 12 I UWG mit Selbstwiderlegung), Schutzschriftenregister, mündliche Verhandlung § 937 II ZPO, Vollziehungsfrist § 929 II ZPO, Schadensersatz § 945 ZPO, Aufhebung § 927 ZPO. Use when ein UWG-Verstoß schnell unterbunden werden soll oder der Mandant präventiv Schutzschrift hinterlegen will."
+description: "Beantragt oder verteidigt eine einstweilige Verfügung nach § 12 UWG mit §§ 935, 940 ZPO: Dringlichkeit, Glaubhaftmachung, Schutzschrift, Vollziehungsfrist (§ 929 II ZPO). Use when ein Wettbewerbsverstoß sofort gestoppt werden soll, eine Verfügung droht oder eine Schutzschrift nötig ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft Voraussetzungen und entwirft den Antrag auf eine einstweilige Verfügung wegen UWG-Verstoßes. Er adressiert sowohl die Antragstellerseite (Eilrechtsschutz erlangen) als auch die Antragsgegnerseite (Schutzschrift hinterlegen, Widerspruch / Berufung, Aufhebungsantrag). Schwerpunkt ist die Dringlichkeitsvermutung des § 12 I UWG, ihre Selbstwiderlegung und die strikte Vollziehungsfrist des § 929 II ZPO.
 
-## Eingaben
+## Zuerst klären
 
-- konkrete UWG-Verletzung (Wortlaut der Werbung, Datum der Veröffentlichung, Medium)
-- Datum der **Erstkenntnis** des Antragstellers (entscheidend für Dringlichkeit)
-- Aktivlegitimation (Mitbewerber, Verband §§ 8, 8b)
-- bereits ausgesprochene Abmahnung? (Reaktion, Frist)
-- Position des Mandanten: Antragsteller, Antragsgegner, oder präventiv (Schutzschrift)
-- gewünschte Verfahrensart: Beschlussverfügung oder Verfügung nach mündlicher Verhandlung
+Das Ergebnis hängt vor allem davon ab, wann der Antragsteller vom Verstoß erfahren hat, denn danach richtet sich die Dringlichkeit. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Datum der Erstkenntnis des Antragstellers:** zu langes Zuwarten widerlegt die Dringlichkeitsvermutung des § 12 I UWG.
+- **Konkrete UWG-Verletzung (Wortlaut der Werbung, Datum der Veröffentlichung, Medium) und Aktivlegitimation (Mitbewerber, Verband §§ 8, 8b):** tragen den Verfügungsanspruch.
+- **Position des Mandanten (Antragsteller, Antragsgegner oder präventiv mit Schutzschrift):** wählt zwischen Antrag, Verteidigung und Schutzschrift.
 
-Researcher liefert UWG-Statute (§§ 8, 12), ZPO-Statute (§§ 935, 940, 929 II, 937 II, 945, 927, 32) und BGH/OLG-Rspr. zur Dringlichkeitsvermutung. Drafter prüft Verfügungsanspruch und Verfügungsgrund in Urteilsstil und entwirft Antragstenor / Schutzschrift. Reviewer prüft Selbstwiderlegung und die kritische Vollziehungsfrist § 929 II ZPO.
+Hilfreich, aber nicht entscheidend: bereits ausgesprochene Abmahnung (Reaktion, Frist), gewünschte Verfahrensart (Beschlussverfügung oder Verfügung nach mündlicher Verhandlung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

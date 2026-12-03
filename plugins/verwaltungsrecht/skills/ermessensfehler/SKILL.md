@@ -1,7 +1,11 @@
 ---
 name: ermessensfehler
-description: "Prüfung behördlicher Ermessensentscheidungen auf Ermessensfehler nach § 40 VwVfG und § 114 VwGO (Ermessensnichtgebrauch, Ermessensüberschreitung, Ermessensfehlgebrauch, Verhältnismäßigkeit, Ermessensreduzierung auf null). Use when ein Verwaltungsakt auf einer Ermessensnorm beruht und die Rechtmäßigkeit der Ermessensausübung geprüft werden soll."
+description: "Prüft eine behördliche Ermessensentscheidung (§ 40 VwVfG, § 114 VwGO): Nichtgebrauch, Überschreitung, Fehlgebrauch, Verhältnismäßigkeit, Reduzierung auf null, Nachschieben von Gründen. Use when ein Bescheid auf einer Kann-Vorschrift beruht und die Abwägung der Behörde angegriffen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Beruht ein Verwaltungsakt auf einer Ermessensnorm („kann", „darf", „ist befugt"), prüft das Gericht die Entscheidung nur eingeschränkt: Es kontrolliert die Rechtmäßigkeit der Ermessensausübung, nicht ihre Zweckmäßigkeit ([§ 114 VwGO](https://www.gesetze-im-internet.de/vwgo/__114.html)). Diese Skill systematisiert die Ermessensfehlerlehre, ordnet den konkreten Fehler einer Fallgruppe zu und bewertet die Erfolgsaussichten einer Anfechtung oder Verpflichtung.
+Beruht ein Verwaltungsakt auf einer Ermessensnorm („kann", „darf", „ist befugt"), prüft das Gericht die Entscheidung nur eingeschränkt: Es kontrolliert die Rechtmäßigkeit der Ermessensausübung, nicht ihre Zweckmäßigkeit ([§ 114 VwGO](https://www.gesetze-im-internet.de/vwgo/__114.html)).
 
-## Eingaben
+## Zuerst klären
 
-- Verwaltungsakt mit Begründung (Tenor, Sachverhalt, Erwägungen)
-- Ermächtigungsgrundlage (Ermessensnorm: Wortlaut „kann"/„darf")
-- Behördliche Begründung der Ermessensausübung ([§ 39 VwVfG](https://www.gesetze-im-internet.de/vwvfg/__39.html))
-- Vorgetragene Belange des Betroffenen (Grundrechte, Härtefall)
-- Verfahrensstand (vor/nach Widerspruch, Klage anhängig?)
+Am stärksten bestimmt das Ergebnis die Begründung des Bescheids, denn nur dort zeigt sich, ob und wie die Behörde Ermessen ausgeübt hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bescheid mit Begründung:** fehlen Ermessenserwägungen nach [§ 39 VwVfG](https://www.gesetze-im-internet.de/vwvfg/__39.html), liegt meist Ermessensnichtgebrauch vor.
+- **Ermächtigungsgrundlage (Wortlaut „kann“ oder „darf“):** nur eine Ermessensnorm eröffnet die Fehlerprüfung nach § 114 VwGO.
+- **Vorgetragene Belange des Betroffenen (Grundrechte, Härtefall):** nicht berücksichtigte Belange begründen Fehlgebrauch; gewichtige Belange können zur Reduzierung auf null führen.
 
-Drei spezialisierte Prüfschritte arbeiten in Prosa zusammen. Der **Ermächtigungs-Agent** klärt, ob überhaupt Ermessen eröffnet ist (Rechtsfolgenermessen vs. gebundene Entscheidung vs. unbestimmter Rechtsbegriff mit Beurteilungsspielraum) und ob ein Fall des intendierten Ermessens vorliegt. Der **Fehler-Agent** subsumiert die behördlichen Erwägungen unter die drei Fallgruppen des § 114 VwGO und prüft die Verhältnismäßigkeit. Der **Rechtsfolgen-Agent** bewertet, ob eine Ermessensreduzierung auf null vorliegt, ob die Behörde nach § 114 Satz 2 VwGO nachbessern kann und welcher Klageantrag erfolgversprechend ist. Die Befunde werden zu einer Gesamtbewertung verdichtet.
+Hilfreich, aber nicht entscheidend: Verfahrensstand (vor oder nach Widerspruch, Klage anhängig), wichtig für das Nachschieben nach § 114 Satz 2 VwGO.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

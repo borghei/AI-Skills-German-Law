@@ -1,7 +1,11 @@
 ---
 name: ruecknahme-widerruf-va
-description: "Aufhebung bestandskräftiger Verwaltungsakte durch die Behörde: Rücknahme rechtswidriger VA § 48 VwVfG (Vertrauensschutz, Jahresfrist) und Widerruf rechtmäßiger VA § 49 VwVfG. Use when eine Behörde einen bereits erlassenen Verwaltungsakt aufheben will und die Bestandskraft durchbrochen werden soll."
+description: "Prüft die Aufhebung eines Verwaltungsakts durch die Behörde: Rücknahme mit Vertrauensschutz und Jahresfrist (§ 48 VwVfG), Widerruf (§ 49 VwVfG), Erstattung (§ 49a VwVfG). Use when eine Behörde einen Bewilligungs- oder Förderbescheid zurücknehmen oder Geld zurückfordern will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,18 @@ test: ./test.md
 
 §§ 48, 49 VwVfG erlauben der Behörde, einen bereits erlassenen Verwaltungsakt nachträglich aufzuheben und damit dessen Bestandskraft zu durchbrechen. Die Weichenstellung lautet: rechtswidriger VA → Rücknahme (§ 48 VwVfG), rechtmäßiger VA → Widerruf (§ 49 VwVfG). Bei begünstigenden VA schützen Vertrauensschutz und Fristen den Adressaten. Die Skill ordnet den Fall ein und prüft Voraussetzungen, Vertrauensschutz und Fristen.
 
-## Eingaben
+## Zuerst klären
 
-- Aufzuhebender Verwaltungsakt (Inhalt, Datum, Adressat)
-- Rechtmäßig oder rechtswidrig? (Fehler bei Erlass?)
-- Begünstigend oder belastend? (Geldleistung / teilbare Sachleistung?)
-- Vertrauensbetätigung des Adressaten (Verbrauch, Vermögensdisposition?)
-- Kenntnis der Behörde von den Aufhebungsgründen (seit wann?)
-- Wirkung der Aufhebung (für die Zukunft / Vergangenheit?)
+Am stärksten bestimmt das Ergebnis, ob der Verwaltungsakt rechtmäßig oder rechtswidrig erlassen wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rechtmäßig oder rechtswidrig:** das ist die Weiche zwischen Rücknahme nach § 48 und Widerruf nach § 49 VwVfG.
+- **Begünstigend und Geld- oder Sachleistung:** nur dann greift der Vertrauensschutz nach § 48 Abs. 2 VwVfG.
+- **Vertrauensbetätigung des Adressaten:** verbrauchte Leistungen oder Vermögensdispositionen machen das Vertrauen regelmäßig schutzwürdig.
+- **Kenntnis der Behörde von den Aufhebungsgründen:** ab ihr läuft die Jahresfrist des § 48 Abs. 4 VwVfG.
 
-Drei gedankliche Rollen wirken zusammen. Ein Einordnungs-Prüfer bestimmt, ob der VA rechtswidrig (§ 48 VwVfG) oder rechtmäßig (§ 49 VwVfG) und ob er begünstigend oder belastend ist, und wählt die einschlägige Norm. Ein Voraussetzungs-Prüfer arbeitet Tatbestand, Vertrauensschutz, Ermessen, Fristen und etwaige Erstattungs-/Entschädigungsfolgen ab. Ein Verifizierer kontrolliert jede Norm gegen gesetze-im-internet.de und jede Entscheidung gegen das reale Aktenzeichen; Unbestätigtes wird mit `[unverifiziert - prüfen]` markiert oder weggelassen. Kein erfundenes Aktenzeichen.
+Hilfreich, aber nicht entscheidend: aufzuhebender Verwaltungsakt (Inhalt, Datum, Adressat), Wirkung der Aufhebung (für die Zukunft oder Vergangenheit).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

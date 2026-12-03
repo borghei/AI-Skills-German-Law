@@ -1,6 +1,6 @@
 ---
 name: handwerksrolle-hwo
-description: "Handwerksrecht – Eintragungspflicht in die Handwerksrolle für zulassungspflichtige Handwerke § 1 Abs. 1 HwO, Begriff des handwerksmäßigen Betriebs und der wesentlichen Tätigkeiten § 1 Abs. 2 HwO mit der Dreimonatsgrenze der Anlerndauer, Anlage A und Anlage B, Eintragungsvoraussetzungen § 7 HwO über Meisterprüfung Abs. 1a, Ingenieur- und Fachschulabschlüsse Abs. 2 und Betriebsleiter Abs. 1, Ausübungsberechtigung nach sechs Jahren Tätigkeit mit vier Jahren in leitender Stellung § 7b HwO, Ausnahmebewilligung bei unzumutbarer Belastung § 8 HwO, EU- und EWR-Anerkennung § 9 HwO, handwerklicher Nebenbetrieb und unerheblicher Nebenbetrieb § 3 HwO, Anzeigepflichten und Untersagung § 16 HwO mit gemeinsamer Erklärung von Handwerkskammer und IHK sowie Bußgeld § 117 HwO. Use when die Eintragungspflicht, eine Ausnahmebewilligung oder eine Betriebsuntersagung nach der Handwerksordnung zu prüfen ist."
+description: "Handwerksrecht: Eintragungspflicht für zulassungspflichtige Handwerke (§ 1 HwO, Anlage A), wesentliche Tätigkeiten, Eintragungswege nach § 7 HwO, Ausübungsberechtigung, Nebenbetrieb. Use when jemand ein Handwerk ohne Meister betreiben will oder die Handwerkskammer die Eintragung verlangt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill klärt, ob eine Tätigkeit dem Meistervorbehalt unterliegt, und eröffnet — wenn ja — die Wege in die Handwerksrolle: Meisterprüfung, gleichgestellte Abschlüsse, Betriebsleiterlösung, Ausübungsberechtigung nach § 7b HwO, Ausnahmebewilligung nach § 8 HwO oder EU-Anerkennung nach § 9 HwO. Er behandelt außerdem die Untersagung nach § 16 Abs. 3 HwO mit ihrer besonderen Verfahrensvoraussetzung.
 
-## Eingaben
+## Zuerst klären
 
-- Genaue Tätigkeitsbeschreibung: welche Arbeitsschritte werden ausgeführt, mit welchen Werkzeugen, in welcher Reihenfolge
-- Zuordnung zu einem Gewerbe der Anlage A oder Anlage B zur HwO
-- Qualifikationen: Meisterprüfung, Gesellenprüfung, Ingenieur- oder Fachschulabschluss, ausländische Abschlüsse
-- Berufserfahrung: Dauer, Betriebe, Umfang der Leitungsverantwortung, Nachweise
-- Rechtsform und Person des vorgesehenen Betriebsleiters
-- Bei Nebenbetrieb: Umfang der handwerklichen Tätigkeit im Verhältnis zum Hauptbetrieb
-- Bei behördlichem Verfahren: Untersagungsbescheid, Stellungnahmen von Handwerkskammer und IHK
+Das Ergebnis hängt daran, ob wesentliche Tätigkeiten eines zulassungspflichtigen Handwerks ausgeübt werden und welcher Eintragungsweg offensteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Genaue Tätigkeitsbeschreibung:** nur wesentliche Tätigkeiten eines Handwerks der Anlage A lösen die Eintragungspflicht aus, Minderhandwerk mit kurzer Anlerndauer nicht.
+- **Qualifikationen und Berufserfahrung:** sie entscheiden über Eintragung nach § 7 HwO oder eine Ausübungsberechtigung.
+- **Betriebsleiter:** bei juristischen Personen und fehlender eigener Qualifikation trägt er die Eintragung.
 
-Der Researcher beschafft die HwO samt Anlagen A und B, die Handwerksrollenverordnungen und die Rechtsprechung zur Abgrenzung wesentlicher Tätigkeiten. Der Drafter ordnet die Tätigkeit zu und entwirft Eintragungsantrag, Antrag nach § 7b oder § 8 HwO oder den Rechtsbehelf. Der Reviewer prüft, ob die Zuordnung tätigkeitsbezogen und nicht berufsbildbezogen erfolgt ist und ob bei § 16 Abs. 3 HwO die gemeinsame Erklärung der Kammern vorliegt.
+Hilfreich, aber nicht entscheidend: Zuordnung zu Anlage A oder B, Rechtsform, Umfang eines Nebenbetriebs im Verhältnis zum Hauptbetrieb, Untersagungsbescheid und Stellungnahmen von Handwerkskammer und IHK.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

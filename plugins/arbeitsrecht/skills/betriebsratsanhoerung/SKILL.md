@@ -1,6 +1,6 @@
 ---
 name: betriebsratsanhoerung
-description: "Ordnungsgemäße Anhörung des Betriebsrats vor jeder Kündigung nach § 102 BetrVG – Entwurf des Anhörungsschreibens, Grundsatz der subjektiven Determination, Wochenfrist § 102 Abs. 2 S. 1 BetrVG (ordentlich) und Drei-Tages-Frist § 102 Abs. 2 S. 3 BetrVG (außerordentlich), Unwirksamkeitsfolge § 102 Abs. 1 S. 3 BetrVG, Widerspruchsgründe § 102 Abs. 3 BetrVG und Weiterbeschäftigungsanspruch § 102 Abs. 5 BetrVG, Fehlerkatalog. Use when ein Arbeitgeber mit Betriebsrat eine Kündigung vorbereitet oder ein Arbeitnehmervertreter die Anhörung auf Fehler prüft."
+description: "Entwirft die Betriebsratsanhörung vor einer Kündigung und prüft sie gegen den Fehlerkatalog (§ 102 BetrVG, Wochen- und Drei-Tages-Frist). Use when ein Arbeitgeber mit Betriebsrat kündigen will oder eine bereits erfolgte Anhörung im Kündigungsschutzprozess angegriffen werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,24 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Die Anhörung nach [§ 102 BetrVG](https://www.gesetze-im-internet.de/betrvg/__102.html) ist der am leichtesten zu gewinnende und am häufigsten verlorene Punkt im Kündigungsschutzprozess. Sie kostet den Arbeitgeber eine Woche und ein sorgfältiges Schreiben; ihr Fehlen kostet ihn den Prozess, unabhängig davon, wie gut der Kündigungsgrund ist (§ 102 Abs. 1 S. 3 BetrVG). Dieser Skill erstellt das Anhörungsschreiben und prüft eine bereits erfolgte Anhörung gegen den Fehlerkatalog.
+Die Anhörung nach [§ 102 BetrVG](https://www.gesetze-im-internet.de/betrvg/__102.html) ist der am leichtesten zu gewinnende und am häufigsten verlorene Punkt im Kündigungsschutzprozess. Sie kostet den Arbeitgeber eine Woche und ein sorgfältiges Schreiben; ihr Fehlen kostet ihn den Prozess, unabhängig davon, wie gut der Kündigungsgrund ist (§ 102 Abs. 1 S. 3 BetrVG).
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Zuständigkeitsfragen nach den regelmäßigen Betriebsratswahlen 2026.
-## Eingaben
 
-- Existiert ein Betriebsrat im **kündigungsrelevanten Betrieb**? (nicht: im Unternehmen)
-- Kündigungsart: ordentlich / außerordentlich / Verdachtskündigung / Änderungskündigung
-- Personalien und Sozialdaten des Arbeitnehmers
-- Kündigungsgründe **in der Fassung, in der sie den Kündigungsentschluss tatsächlich getragen haben**
-- Bei betriebsbedingter Kündigung: Auswahlkriterien und Vergleichsgruppe
-- Bereits erfolgte Anhörung? Datum, Empfänger, Zustellnachweis, Reaktion des BR
-- **Nach den regelmäßigen Betriebsratswahlen 2026 (01.03.–31.05.2026):** Ist der neue Betriebsrat konstituiert ([§ 29 BetrVG](https://www.gesetze-im-internet.de/betrvg/__29.html))? Wer ist Vorsitzender bzw. Stellvertreter ([§ 26 Abs. 2 BetrVG](https://www.gesetze-im-internet.de/betrvg/__26.html))? Bis zur konstituierenden Sitzung fehlt ein empfangszuständiger Vorsitzender; läuft gegen die Wahl ein Anfechtungsverfahren, bleibt der gewählte Betriebsrat bis zur Rechtskraft zuständig (siehe `/arbeitsrecht:betriebsratswahl-anfechtung`). Rechtsstand Oktober 2026.
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Die Anhörung steht und fällt mit dem richtigen Empfänger, der richtigen Frist und vollständig mitgeteilten Gründen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 102 BetrVG mit URL, Kommentarstellen (APS, Fitting, ErfK) und die BAG-Linien zur subjektiven Determination.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Anhörungsschreiben und Aktenvermerk zum Fristlauf.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Vollständigkeit, Adressat, Fristberechnung und Dokumentation.
+- **Existiert ein Betriebsrat im kündigungsrelevanten Betrieb?** maßgeblich ist der Betrieb, nicht das Unternehmen; ohne Betriebsrat entfällt die Anhörung.
+- **Kündigungsart: ordentlich / außerordentlich / Verdachtskündigung / Änderungskündigung:** bestimmt Wochenfrist oder Drei-Tages-Frist und den notwendigen Inhalt.
+- **Kündigungsgründe in der Fassung, in der sie den Kündigungsentschluss tatsächlich getragen haben:** nur mitgeteilte Gründe sind im Prozess verwertbar (subjektive Determination).
+- **Empfangszuständigkeit nach den regelmäßigen Betriebsratswahlen 2026 (01.03.–31.05.2026):** ist der neue Betriebsrat konstituiert ([§ 29 BetrVG](https://www.gesetze-im-internet.de/betrvg/__29.html)), wer ist Vorsitzender bzw. Stellvertreter ([§ 26 Abs. 2 BetrVG](https://www.gesetze-im-internet.de/betrvg/__26.html))? Bis zur konstituierenden Sitzung fehlt ein empfangszuständiger Vorsitzender; läuft gegen die Wahl ein Anfechtungsverfahren, bleibt der gewählte Betriebsrat bis zur Rechtskraft zuständig (siehe `/arbeitsrecht:betriebsratswahl-anfechtung`). Rechtsstand Oktober 2026.
+
+Hilfreich, aber nicht entscheidend: Personalien und Sozialdaten des Arbeitnehmers, bei betriebsbedingter Kündigung Auswahlkriterien und Vergleichsgruppe, bereits erfolgte Anhörung (Datum, Empfänger, Zustellnachweis, Reaktion des BR).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

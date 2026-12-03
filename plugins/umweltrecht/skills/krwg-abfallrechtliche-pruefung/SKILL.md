@@ -1,6 +1,6 @@
 ---
 name: krwg-abfallrechtliche-pruefung
-description: "Abfallrechtliche Prüfung nach KrWG – Abfallbegriff § 3 (objektiv/subjektiv), Abfallhierarchie § 6, Getrennthaltungsgebot § 14, Produktverantwortung §§ 23 ff., Überlassungspflicht § 17, Anzeige- und Erlaubnispflicht §§ 53/54, behördliche Überwachung und Sanktionen § 47. Use when ein Betrieb Abfälle einstuft, eine Anordnung der Abfallbehörde erhalten hat oder Anzeige-/Erlaubnispflichten geprüft werden müssen."
+description: "Prüft Abfallrecht nach KrWG: Abfall oder Nebenprodukt (§§ 3, 4), Hierarchie, Getrennthaltung, Anzeige und Erlaubnis (§§ 53, 54), Anordnungen nach § 47 KrWG. Use when ein Betrieb wissen will, ob ein Material Abfall ist, oder eine Anordnung der Abfallbehörde erhalten hat."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Das KrWG steuert den Lebenszyklus von Abfall — Vermeidung, Verwertung, Beseitigung — und legt Pflichten für Erzeuger, Besitzer, Beförderer, Händler und Entsorger fest. Wirksam ist eine abfallrechtliche Maßnahme nur, wenn der Abfallbegriff (§ 3 KrWG) korrekt erfüllt ist und die Stufe der Abfallhierarchie (§ 6 KrWG) richtig zugeordnet wurde. Dieser Skill prüft die Einstufung, Pflichtenkette und etwaige Anordnungen.
 
-## Eingaben
+## Zuerst klären
 
-- Stoffliche Beschreibung des Materials (Herkunft, Zusammensetzung, Aggregatzustand)
-- Verwendungszweck und Zukunft des Materials
-- Rolle des Mandanten (Erzeuger, Besitzer, Beförderer, Sammler, Händler, Entsorger)
-- Etwaiger Anordnungs- oder Bußgeldbescheid
-- Anzeige- / Erlaubnislage (Nummer, Datum, Behörde)
+Das Ergebnis hängt vor allem davon ab, ob das Material rechtlich Abfall ist und welche Rolle der Mandant in der Kette spielt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Stoffliche Beschreibung des Materials (Herkunft, Zusammensetzung, Aggregatzustand) und sein Verwendungszweck:** entscheiden über den objektiven oder subjektiven Abfallbegriff des § 3 KrWG.
+- **Rolle des Mandanten (Erzeuger, Besitzer, Beförderer, Sammler, Händler, Entsorger):** bestimmt Pflichten, Anzeige- oder Erlaubnisbedarf und Adressatenstellung.
+- **Etwaiger Anordnungs- oder Bußgeldbescheid:** wählt zwischen Präventivberatung und Rechtsschutz.
 
-Researcher liefert KrWG-Normen, AbfRRL-Bezug, einschlägige BVerwG-/EuGH-Rspr. zum Abfall-/Nebenproduktbegriff. Drafter prüft Abfallbegriff vor Hierarchie vor Pflicht; bei Anordnung: Ermächtigungsgrundlage § 47 KrWG, Tatbestand, Ermessen, Verhältnismäßigkeit. Reviewer prüft Anhörung § 28 VwVfG, Anzeige-/Erlaubnis-Konstellation und Sanktionen.
+Hilfreich, aber nicht entscheidend: Anzeige- / Erlaubnislage (Nummer, Datum, Behörde).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

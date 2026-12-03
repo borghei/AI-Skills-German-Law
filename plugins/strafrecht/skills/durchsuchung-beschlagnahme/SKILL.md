@@ -1,7 +1,11 @@
 ---
 name: durchsuchung-beschlagnahme
-description: "Prüfung von Durchsuchung und Beschlagnahme – Durchsuchung beim Beschuldigten § 102 StPO und bei Dritten § 103 StPO, Richtervorbehalt und Gefahr im Verzug § 105 StPO, Sicherstellung/Beschlagnahme § 94 StPO und Verfahren § 98 StPO, Beschlagnahmeverbote § 97 StPO. Use when eine Durchsuchungs- oder Beschlagnahmemaßnahme auf Rechtmäßigkeit und Verwertbarkeit zu prüfen ist."
+description: "Prüft Durchsuchung und Beschlagnahme: beim Beschuldigten und bei Dritten (§§ 102, 103 StPO), Richtervorbehalt (§ 105 StPO), Beschlagnahmeverbote (§ 97 StPO), Antrag nach § 98 StPO. Use when Wohnung, Büro oder Kanzlei durchsucht wurde oder Gegenstände mitgenommen wurden."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,17 @@ test: ./test.md
 
 Durchsuchung und Beschlagnahme sind grundrechtsintensive Zwangsmaßnahmen (Art. 13 GG, Art. 14 GG). Dieser Skill prüft die **Rechtmäßigkeit** der Anordnung — insbesondere den **Richtervorbehalt** —, die **Verhältnismäßigkeit** und die Folgen für die **Verwertung** sichergestellter Beweismittel. Er unterscheidet die Durchsuchung beim Beschuldigten von der beim unverdächtigen Dritten und prüft die Beschlagnahmeverbote.
 
-## Eingaben
+## Zuerst klären
 
-- Wer wurde durchsucht (Beschuldigter / Dritter)?
-- Lag ein richterlicher Beschluss vor? Datum, Inhalt, Tatvorwurf
-- Falls nein: Begründung für Gefahr im Verzug?
-- Welche Gegenstände wurden sichergestellt / beschlagnahmt?
-- Betroffen Berufsgeheimnisträger (Anwalt, Arzt, Geistlicher)?
-- Wurde Widerspruch gegen die Beschlagnahme erklärt?
+Am stärksten bestimmt das Ergebnis, ob ein richterlicher Beschluss vorlag und wie bestimmt er war. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Richterlicher Beschluss (Datum, Tatvorwurf, Inhalt):** fehlt er oder ist er zu unbestimmt, kommt es auf die Begründung von Gefahr im Verzug an.
+- **Beschuldigter oder Dritter:** bei Dritten sind die Voraussetzungen des § 103 StPO strenger.
+- **Berufsgeheimnisträger betroffen:** für Unterlagen von Anwalt, Arzt oder Geistlichem können Beschlagnahmeverbote nach § 97 StPO greifen.
 
-Der **Researcher** ordnet die Maßnahme den Ermächtigungsgrundlagen zu (§ 102 vs. § 103 StPO; § 94 StPO) und verifiziert jede Norm gegen gesetze-im-internet.de; Aktenzeichen werden nicht erfunden. Der **Drafter** formuliert den Antrag auf gerichtliche Entscheidung (§ 98 Abs. 2 StPO) bzw. die Beschwerde und arbeitet Richtervorbehalt, Verhältnismäßigkeit und Beschlagnahmeverbote heraus. Der **Reviewer** prüft gegenläufig, ob die Anordnungskompetenz gewahrt war, ob „Gefahr im Verzug" tatsächlich vorlag und ob ein Beweisverwertungsverbot greift; unbestätigte Rechtsprechung kennzeichnet er mit `[unverifiziert – prüfen]`.
+Hilfreich, aber nicht entscheidend: sichergestellte oder beschlagnahmte Gegenstände, bereits erklärter Widerspruch gegen die Beschlagnahme.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

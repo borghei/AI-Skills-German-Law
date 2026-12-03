@@ -1,6 +1,6 @@
 ---
 name: mindestlohn-minijob-aktivrente
-description: "Mindestlohn, Minijob/Midijob und Beschäftigung nach Erreichen der Regelaltersgrenze – Mindestlohn 13,90 EUR ab 01.01.2026 und 14,60 EUR ab 01.01.2027 (Fünfte Mindestlohnanpassungsverordnung), Unabdingbarkeit und Fälligkeit §§ 2, 3 MiLoG, Arbeitszeitkonto § 2 Abs. 2 MiLoG, Aufzeichnungspflicht § 17 MiLoG, Ausnahmen § 22 MiLoG, dynamische Geringfügigkeitsgrenze § 8 Abs. 1a SGB IV (603 EUR 2026 / 633 EUR 2027), Übergangsbereich § 20 Abs. 2 SGB IV, Arbeit auf Abruf § 12 TzBfG, Aktivrente § 3 Nr. 21 EStG und erleichterte Befristung nach der Regelaltersgrenze § 41 Abs. 2 SGB VI (seit 01.01.2026). Use when Vergütungsmodelle, Minijobs oder Weiterbeschäftigung von Rentnern auf die Werte 2026/2027 geprüft werden."
+description: "Prüft Vergütung gegen Mindestlohn 2026/2027 (MiLoG), Minijob- und Midijob-Grenzen (§ 8 SGB IV) sowie Aktivrente und Befristung nach Regelaltersgrenze (§ 41 Abs. 2 SGB VI). Use when ein Minijob, Stundenlohn oder die Weiterbeschäftigung eines Rentners auf die neuen Werte geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,23 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Zum 01.01.2026 und zum 01.01.2027 steigen der Mindestlohn und mit ihm automatisch die Minijob-Grenze. Verträge mit festen Monatsbeträgen oder Stundenkontingenten „rutschen" dadurch aus der Geringfügigkeit oder unter den Mindestlohn, ohne dass jemand den Vertrag ändert. Gleichzeitig hat der Gesetzgeber zum 01.01.2026 die Weiterbeschäftigung nach der Regelaltersgrenze steuerlich (Aktivrente) und befristungsrechtlich (§ 41 Abs. 2 SGB VI) erleichtert. Dieser Skill prüft Vergütungsmodelle gegen die aktuellen Werte und gestaltet die Beschäftigung von Rentnern.
+Zum 01.01.2026 und zum 01.01.2027 steigen der Mindestlohn und mit ihm automatisch die Minijob-Grenze. Verträge mit festen Monatsbeträgen oder Stundenkontingenten „rutschen" dadurch aus der Geringfügigkeit oder unter den Mindestlohn, ohne dass jemand den Vertrag ändert. Gleichzeitig hat der Gesetzgeber zum 01.01.2026 die Weiterbeschäftigung nach der Regelaltersgrenze steuerlich (Aktivrente) und befristungsrechtlich (§ 41 Abs. 2 SGB VI) erleichtert.
 
 > **Rechtsstand: Oktober 2026.** Werte für 2027 sind bereits verordnet. Die Mindestlohnkommission entscheidet über die Folgejahre erst wieder 2027.
 
-## Eingaben
+## Zuerst klären
 
-- Stundenlohn bzw. Monatsentgelt, vereinbarte Wochen-/Monatsstunden, Arbeit auf Abruf?
-- Zulagen, Einmalzahlungen, Sachbezüge, Arbeitszeitkonto
-- Art der Beschäftigung: Minijob, Midijob, Werkstudent, Praktikum, Auszubildende(r), Saison
-- Mehrfachbeschäftigung?
-- Bei Rentnern: Geburtsdatum, Regelaltersgrenze, Bezug einer Vollrente, bisherige Beschäftigung beim selben Arbeitgeber, Vertragskette nach Erreichen der Regelaltersgrenze
+Ob ein Vertrag nach der Anpassung noch passt, hängt an Stundenlohn, Stundenzahl und Beschäftigungsart. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Stundenlohn bzw. Monatsentgelt und vereinbarte Wochen-/Monatsstunden:** feste Beträge oder Stundenkontingente rutschen mit dem Mindestlohn unter die Grenze oder aus der Geringfügigkeit.
+- **Art der Beschäftigung:** Minijob, Midijob, Werkstudent, Praktikum, Auszubildende(r), Saison; Ausnahmen nach § 22 MiLoG und unterschiedliche Sozialversicherung.
+- **Bei Rentnern: Geburtsdatum, Regelaltersgrenze, Bezug einer Vollrente, bisherige Beschäftigung beim selben Arbeitgeber, Vertragskette nach Erreichen der Regelaltersgrenze:** entscheidet über Aktivrente und erleichterte Befristung.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert MiLoG, MiLoV5, SGB IV, SGB VI, § 3 Nr. 21 EStG und die aktuellen Rechengrößen.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Vertragsanpassung, Minijob-Vertrag, Befristungsvereinbarung nach § 41 SGB VI oder Mandanteninformation.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) rechnet nach, prüft Grenzwerte, Befristungsform und Dokumentationspflichten.
+Hilfreich, aber nicht entscheidend: Arbeit auf Abruf, Zulagen, Einmalzahlungen, Sachbezüge, Arbeitszeitkonto, Mehrfachbeschäftigung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

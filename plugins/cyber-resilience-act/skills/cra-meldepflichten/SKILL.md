@@ -1,7 +1,11 @@
 ---
 name: cra-meldepflichten
-description: "Steuerung der CRA-Meldepflichten nach Art. 14 VO (EU) 2024/2847 ab dem 11.09.2026 – Abgrenzung aktiv ausgenutzte Schwachstelle gegenüber schwerwiegendem Sicherheitsvorfall, 24-Stunden-Frühwarnung, 72-Stunden-Vollmeldung, Abschlussbericht binnen 14 Tagen bzw. 1 Monat, Einreichung über die einheitliche Meldeplattform an das CSIRT des Mitgliedstaats der Hauptniederlassung bei paralleler Unterrichtung der ENISA, interner Eskalationsprozess und Dokumentation. Use when ein Hersteller einen laufenden Vorfall oder eine ausgenutzte Schwachstelle melden muss oder wenn vor dem 11.09.2026 der Melde- und Eskalationsprozess aufgebaut und gegen NIS2 und DSGVO abgegrenzt wird."
+description: "Steuert die Meldepflichten nach Art. 14 VO (EU) 2024/2847 ab 11.09.2026: Meldeauslöser, 24-h-Frühwarnung, 72-h-Meldung, Abschlussbericht, Meldeweg über CSIRT und ENISA. Use when wir eine ausgenutzte Schwachstelle oder einen Vorfall melden müssen oder den Meldeprozess aufbauen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -18,20 +22,18 @@ test: ./test.md
 >
 > **Sanktionsrahmen:** Verstöße gegen die zentralen Hersteller- und Meldepflichten sind mit **bis zu 15 Mio. EUR oder 2,5 % des weltweiten Jahresumsatzes** bewehrt, je nachdem, welcher Betrag höher ist (Art. 64 CRA).
 
-## Eingaben
+## Zuerst klären
 
-- Betroffenes Produkt mit Version, Rolle des Mandanten (Hersteller / Verwalter quelloffener Software) und CRA-Einstufung
-- Zeitpunkt der **Kenntniserlangung**, minutengenau, mit Beleg (Ticket, Log, Mail)
-- Art des Ereignisses: Schwachstelle mit Ausnutzungsnachweis oder Sicherheitsvorfall
-- Nachweise für die aktive Ausnutzung (Exploit in freier Wildbahn, Angriffsindikatoren, Meldung eines Forschers, CERT-Hinweis)
-- Auswirkungen: betroffene Nutzerzahl, Verfügbarkeit, Vertraulichkeit, Integrität, grenzüberschreitende Wirkung
-- Verfügbarkeit eines Sicherheitsupdates oder einer Umgehungslösung und deren Zeitpunkt
-- Mitgliedstaat der **Hauptniederlassung** in der Union
-- Parallel laufende Pflichtenkreise: NIS2-Einrichtung? Personenbezogene Daten betroffen? DORA-Finanzunternehmen?
+Die Fristen laufen ab Kenntniserlangung; deshalb bestimmen Zeitpunkt und Art des Ereignisses das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitpunkt der Kenntniserlangung mit Beleg:** ab ihm laufen die 24-Stunden- und 72-Stunden-Frist.
+- **Art des Ereignisses und Ausnutzungsnachweis:** nur eine aktiv ausgenutzte Schwachstelle oder ein schwerwiegender Sicherheitsvorfall löst die Meldepflicht aus.
+- **Mitgliedstaat der Hauptniederlassung:** er bestimmt das zuständige CSIRT.
+- **Parallele Pflichtenkreise:** NIS2, DSGVO oder DORA können zusätzliche Meldungen mit eigenen Fristen verlangen.
 
-Drei gedankliche Rollen strukturieren die Bearbeitung, die im Ernstfall parallel und unter Zeitdruck läuft. Ein **Trigger-Prüfer** entscheidet als Erstes und binnen Minuten, ob ein meldepflichtiges Ereignis im Sinne des Art. 14 CRA vorliegt — aktiv ausgenutzte Schwachstelle oder schwerwiegender Sicherheitsvorfall — und hält den Zeitpunkt der Kenntniserlangung als fristauslösendes Ereignis fest. Ein **Fristen-Rechner** leitet daraus die drei Fälligkeiten ab, jeweils mit Datum und Uhrzeit, und überwacht sie bis zum Abschlussbericht. Ein **Melde-Redakteur** formuliert die Inhalte der jeweiligen Stufe adressatengerecht, ohne unnötige Details preiszugeben und ohne die Untersuchung zu präjudizieren. Der Trigger-Prüfer entscheidet im Zweifel **für** die Meldung: Die Frühwarnung ist bewusst niedrigschwellig ausgestaltet und kann in der Vollmeldung korrigiert werden.
+Hilfreich, aber nicht entscheidend: Produkt mit Version, Rolle und CRA-Einstufung; Auswirkungen (Nutzerzahl, Verfügbarkeit, Vertraulichkeit, Integrität, grenzüberschreitend); Verfügbarkeit eines Updates oder einer Umgehung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

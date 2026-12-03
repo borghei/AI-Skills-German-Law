@@ -1,7 +1,11 @@
 ---
 name: opportunitaetseinstellung
-description: "Prüfung der Opportunitätseinstellung im Ermittlungs- und Hauptverfahren – Einstellung wegen Geringfügigkeit § 153 StPO, Einstellung gegen Auflagen und Weisungen § 153a StPO, Teileinstellung §§ 154, 154a StPO; Zustimmungserfordernisse, Auflagenkatalog, Rechtsfolgen. Use when eine Einstellung des Verfahrens aus Opportunitätsgründen zu prüfen, anzuregen oder zu verhandeln ist."
+description: "Prüft und verhandelt eine Einstellung ohne Urteil: Geringfügigkeit (§ 153 StPO), gegen Auflage oder Geldbetrag (§ 153a StPO), Teileinstellung (§§ 154, 154a StPO), Strafklageverbrauch. Use when ein Ermittlungs- oder Strafverfahren möglichst ohne Verurteilung und Eintrag enden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,18 +19,17 @@ test: ./test.md
 
 Nicht jedes Verfahren muss mit Urteil oder Strafbefehl enden. Das Opportunitätsprinzip durchbricht den Legalitätsgrundsatz (§ 152 Abs. 2 StPO) und erlaubt bei geringer Schuld eine sanktionslose oder auflagengebundene Erledigung — **ohne Eintragung im Führungszeugnis, ohne Schuldspruch**. Dieser Skill prüft, welche der Einstellungsnormen einschlägig ist, welche **Zustimmungen** (Gericht, Staatsanwaltschaft, Beschuldigter) erforderlich sind, welche Auflagen verhandelbar sind und welche Rechtsfolgen — insbesondere der **beschränkte Strafklageverbrauch** — eintreten.
 
-## Eingaben
+## Zuerst klären
 
-- Verfahrensstand (Ermittlungsverfahren / nach Anklage / Hauptverhandlung)
-- Tatvorwurf und Norm (Vergehen oder Verbrechen?)
-- bisheriges Strafmaßrisiko, Vorstrafen
-- bereits angebotene/erwartete Auflagen (Geldbetrag, TOA, gemeinnützige Arbeit)
-- bei mehreren Taten: Gewicht der Einzeltaten zueinander
-- Haltung von StA und Gericht (Signale bekannt?)
+Am stärksten bestimmt das Ergebnis, ob ein Vergehen vorliegt und wie schwer die Schuld wiegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tatvorwurf (Vergehen oder Verbrechen):** §§ 153, 153a StPO sind bei einem Verbrechen ausgeschlossen.
+- **Verfahrensstand:** er bestimmt, wer zustimmen muss: nach Anklage braucht es Gericht, StA und Angeschuldigten.
+- **Strafmaßrisiko, Vorstrafen und Beweislage:** daran bemisst sich die geringe Schuld und ob eine Auflage statt einer Einstellung nach § 153 StPO nötig ist.
 
-Die Bearbeitung verteilt sich auf drei gedankliche Rollen, die nacheinander durchlaufen werden. Ein Subsumtions-Agent ordnet den Sachverhalt der passenden Norm zu und prüft, ob ein Vergehen vorliegt und die Schuld als gering einzustufen ist. Ein Zustimmungs-Agent klärt für die gewählte Norm exakt, wer zustimmen muss — Gericht, Staatsanwaltschaft und/oder Beschuldigter — und ob in der jeweiligen Verfahrensphase überhaupt noch eine Einstellung möglich ist. Ein Auflagen- und Folgen-Agent kalkuliert einen angemessenen Auflagenkatalog, die Erfüllungsfrist und die Rechtsfolgen einschließlich des Umfangs des Strafklageverbrauchs. Die Rollen sind reine Prosa-Arbeitsschritte, keine getrennten technischen Prozesse.
+Hilfreich, aber nicht entscheidend: angebotene oder erwartete Auflagen (Geldbetrag, TOA, gemeinnützige Arbeit), Gewicht mehrerer Taten zueinander, bekannte Signale von StA und Gericht.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

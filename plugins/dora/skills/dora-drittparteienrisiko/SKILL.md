@@ -1,7 +1,11 @@
 ---
 name: dora-drittparteienrisiko
-description: "Management des IKT-Drittparteienrisikos nach DORA – allgemeine Prinzipien und Informationsregister Art. 28 DORA, wesentliche Vertragsbestimmungen Art. 30 DORA, Behandlung kritischer IKT-Drittdienstleister im Überwachungsrahmen. Use when ein Finanzunternehmen eine IKT-Auslagerung bewertet, das Informationsregister aufbaut oder Verträge DORA-fest gestaltet."
+description: "Steuert das IKT-Drittparteienrisiko nach DORA: Informationsregister (Art. 28 DORA), Vertragsmindestinhalte (Art. 30 DORA), Ausstiegsstrategie, Konzentrationsrisiko. Use when ein Finanzinstitut IKT-Dienstleister oder Cloud-Verträge prüfen, ein Register aufbauen oder Altverträge nachziehen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-DORA macht das **IKT-Drittparteienrisiko** zur eigenständigen Steuerungsaufgabe: Auslagerungen an IKT-Dienstleister dürfen die operationale Resilienz nicht aushöhlen. Bestehende Auslagerungsverträge sind selten DORA-konform — es fehlen Audit-Rechte, Ausstiegsstrategien und Subunternehmer-Regelungen. Dieser Skill baut das Informationsregister auf, prüft die Vertragsmindestinhalte und ordnet kritische Funktionen ein.
+DORA macht das **IKT-Drittparteienrisiko** zur eigenständigen Steuerungsaufgabe: Auslagerungen an IKT-Dienstleister dürfen die operationale Resilienz nicht aushöhlen. Bestehende Auslagerungsverträge sind selten DORA-konform — es fehlen Audit-Rechte, Ausstiegsstrategien und Subunternehmer-Regelungen.
 
-## Eingaben
+## Zuerst klären
 
-- Liste aller IKT-Drittdienstleister und der bezogenen Leistungen
-- Zuordnung: unterstützt der Dienst eine **kritische oder wichtige Funktion**?
-- Bestehende Vertragsunterlagen (Audit-Rechte, SLA, Kündigung, Subunternehmer)
-- Standort der Leistungserbringung / Datenverarbeitung (Drittland?)
-- Konzentration: mehrere kritische Funktionen bei einem Anbieter?
-- Vorhandene Ausstiegsstrategien
+Am stärksten bestimmt das Ergebnis, ob ein Dienst eine kritische oder wichtige Funktion stützt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kritische oder wichtige Funktion je Dienst:** nur dann greifen die Zusatzinhalte des Art. 30 Abs. 3 DORA (Audit-Rechte, Ausstiegsstrategie, volle SLA) und die Meldung an die Behörde.
+- **Bestehende Verträge:** die Gap-Liste hängt davon ab, welche Mindestinhalte (Audit-Rechte, Kündigung, Subunternehmer) schon geregelt sind.
+- **Konzentration bei einem Anbieter:** mehrere kritische Funktionen bei einem Hyperscaler verschieben die Risikobewertung und machen die Exit-Planung dringlich.
 
-Drei gedankliche Rollen. Ein **Register-Agent** baut und pflegt das Informationsregister nach Art. 28 DORA (alle Vereinbarungen, Funktionskritikalität, Subunternehmerketten) für das aufsichtliche Reporting. Ein **Vertrags-Agent** gleicht jeden Vertrag mit den Mindestinhalten des Art. 30 DORA ab und markiert Lücken (Audit-Rechte, Ausstiegsstrategie, Standort, Datenschutz). Ein **Risiko-Agent** bewertet Vorab-Due-Diligence, Konzentrationsrisiko und ordnet ein, ob der Anbieter Kandidat für den unionsweiten Überwachungsrahmen kritischer IKT-Drittdienstleister ist. Freigabe und Vertragsverhandlung bleiben beim Menschen.
+Hilfreich, aber nicht entscheidend: vollständige Liste der IKT-Drittdienstleister und Leistungen, Standort der Leistungserbringung und Datenverarbeitung (Drittland?), vorhandene Ausstiegsstrategien.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

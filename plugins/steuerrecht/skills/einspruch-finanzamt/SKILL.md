@@ -1,7 +1,11 @@
 ---
 name: einspruch-finanzamt
-description: "Prüfung und Einlegung des Einspruchs gegen einen Steuerbescheid – Statthaftigkeit § 347 AO, Einspruchsfrist von einem Monat § 355 AO, Bekanntgabe per Post (§ 122 Abs. 2 AO, vier Tage) und per Datenabruf (§ 122a Abs. 4 AO, vier Tage nach Bereitstellung), Form und Inhalt § 357 AO, Aussetzung der Vollziehung § 361 AO, Ruhen § 363 AO, Präklusion § 364b AO, Verböserungsgefahr § 367 Abs. 2 AO. Rechtsstand Oktober 2026 inkl. Hinweis auf den Entwurf des JStG 2026. Use when gegen einen Steuerbescheid oder einen anderen Verwaltungsakt der Finanzbehörde Einspruch geprüft oder eingelegt werden soll."
+description: "Prüft und formuliert den Einspruch gegen einen Steuerbescheid: Bekanntgabe und Monatsfrist (§§ 122, 122a, 355 AO), Form, Ruhen, Präklusion, Verböserung (§§ 363, 364b, 367 AO). Use when ein Steuerbescheid falsch erscheint und Einspruch eingelegt oder die Frist berechnet werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,24 @@ test: ./test.md
 
 # /steuerrecht:einspruch-finanzamt
 
-> **Rechtsstand: Oktober 2026.** Geltendes Recht und Entwurfsrecht sind getrennt ausgewiesen. Das Jahressteuergesetz 2026 (Regierungsentwurf, BT-Drs. 21/8283 vom 30.09.2026; Anhörung im Finanzausschuss am 02.11.2026) ist **nicht verabschiedet** — Aussagen dazu sind als „Entwurf" gekennzeichnet.
+> **Rechtsstand: Oktober 2026.** Geltendes Recht und Entwurfsrecht sind getrennt ausgewiesen. Das Jahressteuergesetz 2026 (Regierungsentwurf, BT-Drs. 21/8283 vom 30.09.2026; Anhörung im Finanzausschuss am 02.11.2026) hat der Bundestag am 12.11.2026 in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen; Zustimmung des Bundesrates und Verkündung stehen aus (Stand 03.12.2026). Es ist **nicht in Kraft** — Aussagen dazu sind als „Entwurf" gekennzeichnet. Die geplante Neuregelung der elektronischen Bekanntgabe (§§ 122a, 124, 125 AO ab 01.01.2027) hat der Finanzausschuss **gestrichen**.
 
 ## Zweck
 
-Der Einspruch ist der zentrale außergerichtliche Rechtsbehelf gegen Verwaltungsakte der Finanzbehörde. Er ist kostenfrei, hemmt die Bestandskraft und den Ablauf der Festsetzungsfrist (§ 171 Abs. 3a AO) und eröffnet eine Überprüfung des ganzen Falls. Wird die einmonatige Frist versäumt, wird der Bescheid bestandskräftig und ist nur noch über die engen Korrekturvorschriften (§§ 129, 164, 165, 172 ff. AO — siehe `/steuerrecht:aenderung-bescheid-korrekturvorschriften`) angreifbar. Dieser Skill prüft Bekanntgabe, Frist, Form, Befugnis und Erfolgsaussichten und formuliert Einspruch und Antrag auf Aussetzung der Vollziehung.
+Der Einspruch ist der zentrale außergerichtliche Rechtsbehelf gegen Verwaltungsakte der Finanzbehörde. Er ist kostenfrei, hemmt die Bestandskraft und den Ablauf der Festsetzungsfrist (§ 171 Abs. 3a AO) und eröffnet eine Überprüfung des ganzen Falls. Wird die einmonatige Frist versäumt, wird der Bescheid bestandskräftig und ist nur noch über die engen Korrekturvorschriften (§§ 129, 164, 165, 172 ff. AO — siehe `/steuerrecht:aenderung-bescheid-korrekturvorschriften`) angreifbar.
 
-## Eingaben
+## Zuerst klären
 
-- Bescheid (Art des Verwaltungsakts, Datum, Steuerart, Streitjahr, Steuernummer)
-- **Bekanntgabeweg**: Post (Datum der Aufgabe zur Post) **oder** Bereitstellung zum Datenabruf in ELSTER (Datum der Bereitstellung laut Benachrichtigung)
-- Steht ein Antrag auf postalische Bekanntgabe (§ 122a Abs. 2 AO) im Raum?
-- Streitpunkt (z. B. nicht anerkannte Werbungskosten, Schätzung, Versagung einer Vergünstigung)
-- Vollziehung / Zahlungsfrist (Nachzahlung, Fälligkeit, Vollstreckung)
-- Neue Tatsachen oder Beweismittel; ist ein Musterverfahren beim BFH, BVerfG oder EuGH anhängig?
+Die Frist hängt am Bekanntgabeweg; erst danach zählt der Streitpunkt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bekanntgabeweg:** Post (Datum der Aufgabe zur Post) **oder** Bereitstellung zum Datenabruf in ELSTER (Datum der Bereitstellung laut Benachrichtigung); beide Wege lösen die Vier-Tages-Fiktion unterschiedlich aus.
+- **Bescheid (Art des Verwaltungsakts, Datum, Steuerart, Streitjahr, Steuernummer):** bestimmt Statthaftigkeit und Einspruchsbefugnis.
+- **Vollziehung / Zahlungsfrist (Nachzahlung, Fälligkeit, Vollstreckung):** der Einspruch hemmt die Zahlung nicht, dann ist zugleich AdV zu beantragen.
+- **Neue Tatsachen oder Beweismittel; ist ein Musterverfahren beim BFH, BVerfG oder EuGH anhängig?** entscheidet über Ruhen des Verfahrens statt streitiger Entscheidung.
 
-Die Bearbeitung verläuft über mehrere gedankliche Rollen. Ein **Fristen-Prüfer** rekonstruiert aus Bekanntgabeweg und Datum den Bekanntgabetag und die Monatsfrist und rechnet deterministisch mit [`scripts/legal_calc/`](https://github.com/borghei/AI-Skills-German-Law/tree/main/scripts/legal_calc). Ein **Zulässigkeits-Prüfer** klärt Statthaftigkeit, Form und Einspruchsbefugnis. Ein **Vollziehungs-Prüfer** entscheidet über den AdV-Antrag (Details: `/steuerrecht:aussetzung-der-vollziehung`). Ein **Strategie-Prüfer** wägt Erfolgsaussichten gegen die Verböserungsgefahr ab und prüft Ruhen und Hinzuziehung. Die Ergebnisse fließen in das Ausgabeformat.
+Hilfreich, aber nicht entscheidend: ob ein Antrag auf postalische Bekanntgabe (§ 122a Abs. 2 AO) im Raum steht, Streitpunkt (z. B. nicht anerkannte Werbungskosten, Schätzung, Versagung einer Vergünstigung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -51,7 +55,7 @@ Die Bearbeitung verläuft über mehrere gedankliche Rollen. Ein **Fristen-Prüfe
 - Ein zum Abruf bereitgestellter Verwaltungsakt gilt am **vierten Tag nach der Bereitstellung** als bekannt gegeben (§ 122a Abs. 4 S. 1 AO). Ob und wann der Mandant ihn tatsächlich abruft, ist **unerheblich**; die E-Mail-Benachrichtigung ist nur Hinweis. Im Zweifel muss die Behörde den Zeitpunkt der Bereitstellung nachweisen (§ 122a Abs. 4 S. 2 AO).
 - **Regelfall ohne Einwilligung — zeitlich gestaffelt:** § 122a Abs. 1 S. 2 AO (Bereitstellung „soll" erfolgen, wenn der Bescheid auf einer elektronisch übermittelten Erklärung beruht) ist nach Art. 97 § 28 Abs. 2 S. 2 EGAO erst auf Verwaltungsakte anzuwenden, die **nach dem 31.12.2026** erlassen werden ([Volltext](https://www.gesetze-im-internet.de/aoeg_1977/art_97__28.html)). Für 2026 erlassene Bescheide bleibt es bei der Bereitstellung nur mit Einwilligung des Beteiligten.
 - **Antrag auf postalische Bekanntgabe** (§ 122a Abs. 2 AO): einmalig oder dauerhaft möglich; wirkt — wie sein Widerruf — **nur für die Zukunft** und erst ab Zugang bei der Behörde.
-- **Entwurf JStG 2026 (ab 01.01.2027 geplant):** Bereitstellung an jeden Beteiligten mit aktivem Nutzerkonto bzw. an Bevollmächtigte mit elektronisch angezeigter Empfangsvollmacht; der Antrag auf Papierbescheid soll **nur noch elektronisch** über die amtlichen Schnittstellen gestellt werden können, und bisherige formlose Anträge sollen für ab 2027 bekanntzugebende Verwaltungsakte unbeachtlich werden. Außerdem soll ein Verstoß gegen den gewählten Bekanntgabeweg die Bekanntgabe nicht unwirksam machen (§ 124 Abs. 1 AO-Entwurfsfassung; § 125 Abs. 3 Nr. 5, 6 AO-Entwurfsfassung). Vor jeder Beratung ab Dezember 2026 Verabschiedung prüfen.
+- **Im Entwurf JStG 2026 geplant, vom Finanzausschuss gestrichen (BT-Drs. 21/9139: „sollen einer nochmaligen Prüfung unterzogen werden"):** Bereitstellung an jeden Beteiligten mit aktivem Nutzerkonto bzw. an Bevollmächtigte mit elektronisch angezeigter Empfangsvollmacht; der Antrag auf Papierbescheid soll **nur noch elektronisch** über die amtlichen Schnittstellen gestellt werden können, und bisherige formlose Anträge sollen für ab 2027 bekanntzugebende Verwaltungsakte unbeachtlich werden. Außerdem soll ein Verstoß gegen den gewählten Bekanntgabeweg die Bekanntgabe nicht unwirksam machen (§ 124 Abs. 1 AO-Entwurfsfassung; § 125 Abs. 3 Nr. 5, 6 AO-Entwurfsfassung). Diese Änderungen kommen mit dem JStG 2026 nicht; für ab 2027 bekanntzugebende Bescheide gilt § 122a AO in der bisherigen Fassung fort. Ein späterer Neuanlauf ist möglich.
 
 ### 3. Einspruchsfrist ([§ 355 AO](https://www.gesetze-im-internet.de/ao_1977/__355.html))
 
@@ -80,7 +84,7 @@ python -m scripts.legal_calc.cli frist --ereignis 23.10.2026 --menge 1 --einheit
 
 - **Einspruchsbefugnis** hat nur, wer geltend macht, durch den Verwaltungsakt beschwert zu sein.
 - Null-Bescheide: regelmäßig keine Beschwer; Ausnahme bei bindenden Besteuerungsgrundlagen.
-- Feststellungsbescheide: Sonderregelung § 352 AO. **Entwurf JStG 2026**: Neufassung des § 352 Abs. 1 AO für rechtsfähige Personenvereinigungen (Folge des MoPeG).
+- Feststellungsbescheide: Sonderregelung § 352 AO. **Entwurf JStG 2026** (vom Bundestag beschlossen, nicht in Kraft): Neufassung des § 352 Abs. 1 AO für rechtsfähige Personenvereinigungen (Folge des MoPeG).
 - Bindung an Grundlagenbescheide: Einwendungen gegen Feststellungen sind nur gegen den Grundlagenbescheid zu erheben (§ 351 Abs. 2 AO).
 
 ### 6. Aussetzung der Vollziehung ([§ 361 AO](https://www.gesetze-im-internet.de/ao_1977/__361.html))
@@ -103,7 +107,7 @@ python -m scripts.legal_calc.cli frist --ereignis 23.10.2026 --menge 1 --einheit
 - **Geltendes Recht:** Die Behörde „hat die Sache in vollem Umfang erneut zu prüfen" (§ 367 Abs. 2 S. 1 AO) — Gesamtaufrollung.
 - Daraus folgt die Gefahr einer **Verböserung**: Änderung zum Nachteil ist zulässig, aber nur nach vorherigem **Verböserungshinweis** mit Gelegenheit zur Äußerung (§ 367 Abs. 2 S. 2 AO).
 - Reaktion: **Rücknahme** nach § 362 AO bis zur Bekanntgabe der Einspruchsentscheidung; der ursprüngliche Bescheid wird bestandskräftig. Einen Verböserungshinweis stets mit Frist im Fristenkalender führen.
-- **Entwurf JStG 2026:** § 367 Abs. 2 S. 1 AO soll in ein bloßes Prüfungs**recht** umgewandelt werden; ein neuer § 367 Abs. 2c AO soll erlauben, anhängige Einsprüche, die ausschließlich bereits vom EuGH, BVerfG oder BFH entschiedene Rechtsfragen betreffen, per **Allgemeinverfügung** zurückzuweisen — auch für vor Inkrafttreten eingelegte Einsprüche. Für Masseneinsprüche bedeutet das: Begründung individualisieren, wenn der Einspruch mehr als die Musterfrage betrifft.
+- **Entwurf JStG 2026** (vom Bundestag beschlossen, nicht in Kraft): § 367 Abs. 2 S. 1 AO soll in ein bloßes Prüfungs**recht** umgewandelt werden; ein neuer § 367 Abs. 2c AO soll erlauben, anhängige Einsprüche, die ausschließlich bereits vom EuGH, BVerfG oder BFH entschiedene Rechtsfragen betreffen, per **Allgemeinverfügung** zurückzuweisen — auch für vor Inkrafttreten eingelegte Einsprüche. Für Masseneinsprüche bedeutet das: Begründung individualisieren, wenn der Einspruch mehr als die Musterfrage betrifft.
 
 ### 9. Ergebnis und Antragsformulierung
 
@@ -158,7 +162,7 @@ Der ESt-Bescheid 2025 wurde am Montag, 19.10.2026, zum Datenabruf bereitgestellt
 
 - **Einspruchsfrist verpasst** — die Monatsfrist ist nicht verlängerbar; ohne Wiedereinsetzung (§ 110 AO) wird der Bescheid bestandskräftig.
 - **Bekanntgabe falsch berechnet** — vier Tage bei Post **und** bei Datenabruf; maßgeblich ist die Bereitstellung, nicht der tatsächliche Abruf; Verschiebung nach § 108 Abs. 3 AO übersehen.
-- **Bekanntgabeweg verwechselt** — für 2026 erlassene Bescheide gilt die Bereitstellung ohne Einwilligung noch nicht; ein Antrag auf Papierbescheid wirkt nur für die Zukunft (§ 122a Abs. 2 AO). Den Entwurf JStG 2026 (nur noch elektronischer Antrag ab 2027) nicht als geltendes Recht darstellen.
+- **Bekanntgabeweg verwechselt** — für 2026 erlassene Bescheide gilt die Bereitstellung ohne Einwilligung noch nicht; ein Antrag auf Papierbescheid wirkt nur für die Zukunft (§ 122a Abs. 2 AO). Die im Entwurf JStG 2026 geplante Pflicht zum elektronischen Antrag ab 2027 ist im Finanzausschuss gestrichen worden; sie nicht als kommendes Recht darstellen.
 - **Aussetzung der Vollziehung nicht beantragt** — trotz Einspruch droht Vollstreckung; AdV ist gesondert zu beantragen.
 - **Verböserung unterschätzt** — Gesamtaufrollung nach § 367 Abs. 2 AO kann zu höherer Steuer führen; Rücknahme nach § 362 AO nur bis zur Einspruchsentscheidung.
 - **Präklusionsfrist nach § 364b AO ignoriert** — verspäteter Vortrag ist auch vor dem FG verloren.
@@ -182,6 +186,7 @@ Der ESt-Bescheid 2025 wurde am Montag, 19.10.2026, zum Datenabruf bereitgestellt
 ### Gesetzgebung (nicht in Kraft)
 
 - Regierungsentwurf JStG 2026, BT-Drs. 21/8283 vom 30.09.2026 — Art. 18 (§ 367 Abs. 2 S. 1, Abs. 2c AO) und Art. 19, 21 (Bekanntgabe ab 01.01.2027): https://dserver.bundestag.de/btd/21/082/2108283.pdf
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf — § 367 AO unverändert als Art. 20 Nr. 21; Art. 19 Nr. 3–5 (§§ 122a, 124, 125 AO) und Art. 21 des Entwurfs gestrichen
 
 ### Verwaltungsanweisungen
 

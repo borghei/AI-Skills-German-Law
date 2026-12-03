@@ -1,7 +1,11 @@
 ---
 name: wiederaufnahme
-description: "Prüfung der Wiederaufnahme eines rechtskräftig abgeschlossenen Strafverfahrens – zugunsten des Verurteilten § 359 StPO (neue Tatsachen und Beweismittel als novum), zuungunsten § 362 StPO, Zulässigkeits- und Begründetheitsprüfung §§ 368, 370 StPO; nova, Aditionsverfahren. Use when nach Rechtskraft eines Strafurteils neue Tatsachen oder Beweismittel die Wiederaufnahme rechtfertigen könnten."
+description: "Prüft die Wiederaufnahme eines rechtskräftigen Strafverfahrens: neue Tatsachen oder Beweismittel zugunsten (§ 359 StPO), zuungunsten (§ 362 StPO), Aditions- und Probationsverfahren (§§ 368, 370 StPO). Use when nach einer rechtskräftigen Verurteilung neue Beweise oder Zeugen auftauchen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,17 +19,17 @@ test: ./test.md
 
 Die Wiederaufnahme durchbricht die **Rechtskraft** — den stärksten Bestandsschutz, den ein Strafurteil hat. Sie ist deshalb an enge, abschließend aufgezählte Gründe gebunden. Dieser Skill prüft, ob ein **novum** (neue Tatsache oder neues Beweismittel) oder ein anderer Wiederaufnahmegrund vorliegt, ob der Antrag zulässig ist (Aditionsverfahren) und ob er in der Begründetheitsprüfung Bestand hat.
 
-## Eingaben
+## Zuerst klären
 
-- rechtskräftiges Urteil (Gericht, Datum, Tenor)
-- Richtung: zugunsten oder zuungunsten des Verurteilten?
-- behaupteter Wiederaufnahmegrund (neue Tatsache, neues Beweismittel, falsche Urkunde, Falschaussage, Richteramtspflichtverletzung, Geständnis)
-- war der Umstand im früheren Verfahren bekannt / verfügbar?
-- Eignung des nova, einen Freispruch / eine geringere Strafe herbeizuführen
+Am stärksten bestimmt das Ergebnis, ob der Umstand wirklich neu ist und geeignet, zu einem Freispruch oder einer milderen Strafe zu führen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Behaupteter Wiederaufnahmegrund:** die Gründe der §§ 359, 362 StPO sind abschließend; eine bloße Neubewertung bekannter Beweise reicht nicht.
+- **Kenntnis im früheren Verfahren:** was dem Gericht schon bekannt war, ist kein novum.
+- **Richtung (zugunsten oder zuungunsten):** zuungunsten ist die Wiederaufnahme nur in engen Ausnahmefällen zulässig (ne bis in idem).
 
-Die Bearbeitung gliedert sich in drei Prosa-Rollen. Ein Grund-Agent ordnet den Sachverhalt einem der abschließenden Wiederaufnahmegründe zu und prüft insbesondere, ob eine Tatsache oder ein Beweismittel **neu** ist (im früheren Verfahren weder bekannt noch benutzt). Ein Zulässigkeits-Agent führt das Aditionsverfahren durch: Form, Vortrag des Grundes und Bezeichnung geeigneter Beweismittel nach § 368 StPO. Ein Begründetheits-Agent prüft im Probationsverfahren, ob der vorgebrachte Grund hinreichend bestätigt ist und geeignet war, die Entscheidung zu beeinflussen (§ 370 StPO). Die Rollen sind gedankliche Arbeitsschritte, keine getrennten technischen Prozesse.
+Hilfreich, aber nicht entscheidend: rechtskräftiges Urteil (Gericht, Datum, Tenor), Darlegung der Eignung des nova.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

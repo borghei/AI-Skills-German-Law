@@ -1,7 +1,11 @@
 ---
 name: dsa-beschwerde-streitbeilegung
-description: "Rechtsbehelfe gegen Inhaltsmoderation nach DSA – internes Beschwerdemanagementsystem Art. 20 DSA, außergerichtliche Streitbeilegung Art. 21 DSA, vorrangige Bearbeitung von Meldungen vertrauenswürdiger Hinweisgeber Art. 22 DSA. Use when ein Nutzer gegen eine Moderationsentscheidung vorgehen will oder eine Plattform ihr Beschwerde- und Streitbeilegungssystem DSA-konform aufsetzen muss."
+description: "Rechtsbehelfe gegen Moderationsentscheidungen: internes Beschwerdesystem nach Art. 20 DSA, außergerichtliche Streitbeilegung nach Art. 21 DSA, Trusted Flagger nach Art. 22 DSA. Use when ein Nutzer gegen eine Sperrung oder Löschung vorgehen will oder eine Plattform ihr Beschwerdeverfahren aufsetzt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,17 +16,17 @@ test: ./test.md
 
 Gegen Moderationsentscheidungen (Sperrung, Löschung, Demonetarisierung, Account-Sperre) gibt die [VO (EU) 2022/2065](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R2065) ein gestuftes Rechtsbehelfssystem: internes Beschwerdemanagement (**Art. 20 DSA**), zertifizierte außergerichtliche Streitbeilegung (**Art. 21 DSA**) und der vorrangige Status vertrauenswürdiger Hinweisgeber (**Art. 22 DSA**). Dieser Skill prüft, ob diese Mechanismen vorhanden, fristgerecht und korrekt ausgestaltet sind.
 
-## Eingaben
+## Zuerst klären
 
-- Art der angegriffenen Entscheidung (Inhalts- oder Accountmaßnahme)
-- Adressat (Nutzer / Geschäftsanwender / Meldender)
-- Bestehendes internes Beschwerdesystem (Fristen, Kostenfreiheit, menschliche Prüfung)
-- Bereits durchlaufene Stufen
-- Beteiligung eines vertrauenswürdigen Hinweisgebers?
+Das Ergebnis bestimmt vor allem, wer sich gegen welche Entscheidung wendet und welche Stufe schon durchlaufen ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Angegriffene Entscheidung:** Inhalts- und Accountmaßnahmen unterliegen unterschiedlichen Fristen und Abwägungen, etwa bei Missbrauch nach Art. 23 DSA.
+- **Rolle des Mandanten:** Nutzer, Geschäftsanwender, Meldender oder Plattform: davon hängt ab, ob ein Rechtsbehelf geführt oder ein System gestaltet wird.
+- **Bereits durchlaufene Stufen:** die Streitbeilegung nach Art. 21 DSA und der Rechtsweg setzen am Stand des internen Verfahrens an.
 
-Drei gedankliche Rollen arbeiten zusammen. Ein **Beschwerde-Prüfer** untersucht, ob das interne System nach Art. 20 DSA besteht und die formalen Anforderungen (sechs Monate Frist, Kostenfreiheit, nicht ausschließlich automatisierte Entscheidung) erfüllt. Ein **Streitbeilegungs-Lotse** prüft den Weg zur zertifizierten außergerichtlichen Stelle nach Art. 21 DSA samt Kostenfolge. Ein **Hinweisgeber-Analyst** klärt, ob eine Meldung von einem vertrauenswürdigen Hinweisgeber nach Art. 22 DSA stammt und deshalb vorrangig zu behandeln war. Die Rollen werden sequentiell durchlaufen; der Beschwerde-Prüfer übergibt an den Streitbeilegungs-Lotsen erst, wenn die interne Stufe ausgeschöpft oder ergebnislos ist.
+Hilfreich, aber nicht entscheidend: Ausgestaltung des bestehenden Beschwerdesystems (Fristen, Kostenfreiheit, menschliche Prüfung), Beteiligung eines vertrauenswürdigen Hinweisgebers.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

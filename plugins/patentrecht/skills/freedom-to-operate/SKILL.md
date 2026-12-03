@@ -1,6 +1,6 @@
 ---
 name: freedom-to-operate
-description: "Freedom-to-Operate-Analyse vor Markteintritt – Recherche relevanter Patente / Gebrauchsmuster (DEPATISnet, esp@cenet, Patentscope), Schutzbereichsbestimmung nach § 14 PatG / Art. 69 EPÜ mit Wortlaut- und Äquivalenzprüfung, Lebensphasen-Analyse (anhängig / erteilt / abgelaufen / nichtig), Handlungsoptionen bei Treffer (Designaround, Lizenz, Nichtigkeitsantrag § 81 PatG, Verzicht, Risiko-Akzeptanz). Use when ein Unternehmen vor Markteintritt klären muss, ob sein Produkt fremde Schutzrechte verletzt."
+description: "Erstellt eine Freedom-to-Operate-Analyse: Recherche fremder Patente, Schutzbereich nach § 14 PatG / Art. 69 EPÜ, Rechtsstand und Optionen wie Umgehung, Lizenz oder Nichtigkeitsklage. Use when ein Unternehmen vor dem Launch wissen will, ob sein Produkt fremde Patente verletzt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Eine Freedom-to-Operate-Analyse (FTO, „Handlungsfreiheit") prüft, ob ein geplantes Produkt oder Verfahren fremde gewerbliche Schutzrechte verletzt. Sie ist Vorstufe der Verletzungsklage aus Sicht des potenziell Beklagten und Grundlage strategischer Entscheidungen (Designaround, Lizenznahme, Nichtigkeitsangriff). Der Skill liefert die Methodik zur Recherche, Schutzbereichsbestimmung und Handlungsempfehlung — mit klarer Begrenzung („zum Recherchestand X").
 
-## Eingaben
+## Zuerst klären
 
-- Produkt / Verfahren (technische Beschreibung, Zielmärkte)
-- Zeitplan Markteintritt
-- Branche und Technologie-Cluster (für Recherche-Strategie)
-- bekannte Konkurrenten / typische Patentinhaber im Feld
-- Risikoappetit (Designaround vs. Lizenz vs. Risikoakzeptanz)
-- Budget für Recherche und Folgemaßnahmen
+Das Ergebnis hängt vor allem von der technischen Beschreibung des Produkts und den Zielmärkten ab, denn Patente wirken nur territorial. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Produkt / Verfahren mit technischer Beschreibung und Zielmärkten:** ist Gegenstand der Merkmalsprüfung und bestimmt, in welchen Ländern recherchiert wird.
+- **Zeitplan Markteintritt:** entscheidet, welche Schutzrechte zum Launch noch in Kraft sind und ob anhängige Anmeldungen relevant werden.
+- **Risikoappetit (Designaround vs. Lizenz vs. Risikoakzeptanz) und Budget:** bestimmen Recherchetiefe und die empfohlene Handlungsoption bei Treffer.
 
-Researcher liefert PatG- und EPÜ-Statute zu Schutzbereich (§ 14, Art. 69) und Nichtigkeit (§ 81 PatG, Art. 138 EPÜ), BGH-Rspr. zu Äquivalenz, Kommentarstellen aus Benkard, Kühnen, Haedicke/Timmann. Drafter erstellt den FTO-Bericht mit Trefferliste, Schutzbereichsanalyse je Treffer und Handlungsempfehlung. Reviewer prüft Vollständigkeit der Recherche, korrekte Schutzbereichsmethodik und ausdrückliche Begrenzung des FTO-Berichts.
+Hilfreich, aber nicht entscheidend: Branche und Technologie-Cluster, bekannte Konkurrenten bzw. typische Patentinhaber im Feld.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

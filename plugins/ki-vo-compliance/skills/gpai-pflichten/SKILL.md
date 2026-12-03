@@ -1,7 +1,11 @@
 ---
 name: gpai-pflichten
-description: "Prüfung der Pflichten von Anbietern von KI-Modellen mit allgemeinem Verwendungszweck (GPAI) nach Art. 53 KI-VO und der Zusatzpflichten bei systemischem Risiko Art. 55 KI-VO – technische Dokumentation, Urheberrechtsstrategie, Praxisleitfäden (Codes of Practice). Use when ein Anbieter eines GPAI-Modells (Foundation Model) seine Dokumentations-, Transparenz- und Risikopflichten nach der KI-VO bestimmen muss."
+description: "Bestimmt die Pflichten von Anbietern von KI-Modellen mit allgemeinem Verwendungszweck: Dokumentation und Urheberrechtsstrategie (Art. 53 KI-VO), systemisches Risiko (Art. 55 KI-VO), Code of Practice. Use when jemand ein Foundation Model oder LLM trainiert, anbietet oder feinjustiert veröffentlicht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,7 +14,7 @@ test: ./test.md
 
 ## Zweck
 
-KI-Modelle mit allgemeinem Verwendungszweck (General-Purpose AI, **GPAI**) unterliegen einem eigenen Pflichtenregime nach **Art. 53 KI-VO** ([VO (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689)); Modelle mit **systemischem Risiko** treffen zusätzlich die strengeren Pflichten nach **Art. 55 KI-VO**. Die Regeln gelten seit dem 2. August 2025 für neue Modelle. Dieser Skill bestimmt die Anbieterpflichten und prüft die Einstufung als systemisches Risiko.
+KI-Modelle mit allgemeinem Verwendungszweck (General-Purpose AI, **GPAI**) unterliegen einem eigenen Pflichtenregime nach **Art. 53 KI-VO** ([VO (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689)); Modelle mit **systemischem Risiko** treffen zusätzlich die strengeren Pflichten nach **Art. 55 KI-VO**. Die Regeln gelten seit dem 2. August 2025 für neue Modelle.
 
 > **⚠️ Durchsetzung ab 02.08.2026 (Stand 2026-07):** Die GPAI-Pflichten binden Anbieter zwar bereits seit **02.08.2025**, die **Durchsetzungs- und Bußgeldbefugnisse der Kommission** greifen jedoch erst ab dem **02.08.2026** (Art. 113). Das einjährige Schonjahr endet damit. Rahmen: **bis 15 Mio. EUR oder 3 % des weltweiten Jahresumsatzes** (Art. 101).
 >
@@ -18,17 +22,17 @@ KI-Modelle mit allgemeinem Verwendungszweck (General-Purpose AI, **GPAI**) unter
 >
 > **Altmodelle:** GPAI-Modelle, die **vor dem 02.08.2025** in Verkehr gebracht wurden, müssen Kapitel V erst **bis zum 02.08.2027** erfüllen (**Art. 111 Abs. 3**).
 
-## Eingaben
+## Zuerst klären
 
-- Modelltyp und Trainingsumfang (Rechenleistung in FLOP, Datenmenge, Modalitäten)
-- Rolle des Mandanten (Anbieter des Modells, nachgelagerter Anbieter, Open-Source-Bereitsteller)
-- Vertriebsweg (proprietär, frei lizenziert/Open Source)
-- Verwendete Trainingsdaten (urheberrechtlich geschützte Inhalte? TDM-Vorbehalte?)
-- Beitritt zu einem Praxisleitfaden (Code of Practice)?
+Am stärksten bestimmt das Ergebnis, ob das Modell als GPAI-Modell mit systemischem Risiko gilt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Trainingsumfang (Rechenleistung in FLOP, Datenmenge, Modalitäten):** entscheidet über die Vermutung des systemischen Risikos und damit über die Zusatzpflichten des Art. 55 KI-VO.
+- **Rolle des Mandanten:** Anbieter des Modells, nachgelagerter Anbieter oder Open-Source-Bereitsteller tragen unterschiedliche Pflichten.
+- **Vertriebsweg (proprietär oder frei lizenziert):** frei lizenzierte Modelle ohne systemisches Risiko sind von Teilen des Art. 53 KI-VO befreit.
 
-Drei gedankliche Rollen strukturieren die Analyse. Ein **Einstufungs-Prüfer** klärt, ob ein GPAI-Modell vorliegt und ob es nach Art. 51 i.V.m. Art. 55 KI-VO als Modell mit systemischem Risiko gilt (Schwellenwert > 10^25 FLOP Trainingsrechenleistung). Ein **Dokumentations-Architekt** stellt die Informations-, Dokumentations- und Urheberrechtspflichten nach Art. 53 KI-VO und Anhang XI/XII zusammen. Ein **Risiko-Analyst** ergänzt bei systemischem Risiko die Zusatzpflichten nach Art. 55 KI-VO. Der Einstufungs-Prüfer entscheidet zuerst über die Modellkategorie, bevor die beiden anderen Rollen ihre Kataloge anwenden.
+Hilfreich, aber nicht entscheidend: verwendete Trainingsdaten (urheberrechtlich geschützte Inhalte, TDM-Vorbehalte), Beitritt zu einem Code of Practice.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

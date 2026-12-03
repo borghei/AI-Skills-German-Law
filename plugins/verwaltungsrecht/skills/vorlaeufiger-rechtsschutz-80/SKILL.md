@@ -1,7 +1,11 @@
 ---
 name: vorlaeufiger-rechtsschutz-80
-description: "Vorläufiger Rechtsschutz gegen Verwaltungsakte nach § 80 VwGO. Aufschiebende Wirkung und ihre Ausnahmen (Abs. 2), Anordnung/Wiederherstellung durch das Gericht (Abs. 5), Drittbetroffene § 80a VwGO. Use when ein belastender VA sofort vollziehbar ist und der Suspensiveffekt gesichert oder hergestellt werden soll."
+description: "Prüft den Eilantrag gegen einen sofort vollziehbaren Bescheid: Aufschiebende Wirkung und Ausnahmen (§ 80 Abs. 2 VwGO), Begründung (§ 80 Abs. 3 VwGO), Antrag nach § 80 Abs. 5 VwGO, Drittbetroffene (§ 80a VwGO). Use when ein Bescheid trotz Widerspruch sofort vollzogen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Der vorläufige Rechtsschutz nach § 80 VwGO sichert oder stellt die aufschiebende Wirkung von Widerspruch und Anfechtungsklage her, wenn ein belastender Verwaltungsakt sofort vollzogen werden soll. Er verhindert vollendete Tatsachen, bevor über die Hauptsache entschieden ist. Die Skill ordnet den Fall in die richtige Fallgruppe ein und formuliert den passenden Eilantrag.
 
-## Eingaben
+## Zuerst klären
 
-- Belastender Verwaltungsakt (Behörde, Inhalt, Datum)
-- Sofortige Vollziehung angeordnet? (Begründung nach § 80 Abs. 3 VwGO vorhanden?)
-- Art des VA (Abgabenbescheid, Polizeiverfügung, sonstiger VA)
-- Stand des Rechtsbehelfs (Widerspruch/Klage erhoben?)
-- Drei-Personen-Verhältnis (begünstigter Dritter betroffen?)
-- Dringlichkeit / drohender Vollzug
+Am stärksten bestimmt das Ergebnis, warum der Rechtsbehelf keine aufschiebende Wirkung hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Sofortige Vollziehung angeordnet oder gesetzlich ausgeschlossen:** bei Anordnung geht es um Wiederherstellung, bei gesetzlichem Ausschluss (etwa Abgabenbescheid) um Anordnung der aufschiebenden Wirkung.
+- **Begründung nach § 80 Abs. 3 VwGO:** fehlt sie oder ist sie formelhaft, hebt das Gericht die Vollziehungsanordnung schon formal auf.
+- **Drei-Personen-Verhältnis:** ist ein begünstigter Dritter betroffen, richtet sich der Antrag nach § 80a VwGO.
 
-Drei gedankliche Rollen wirken zusammen. Ein Einordnungs-Prüfer bestimmt, ob die aufschiebende Wirkung kraft Gesetzes entfällt (§ 80 Abs. 2 VwGO) oder durch behördliche Anordnung der sofortigen Vollziehung beseitigt wurde, und wählt danach Anordnung oder Wiederherstellung. Ein Abwägungs-Prüfer arbeitet die formelle Rechtmäßigkeit der Vollziehungsanordnung und die Interessenabwägung anhand der Erfolgsaussichten in der Hauptsache ab. Ein Verifizierer kontrolliert jede Norm gegen gesetze-im-internet.de und jede Entscheidung gegen das reale Aktenzeichen; Unbestätigtes wird mit `[unverifiziert - prüfen]` markiert oder weggelassen. Kein erfundenes Aktenzeichen.
+Hilfreich, aber nicht entscheidend: belastender Verwaltungsakt (Behörde, Inhalt, Datum), Art des VA (Abgabenbescheid, Polizeiverfügung, sonstiger), Stand des Rechtsbehelfs (Widerspruch oder Klage erhoben), Dringlichkeit und drohender Vollzug.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

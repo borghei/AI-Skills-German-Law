@@ -1,6 +1,6 @@
 ---
 name: versicherungsfall-deckungspruefung
-description: "Dreistufige Deckungsprüfung im VVG – Versicherungsfall unter die AVB-Leistungsbeschreibung, kein Risikoausschluss, keine Leistungsfreiheit; AVB-Auslegung nach Empfängerhorizont des durchschnittlichen Versicherungsnehmers, Unklarheitenregel § 305c Abs. 2 BGB, AGB-Kontrolle §§ 307 ff. BGB. Use when ein Versicherer die Eintrittspflicht ablehnt oder eine Klausel der Allgemeinen Versicherungsbedingungen streitig ist (Wohngebäude, Hausrat, Berufsunfähigkeit, Rechtsschutz, Kasko)."
+description: "Prüft in drei Stufen, ob ein Versicherer leisten muss: Versicherungsfall nach AVB, kein Risikoausschluss, keine Leistungsfreiheit; Auslegung und Unklarheitenregel (§ 305c II BGB). Use when die Versicherung einen Schaden ablehnt oder eine Klausel der Versicherungsbedingungen streitig ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft die Eintrittspflicht des Versicherers in **drei Stufen**: (1) Fällt das streitige Ereignis unter die Leistungsbeschreibung der AVB? (2) Greift ein Risikoausschluss? (3) Ist der Versicherer wegen Anzeigepflicht- oder Obliegenheitsverletzung leistungsfrei? Die AVB-Auslegung erfolgt nach dem Empfängerhorizont des durchschnittlichen Versicherungsnehmers; Unklarheiten gehen nach § 305c Abs. 2 BGB zu Lasten des Verwenders. Damit lassen sich Deckungsablehnungen außergerichtlich oder im Deckungsprozess strukturiert angreifen bzw. verteidigen.
 
-## Eingaben
+## Zuerst klären
 
-- Versicherungssparte (Wohngebäude / Hausrat / Berufsunfähigkeit / Rechtsschutz / Kasko / Haftpflicht / sonstige)
-- Vertragsdaten (Versicherer, Beginn, AVB-Fassung mit Stand)
-- streitige AVB-Klausel im Wortlaut
-- Schadenhergang / Versicherungsfall (Datum, Ort, Ablauf, beteiligte Personen)
-- Ablehnungsschreiben des Versicherers (Datum, Begründungstopoi)
-- Korrespondenzstand, Schadennummer, ggf. Sachverständigengutachten
+Das Ergebnis hängt vor allem vom Wortlaut der streitigen AVB-Klausel und vom Schadenhergang ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Streitige AVB-Klausel im Wortlaut mit AVB-Fassung und Stand:** wird aus Sicht des durchschnittlichen Versicherungsnehmers ausgelegt; Zweifel gehen zulasten des Versicherers.
+- **Schadenhergang / Versicherungsfall (Datum, Ort, Ablauf, beteiligte Personen):** ist unter Leistungsbeschreibung und Ausschlüsse zu subsumieren.
+- **Ablehnungsschreiben des Versicherers (Datum, Begründungstopoi):** zeigt, auf welcher Stufe gestritten wird.
 
-Researcher liefert VVG-/BGB-Statute, BGH IV. ZS-Rspr. zur AVB-Auslegung und zur Unklarheitenregel sowie Kommentarstellen (Prölss/Martin, MüKoVVG, BeckOK VVG). Drafter prüft die drei Stufen im Gutachtenstil, entwirft das Anspruchsschreiben oder den Klageschriftsatz und stuft das Risiko ein. Reviewer prüft Belehrungspflichten, Fristen (§ 8, § 21 VVG, § 124 BGB, §§ 195, 199 BGB), AGB-Kontrolle und ob die VVG-2008-Rechtslage durchgehalten ist.
+Hilfreich, aber nicht entscheidend: Versicherungssparte (Wohngebäude / Hausrat / Berufsunfähigkeit / Rechtsschutz / Kasko / Haftpflicht / sonstige), Vertragsdaten (Versicherer, Beginn), Korrespondenzstand, Schadennummer, Sachverständigengutachten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

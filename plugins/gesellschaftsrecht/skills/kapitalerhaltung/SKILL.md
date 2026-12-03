@@ -1,7 +1,11 @@
 ---
 name: kapitalerhaltung
-description: "Prüfung der GmbH-Kapitalerhaltung – Verbot der Auszahlung des zur Erhaltung des Stammkapitals erforderlichen Vermögens § 30 GmbHG, Rückgewähranspruch § 31 GmbHG, Unterbilanz und bilanzielle Betrachtung, Cash-Pooling und Upstream-Sicherheiten, Geschäftsführerhaftung § 43 Abs. 3 GmbHG, Abgrenzung zur Insolvenzverschleppung. Use when geprüft werden soll, ob eine Leistung der GmbH an einen Gesellschafter gegen die Kapitalerhaltung verstößt."
+description: "Prüft, ob eine Leistung der GmbH an einen Gesellschafter gegen die Kapitalerhaltung verstößt: § 30 GmbHG, Unterbilanz, Vollwertigkeit bei Upstream-Darlehen und Cash-Pooling, Rückgewähr § 31 GmbHG, GF-Haftung § 43 Abs. 3. Use when Geld oder Sicherheiten von der GmbH an Gesellschafter fließen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,19 +19,20 @@ test: ./test.md
 
 Die Kapitalerhaltung ist das Kernschutzsystem des GmbH-Gläubigerschutzes: Das zur Erhaltung des Stammkapitals erforderliche Vermögen darf nicht an die Gesellschafter ausgekehrt werden. Verstöße lösen einen Rückgewähranspruch der Gesellschaft sowie eine persönliche Geschäftsführerhaftung aus. Dieser Skill prüft strukturiert, ob eine geplante oder erfolgte Leistung der GmbH an einen Gesellschafter eine **verbotene Auszahlung** im Sinne des § 30 GmbHG darstellt und welche Folgen daraus erwachsen.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** §§ 30, 31 GmbHG in der Fassung des MoMiG (bilanzielle Betrachtung, Vollwertigkeitsausnahme § 30 Abs. 1 S. 2) unverändert. Zahlungsverbote in der Insolvenzreife stehen seit 01.01.2021 in § 15b InsO.
 
-- Art und Höhe der geplanten / erfolgten Leistung an den Gesellschafter (Darlehen, Gewinnvorab, Sachzuwendung, Sicherheitenbestellung, Dienstleistung zu nicht marktüblichen Konditionen)
-- Bilanzielle Lage: Höhe des Stammkapitals, Reinvermögen (Aktiva ./. echte Passiva) vor und nach der Leistung
-- Bestellte Sicherheiten zugunsten des Gesellschafters oder einer ihm nahestehenden Person (Upstream / Cross-Stream)
-- Einbindung in einen Cash-Pool (physisches oder virtuelles Cash-Pooling, Konditionen, Rückführbarkeit)
-- Werthaltigkeit der Gegenleistung bzw. des Rückgewähranspruchs (Bonität des Gesellschafters, Besicherung, Fälligkeit)
-- Bestehen eines Beherrschungs- oder Gewinnabführungsvertrags
-- Stand der Einlagen (volleingezahlt? offene Einlageforderung nach § 19 GmbHG?)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Am stärksten bestimmen die bilanzielle Lage im Zeitpunkt der Leistung und die Bonität des Gesellschafters das Ergebnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Die Prüfung wird in fachlich getrennte Schritte zerlegt, die nacheinander aufeinander aufbauen. Ein erster Schritt klärt den **Anwendungsbereich** des § 30 GmbHG (Leistung an einen Gesellschafter in dieser Eigenschaft). Ein bilanzieller Schritt ermittelt, ob durch die Leistung eine **Unterbilanz** entsteht oder vertieft wird. Ein dritter Schritt bewertet die **Sonderfälle** Cash-Pooling und Upstream-Besicherung sowie die **Vollwertigkeit** eines etwaigen Gegenleistungs- oder Rückgewähranspruchs nach § 30 Abs. 1 S. 2 GmbHG. Erst danach werden Rückgewähranspruch (§ 31 GmbHG) und Geschäftsführerhaftung (§ 43 Abs. 3 GmbHG) sowie die Abgrenzung zum insolvenzrechtlichen Solvenzschutz bestimmt. Jeder Schritt liefert ein Zwischenergebnis, das der nächste übernimmt; offene Tatsachenfragen werden ausdrücklich als solche markiert, nicht unterstellt.
+- **Art, Höhe und Zeitpunkt der Leistung (Darlehen, Sicherheit, Vergütung, Gewinnvorab):** bestimmt, ob überhaupt eine Auszahlung vorliegt und wann sie zu bewerten ist.
+- **Stammkapital und Reinvermögen nach Handelsbilanzwerten vor und nach der Leistung:** entscheidet über die Unterbilanz.
+- **Bonität und Besicherung des Gesellschafters bzw. Poolführers:** trägt die Vollwertigkeitsausnahme.
+- **Beherrschungs- oder Gewinnabführungsvertrag:** schaltet § 30 Abs. 1 S. 1 GmbHG für Leistungen bei dessen Bestehen ab.
+
+Hilfreich, aber nicht entscheidend: Cash-Pool-Vertrag, Stand der Einlagen, letzte Jahresabschlüsse.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -37,7 +42,7 @@ Die Prüfung wird in fachlich getrennte Schritte zerlegt, die nacheinander aufei
 
 - **Auszahlung** = jede Leistung aus dem Gesellschaftsvermögen ohne (vollwertige) Gegenleistung, auch verdeckt (überhöhte Vergütung, zinsloses Darlehen, Sicherheitenstellung, Nutzungsüberlassung).
 - **Empfänger** = ein Gesellschafter oder eine ihm zuzurechnende nahestehende Person; die Leistung muss an ihn **in seiner Eigenschaft als Gesellschafter** (causa societatis) erfolgen, nicht aus einem unabhängigen Drittgeschäft.
-- Maßgeblich ist das **Mindeststammkapital** von 25.000 EUR ([§ 5 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__5.html)) bzw. das tatsächlich übernommene, höhere Stammkapital.
+- Maßgeblich ist die in der Satzung festgesetzte **Stammkapitalziffer** (mindestens 25.000 EUR nach [§ 5 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__5.html), bei der UG darunter), nicht das gesetzliche Minimum.
 
 ### 2. Unterbilanz-Prüfung (bilanzielle Betrachtung)
 
@@ -51,7 +56,8 @@ Der Verstoß bestimmt sich nach der bilanziellen **Unterbilanz**: Eine verbotene
 ### 3. Sonderfälle: Cash-Pooling, Upstream-Darlehen / -Sicherheiten, Vollwertigkeit
 
 - **Cash-Pooling:** Die Abführung von Liquidität an den zentralen Pool (regelmäßig an die Muttergesellschaft als Gesellschafterin) ist eine Auszahlung i.S.d. § 30 GmbHG. Sie ist nach **§ 30 Abs. 1 S. 2 GmbHG** unschädlich, wenn der Rückzahlungsanspruch der GmbH gegen den Poolführer **vollwertig** ist.
-- **Upstream-Darlehen / -Sicherheiten:** Ein Darlehen an den Gesellschafter oder eine zu seinen Gunsten bestellte Sicherheit ist nur zulässig, wenn der Rückgewähr- bzw. Freistellungsanspruch der GmbH vollwertig ist.
+- **Upstream-Darlehen / -Sicherheiten:** Ein Darlehen an den Gesellschafter oder eine zu seinen Gunsten bestellte Sicherheit ist nur zulässig, wenn der Rückgewähr- bzw. Freistellungsanspruch der GmbH vollwertig ist. Zum Aktienrecht hat der BGH entschieden, dass ein unbesichertes, kurzfristig rückforderbares Upstream-Darlehen bei vollwertigem Rückzahlungsanspruch zulässig ist (BGH, Urt. v. 01.12.2008 – II ZR 102/07, *MPS*, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=01.12.2008&Aktenzeichen=II%20ZR%20102/07)); die Wertung ist auf § 30 Abs. 1 S. 2 GmbHG übertragbar.
+- **Einlage und Cash-Pool:** Fließt eine Bareinlage über den Cash-Pool an den Inferenten zurück, ist die Einlageschuld nicht getilgt; je nach Saldo liegt verdeckte Sacheinlage oder Hin- und Herzahlen vor (§ 19 Abs. 4, 5 GmbHG; BGH, Urt. v. 20.07.2009 – II ZR 273/07, *Cash-Pool II*, BGHZ 182, 103, [dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=20.07.2009&Aktenzeichen=II%20ZR%20273/07)).
 - **Vollwertigkeit** ([§ 30 Abs. 1 S. 2 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__30.html)): Der Gegenleistungs- oder Rückgewähranspruch muss nach den Maßstäben ordentlicher kaufmännischer Beurteilung **vollwertig und durchsetzbar** sein (bonitätsstarker Schuldner, keine erkennbaren Ausfallrisiken). Verschlechtert sich die Bonität nachträglich erheblich, kann eine **Pflicht zur Kündigung / Rückforderung** entstehen; deren Unterlassen begründet einen neuen Verstoß.
 - Die **Ausnahme** des § 30 Abs. 1 S. 2 GmbHG gilt zudem für Leistungen aufgrund eines **Beherrschungs- oder Gewinnabführungsvertrags**.
 
@@ -80,15 +86,6 @@ Die bilanzielle Kapitalerhaltung (§§ 30, 31 GmbHG) ist vom **insolvenzrechtlic
 
 Zusammenführung: Liegt eine verbotene Auszahlung vor? In welcher Höhe? Wer schuldet Rückgewähr (§ 31 GmbHG) und haftet daneben der Geschäftsführer (§ 43 Abs. 3 GmbHG)? Bestehen parallel insolvenzrechtliche Risiken?
 
-## Risiken
-
-- **Drittgeschäft vs. causa societatis verwechselt** — ein zu Marktkonditionen abgeschlossenes Geschäft mit einem Gesellschafter ist keine Auszahlung; vorschnelle Bejahung des § 30 GmbHG.
-- **Vollwertigkeit unterstellt** — der Rückgewähranspruch bei Upstream-Darlehen oder Cash-Pooling wird ohne Bonitätsprüfung als vollwertig behandelt; spätere Verschlechterung und Kündigungspflicht übersehen.
-- **Bilanzielle Betrachtung übersprungen** — Verstoß bejaht, obwohl keine Unterbilanz vorliegt, oder umgekehrt eine bestehende Unterbilanz nicht erkannt.
-- **Verjährung falsch berechnet** — 10 Jahre (§ 31 Abs. 1) und 5 Jahre (§ 31 Abs. 3) sowie der Fristbeginn am Tag nach der Auszahlung verwechselt.
-- **Geschäftsführerhaftung § 43 Abs. 3 GmbHG vergessen** — nur der Gesellschafter wird in Anspruch genommen, die persönliche Haftung des Geschäftsführers bleibt ungeprüft.
-- **Kapitalerhaltung mit Insolvenzantragspflicht vermischt** — bilanzieller und insolvenzrechtlicher Schutz werden nicht getrennt geprüft.
-
 ## Ausgabeformat
 
 ```
@@ -112,3 +109,24 @@ VI.   Abgrenzung Insolvenzantragspflicht § 15a InsO    [kein Anhalt / prüfen �
 
 Empfehlung: <…>
 ```
+
+## Risiken / typische Fehler
+
+- **Drittgeschäft vs. causa societatis verwechselt** — ein zu Marktkonditionen abgeschlossenes Geschäft mit einem Gesellschafter ist keine Auszahlung; vorschnelle Bejahung des § 30 GmbHG.
+- **Vollwertigkeit unterstellt** — der Rückgewähranspruch bei Upstream-Darlehen oder Cash-Pooling wird ohne Bonitätsprüfung als vollwertig behandelt; spätere Verschlechterung und Kündigungspflicht übersehen.
+- **Bilanzielle Betrachtung übersprungen** — Verstoß bejaht, obwohl keine Unterbilanz vorliegt, oder umgekehrt eine bestehende Unterbilanz nicht erkannt.
+- **Verjährung falsch berechnet** — 10 Jahre (§ 31 Abs. 1) und 5 Jahre (§ 31 Abs. 3) sowie der Fristbeginn am Tag nach der Auszahlung verwechselt.
+- **Geschäftsführerhaftung § 43 Abs. 3 GmbHG vergessen** — nur der Gesellschafter wird in Anspruch genommen, die persönliche Haftung des Geschäftsführers bleibt ungeprüft.
+- **Kapitalerhaltung mit Insolvenzantragspflicht vermischt** — bilanzieller und insolvenzrechtlicher Schutz werden nicht getrennt geprüft.
+
+## Quellen
+
+### Statute
+
+- [§ 5 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__5.html), [§ 19 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__19.html), [§ 30 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__30.html), [§ 31 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__31.html), [§ 43 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__43.html)
+- [§ 15a InsO](https://www.gesetze-im-internet.de/inso/__15a.html), [§ 15b InsO](https://www.gesetze-im-internet.de/inso/__15b.html)
+
+### Rechtsprechung (verifiziert über dejure.org, Stand 12/2026)
+
+- BGH, Urt. v. 20.07.2009 – II ZR 273/07, BGHZ 182, 103 (*Cash-Pool II*) ([dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=20.07.2009&Aktenzeichen=II%20ZR%20273/07))
+- BGH, Urt. v. 01.12.2008 – II ZR 102/07 (*MPS*, Aktienrecht, Vollwertigkeit) ([dejure.org](https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=01.12.2008&Aktenzeichen=II%20ZR%20102/07))

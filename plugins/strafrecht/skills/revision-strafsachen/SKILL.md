@@ -1,7 +1,11 @@
 ---
 name: revision-strafsachen
-description: "Prüfung und Begründung der Revision in Strafsachen – Statthaftigkeit § 333 StPO, Sprungrevision § 335 StPO, Rüge der Gesetzesverletzung § 337 StPO, absolute Revisionsgründe § 338 StPO, Einlegungsfrist § 341 StPO, Form und Begründungsfrist §§ 344, 345 StPO; Verfahrens- vs. Sachrüge. Use when gegen ein Strafurteil Revision zu prüfen, fristgerecht einzulegen oder zu begründen ist."
+description: "Prüft und begründet die Revision gegen ein Strafurteil: Statthaftigkeit und Sprungrevision (§§ 333, 335 StPO), Wochen- und Monatsfrist (§§ 341, 345 StPO), Sach- und Verfahrensrüge, absolute Revisionsgründe (§ 338 StPO). Use when ein Urteil nur noch auf Rechtsfehler angegriffen werden kann oder soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,17 +19,17 @@ test: ./test.md
 
 Die Revision überprüft ein Strafurteil **nur auf Rechtsfehler** — keine neue Tatsachenfeststellung, keine zweite Tatsacheninstanz. Dieser Skill prüft die Statthaftigkeit, wahrt die kurze **Einlegungsfrist von einer Woche** und die **Begründungsfrist von einem Monat**, und unterscheidet sauber zwischen **Verfahrensrüge** und **Sachrüge** — die häufigste Fehlerquelle der Revisionsbegründung.
 
-## Eingaben
+## Zuerst klären
 
-- angefochtenes Urteil (Gericht, Datum der Verkündung / Zustellung)
-- erstinstanzlich oder Berufungsurteil? (für Sprungrevision relevant)
-- behauptete Rechtsfehler (materiell / verfahrensrechtlich)
-- Anwesenheit bei Verkündung, Zustellungsdatum des schriftlichen Urteils
-- bereits Revision eingelegt? Fristenstand
+Am stärksten bestimmt das Ergebnis der Fristenstand, denn die Einlegungsfrist beträgt eine Woche und die Begründungsfrist einen Monat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verkündungsdatum, Anwesenheit und Zustellung des schriftlichen Urteils:** die Einlegungsfrist läuft ab Verkündung, die Begründungsfrist ab Zustellung.
+- **Erstinstanzliches Urteil oder Berufungsurteil:** gegen ein amtsgerichtliches Urteil ist nur die Sprungrevision nach § 335 StPO statt der Berufung möglich.
+- **Behauptete Rechtsfehler (materiell oder verfahrensrechtlich):** Verfahrensrügen müssen nach § 344 Abs. 2 StPO vollständig vorgetragen werden, sonst sind sie unzulässig.
 
-Die Bearbeitung gliedert sich in drei Prosa-Rollen. Ein Statthaftigkeits-Agent klärt, ob gegen das konkrete Urteil die Revision (ggf. als Sprungrevision) eröffnet ist und wer revisionsberechtigt ist. Ein Fristen-Agent berechnet Einlegungs- und Begründungsfrist taggenau und überwacht die Form (Anwaltszwang, § 345 Abs. 2 StPO). Ein Rügen-Agent ordnet jeden Angriff entweder der Sachrüge oder der Verfahrensrüge zu und prüft bei letzterer die strengen Darlegungsanforderungen des § 344 Abs. 2 S. 2 StPO sowie das Vorliegen absoluter Revisionsgründe. Die Rollen sind gedankliche Arbeitsschritte, keine getrennten technischen Prozesse.
+Hilfreich, aber nicht entscheidend: angefochtenes Urteil (Gericht), bereits eingelegte Revision.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

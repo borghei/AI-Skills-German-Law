@@ -1,7 +1,11 @@
 ---
 name: fortsetzungsfeststellungsklage
-description: "Prüfung der Fortsetzungsfeststellungsklage nach § 113 Abs. 1 Satz 4 VwGO bei erledigtem Verwaltungsakt: Erledigung, Fortsetzungsfeststellungsinteresse (Wiederholungsgefahr, Rehabilitierung, Präjudizinteresse) und analoge Anwendung. Use when sich ein angegriffener Verwaltungsakt vor oder während des Prozesses erledigt hat und der Mandant dessen Rechtswidrigkeit feststellen lassen will."
+description: "Prüft die Fortsetzungsfeststellungsklage (§ 113 Abs. 1 Satz 4 VwGO): Erledigung, Feststellungsinteresse (Wiederholungsgefahr, Rehabilitierung, Präjudiz), analoge Anwendung. Use when eine Maßnahme wie eine Demo-Auflage oder ein Polizeieinsatz vorbei ist, aber für rechtswidrig erklärt werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Erledigt sich ein Verwaltungsakt (Zeitablauf, Vollzug, Aufhebung), wird die Anfechtungsklage unzulässig, weil ihr das Rechtsschutzbedürfnis fehlt. Die Fortsetzungsfeststellungsklage nach [§ 113 Abs. 1 Satz 4 VwGO](https://www.gesetze-im-internet.de/vwgo/__113.html) erlaubt es, die Rechtswidrigkeit des erledigten VA gleichwohl gerichtlich feststellen zu lassen. Diese Skill prüft die besondere Sachurteilsvoraussetzung des berechtigten Feststellungsinteresses und ordnet die Fallkonstellation der direkten oder analogen Anwendung zu.
+Erledigt sich ein Verwaltungsakt (Zeitablauf, Vollzug, Aufhebung), wird die Anfechtungsklage unzulässig, weil ihr das Rechtsschutzbedürfnis fehlt. Die Fortsetzungsfeststellungsklage nach [§ 113 Abs. 1 Satz 4 VwGO](https://www.gesetze-im-internet.de/vwgo/__113.html) erlaubt es, die Rechtswidrigkeit des erledigten VA gleichwohl gerichtlich feststellen zu lassen.
 
-## Eingaben
+## Zuerst klären
 
-- Ursprünglicher Verwaltungsakt (Inhalt, Belastung)
-- Erledigungsereignis und -zeitpunkt (vor/nach Klageerhebung)
-- Bisheriger Verfahrensstand (Widerspruch, Klage anhängig?)
-- Interesse des Mandanten an der Feststellung (Schaden, Ruf, Wiederholung)
-- Drohende künftige gleichartige Maßnahmen
+Am stärksten bestimmt das Ergebnis, ob ein anerkanntes Fortsetzungsfeststellungsinteresse besteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Interesse an der Feststellung (Schaden, Ruf, Wiederholung):** ohne Wiederholungsgefahr, Rehabilitierungs- oder Präjudizinteresse ist die Klage unzulässig.
+- **Erledigungszeitpunkt (vor oder nach Klageerhebung):** entscheidet über direkte oder analoge Anwendung und ob die Klagefrist gilt.
+- **Drohende gleichartige Maßnahmen:** sie tragen die Wiederholungsgefahr.
 
-Drei Prüfstränge wirken in Prosa zusammen. Der **Erledigungs-Agent** klärt, ob und wann sich der VA im Sinne des [§ 43 Abs. 2 VwVfG](https://www.gesetze-im-internet.de/vwvfg/__43.html) erledigt hat und ob die direkte (Erledigung nach Klageerhebung) oder die analoge Anwendung (Erledigung vor Klageerhebung, Verpflichtungssituation) einschlägig ist. Der **Interessen-Agent** prüft das Fortsetzungsfeststellungsinteresse anhand der vier anerkannten Fallgruppen Wiederholungsgefahr, Rehabilitierung, Präjudizinteresse und schwerwiegender Grundrechtseingriff. Der **Zulässigkeits-Agent** ordnet die übrigen Sachurteilsvoraussetzungen (Klagebefugnis, Frist, Vorverfahren) ein. Die Befunde werden zu einer Zulässigkeitsbewertung zusammengeführt.
+Hilfreich, aber nicht entscheidend: ursprünglicher Verwaltungsakt (Inhalt, Belastung), bisheriger Verfahrensstand (Widerspruch, Klage anhängig).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

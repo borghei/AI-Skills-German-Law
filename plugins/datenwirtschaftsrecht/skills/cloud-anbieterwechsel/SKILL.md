@@ -1,6 +1,6 @@
 ---
 name: cloud-anbieterwechsel
-description: "Anbieterwechsel bei Datenverarbeitungsdiensten nach Kapitel VI der EU-Datenverordnung – Beseitigung von Wechselhindernissen Art. 23, Funktionsäquivalenz Art. 24, zwingender Klauselkatalog des Wechselvertrags Art. 25 mit maximaler Kündigungsfrist von zwei Monaten, Übergangsfrist von höchstens 30 Kalendertagen und Mindestabrufzeit von 30 Kalendertagen, Informationspflichten Art. 26, Treu und Glauben Art. 27, Transparenz Art. 28, schrittweise Abschaffung der Wechselentgelte Art. 29 (entgeltfrei ab 12.01.2027), technische Aspekte Art. 30, Ausnahmen für maßgeschneiderte und Testdienste Art. 31 sowie Schutz vor unrechtmäßigem staatlichem Zugang Art. 32. Use when ein Cloud-, SaaS-, PaaS- oder IaaS-Vertrag auf Wechselkonformität zu prüfen, ein Exit zu planen oder ein Wechselhindernis anzugreifen ist."
+description: "Anbieterwechsel bei Cloud- und Datenverarbeitungsdiensten nach Kapitel VI Data Act: Wechselhindernisse (Art. 23), Pflichtklauseln (Art. 25), Wechselentgelte (Art. 29), Ausnahmen (Art. 31). Use when wir von einem Cloud-Anbieter wechseln wollen oder einen Cloud-Vertrag auf Exit-Klauseln prüfen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill prüft Verträge über Datenverarbeitungsdienste an den zwingenden Wechselvorgaben des Kapitels VI der Datenverordnung, entwirft den Exit-Fahrplan mit den drei maßgeblichen Fristen und benennt die Hebel gegen faktische Lock-in-Praktiken. Er trennt dabei sauber, was der Anbieter **vertraglich** schuldet (Art. 25), was er **technisch** schuldet (Art. 24, 30) und was er **nicht mehr berechnen** darf (Art. 29).
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsart: IaaS, PaaS, SaaS; Dienstart und ob ein funktionsäquivalenter Dienst am Markt existiert
-- Vertragsdatum, Laufzeit, Kündigungsregelung, vereinbarte Exit-Klauseln
-- Aktuelle Entgeltstruktur: Standarddienstentgelte, Egress-Gebühren, Wechsel- und Kündigungsentgelte
-- Datenbestand: exportierbare Daten, digitale Vermögenswerte, anbieterspezifische Datenkategorien
-- Zielumgebung: anderer Anbieter, eigene IKT-Infrastruktur, Parallelbetrieb
-- Ob der Dienst maßgeschneidert oder als Test-/Bewertungsversion erbracht wird (Art. 31)
-- Regulatorische Zusatzanforderungen, insbesondere DORA für Finanzunternehmen
+Das Ergebnis hängt an Dienstart, Vertragsdatum und Entgeltstruktur. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Dienstart und Funktionsäquivalenz:** IaaS, PaaS und SaaS werden unterschiedlich behandelt, und maßgeschneiderte oder Testdienste können nach Art. 31 ausgenommen sein.
+- **Vertragsdatum, Laufzeit und Exit-Klauseln:** sie werden gegen den zwingenden Katalog des Art. 25 Abs. 2 abgeglichen.
+- **Entgeltstruktur:** ob Wechsel- und Egress-Entgelte zulässig sind, hängt vom Zeitpunkt nach Art. 29 ab.
 
-Der Researcher beschafft Normtext, Erwägungsgründe und Verlautbarungen der Bundesnetzagentur sowie – bei Finanzunternehmen – die einschlägigen DORA-Vorgaben. Der Drafter gleicht den Vertrag Klausel für Klausel gegen den Katalog des Art. 25 Abs. 2 ab und entwirft die fehlenden Klauseln. Der Reviewer prüft die Fristenkette, die Entgeltlage nach Art. 29 und ob eine Ausnahme nach Art. 31 tatsächlich vorliegt oder nur behauptet wird.
+Hilfreich, aber nicht entscheidend: Datenbestand und digitale Vermögenswerte, Zielumgebung (anderer Anbieter, eigene Infrastruktur, Parallelbetrieb), regulatorische Zusatzanforderungen wie DORA.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

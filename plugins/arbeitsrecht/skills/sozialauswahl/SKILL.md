@@ -1,6 +1,6 @@
 ---
 name: sozialauswahl
-description: "Durchführung und Angriff der Sozialauswahl bei betriebsbedingter Kündigung nach § 1 Abs. 3 KSchG – Bildung der Vergleichsgruppe (horizontale Vergleichbarkeit, Direktionsrecht § 106 GewO), die vier gesetzlichen Kriterien und ihre Gewichtung im Punkteschema, Herausnahme von Leistungsträgern § 1 Abs. 3 S. 2 KSchG, Auskunftsanspruch des Arbeitnehmers § 1 Abs. 3 S. 1 Hs. 2 KSchG, abgestufte Darlegungs- und Beweislast § 1 Abs. 3 S. 3 KSchG, Auswahlrichtlinie und Namensliste § 1 Abs. 4, 5 KSchG. Use when ein Arbeitgeber die Auswahlentscheidung dokumentationsfest treffen muss oder ein Arbeitnehmer die Sozialauswahl im Kündigungsschutzprozess angreift."
+description: "Bildet die Vergleichsgruppe und bewertet die Sozialauswahl bei betriebsbedingter Kündigung (§ 1 Abs. 3–5 KSchG) mit Punkteschema und Leistungsträgerausnahme. Use when ein Arbeitgeber auswählen muss, wem betriebsbedingt gekündigt wird, oder ein Arbeitnehmer die Auswahl im Prozess angreift."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,23 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Die betriebsbedingte Kündigung scheitert im Prozess selten am Wegfall des Arbeitsplatzes und fast immer an der Sozialauswahl. Der Grund ist ein struktureller: Die unternehmerische Entscheidung ist gerichtlich nur auf Willkür überprüfbar, die Auswahlentscheidung dagegen voll. Dieser Skill bildet die Vergleichsgruppe, bewertet die vier Kriterien und erzeugt eine Auswahldokumentation, die einer Kammerverhandlung standhält.
+Die betriebsbedingte Kündigung scheitert im Prozess selten am Wegfall des Arbeitsplatzes und fast immer an der Sozialauswahl. Der Grund ist ein struktureller: Die unternehmerische Entscheidung ist gerichtlich nur auf Willkür überprüfbar, die Auswahlentscheidung dagegen voll.
 
 > **Rechtsstand: Oktober 2026.** § 1 Abs. 3–5 KSchG unverändert; keine neue Leitentscheidung des BAG 2025/2026 festgestellt.
-## Eingaben
 
-- Vergleichsgruppen-Rohdaten je Arbeitnehmer: Eintrittsdatum, Geburtsdatum, Unterhaltspflichten (Lohnsteuerkarte / Zahl der Kinder, Ehegatte), GdB
-- Tätigkeitsbeschreibungen und arbeitsvertragliche Versetzungsklauseln
-- Betriebszuschnitt: Welcher Betrieb, welche Standorte? (Sozialauswahl ist **betriebsbezogen**, nicht unternehmensbezogen)
-- Sonderkündigungsschutz einzelner Arbeitnehmer
-- Existiert eine Auswahlrichtlinie nach § 95 BetrVG oder ein Interessenausgleich mit Namensliste?
-- Auf Arbeitnehmerseite: Wurde bereits Auskunft nach § 1 Abs. 3 S. 1 Hs. 2 KSchG verlangt?
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Die Auswahl hängt an der richtigen Vergleichsgruppe; die Punkte sind erst der zweite Schritt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 1 KSchG mit URL, Kommentarstellen zur Vergleichsgruppenbildung und die BAG-Linien zu Punkteschema und Leistungsträgerausnahme.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erzeugt Vergleichsgruppenmatrix, Punktetabelle und Auswahlvermerk.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Gruppenzuschnitt, Gewichtung, Herausnahmen und die Vollständigkeit der Dokumentation.
+- **Betriebszuschnitt:** welcher Betrieb, welche Standorte? Die Sozialauswahl ist **betriebsbezogen**, nicht unternehmensbezogen.
+- **Tätigkeitsbeschreibungen und arbeitsvertragliche Versetzungsklauseln:** bestimmen die horizontale Vergleichbarkeit über das Direktionsrecht.
+- **Vergleichsgruppen-Rohdaten je Arbeitnehmer:** Eintrittsdatum, Geburtsdatum, Unterhaltspflichten (Lohnsteuerkarte / Zahl der Kinder, Ehegatte), GdB sind die vier Kriterien.
+- **Existiert eine Auswahlrichtlinie nach § 95 BetrVG oder ein Interessenausgleich mit Namensliste?** dann gilt nur noch grobe Fehlerhaftigkeit als Prüfungsmaßstab.
+
+Hilfreich, aber nicht entscheidend: Sonderkündigungsschutz einzelner Arbeitnehmer, auf Arbeitnehmerseite: bereits verlangte Auskunft nach § 1 Abs. 3 S. 1 Hs. 2 KSchG.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

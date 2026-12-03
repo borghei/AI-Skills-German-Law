@@ -1,7 +1,11 @@
 ---
 name: domainrecht
-description: "Bewertung von Domainstreitigkeiten und Ansprüchen aus Namensrecht (§ 12 BGB), Kennzeichenrecht und geschäftlicher Bezeichnung (§§ 5, 15 MarkenG) sowie Markenrecht (§ 14 MarkenG), inklusive DENIC-Dispute-Eintrag und Domain-Grabbing. Use when ein Streit über eine Internet-Domain (Registrierung, Nutzung, Übertragung, Löschung) zu beurteilen ist."
+description: "Bewertet Domainstreitigkeiten: Namensrecht (§ 12 BGB), Unternehmenskennzeichen (§§ 5, 15 MarkenG), Marke (§ 14 MarkenG), Priorität, Gleichnamigkeit, DENIC-Dispute, Domain-Grabbing. Use when jemand die Wunsch-Domain blockiert oder eine Domain herausgegeben, gelöscht oder verteidigt werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Domainstreitigkeiten betreffen die Kollision einer registrierten Internet-Domain mit Namens-, Kennzeichen- oder Markenrechten Dritter. Dieser Skill ordnet den Sachverhalt den richtigen Anspruchsgrundlagen zu — **§ 12 BGB** (Namensrecht), **§ 5 MarkenG** und **§ 15 MarkenG** (geschäftliche Bezeichnung), **§ 14 MarkenG** (eingetragene Marke) — klärt die Priorität, bestimmt Unterlassungs-, Löschungs- und Übertragungsfolgen und bewertet den sichernden DENIC-Dispute-Eintrag.
 
-## Eingaben
+## Zuerst klären
 
-- Streitige Domain (Second-Level, TLD) und Registrierungsdatum
-- Rolle des Mandanten (Domaininhaber / Anspruchsteller)
-- Eigene Kennzeichenposition (eingetragene Marke, Unternehmenskennzeichen, bürgerlicher Name, Gebietskörperschaft)
-- Prioritätszeitpunkte beider Seiten (Markenanmeldung / Namensführung / Domainregistrierung)
-- Tatsächliche Nutzung der Domain (aktiver Inhalt, Branche, Verkaufsangebot)
-- Gleichnamigkeit / berechtigtes eigenes Interesse des Inhabers?
+Am stärksten bestimmt das Ergebnis, wer das prioritätsältere Kennzeichenrecht hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Eigene Kennzeichenposition (Marke, Unternehmenskennzeichen, Name, Gebietskörperschaft):** sie bestimmt die Anspruchsgrundlage und ihre Reichweite.
+- **Prioritätszeitpunkte beider Seiten:** das ältere Recht setzt sich grundsätzlich durch; eine frühere Domainregistrierung allein begründet kein Kennzeichenrecht.
+- **Tatsächliche Nutzung und eigenes Interesse des Inhabers:** Gleichnamigkeit oder berechtigtes Interesse schließen Ansprüche oft aus; reines Verkaufsangebot deutet auf Domain-Grabbing.
 
-Die Bearbeitung folgt drei Rollen. Ein **Rechtspositions-Agent** ermittelt, welche Kennzeichenrechte beim Anspruchsteller bestehen (Marke nach § 14 MarkenG, geschäftliche Bezeichnung nach §§ 5, 15 MarkenG, Namensrecht nach § 12 BGB) und prüft Branchen-/Warenähnlichkeit sowie Verwechslungsgefahr. Ein **Prioritäts-Agent** stellt die zeitliche Rangfolge fest, prüft Gleichnamigkeit und das Gerechtigkeitsprinzip der Priorität sowie etwaige Ausnahmen (überragende Bekanntheit, Recht der Gleichnamigen). Ein **Rechtsfolgen-Agent** bestimmt die durchsetzbaren Ansprüche — Unterlassung, Löschung/Verzicht (kein genereller Übertragungsanspruch nach BGH), DENIC-Dispute zur Sicherung — und bewertet Domain-Grabbing als Sonderfall. Die Rollen arbeiten sequenziell; ohne festgestellte Rechtsposition entsteht kein Anspruch. Aktenzeichen werden nur verifiziert zitiert, sonst mit `[unverifiziert – prüfen]` markiert (Zero-Fabrication).
+Hilfreich, aber nicht entscheidend: streitige Domain (Second-Level, TLD) und Registrierungsdatum, Rolle des Mandanten (Inhaber oder Anspruchsteller).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

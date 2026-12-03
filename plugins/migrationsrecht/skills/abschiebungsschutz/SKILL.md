@@ -1,6 +1,6 @@
 ---
 name: abschiebungsschutz
-description: "Eilrechtsschutz gegen drohende Abschiebung und Duldungsantrag – § 80 V VwGO (insb. § 36 III AsylG 1-Wochen-Frist), § 123 VwGO, Duldung § 60a AufenthG, krankheitsbedingte Verbote § 60 VII AufenthG mit qualifizierter ärztlicher Bescheinigung § 60a IIc, Familienschutz Art. 6 GG / Art. 8 EMRK, EGMR Rule 39 als ultima ratio. Use when ein BAMF-Bescheid mit Abschiebungsandrohung zugestellt ist, eine Abschiebung unmittelbar droht oder Duldungsgründe entstanden sind."
+description: "Stoppt eine drohende Abschiebung im Eilverfahren: § 80 V VwGO mit Wochenfrist (§ 36 Abs. 2 AsylG), § 123 VwGO, Duldung (§ 60a AufenthG), Krankheit und Familie als Hindernis. Use when ein Abschiebungsbescheid zugestellt wurde, ein Abschiebungstermin droht oder Duldungsgründe entstanden sind."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,22 +17,21 @@ test: ./test.md
 
 ## Zweck
 
-Der Skill identifiziert den richtigen Eilrechtsbehelf gegen eine drohende Abschiebung (§ 80 V VwGO bei vollziehbarer Abschiebungsandrohung; § 123 VwGO bei drohender Abschiebung ohne anhängigen Verwaltungsakt; Duldung § 60a AufenthG bei rechtlicher oder tatsächlicher Unmöglichkeit), berechnet die zwingenden Fristen (insb. **§ 36 III AsylG 1 Woche**, § 74 I AsylG 2 Wochen, § 74 I VwGO 1 Monat) und entwirft den Antrag samt Begründung. Er adressiert zielstaatsbezogene Verbote (§ 60 V/VII AufenthG, Art. 3 EMRK) und inlandsbezogene Hindernisse (Reisefähigkeit, Familie Art. 6 GG / Art. 8 EMRK, Kindeswohl).
+Der Skill identifiziert den richtigen Eilrechtsbehelf gegen eine drohende Abschiebung (§ 80 V VwGO bei vollziehbarer Abschiebungsandrohung; § 123 VwGO bei drohender Abschiebung ohne anhängigen Verwaltungsakt; Duldung § 60a AufenthG bei rechtlicher oder tatsächlicher Unmöglichkeit), berechnet die zwingenden Fristen (insb. **§ 36 Abs. 2 AsylG 1 Woche**, § 74 I AsylG 2 Wochen, § 74 I VwGO 1 Monat) und entwirft den Antrag samt Begründung. Er adressiert zielstaatsbezogene Verbote (§ 60 V/VII AufenthG, Art. 3 EMRK) und inlandsbezogene Hindernisse (Reisefähigkeit, Familie Art. 6 GG / Art. 8 EMRK, Kindeswohl).
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Seit 12.06.2026 gilt das reformierte GEAS: VO (EU) 2024/1351 (AMMR, Nachfolger von Dublin III), VO (EU) 2024/1348 (Asylverfahrens-VO) und VO (EU) 2024/1347 (Anerkennungs-VO); das AsylG ist durch das GEAS-Anpassungsgesetz v. 23.04.2026 (BGBl. 2026 I Nr. 111) angepasst. Für Anträge, die vor dem 12.06.2026 registriert wurden, gelten weiter VO (EU) Nr. 604/2013 (Art. 84 Abs. 2 VO (EU) 2024/1351) und RL 2013/32/EU (Art. 79 Abs. 3 VO (EU) 2024/1348). Zuerst klären, welches Regime der Fall auslöst.
 
-- Aufenthaltsstatus (Gestattung / Duldung / kein Titel)
-- Vorliegender Bescheid (BAMF mit Abschiebungsandrohung § 34 AsylG / Abschiebungsanordnung § 34a / ABH mit Versagung der AE und Ausreiseaufforderung)
-- Zustellungsdatum des Bescheids (Frist!)
-- Konkrete Abschiebungsmaßnahme (Termin bekannt? Abschiebungsversuch absehbar?)
-- Gesundheitszustand, ärztliche Bescheinigungen (insb. § 60a IIc-konform)
-- Familiäre Bindungen in DE (Ehegatte, minderjährige Kinder mit deutschem Pass oder gesichertem Status)
-- Identitätspapiere, Passersatz
-- Bei Dublin: Eurodac-Treffer, Überstellungsfrist Art. 29 VO 604/2013
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Ergebnis hängt vor allem vom Bescheid, dem Zustellungsdatum und dem Zeitpunkt der Abschiebung ab, denn danach richten sich Antragsart und Frist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Researcher liefert VwGO-, AsylG-, AufenthG-Statute, BVerwG- und EGMR-Rspr. (Soering, M.S.S., Üner / Boultif) sowie Kommentarstellen (Bergmann/Dienelt zu § 60, § 60a; Hailbronner). Drafter entwirft Antrag und Begründung, sortiert ziel- und inlandsbezogene Hindernisse. Reviewer prüft Frist-Kalender (**1 Woche § 36 III AsylG = Blocker**) und Vorliegen einer qualifizierten ärztlichen Bescheinigung bei § 60 VII-Argumentation.
+- **Vorliegender Bescheid (BAMF mit Abschiebungsandrohung § 34 AsylG / Abschiebungsanordnung § 34a / ABH mit Versagung der AE und Ausreiseaufforderung) und Zustellungsdatum:** bestimmen Antragsart, Gericht und die laufende Frist.
+- **Konkrete Abschiebungsmaßnahme (Termin bekannt? Abschiebungsversuch absehbar?):** entscheidet über die Eilbedürftigkeit bis hin zu EGMR Rule 39 als ultima ratio.
+- **Gesundheitszustand mit ärztlichen Bescheinigungen (insb. § 60a IIc-konform) und familiäre Bindungen in DE (Ehegatte, minderjährige Kinder mit deutschem Pass oder gesichertem Status):** tragen die Abschiebungsverbote und inlandsbezogenen Hindernisse.
+
+Hilfreich, aber nicht entscheidend: Aufenthaltsstatus (Gestattung / Duldung / kein Titel), Identitätspapiere und Passersatz, bei Überstellungsfällen Eurodac-Treffer, Datum der Antragsregistrierung (vor oder ab 12.06.2026) und Überstellungsfrist (Art. 46 VO (EU) 2024/1351, Altfälle Art. 29 VO 604/2013).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -40,9 +39,9 @@ Researcher liefert VwGO-, AsylG-, AufenthG-Statute, BVerwG- und EGMR-Rspr. (Soer
 
 | Konstellation | Eilrechtsbehelf |
 |---|---|
-| BAMF-Ablehnung als offensichtlich unbegründet § 30 AsylG + Abschiebungsandrohung § 34 | § 80 V VwGO iVm § 36 III AsylG – **1 Woche** ab Zustellung |
-| BAMF-Unzulässigkeit Dublin § 29 I Nr. 1 + Abschiebungsanordnung § 34a | § 80 V VwGO iVm § 34a II AsylG – **1 Woche** |
-| BAMF-Ablehnung als unbegründet § 31 (nicht "offensichtlich") | Klage § 74 I AsylG **2 Wochen**; aufschiebende Wirkung kraft Gesetzes § 75 I |
+| BAMF-Ablehnung als offensichtlich unbegründet § 30 AsylG (iVm Art. 39 Abs. 3, 4, Art. 42 Abs. 1 VO (EU) 2024/1348) + Abschiebungsandrohung § 34 | § 80 V VwGO iVm § 36 Abs. 2 AsylG – **1 Woche** ab Bekanntgabe |
+| Überstellungsentscheidung nach Art. 42 Abs. 1 VO (EU) 2024/1351 + Abschiebungsanordnung § 34a Abs. 1 AsylG (Altfälle: Dublin III) | § 80 V VwGO iVm § 34a Abs. 3 S. 1 AsylG – **1 Woche**; Abschiebung bis zur Eilentscheidung unzulässig (§ 34a Abs. 3 S. 2) |
+| BAMF-Ablehnung als unbegründet § 31 (nicht "offensichtlich") | Klage § 74 I AsylG **2 Wochen**; aufschiebende Wirkung nur, soweit Art. 68 VO (EU) 2024/1348 sie vorsieht (§ 75 AsylG nF: Grundsatz keine aufschiebende Wirkung) – Recht auf Verbleib prüfen |
 | ABH-Bescheid (z. B. Versagung AE-Verlängerung mit Ausreiseaufforderung) | § 80 V VwGO; Frist 1 Monat § 74 VwGO; **§ 84 AufenthG-Liste** prüfen (sofortige Vollziehbarkeit kraft Gesetz) |
 | Drohende Abschiebung ohne anhängigen Verwaltungsakt | § 123 VwGO (einstweilige Anordnung); Sicherungs- oder Regelungsanordnung |
 | Bei der Ausländerbehörde: Duldungsantrag | § 60a AufenthG (rechtliche / tatsächliche Unmöglichkeit) |
@@ -50,12 +49,12 @@ Researcher liefert VwGO-, AsylG-, AufenthG-Statute, BVerwG- und EGMR-Rspr. (Soer
 
 ### 2. Frist-Block (zwingend in jedem Entwurf)
 
-- **§ 36 III AsylG: 1 Woche** Eilantrag + 1 Woche Klage bei offensichtlich unbegründet § 30
-- **§ 34a II AsylG: 1 Woche** Eilantrag bei Dublin-Abschiebungsanordnung
-- **§ 74 I AsylG: 2 Wochen** Klagefrist (bzw. 1 Woche bei § 36-Fällen)
+- **§ 36 Abs. 2 AsylG: 1 Woche** Eilantrag + 1 Woche Klage bei offensichtlich unbegründet § 30
+- **§ 34a Abs. 3 AsylG: 1 Woche** Eilantrag bei Abschiebungsanordnung nach Überstellungsentscheidung
+- **§ 74 I AsylG: 2 Wochen** Klagefrist (bzw. 1 Woche in den Fällen von § 34a Abs. 3, § 36 Abs. 2 und Art. 67 Abs. 7 lit. a VO (EU) 2024/1348)
 - **§ 74 I VwGO: 1 Monat** Klagefrist bei AufenthG-Verwaltungsakten
 - **Wiedereinsetzung § 60 VwGO** prüfen, wenn Frist versäumt – aber strikte Voraussetzungen
-- **Dublin-Überstellungsfrist Art. 29 VO 604/2013 (6 / 12 / 18 Monate)** – Fristablauf = Zuständigkeitsübergang
+- **Dublin-Überstellungsfrist Art. 46 VO (EU) 2024/1351**: 6 Monate ab Annahme des Gesuchs; bis 1 Jahr bei Haft, bis 3 Jahre bei Flucht – Fristablauf = Zuständigkeitsübergang. Altfälle (Registrierung vor 12.06.2026): Art. 29 VO 604/2013 (6 / 12 / 18 Monate)
 
 ### 3. Zielstaatsbezogene Abschiebungsverbote
 
@@ -108,7 +107,10 @@ Verbindlich: [`../../../references/zitierweise.md`](https://github.com/borghei/A
 - [§ 84 AufenthG](https://www.gesetze-im-internet.de/aufenthg_2004/__84.html) (keine aufschiebende Wirkung bestimmter AufenthG-Akte)
 - [Art. 6 GG](https://www.gesetze-im-internet.de/gg/art_6.html), [Art. 19 IV GG](https://www.gesetze-im-internet.de/gg/art_19.html)
 - [Art. 3 EMRK](https://www.echr.coe.int/documents/d/echr/convention_deu), Art. 8 EMRK
-- [Art. 29 VO (EU) 604/2013](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32013R0604) (Überstellungsfristen)
+- [VO (EU) 2024/1351](https://eur-lex.europa.eu/eli/reg/2024/1351/oj?locale=de) (AMMR; Art. 35 Ermessensklauseln, Art. 46 Überstellungsfristen, Art. 84 Übergang)
+- [VO (EU) 2024/1348](https://eur-lex.europa.eu/eli/reg/2024/1348/oj?locale=de) (Asylverfahrens-VO; Art. 67 Rechtsbehelf, Art. 68 aufschiebende Wirkung)
+- GEAS-Anpassungsgesetz v. 23.04.2026, BGBl. 2026 I Nr. 111
+- [Art. 29 VO (EU) 604/2013](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32013R0604) (Überstellungsfristen; nur Altfälle)
 
 ### Kommentare
 
@@ -140,7 +142,7 @@ Frist-Ablauf: <Datum + 1 Woche / 2 Wochen / 1 Monat>
 I. Anträge
    1. Die aufschiebende Wirkung der Klage gegen den Bescheid des BAMF
       vom <Datum>, Az. <…>, wird angeordnet (§ 80 V S. 1 Alt. 1 VwGO
-      iVm § 36 III AsylG).
+      iVm § 36 Abs. 2 AsylG).
    2. Hilfsweise: einstweilige Anordnung gem. § 123 VwGO, dass die
       Antragsgegnerin keine Abschiebung in <Zielstaat> vor
       rechtskräftiger Entscheidung in der Hauptsache vollzieht.
@@ -149,12 +151,12 @@ II. Begründung
 
    1. Zulässigkeit
       – Statthafte Antragsart (§ 80 V VwGO / § 123 VwGO)
-      – Antragsfrist (§ 36 III AsylG – Tag der Zustellung + 1 Woche)
+      – Antragsfrist (§ 36 Abs. 2 AsylG – Tag der Bekanntgabe + 1 Woche)
       – Antragsbefugnis § 42 II VwGO analog
 
    2. Begründetheit
       a) Ernstliche Zweifel an der Rechtmäßigkeit des Bescheids
-         (§ 36 IV AsylG)
+         (§ 36 Abs. 3 AsylG)
       b) Zielstaatsbezogene Hindernisse
          – § 60 V AufenthG iVm Art. 3 EMRK
          – § 60 VII S. 1 / S. 3 AufenthG (krankheitsbedingt)
@@ -162,7 +164,7 @@ II. Begründung
          – Reisefähigkeit
          – Art. 6 GG / Art. 8 EMRK
          – Kindeswohl
-      d) Dublin-Überstellungsfrist Art. 29 VO 604/2013 (sofern relevant)
+      d) Dublin-Überstellungsfrist Art. 46 VO (EU) 2024/1351 bzw. Art. 29 VO 604/2013 (sofern relevant)
 
 III. Beweismittel / Anlagen
    – qualifizierte ärztliche Bescheinigung (§ 60a IIc AufenthG)
@@ -185,13 +187,14 @@ VI. Quellenverzeichnis
 
 > **Sachverhalt:** Der Bescheid des BAMF vom <Datum>, zugestellt am <Datum>, lehnt den Asylantrag als offensichtlich unbegründet (§ 30 AsylG) ab und droht die Abschiebung in den Iran an (§ 34 AsylG). Der Mandant leidet ausweislich qualifizierter ärztlicher Bescheinigung an einer schweren koronaren Herzerkrankung mit Reanimationsbedürftigkeit; eine adäquate Behandlung im Zielstaat ist nicht gesichert.
 >
-> **Antragsart und Frist:** Eilantrag § 80 V VwGO iVm **§ 36 III AsylG, Frist 1 Woche** ab Zustellung. Frist-Ablauf: <Datum>. **Hochrisiko-Frist (🔴)** – Eintrag in Fristenkalender mit Wiedervorlage zwei Tage vor Ablauf.
+> **Antragsart und Frist:** Eilantrag § 80 V VwGO iVm **§ 36 Abs. 2 AsylG, Frist 1 Woche** ab Bekanntgabe. Frist-Ablauf: <Datum>. **Hochrisiko-Frist (🔴)** – Eintrag in Fristenkalender mit Wiedervorlage zwei Tage vor Ablauf.
 >
-> **Begründetheit:** Ernstliche Zweifel an der Rechtmäßigkeit des Bescheids (§ 36 IV AsylG) bestehen, weil das BAMF die qualifizierte ärztliche Bescheinigung im Sinne § 60a IIc AufenthG nicht hinreichend gewürdigt hat. § 60 VII S. 3 AufenthG (krankheitsbedingtes Abschiebungsverbot) ist tragfähig: lebensbedrohliche Erkrankung; wesentliche Verschlechterung bei Behandlungsunterbrechung; keine gesicherte Behandlungsmöglichkeit im Zielstaat (Beleg: aktueller BFA-Länderbericht Iran, Kapitel Gesundheitsversorgung, S. ...).
+> **Begründetheit:** Ernstliche Zweifel an der Rechtmäßigkeit des Bescheids (§ 36 Abs. 3 AsylG) bestehen, weil das BAMF die qualifizierte ärztliche Bescheinigung im Sinne § 60a IIc AufenthG nicht hinreichend gewürdigt hat. § 60 VII S. 3 AufenthG (krankheitsbedingtes Abschiebungsverbot) ist tragfähig: lebensbedrohliche Erkrankung; wesentliche Verschlechterung bei Behandlungsunterbrechung; keine gesicherte Behandlungsmöglichkeit im Zielstaat (Beleg: aktueller BFA-Länderbericht Iran, Kapitel Gesundheitsversorgung, S. ...).
 
 ## Risiken / typische Fehler
 
-- **1-Wochen-Frist § 36 III AsylG übersehen** – häufigster und tödlichster Fehler.
+- **1-Wochen-Frist § 36 Abs. 2 AsylG übersehen** – häufigster und tödlichster Fehler.
+- **Altes Recht auf GEAS-Fall angewendet** (oder umgekehrt): Stichtag ist die Registrierung des Antrags vor oder ab 12.06.2026.
 - **Ärztliche Bescheinigung nicht § 60a IIc-konform** (Hausarzt-Attest ohne Diagnose-/Folgenangabe) → Bescheinigung untauglich.
 - **§ 84 AufenthG-Liste übersehen**: bei dort genannten Verwaltungsakten besteht **keine** aufschiebende Wirkung kraft Gesetz – § 80 V VwGO **zwingend** zu stellen.
 - **§ 123 VwGO statt § 80 V VwGO** (oder umgekehrt) – Antragsart sorgfältig wählen.

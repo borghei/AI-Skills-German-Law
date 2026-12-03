@@ -1,7 +1,11 @@
 ---
 name: open-source-compliance
-description: "Prüfung der Open-Source-Compliance in Produkten: urheberrechtliche Nutzungsrechte (§ 31 UrhG), Schutz von Computerprogrammen und zustimmungsbedürftige Verwertung (§ 69a, § 69c UrhG), Copyleft (GPL), Lizenzkette/Software Bill of Materials und Folgen der Lizenzverletzung (Unterlassung, Rückruf, § 97 UrhG). Use when die Verwendung von Open-Source-Komponenten in einem Produkt rechtlich abgesichert wird."
+description: "Sichert den Einsatz von Open-Source-Komponenten ab: Nutzungsrechte (§§ 31, 69a, 69c UrhG), Copyleft und GPL, Lizenzkette und SBOM, Folgen der Lizenzverletzung (§ 97 UrhG). Use when ein Produkt mit OSS ausgeliefert wird, ein Audit ansteht oder eine GPL-Abmahnung eingegangen ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Open-Source-Software ist nicht „rechtefrei": Sie wird unter Lizenzen mit verbindlichen Bedingungen genutzt. Wer eine Bedingung verletzt, verliert die Lizenz und nutzt das Werk dann ohne Erlaubnis — mit urheberrechtlichen Folgen. Dieser Skill inventarisiert die eingesetzten Komponenten, bewertet ihre Lizenzpflichten (insbesondere Copyleft), prüft die Verträglichkeit innerhalb der Lizenzkette und bestimmt die Folgen einer Lizenzverletzung.
+Open-Source-Software ist nicht „rechtefrei": Sie wird unter Lizenzen mit verbindlichen Bedingungen genutzt. Wer eine Bedingung verletzt, verliert die Lizenz und nutzt das Werk dann ohne Erlaubnis — mit urheberrechtlichen Folgen.
 
-## Eingaben
+## Zuerst klären
 
-- Produktart und Vertriebsweg (Distribution von Binaries, SaaS-Bereitstellung, eingebettet)
-- Liste der eingesetzten OSS-Komponenten samt Lizenzen (sofern vorhanden)
-- Software Bill of Materials (SBOM), falls geführt
-- geplante Verknüpfung (statisches/dynamisches Linken, Modifikation, reine Nutzung)
-- Ziel (Erstfreigabe, Audit, Reaktion auf eine Abmahnung)
+Am stärksten bestimmt das Ergebnis, ob und wie die Software weitergegeben wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertriebsweg (Binaries, SaaS, eingebettet):** Copyleft-Pflichten der GPL knüpfen an die Verbreitung an; reine SaaS-Bereitstellung löst sie meist nicht aus, Netzwerklizenzen (AGPL) schon.
+- **Verknüpfung (statisch oder dynamisch gelinkt, modifiziert, reine Nutzung):** entscheidet, ob eigener Code unter das Copyleft fällt.
+- **Komponentenliste mit Lizenzen oder SBOM:** ohne sie ist die Lizenzkette nicht prüfbar.
 
-Drei Rollen greifen ineinander. Ein **Inventar-Agent** erstellt oder prüft die Lizenzkette und das Software Bill of Materials, denn ohne vollständige Komponentenliste ist keine belastbare Aussage möglich. Ein **Lizenzpflichten-Agent** ordnet jeder Komponente ihre Pflichten zu — Namensnennung, Lizenztext, Quelltextangebot, Copyleft-Reichweite — und prüft die Verträglichkeit untereinander. Ein **Risiko-Agent** bewertet schließlich Verletzungslagen und die Rechtsfolgen nach § 97 UrhG. Übergeben werden nur strukturierte Befunde je Komponente; Grundlage ist die jeweils konkrete Lizenz in ihrer einschlägigen Version, nicht eine pauschale „Open-Source"-Annahme.
+Hilfreich, aber nicht entscheidend: Produktart, Ziel (Erstfreigabe, Audit, Reaktion auf eine Abmahnung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

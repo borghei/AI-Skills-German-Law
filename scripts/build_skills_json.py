@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PLUGINS_DIR = REPO_ROOT / "plugins"
 OUT = REPO_ROOT / "skills.json"
 
-# 48 plugin slugs in display order: 23 original + 25 new (grouped per README sections).
+# Plugin slugs in display order (grouped per README sections).
 DOMAINS_ORDER = [
     # German legal practice (general)
     "arbeitsrecht", "datenschutzrecht", "vertragsrecht", "mietrecht", "wohnungseigentumsrecht",
@@ -255,7 +255,7 @@ def main() -> None:
             f"{len(skills_out)} skills, multi-provider (Claude, Gemini, GPT), "
             "primary-source citations to gesetze-im-internet.de and EUR-Lex."
         ),
-        "version": "0.5.0",
+        "version": "1.0.0",
         "repository": "https://github.com/borghei/AI-Skills-German-Law",
         "website": "https://borghei.github.io/AI-Skills-German-Law",
         "author": "borghei",

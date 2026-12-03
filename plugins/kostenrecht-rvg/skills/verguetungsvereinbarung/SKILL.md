@@ -1,6 +1,6 @@
 ---
 name: verguetungsvereinbarung
-description: "Gestaltung und Prüfung anwaltlicher Vergütungsvereinbarungen – Form- und Belehrungserfordernisse § 3a RVG (Textform, Bezeichnung als Vergütungsvereinbarung, deutliche Absetzung, Verbot der Aufnahme in die Vollmacht, Hinweis auf die begrenzte Kostenerstattung), Erfolgshonorar § 4a RVG mit der Wertgrenze für Geldforderungen und der außergerichtlichen Inkassodienstleistung, Zeithonorar, Unterschreitung der gesetzlichen Gebühren § 4 RVG und § 49b Abs. 1 BRAO, Folgen des Formmangels § 4b RVG, Herabsetzung unangemessen hoher Vergütung § 3a Abs. 3 RVG sowie Abrechnung und Fälligkeit §§ 8, 10 RVG. Use when eine Honorarvereinbarung entworfen, eine bestehende auf Wirksamkeit geprüft oder ein Honoraranspruch gegen den Einwand des Formmangels verteidigt wird."
+description: "Gestaltet und prüft anwaltliche Vergütungsvereinbarungen: Form nach § 3a RVG, Erfolgshonorar (§ 4a RVG), Unterschreitung (§ 4 RVG, § 49b BRAO), Formmangel (§ 4b RVG). Use when ein Zeit-, Pauschal- oder Erfolgshonorar vereinbart oder eine bestehende Vereinbarung angegriffen wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Die Vergütungsvereinbarung ist ein Formalakt mit harter Sanktion: Verfehlt sie die Anforderungen des § 3a Abs. 1 RVG, kann der Anwalt nach § 4b RVG **keine höhere als die gesetzliche Vergütung** fordern — unabhängig davon, wie viel Arbeit tatsächlich angefallen ist und ob der Mandant die Vereinbarung verstanden hat. Dieser Skill entwirft die Vereinbarung, prüft eine bestehende auf jeden einzelnen Formpunkt und ordnet Zeithonorar, Pauschale und Erfolgshonorar den zulässigen Gestaltungen zu.
 
-## Eingaben
+## Zuerst klären
 
-- Mandatsgegenstand und voraussichtlicher Gegenstandswert (für den Vergleich mit der gesetzlichen Vergütung)
-- Gewünschtes Modell: Zeithonorar, Pauschalhonorar, Gebührenmultiplikator, Erfolgshonorar, Mischform
-- Gerichtliches oder außergerichtliches Mandat (entscheidend für § 4 RVG und § 49b Abs. 1 BRAO)
-- Ist der Mandant Verbraucher? (AGB-Kontrolle §§ 305 ff. BGB, Widerrufsrecht bei Fernabsatz)
-- Bei Erfolgshonorar: Höhe der Geldforderung, außergerichtliche Inkassodienstleistung, wirtschaftliche Situation des Auftraggebers
-- Bereits erbrachte Leistungen und geleistete Zahlungen
-- Bei Prüfung einer bestehenden Vereinbarung: Originaldokument, Vollmacht, Auftragserteilung als getrennte Urkunden?
+Das Ergebnis hängt am gewünschten Modell, an der Art des Mandats und an der Form. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gewünschtes Modell:** Zeit-, Pauschal-, Multiplikator- oder Erfolgshonorar unterliegen unterschiedlichen Grenzen.
+- **Gerichtliches oder außergerichtliches Mandat:** davon hängt ab, ob die gesetzlichen Gebühren nach § 4 RVG und § 49b Abs. 1 BRAO unterschritten werden dürfen.
+- **Verbrauchereigenschaft des Mandanten:** sie eröffnet AGB-Kontrolle und gegebenenfalls ein Widerrufsrecht.
+- **Bei bestehender Vereinbarung das Originaldokument:** Textform, Bezeichnung und Trennung von der Vollmacht entscheiden über § 4b RVG.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) belegt die Formanforderungen aus §§ 3a, 4, 4a RVG und § 49b BRAO und ermittelt die gesetzliche Vergleichsvergütung. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft die Vereinbarung mit allen Pflichthinweisen und stellt die Vergleichsrechnung auf. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) arbeitet die Formcheckliste Punkt für Punkt ab und prüft berufsrechtliche Grenzen sowie die AGB-Kontrolle.
+Hilfreich, aber nicht entscheidend: Mandatsgegenstand und Gegenstandswert, bei Erfolgshonorar Höhe der Forderung und wirtschaftliche Lage, bereits erbrachte Leistungen und Zahlungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

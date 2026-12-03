@@ -1,6 +1,6 @@
 ---
 name: entgelttransparenz-umsetzungsstand
-description: "Umsetzungsstand und unmittelbare Wirkung der Entgelttransparenzrichtlinie – Umsetzungsfrist des Art. 34 Abs. 1 RL (EU) 2023/970 zum 07.06.2026, von Deutschland versäumt, mit den Folgen unmittelbarer Wirkung gegenüber staatlichen Arbeitgebern bei hinreichend genauen und unbedingten Bestimmungen, fehlender horizontaler Wirkung im Privatarbeitsverhältnis, richtlinienkonformer Auslegung des geltenden EntgTranspG und Staatshaftung nach der Francovich-Rechtsprechung, Vertragsverletzungsverfahren nach Art. 258, 260 AEUV, Verhältnis zu Art. 157 AEUV und zur RL 2006/54/EG nach Art. 26 sowie Schutzniveauklausel Art. 27. Use when zu klären ist, welche Pflichten schon heute gelten, welche erst mit dem deutschen Umsetzungsgesetz kommen und welche Risiken aus der Verzögerung folgen."
+description: "Klärt, was nach Ablauf der Umsetzungsfrist des Art. 34 RL (EU) 2023/970 am 07.06.2026 gilt: unmittelbare Wirkung gegenüber staatlichen Arbeitgebern, richtlinienkonforme Auslegung des EntgTranspG, Staatshaftung. Use when gefragt wird, ob die Entgelttransparenzrichtlinie schon jetzt gilt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,19 @@ test: ./test.md
 
 Der Skill beantwortet die Frage, die 2026 jedes Entgelttransparenz-Mandat eröffnet: **Was gilt jetzt schon?** Die Umsetzungsfrist der Richtlinie ist am **07.06.2026** abgelaufen; ein deutsches Umsetzungsgesetz lag zu diesem Zeitpunkt nicht vor. Der Skill trennt sauber zwischen dem, was aus dem geltenden EntgTranspG folgt, dem, was die Richtlinie gegenüber staatlichen Arbeitgebern unmittelbar bewirkt, und dem, was erst der deutsche Gesetzgeber schaffen muss.
 
-## Eingaben
-
-- Arbeitgeber: Rechtsform, Trägerschaft (privat, öffentlich, staatlich beherrscht), Beschäftigtenzahl
-- Tarifbindung und anwendbare Tarifverträge
-- Bestehende Entgeltsysteme, Entgeltgruppen und Kriterien
-- Bisherige Praxis nach dem EntgTranspG: Auskunftsverfahren, betriebliche Prüfverfahren, Berichte
-- Konkretes Anliegen: Auskunftsverlangen, Stellenausschreibung, Berichtsvorbereitung, Klage
-- Stand des deutschen Umsetzungsgesetzgebungsverfahrens zum Bearbeitungszeitpunkt
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft die RL (EU) 2023/970, das geltende EntgTranspG, Art. 157 AEUV, die RL 2006/54/EG und den aktuellen Stand des Gesetzgebungsverfahrens; er ermittelt insbesondere, ob inzwischen ein Umsetzungsgesetz verkündet wurde. Der Drafter ordnet jede Pflicht einer der drei Ebenen zu. Der Reviewer prüft, dass keine Richtlinienbestimmung unbesehen als geltendes deutsches Recht behandelt wird.
-
 > **Rechtsstand.** Dieser Skill beschreibt die Lage nach Ablauf der Umsetzungsfrist am **07.06.2026** ohne verkündetes deutsches Umsetzungsgesetz. **Vor jeder Verwendung ist zu prüfen, ob inzwischen ein Umsetzungsgesetz in Kraft getreten ist** — dann gilt vorrangig dieses. Der Stand ist gegen das Bundesgesetzblatt und die Dokumentation des Gesetzgebungsverfahrens abzugleichen `[unverifiziert – prüfen]`.
+
+## Zuerst klären
+
+Das Ergebnis hängt vor allem an der Trägerschaft des Arbeitgebers und am Stand der deutschen Umsetzung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Trägerschaft:** nur gegenüber staatlichen oder staatlich beherrschten Arbeitgebern wirkt die Richtlinie unmittelbar, im Privatarbeitsverhältnis nicht horizontal.
+- **Konkretes Anliegen:** Auskunft, Ausschreibung, Bericht oder Klage greifen auf unterschiedlich genaue und unbedingte Bestimmungen zu.
+- **Stand des Umsetzungsgesetzgebungsverfahrens:** ein verkündetes Gesetz verdrängt die Fragen unmittelbarer Wirkung und Staatshaftung.
+
+Hilfreich, aber nicht entscheidend: Rechtsform und Beschäftigtenzahl, Tarifbindung, Entgeltsysteme, bisherige Praxis nach dem EntgTranspG (Auskünfte, Prüfverfahren, Berichte).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

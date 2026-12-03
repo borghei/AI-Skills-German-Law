@@ -1,6 +1,6 @@
 ---
 name: internal-investigation
-description: "Durchführung einer unternehmensinternen Untersuchung (Internal Investigation) – Anlass und Mandatsstruktur, Arbeitnehmerbefragung im Spannungsfeld von arbeitsvertraglicher Auskunftspflicht und dem nemo-tenetur-Grundsatz, Mitbestimmung § 87 Abs. 1 Nr. 1 und Nr. 6 BetrVG, Datenschutz nach § 26 BDSG und Art. 6 DSGVO nach der EuGH-Entscheidung zu Art. 88 DSGVO, Beschlagnahmeschutz von Untersuchungsunterlagen § 97 StPO und die Kanzleidurchsuchung, Dokumentation sowie das Verhältnis zur Selbstanzeige und zur Kooperation mit der Staatsanwaltschaft. Use when ein Compliance-Verstoß intern aufzuklären, ein Interviewprogramm aufzusetzen oder das Beschlagnahmerisiko von Untersuchungsunterlagen zu bewerten ist."
+description: "Führt eine interne Untersuchung: Mandatsstruktur, Beschlagnahmeschutz (§§ 97, 160a StPO), Mitarbeiterbefragung und nemo tenetur, Mitbestimmung (§ 87 BetrVG), Datenschutz, Kooperation mit Behörden. Use when im Unternehmen ein Compliance-Verdacht aufgekommen ist und intern aufgeklärt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Eine Internal Investigation erzeugt genau das, was die Ermittlungsbehörde sonst mühsam beschaffen müsste: geordnete, ausgewertete, belastende Unterlagen. Ihr rechtlicher Kern ist deshalb nicht die Aufklärung, sondern die Frage, **wem die Ergebnisse am Ende zur Verfügung stehen**. Dieser Skill strukturiert Mandat, Befragung, Datenverarbeitung und Dokumentation so, dass Aufklärungsinteresse, Arbeitnehmerrechte und der Beschlagnahmeschutz nach § 97 StPO bewusst gegeneinander abgewogen werden — statt sich nachträglich als Fehlentscheidung zu erweisen.
 
-## Eingaben
+## Zuerst klären
 
-- Anlass: Hinweis über das Meldesystem, Prüfungsfeststellung, Presseanfrage, behördliche Maßnahme
-- Mandatsstruktur: Wer beauftragt? Gesellschaft, Aufsichtsrat, Prüfungsausschuss? Sind Organe selbst betroffen?
-- Betroffene Personen und deren Stellung; laufendes Ermittlungsverfahren gegen einzelne von ihnen?
-- Datenquellen: E-Mail-Postfächer, Kollaborationssysteme, Zugangs- und Telefondaten, private Endgeräte
-- Besteht ein Betriebsrat? Bestehende Betriebsvereinbarungen zu IT-Systemen und Kontrollen
-- Zielsetzung: interne Konsequenzen, Schadensersatz, Selbstanzeige, Kooperation mit der Staatsanwaltschaft
-- Bereits ergriffene Maßnahmen (Sicherung von Daten, Suspendierungen, Kommunikation)
+Das Ergebnis hängt an Anlass, Auftraggeber und Ziel der Untersuchung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlass:** ein Hinweis, eine Prüfungsfeststellung oder eine Durchsuchung bestimmen Tempo und Verhältnis zur Staatsanwaltschaft.
+- **Mandatsstruktur:** wer beauftragt und ob Organe selbst betroffen sind, entscheidet über Unabhängigkeit und Beschlagnahmeschutz.
+- **Betroffene Personen und laufende Ermittlungsverfahren:** sie verändern die Befragung, weil nemo tenetur und Belehrung relevant werden.
+- **Zielsetzung:** interne Konsequenzen, Schadensersatz, Selbstanzeige oder Kooperation bestimmen Aufbau und Dokumentation.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) belegt Mitbestimmungstatbestände, Datenschutzgrundlagen und die Reichweite des § 97 StPO und markiert dabei die streitigen Punkte. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft Untersuchungsplan, Belehrungstexte, Interviewprotokoll-Struktur und Abschlussbericht. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Mandatsstruktur, Belehrungen, Rechtsgrundlagen der Datenverarbeitung und das Beschlagnahmerisiko der erzeugten Dokumente.
+Hilfreich, aber nicht entscheidend: Datenquellen (E-Mail, Kollaborationssysteme, Zugangs- und Telefondaten, private Endgeräte), Betriebsrat und IT-Betriebsvereinbarungen, bereits ergriffene Maßnahmen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

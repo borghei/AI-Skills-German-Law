@@ -1,7 +1,11 @@
 ---
 name: tod-des-mieters
-description: "Tod des Mieters im Wohnraummietrecht – Eintrittsrecht von Ehegatten, Lebenspartnern, Kindern, Familienangehörigen und Haushaltsangehörigen § 563 BGB mit Ablehnungsfrist von einem Monat, Fortsetzung mit überlebenden Mitmietern § 563a BGB, Haftung und Sicherheit § 563b BGB, Fortsetzung mit dem Erben und beiderseitiges außerordentliches Kündigungsrecht mit gesetzlicher Frist § 564 BGB, § 573d BGB ohne berechtigtes Interesse gegenüber dem Erben, Erbenhaftung als Nachlassverbindlichkeit, Gewerberaum § 580 BGB. Rechtsstand: Oktober 2026. Use when ein Mieter verstorben ist und Angehörige, Mitmieter, Erben oder der Vermieter wissen müssen, wer Vertragspartei wird, wie gekündigt werden kann und wer für Miete und Rückgabe haftet."
+description: "Klärt nach dem Tod des Mieters Eintritt, Fortsetzung und Sonderkündigung (§§ 563–564 BGB) mit der Monatsfrist ab Kenntnis und der Erbenhaftung. Use when ein Mieter gestorben ist und Angehörige, Mitbewohner, Erben oder der Vermieter wissen wollen, wer jetzt Mieter ist und wie gekündigt wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,27 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Mit dem Tod des Mieters endet das Mietverhältnis nicht. Das Gesetz bestimmt in einer festen Rangfolge, wer in den Vertrag eintritt, wer ihn fortsetzt und wer ihn kündigen kann. Fast alle Rechte hängen an einer **Monatsfrist ab Kenntnis vom Tod**. Verpasst ein Angehöriger die Ablehnung, ist er Mieter. Verpasst der Erbe die Sonderkündigung, haftet der Nachlass für die volle Kündigungsfrist. Diese Skill bestimmt die Rangfolge, rechnet die Fristen und klärt die Haftung zwischen Eingetretenem, Erben und Nachlass.
+Mit dem Tod des Mieters endet das Mietverhältnis nicht. Das Gesetz bestimmt in einer festen Rangfolge, wer in den Vertrag eintritt, wer ihn fortsetzt und wer ihn kündigen kann. Fast alle Rechte hängen an einer **Monatsfrist ab Kenntnis vom Tod**. Verpasst ein Angehöriger die Ablehnung, ist er Mieter. Verpasst der Erbe die Sonderkündigung, haftet der Nachlass für die volle Kündigungsfrist.
 
 **Rechtsstand: Oktober 2026.** §§ 563–564, 573d, 580 BGB sind seit 2001 im Kern unverändert; der anhängige Regierungsentwurf BT-Drs. 21/6807 berührt sie nicht. Zuständig beim BGH ist der **VIII. Zivilsenat** (Wohnraum) bzw. der **XII. Zivilsenat** (Gewerberaum).
 
-## Eingaben
+## Zuerst klären
 
-- Todestag; wann haben die Beteiligten und der Vermieter **Kenntnis** erlangt?
-- **Vertragsparteien:** Wer war Mieter (Alleinmieter / Mitmieter)?
-- **Haushalt:** Wer lebte im gemeinsamen Haushalt (Ehegatte, Lebenspartner, Kinder, andere Angehörige, sonstige Personen mit auf Dauer angelegtem gemeinsamem Haushalt)?
-- **Erben:** Testament, Erbschein, Ausschlagung (Frist § 1944 BGB: sechs Wochen), Nachlasspflegschaft
-- Mietrückstände, Kaution, Zustand der Wohnung, Schönheitsreparaturklausel
-- Erklärungen, die bereits abgegeben wurden (Ablehnung, Kündigung, Schlüsselrückgabe)
+Wer Mieter wird, folgt einer festen Rangfolge; fast alle Rechte hängen an der Monatsfrist ab Kenntnis vom Tod. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Todestag; wann haben die Beteiligten und der Vermieter Kenntnis erlangt?** die Kenntnis startet Ablehnungs- und Kündigungsfristen.
+- **Vertragsparteien: Wer war Mieter (Alleinmieter / Mitmieter)?** überlebende Mitmieter setzen nach § 563a BGB fort.
+- **Haushalt: Wer lebte im gemeinsamen Haushalt?** Ehegatte, Lebenspartner, Kinder, andere Angehörige, sonstige Personen mit auf Dauer angelegtem gemeinsamem Haushalt treten in fester Rangfolge ein.
+- **Erklärungen, die bereits abgegeben wurden (Ablehnung, Kündigung, Schlüsselrückgabe):** können Fristen gewahrt oder Rechte verbraucht haben.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: **Erben** (Testament, Erbschein, Ausschlagung (Frist § 1944 BGB: sechs Wochen), Nachlasspflegschaft), Mietrückstände, Kaution, Zustand der Wohnung, Schönheitsreparaturklausel.
 
-- Ein **Rangfolge-Prüfer** ordnet die Beteiligten den Stufen der §§ 563, 563a, 564 BGB zu.
-- Ein **Fristen-Prüfer** berechnet für jeden Beteiligten die Monatsfrist ab Kenntnis.
-- Ein **Kündigungs-Prüfer** bestimmt die Kündigungsrechte und deren Fristen.
-- Ein **Haftungs-Prüfer** trennt Haftung des Eingetretenen, des Erben und des Nachlasses und prüft die Sicherheit nach § 563b Abs. 3 BGB.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

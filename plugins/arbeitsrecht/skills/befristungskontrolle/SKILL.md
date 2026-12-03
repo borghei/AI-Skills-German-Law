@@ -1,6 +1,6 @@
 ---
 name: befristungskontrolle
-description: "Wirksamkeitskontrolle befristeter Arbeitsverträge nach dem TzBfG – Schriftformerfordernis § 14 Abs. 4 TzBfG, Sachgrundbefristung § 14 Abs. 1 TzBfG mit dem Katalog Nr. 1–8, sachgrundlose Befristung § 14 Abs. 2 TzBfG (zwei Jahre, dreimalige Verlängerung) und das Vorbeschäftigungsverbot § 14 Abs. 2 S. 2 TzBfG nach der Entscheidung des BVerfG von 2018, Sonderregeln § 14 Abs. 2a und Abs. 3 TzBfG, Entfristungsklage § 17 TzBfG und Rechtsfolge § 16 TzBfG. Use when eine Befristung gestaltet oder eine auslaufende Befristung auf Unwirksamkeit geprüft wird."
+description: "Prüft befristete Arbeitsverträge auf Schriftform, Sachgrund und Vorbeschäftigungsverbot (§ 14 TzBfG) samt Entfristungsklage (§ 17 TzBfG). Use when eine Befristung gestaltet oder verlängert werden soll oder ein Arbeitnehmer wissen will, ob sein befristeter Vertrag in Wahrheit unbefristet ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,21 +17,19 @@ test: ./test.md
 Befristungen scheitern in der Praxis fast nie an der Sachgrundfrage, sondern an drei banalen Punkten: fehlende Schriftform **vor** Arbeitsantritt, eine unzulässige Vorbeschäftigung und eine „Verlängerung", die in Wahrheit ein Neuvertrag war. Dieser Skill prüft diese drei zuerst und geht erst dann in die Sachgrundprüfung.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: § 41 Abs. 2 SGB VI (Befristung nach der Regelaltersgrenze, seit 01.01.2026) und § 41 Abs. 3 SGB VI (Textform, seit 01.01.2025).
-## Eingaben
 
-- Vertragskette: **alle** Verträge mit Datum des Abschlusses, Datum des Arbeitsbeginns, Laufzeit, geänderte Bedingungen
-- Wurde der befristete Vertrag **vor** Arbeitsaufnahme unterzeichnet? (Kritischster Einzelpunkt)
-- Vorbeschäftigung bei demselben Arbeitgeber: wann, wie lange, welche Tätigkeit? Auch Leiharbeit, Praktikum, Ausbildung, geringfügige Beschäftigung?
-- Sachgrund vorhanden und dokumentiert?
-- Alter des Arbeitnehmers bei Beginn (§ 14 Abs. 3 TzBfG), Unternehmensgründung < 4 Jahre (§ 14 Abs. 2a TzBfG)
-- Tarifvertrag mit abweichenden Regelungen zu Verlängerungszahl oder Höchstdauer (§ 14 Abs. 2 S. 3, 4 TzBfG)
-- Bei Prüfung auf Arbeitnehmerseite: **vereinbartes Ende** der Befristung — der Fristauslöser des § 17 TzBfG
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Befristungen scheitern meist an Formalien der Vertragskette, nicht am Sachgrund. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 14, 16, 17 TzBfG mit URL, die Richtlinie 1999/70/EG samt EGB-UNICE-CEEP-Rahmenvereinbarung und die BVerfG-/BAG-Linien zum Vorbeschäftigungsverbot.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Befristungsabrede, Verlängerungsvereinbarung oder Entfristungsklage.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Schriftform, Vertragskette, Fristen und Antragsfassung.
+- **Wurde der befristete Vertrag vor Arbeitsaufnahme unterzeichnet?** eine erst danach unterschriebene Befristung verstößt gegen § 14 Abs. 4 TzBfG; der kritischste Einzelpunkt.
+- **Vertragskette mit Abschlussdatum, Arbeitsbeginn, Laufzeit und geänderten Bedingungen:** eine Verlängerung mit geänderten Bedingungen ist ein Neuvertrag und kann die sachgrundlose Befristung sprengen.
+- **Vorbeschäftigung bei demselben Arbeitgeber:** wann, wie lange, welche Tätigkeit, auch Leiharbeit, Praktikum, Ausbildung, geringfügige Beschäftigung; entscheidet über das Vorbeschäftigungsverbot.
+- **Bei Prüfung auf Arbeitnehmerseite: vereinbartes Ende der Befristung:** der Fristauslöser des § 17 TzBfG; drei Wochen danach ist die Klage verloren.
+
+Hilfreich, aber nicht entscheidend: Sachgrund vorhanden und dokumentiert, Alter des Arbeitnehmers bei Beginn (§ 14 Abs. 3 TzBfG), Unternehmensgründung < 4 Jahre (§ 14 Abs. 2a TzBfG), Tarifvertrag mit abweichenden Regelungen zu Verlängerungszahl oder Höchstdauer (§ 14 Abs. 2 S. 3, 4 TzBfG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

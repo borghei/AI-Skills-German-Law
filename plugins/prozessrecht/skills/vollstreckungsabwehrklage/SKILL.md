@@ -1,7 +1,11 @@
 ---
 name: vollstreckungsabwehrklage
-description: "Rechtsbehelfe des Schuldners und Dritter gegen die Zwangsvollstreckung nach §§ 767, 771 ZPO. Materielle Einwendungen gegen den titulierten Anspruch (§ 767 ZPO), Präklusion nach Schluss der mündlichen Verhandlung (§ 767 Abs. 2 ZPO), Drittwiderspruchsklage bei die Veräußerung hinderndem Recht (§ 771 ZPO). Use when ein Schuldner materiell-rechtliche Einwendungen gegen einen Titel erhebt oder ein Dritter sich gegen den Zugriff auf seine Sache wehrt."
+description: "Wehrt Zwangsvollstreckung mit materiellen Einwänden ab: Vollstreckungsabwehrklage und Präklusion (§ 767 ZPO), Drittwiderspruchsklage (§ 771 ZPO), Einstellung (§ 769 ZPO). Use when aus einem Titel vollstreckt wird, obwohl schon gezahlt wurde, oder fremde Sachen gepfändet werden."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Aus einem rechtskräftigen Titel kann vollstreckt werden, auch wenn der Anspruch inzwischen erloschen ist (Erfüllung, Aufrechnung, Erlass). Die Vollstreckungsabwehrklage räumt dem Schuldner die Möglichkeit ein, solche materiellen Einwendungen geltend zu machen; die Drittwiderspruchsklage schützt Dritte, deren Eigentum gepfändet wird. Der Skill prüft die richtige Klageart und — zentral — die Präklusion: Einwendungen, die schon im Vorprozess hätten vorgebracht werden können, sind ausgeschlossen.
 
-## Eingaben
+## Zuerst klären
 
-- Art und Inhalt des Titels (Urteil, Vollstreckungsbescheid, notarielle Urkunde)
-- Zeitpunkt des Schlusses der mündlichen Verhandlung im Vorprozess
-- Geltend gemachte Einwendung (Erfüllung, Aufrechnung, Stundung, Verzicht) und ihr Entstehungszeitpunkt
-- Wer wehrt sich: Schuldner (§ 767) oder Dritter (§ 771)
-- Bei § 771: das die Veräußerung hindernde Recht (Eigentum, Anwartschaft, Sicherungseigentum)
-- Stand der Zwangsvollstreckung (Pfändung erfolgt? welche Sache?)
+Am stärksten bestimmt das Ergebnis, wann die Einwendung entstanden ist und wer sich wehrt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Entstehungszeitpunkt der Einwendung im Verhältnis zum Schluss der mündlichen Verhandlung:** ältere Einwendungen sind nach § 767 Abs. 2 ZPO präkludiert.
+- **Schuldner oder Dritter:** der Schuldner klagt nach § 767, der Dritte nach § 771 ZPO; die falsche Klageart scheitert.
+- **Stand der Zwangsvollstreckung:** droht die Verwertung, muss parallel die einstweilige Einstellung nach § 769 ZPO beantragt werden.
 
-Der Skill nutzt drei gedankliche Einheiten. Eine **Klageart-Einheit** ordnet den Fall ein: Wendet sich der Schuldner gegen den titulierten Anspruch selbst, ist die Vollstreckungsabwehrklage einschlägig; macht ein Dritter ein eigenes Recht an der gepfändeten Sache geltend, die Drittwiderspruchsklage. Eine **Präklusions-Einheit** prüft bei § 767 ZPO, ob die Einwendung erst nach Schluss der mündlichen Verhandlung des Vorprozesses entstanden ist — nur dann ist sie zulässig. Eine **Rechtsfolgen-Einheit** formuliert den Klageantrag (Unzulässigerklärung der Zwangsvollstreckung aus dem Titel) und prüft den Bezug zu einstweiligem Rechtsschutz (§ 769 ZPO, Einstellung der Vollstreckung). Die Einheiten arbeiten nacheinander.
+Hilfreich, aber nicht entscheidend: Art und Inhalt des Titels (Urteil, Vollstreckungsbescheid, notarielle Urkunde), Art der Einwendung (Erfüllung, Aufrechnung, Stundung, Verzicht), bei § 771 das die Veräußerung hindernde Recht (Eigentum, Anwartschaft, Sicherungseigentum).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

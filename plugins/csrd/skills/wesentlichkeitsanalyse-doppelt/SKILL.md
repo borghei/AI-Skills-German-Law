@@ -1,7 +1,11 @@
 ---
 name: wesentlichkeitsanalyse-doppelt
-description: "Durchführung der doppelten Wesentlichkeitsanalyse nach ESRS 1 §§ 25–53 – Impact Materiality (Auswirkungen des Unternehmens auf Mensch und Umwelt) und Financial Materiality (Risiken/Chancen aus Nachhaltigkeitsthemen für das Unternehmen). Use when ein Unternehmen erstmals CSRD-pflichtig ist oder die jährliche Wesentlichkeitsanalyse aufgesetzt wird."
+description: "Führt die doppelte Wesentlichkeitsanalyse nach ESRS 1 §§ 25–53 durch: Impact Materiality und Financial Materiality, Schwellen, Stakeholder, Dokumentation. Use when wir erstmals CSRD-pflichtig sind oder die jährliche Wesentlichkeitsanalyse aufsetzen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -21,14 +25,17 @@ Die doppelte Wesentlichkeit ist der Anker jedes CSRD-Berichts. Themen, die als w
 > - **Wertschöpfungsketten-Cap:** Datenanfragen an kleinere Geschäftspartner sind auf die gesetzliche Obergrenze begrenzt; diese dürfen weitergehende Anfragen zurückweisen. Stakeholder- und Lieferantenerhebungen sind entsprechend zu dimensionieren.
 > - **CSDDD-Inputs verschieben sich:** Die CSDDD-Schwelle liegt nun bei **> 5.000 Beschäftigten UND > 1,5 Mrd. EUR** (Umsetzung 26.07.2028, materielle Pflichten 26.07.2029). LkSG-Risikoanalysen bleiben als Input verfügbar; die BAFA-Berichtseinreichung nach §§ 12, 13 LkSG ist dagegen seit **03.09.2025 eingestellt**.
 
-## Eingaben
+## Zuerst klären
 
-- Geschäftsmodell, Wertschöpfungskette (Upstream + Downstream)
-- Branche und geographische Tätigkeit
-- Bestehende Stakeholder-Befragungen
-- Risikomanagement-Output (für Financial Materiality)
-- Ergebnis der vorherigen Wesentlichkeitsanalyse (Kontinuitätsprinzip)
-- LkSG-Risikoanalyse (Schnittstelle)
+Das Ergebnis bestimmen vor allem Geschäftsmodell und Wertschöpfungskette, nachdem die Berichtspflicht selbst geklärt ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Fortbestehende Berichtspflicht:** nach RL (EU) 2026/470 kann die Pflicht entfallen sein, dann ist die Analyse kein Pflichtprogramm.
+- **Geschäftsmodell und Wertschöpfungskette:** Upstream und Downstream bestimmen, welche Auswirkungen wesentlich sind.
+- **Risikomanagement-Output:** er trägt die Financial Materiality.
+
+Hilfreich, aber nicht entscheidend: Branche und geographische Tätigkeit, bestehende Stakeholder-Befragungen, Vorjahresanalyse (Kontinuität), LkSG-Risikoanalyse.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

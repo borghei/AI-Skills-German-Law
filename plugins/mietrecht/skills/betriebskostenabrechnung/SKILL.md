@@ -1,7 +1,11 @@
 ---
 name: betriebskostenabrechnung
-description: "Prüfung und Erstellung der Betriebskostenabrechnung im Wohnraummietrecht – Umlagevereinbarung und Abrechnungspflicht § 556 BGB, Abrechnungsfrist § 556 Abs. 3 S. 2 BGB und Einwendungsfrist § 556 Abs. 3 S. 5 BGB, Umlagemaßstab § 556a BGB, Betriebskostenkatalog der BetrKV, HeizkostenV, Belegeinsicht, Abgrenzung formeller und materieller Fehler, Wirtschaftlichkeitsgebot, CO2KostAufG mit Stufenmodell seit 2023 und GModG-Kostenteilung ab 2028, Fernablesepflicht § 5 Abs. 3 HeizkostenV bis 31.12.2026, Belegeinsicht § 556 Abs. 4 BGB, Glasfaser-Bereitstellungsentgelt § 556 Abs. 3a BGB. Rechtsstand: Oktober 2026. Use when eine Betriebskostenabrechnung erstellt, geprüft oder eine Nachforderung bzw. ein Guthaben durchgesetzt wird."
+description: "Prüft oder erstellt die Betriebskostenabrechnung für Wohnraum: Abrechnungs- und Einwendungsfrist (§ 556 Abs. 3 BGB), Umlagemaßstab (§ 556a BGB), BetrKV, formelle und materielle Fehler. Use when eine Nebenkostenabrechnung mit Nachzahlung kommt oder ein Vermieter abrechnen muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,19 +16,17 @@ test: ./test.md
 
 Die Betriebskostenabrechnung ist die häufigste mietrechtliche Streitursache und die mit den härtesten Ausschlussfristen: Wer die **12-Monats-Abrechnungsfrist** versäumt, verliert die Nachforderung endgültig; wer als Mieter die **12-Monats-Einwendungsfrist** versäumt, kann materielle Fehler nicht mehr rügen. Diese Skill trennt konsequent **formelle** Fehler (die die Abrechnung insgesamt unwirksam machen) von **materiellen** Fehlern (die nur den Saldo korrigieren) und rechnet die Fristen deterministisch nach.
 
-## Eingaben
+## Zuerst klären
 
-- **Mietvertrag**: Umlagevereinbarung, vereinbarter Umlagemaßstab, Höhe der Vorauszahlungen
-- **Abrechnung** im Wortlaut, Datum des **Zugangs**, Abrechnungszeitraum
-- Gesamtkosten je Kostenart, Gesamtumlagemaßstab, Anteil des Mieters, geleistete Vorauszahlungen
-- **Heizkostenabrechnung** (Verteilung Verbrauch / Fläche, Ableseprotokolle)
-- Angaben zur **Gebäudeenergieeffizienz** (für das CO2-Stufenmodell)
-- Leerstand im Abrechnungszeitraum, Nutzerwechsel, gewerbliche Mitnutzung
-- Ob **Belegeinsicht** verlangt bzw. gewährt wurde
+Zuerst entscheiden die Fristen, dann die Trennung formeller von materiellen Fehlern. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Abrechnung im Wortlaut, Datum des Zugangs, Abrechnungszeitraum:** der Zugang entscheidet über die 12-Monats-Abrechnungsfrist und startet die Einwendungsfrist des Mieters.
+- **Mietvertrag: Umlagevereinbarung, vereinbarter Umlagemaßstab, Höhe der Vorauszahlungen:** ohne wirksame Umlagevereinbarung ist keine Kostenart umlagefähig.
+- **Ob Belegeinsicht verlangt bzw. gewährt wurde:** ohne gewährte Einsicht besteht ein Zurückbehaltungsrecht an der Nachzahlung.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Fristen-Prüfer** stellt zuerst fest, ob Abrechnungs- und Einwendungsfrist gewahrt sind — davon hängt ab, ob eine inhaltliche Prüfung überhaupt noch etwas ändert. Ein **Formal-Prüfer** kontrolliert die Mindestangaben der Abrechnung; ein formeller Fehler macht sie insgesamt unwirksam und die Nachforderung nicht fällig. Ein **Material-Prüfer** untersucht Umlagefähigkeit jeder Kostenart, Umlageschlüssel, Wirtschaftlichkeit und die Heizkostenverteilung. Ein **CO2-Prüfer** bearbeitet gesondert das Stufenmodell des CO2KostAufG. Ein **Beleg-Prüfer** organisiert die Einsichtnahme und das Zurückbehaltungsrecht.
+Hilfreich, aber nicht entscheidend: Gesamtkosten je Kostenart, Gesamtumlagemaßstab, Anteil des Mieters, geleistete Vorauszahlungen; **Heizkostenabrechnung** (Verteilung Verbrauch / Fläche, Ableseprotokolle); Angaben zur **Gebäudeenergieeffizienz** (für das CO2-Stufenmodell); Leerstand im Abrechnungszeitraum, Nutzerwechsel, gewerbliche Mitnutzung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: ict-risikomanagement
-description: "Aufbau eines DORA-konformen IKT-Risikomanagement-Rahmens für Finanzunternehmen – Governance Art. 5, Risikomanagement-Rahmen Art. 6, IKT-Systeme Art. 7, Identifikation Art. 8, Schutz Art. 9, Erkennung Art. 10, Reaktion und Wiederherstellung Art. 11, Lernen Art. 13. Use when ein Finanzunternehmen die DORA-Governance aufsetzt oder eine Gap-Analyse zum bestehenden BAIT/MaRisk-Rahmen durchführt."
+description: "Gap-Analyse und Roadmap für den DORA-IKT-Risikomanagement-Rahmen: Geltungsbereich (Art. 2 DORA), Governance und Leitungsorgan (Art. 5 DORA), Rahmen (Art. 6 DORA), Abgleich mit BAIT/MaRisk. Use when ein Finanzunternehmen fragt, ob es unter DORA fällt und was gegenüber BAIT/VAIT noch fehlt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,15 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-DORA ist die zentrale EU-Cyber-Resilienzverordnung für den Finanzsektor. Bestehende BAIT/MaRisk-Strukturen sind **nicht** automatisch DORA-konform — die Pflichten reichen tiefer (insb. Drittparteien-Register, TLPT, Incident Reporting). Dieser Skill liefert die Gap-Analyse + Roadmap.
+DORA ist die zentrale EU-Cyber-Resilienzverordnung für den Finanzsektor. Bestehende BAIT/MaRisk-Strukturen sind **nicht** automatisch DORA-konform — die Pflichten reichen tiefer (insb. Drittparteien-Register, TLPT, Incident Reporting).
 
-## Eingaben
+## Zuerst klären
 
-- Art des Finanzunternehmens (CRR-Institut, Versicherer, KAGB-KVG, Krypto-Dienstleister, Zahlungsinstitut etc.)
-- Größenklassen-Einordnung (Art. 16: Mikrounternehmen vs. größere)
-- Bestehende Rahmenwerke (BAIT, VAIT, KAIT, ZAIT, MaRisk)
-- IKT-Drittparteien-Liste
-- Letzter Penetrationstest
+Am stärksten bestimmt das Ergebnis, welcher Art von Finanzunternehmen der Mandant angehört und in welche Größenklasse er fällt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Art des Finanzunternehmens:** entscheidet über den Geltungsbereich nach Art. 2 DORA und die zuständige Aufsicht.
+- **Größenklasse (Art. 16):** Mikrounternehmen erhalten einen vereinfachten Rahmen, alle anderen das volle Programm.
+- **Bestehende Rahmenwerke (BAIT, VAIT, KAIT, ZAIT, MaRisk):** sie bilden die Basis der Gap-Analyse; was dort schon steht, muss nur nachgeschärft werden.
+
+Hilfreich, aber nicht entscheidend: IKT-Drittparteien-Liste, letzter Penetrationstest.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

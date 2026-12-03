@@ -7,6 +7,91 @@ All notable changes to this project are documented here. Format follows
 
 _Nothing yet._
 
+## [1.0.0] - 2026-12-03
+
+The pack is rebuilt for current models: every skill and agent is shorter and triggers on a clear
+description. Every area now has working subagents. Four thin areas are expanded (319 → 345 skills),
+and stale law found along the way is fixed.
+
+### Changed — breaking
+
+- **Areas moved into `plugins/<area>/`**, docs into `docs/` (CONVENTIONS, QUICKSTART,
+  VERIFICATION_*, `references/`). The repo root shrinks from 80+ entries to 16. Marketplace installs
+  are unaffected. Raw GitHub links to the old paths break.
+- **Agents are real Claude Code subagents.** Before, the agent files had `role:` instead of
+  `description:` and no `tools:`, so Claude Code could not delegate to them. All 198
+  (66 areas × researcher/drafter/reviewer) now carry `name`, `description` and `tools` and are at
+  most 900 words. 20 areas had no agents at all.
+- **Skill format** ([docs/AUTHORING.md](docs/AUTHORING.md)):
+  - Descriptions are capped at 300 characters with a "Use when" trigger. The average fell from 522
+    to 284 characters, about 46 % less resident context per installed skill.
+  - `## Eingaben` is replaced by a clarify-first gate, `## Zuerst klären`.
+  - The repeated `## Sub-Agent-Architektur` section is gone.
+
+### Added
+
+- **`datenschutzrecht` (3 → 10):** `dsfa-art-35`, `drittlandtransfer`, `beschaeftigtendatenschutz`,
+  `cookie-einwilligung-tdddg`, `schadensersatz-art-82`, `bussgeld-aufsichtsverfahren`,
+  `verarbeitungsverzeichnis-art-30`.
+- **`gesellschaftsrecht` (3 → 9):** `gmbh-gruendung-satzung`, `geschaeftsanteil-abtretung`,
+  `einziehung-ausschluss-abfindung`, `gbr-mopeg-gesellschaftsregister`,
+  `geschaeftsfuehrer-abberufung-anstellung`, `transparenzregister`.
+- **`familienrecht` (3 → 10):** `sorgerecht-umgang`, `versorgungsausgleich`,
+  `ehevertrag-scheidungsfolgen`, `ehewohnung-haushalt-trennung`, `gewaltschutz`,
+  `verfahrenskostenhilfe-verfahrenswert`, `abstammung-vaterschaftsanfechtung`.
+- **`erbrecht` (3 → 9):** `erbausschlagung`, `erbschein-nachlasszeugnis`,
+  `erbengemeinschaft-auseinandersetzung`, `testamentsgestaltung-berliner-testament`,
+  `testamentsvollstreckung`, `erbschaftsteuer-freibetraege`.
+- **`validate.py` enforces the authoring standard:** description length and trigger, the gate
+  section, line and word limits, agent frontmatter, and links that leave a plugin.
+
+### Fixed
+
+- **Civil procedure thresholds since 01.01.2026:**
+  - The Amtsgericht now hears cases up to 10.000 EUR (§ 23 Nr. 1 GVG).
+  - A Berufung needs a Beschwer over 1.000 EUR (§ 511 Abs. 2 Nr. 1 ZPO).
+  - Transitional rules in § 44 EGGVG and § 47 EGZPO.
+- **Migrationsrecht and GEAS:** rewritten for the GEAS-Anpassungsgesetz (BGBl. 2026 I Nr. 111,
+  core changes from 12.06.2026) with the AMMR and APR norms. Dublin III is kept for old cases.
+- **Kapitalmarktrecht:**
+  - § 119 WpHG is the criminal offence and § 120 WpHG the fine. The skill had pre-2018 numbering,
+    with the two swapped.
+  - `prospektpflicht-pruefung` no longer rests on the repealed § 3 WpPG.
+- **NIS2:** the NIS2UmsuCG has been in force since 06.12.2025. Reporting is under § 32 BSIG.
+- **Steuerrecht:** JStG 2026 status updated. The Bundestag passed it on 12.11.2026 (BT-Drs.
+  21/9139); the Bundesrat vote and promulgation are outstanding.
+- **Erbrecht:**
+  - `pflichtteil-pruefung` had the großer and kleiner Pflichtteil swapped.
+  - The Bürgermeistertestament needs 2 witnesses (§ 2249 BGB).
+  - The Erbschein is governed by §§ 352 ff. FamFG.
+- **Familienrecht:**
+  - Kindesunterhalt uses the Düsseldorfer Tabelle 2026.
+  - Zugewinn: indexing applies to the Anfangsvermögen only; § 1375 Abs. 2/3 corrected; the
+    § 1385 grounds are alternatives.
+- **Insolvenzrecht:** the StaRUG majority is § 25 (three quarters of voting rights). The limitation
+  for § 15b claims is § 15b Abs. 7 InsO.
+- **Betreuungsrecht:** `jahresbericht-1863-bgb` corrects the labels of §§ 1831 ff. and 1848 ff. BGB
+  and adds the Anfangsbericht (§ 1863 Abs. 1).
+- **Datenschutzrecht and Gesellschaftsrecht:**
+  - EuGH C-307/22 (free first copy of a patient file) is described correctly.
+  - The confidentiality exception is § 29 BDSG, not § 34.
+  - § 64 GmbHG has been replaced by § 15b InsO.
+  - Joint liability of managing directors is § 43 Abs. 2 GmbHG.
+- **Smaller corrections found during the agent rewrite:**
+  - § 66 Abs. 2 SGG gives 1 year.
+  - § 59 PatG Einspruch: 9 months.
+  - The Prüfungsantrag is § 44 Abs. 2 PatG.
+  - § 438 Abs. 2 HGB: sieben Tage, in Textform.
+  - BVerwG 3 C 25.04 is correctly cited and summarised.
+  - LwAnpG: limitation is § 3b; the link uses the correct slug.
+  - A dead BAFA link is replaced.
+- **Citations:** unverifiable Aktenzeichen are removed or marked `[unverifiziert – prüfen]`.
+  `verify_citations.py` now knows TDDDG (`ttdsg`), KStG (`kstg_1977`), MitbestG, VersAusglG, FamGKG,
+  GewSchG, MinUhV, IntErbRVG, LPartG and EuErbVO.
+- **Six skills pointed at `../agents/`** instead of `../../agents/`. The check that should have
+  caught it never ran, because the frontmatter parser skipped nested keys.
+- **26 links pointed at a `references/` folder that did not exist** inside the plugin.
+
 ## [0.5.0] - 2026-10-23
 
 Arbeitsrecht, Mietrecht, Wohnungseigentumsrecht and Steuerrecht brought to the

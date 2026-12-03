@@ -1,6 +1,6 @@
 ---
 name: grundschuld-sicherungsrecht
-description: "Grundschuld als Kreditsicherheit – Bestellung und Inhalt §§ 1191 ff. BGB, Sicherungsabrede als schuldrechtliches Band zwischen Grundschuld und Darlehen, Unterwerfung unter die sofortige Zwangsvollstreckung § 794 Abs. 1 Nr. 5 ZPO nebst Klauselerteilung § 726 ZPO und Rechtsnachfolgeklausel § 727 ZPO, Abtretung §§ 1192, 1154 BGB, Einredeschutz des Eigentümers gegen den Zessionar nach § 1192 Abs. 1a BGB, Rückgewähranspruch und Löschungsbewilligung, Abgrenzung zur akzessorischen Hypothek § 1113 BGB. Use when eine Grundschuld bestellt, eine Sicherungszweckerklärung geprüft, eine Grundschuld abgetreten oder zurückgefordert oder gegen die Vollstreckung aus einer Grundschuld vorgegangen wird."
+description: "Grundschuld als Kreditsicherheit: Bestellung (§§ 1191 ff. BGB), Sicherungsabrede, Vollstreckungsunterwerfung (§ 794 Abs. 1 Nr. 5 ZPO), Abtretung und Einredeschutz (§ 1192 Abs. 1a BGB), Rückgewähr. Use when eine Grundschuld bestellt, abgetreten, vollstreckt oder nach Tilgung zurückverlangt wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,22 +16,18 @@ test: ./test.md
 
 Die Grundschuld ist das mit Abstand häufigste Grundpfandrecht der deutschen Kreditpraxis — und die einzige, deren Verbindung zur gesicherten Forderung **nicht im Gesetz, sondern im Vertrag** liegt. Wer diesen Bruch nicht versteht, unterschätzt systematisch die Risiken: Die Grundschuld besteht fort, wenn das Darlehen getilgt ist, und sie kann isoliert abgetreten werden. Dieser Skill gestaltet und prüft Grundschuldbestellung, Sicherungsabrede und Vollstreckungsunterwerfung und ordnet die Verteidigungslinien des Eigentümers ein.
 
-## Eingaben
+## Zuerst klären
 
-- **Rolle**: Kreditgeberin, Sicherungsgeberin (Eigentümerin), Käuferin mit Belastungsvollmacht, Drittsicherungsgeberin
-- **Grundstück** und aktueller Grundbuchstand in Abteilung III (Rang, valutierende und nicht valutierende Rechte)
-- **Grundschuldbetrag**, Zinssatz (grundbuchlich meist 12–18 % p. a.), Nebenleistung
-- **Gesicherte Forderung**: Darlehensvertrag, Kontokorrent, weiter oder enger Sicherungszweck
-- Vorliegende **Sicherungszweckerklärung** im Wortlaut; Formular oder Individualvereinbarung
-- **Unterwerfungsklausel**: nur dingliche Unterwerfung oder zusätzlich persönliche Schuldübernahme?
-- Bei Abtretung: Zessionar, Zeitpunkt, Kenntnis vom Sicherungscharakter, Stand der Valutierung
-- Bei Rückabwicklung: Tilgungsstand, bereits erteilte Löschungsbewilligung, weitere Sicherungsnehmer
+Das Ergebnis hängt an der Sicherungsabrede und an der Rolle des Mandanten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle:** Kreditgeber, Eigentümer, Käufer mit Belastungsvollmacht oder Drittsicherungsgeber haben gegenläufige Interessen.
+- **Sicherungszweckerklärung im Wortlaut:** weiter oder enger Sicherungszweck und Formularcharakter entscheiden, welche Forderungen gesichert sind.
+- **Abtretung mit Zeitpunkt und Kenntnis des Zessionars:** davon hängt der Einredeschutz nach § 1192 Abs. 1a BGB ab.
+- **Unterwerfungsklausel:** nur dinglich oder mit persönlicher Schuldübernahme bestimmt den Vollstreckungszugriff.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft §§ 1113–1192 BGB, §§ 726–727, 794, 797 ZPO mit URL sowie Kommentarstellen (Grüneberg, MüKoBGB, Clemente Recht der Sicherungsgrundschuld).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Bestellungsurkunde, Zweckerklärung oder Verteidigungsschriftsatz.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Sicherungszweck, Unterwerfungsumfang, Klauselgrundlage und Rückgewährregelung.
+Hilfreich, aber nicht entscheidend: Grundstück und Rang in Abteilung III, Grundschuldbetrag, Zinsen und Nebenleistung, gesicherte Forderung, bei Rückabwicklung Tilgungsstand und vorhandene Löschungsbewilligung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

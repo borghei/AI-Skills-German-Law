@@ -1,7 +1,11 @@
 ---
 name: strafbefehl-pruefung
-description: "Prüfung eines erhaltenen Strafbefehls auf Einspruchswert – 2-Wochen-Frist nach § 410 StPO, formale Wirksamkeit, materielle Tatbestandsmäßigkeit, prozessuale Rechte (Akteneinsicht § 147 StPO), Hauptverhandlungsoption. Use when ein Mandant einen Strafbefehl erhalten hat und Einspruch bzw. Annahme zu entscheiden ist."
+description: "Prüft einen zugestellten Strafbefehl und entscheidet über Einspruch: Zwei-Wochen-Frist (§ 410 StPO), Wirksamkeit (§ 409 StPO), Tatvorwurf, Akteneinsicht (§ 147 StPO), Beschränkung auf die Tagessätze. Use when jemand einen Strafbefehl im Briefkasten hat und fragt, ob sich ein Einspruch lohnt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -13,16 +17,19 @@ test: ./test.md
 
 ## Zweck
 
-Strafbefehle sind Verfahren ohne Hauptverhandlung — schnell, billig für die Justiz, oft ohne anwaltliche Aufklärung beim Beschuldigten. Die **2-Wochen-Einspruchsfrist** (§ 410 Abs. 1 StPO) läuft schnell ab. Dieser Skill prüft Einspruchschance, formale Wirksamkeit und Verteidigungslinien.
+Strafbefehle sind Verfahren ohne Hauptverhandlung — schnell, billig für die Justiz, oft ohne anwaltliche Aufklärung beim Beschuldigten. Die **2-Wochen-Einspruchsfrist** (§ 410 Abs. 1 StPO) läuft schnell ab.
 
-## Eingaben
+## Zuerst klären
 
-- Datum der Zustellung
-- Anklage (Tatvorwurf, Norm)
-- Strafmaß (Geldstrafe in Tagessätzen, Fahrverbot, Eintragung)
-- Akteneinsicht bereits beantragt?
-- Vorstrafen?
-- Bestehende anwaltliche Vertretung?
+Am stärksten bestimmt das Ergebnis das Zustellungsdatum, denn die Einspruchsfrist beträgt nur zwei Wochen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Datum der Zustellung:** nach Ablauf der Frist wird der Strafbefehl rechtskräftig wie ein Urteil.
+- **Tatvorwurf und Strafmaß (Tagessätze, Fahrverbot):** entscheidet, ob ein Einspruch insgesamt oder nur beschränkt auf die Tagessatzhöhe sinnvoll ist.
+- **Vorstrafen:** sie bestimmen das Risiko einer höheren Strafe in der Hauptverhandlung und die Eintragungsfolgen.
+
+Hilfreich, aber nicht entscheidend: Akteneinsicht bereits beantragt, bestehende anwaltliche Vertretung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

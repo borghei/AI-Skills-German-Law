@@ -1,6 +1,6 @@
 ---
 name: zolltarif-vzta-antrag
-description: "Tarifierung einer Ware in TARIC nach den Allgemeinen Vorschriften AV 1–6 und Entwurf eines Antrags auf verbindliche Zolltarifauskunft (vZTA) nach Art. 33 UZK – mit Abgrenzung zur verbindlichen Ursprungsauskunft (vUA), nicht-präferenziellem vs. präferenziellem Ursprung und ATLAS-Antragsverfahren. Use when ein Importeur/Exporteur eine streitige Tarifierung absichern will, eine verbindliche Auskunft beim Zoll beantragen möchte oder eine Ablehnung anfechten will."
+description: "Tarifiert eine Ware im TARIC nach den Allgemeinen Vorschriften AV 1–6 und entwirft den Antrag auf verbindliche Zolltarifauskunft (vZTA) nach Art. 33 UZK. Use when eine Einreihung strittig ist, eine vZTA beim Zoll beantragt oder eine abgelehnte Auskunft angefochten werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill führt durch die TARIC-Tarifierung nach den Allgemeinen Vorschriften (AV 1–6) und entwirft einen Antrag auf verbindliche Zolltarifauskunft (vZTA) nach Art. 33 UZK mit erschöpfender Warenbeschreibung. Er adressiert daneben die verbindliche Ursprungsauskunft (vUA) und die Unterscheidung zwischen nicht-präferenziellem Ursprung (Art. 60 UZK) und präferenziellem Ursprung (Freihandelsabkommen).
 
-## Eingaben
+## Zuerst klären
 
-- Ware: Bezeichnung, Material/Werkstoffe, Funktion, Hauptverwendung, Herstellungsverfahren
-- Technische Spezifikation: Maße, Gewicht, Aufmachung, Verpackung
-- Verwendungszweck und Bestimmungsmarkt
-- vorgesehener TARIC-Code oder konkurrierende Codes (z.B. Kap. 85 vs. 90)
-- Stückzahl, Wert, Ursprungsland (vorläufige Einschätzung)
-- vorhandene Datenblätter, Fotos, technische Zeichnungen
-- ggf. Vergleich mit vergleichbaren Waren / bisheriger Abfertigung
+Das Ergebnis hängt vor allem von der objektiven Beschaffenheit der Ware ab, denn danach wird eingereiht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Ware mit Material, Funktion, Hauptverwendung und Herstellungsverfahren:** bestimmt nach AV 1 und AV 3 die Position und, bei Waren aus mehreren Stoffen, den charakterbestimmenden Bestandteil.
+- **Technische Spezifikation (Maße, Gewicht, Aufmachung, Verpackung):** entscheidet über Warenzusammenstellungen, Teile und die Einreihung von Verpackungen.
+- **Konkurrierende Codes (z.B. Kap. 85 vs. 90):** zeigen, wo die Abgrenzung zu begründen ist und welcher Code im vZTA-Antrag vorgeschlagen wird.
 
-Researcher liefert UZK-Vorschriften, AV 1–6, einschlägige EuGH-Tarifierungsrspr. und BFH-Entscheidungen, Kommentarstellen (Witte UZK, Dorsch). Drafter führt die AV-Prüfung im Gutachtenstil durch und entwirft den vZTA-Antrag (erschöpfende Warenbeschreibung, AV-Begründung, vorgeschlagener Code). Reviewer prüft AV-Reihenfolge, vollständige Warenbeschreibung und Bindungswirkung der vZTA.
+Hilfreich, aber nicht entscheidend: Verwendungszweck und Bestimmungsmarkt, Stückzahl, Wert, vorläufiges Ursprungsland, Datenblätter, Fotos, technische Zeichnungen, Vergleich mit bisheriger Abfertigung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

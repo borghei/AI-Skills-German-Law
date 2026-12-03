@@ -1,7 +1,11 @@
 ---
 name: moeblierte-kurzzeitvermietung
-description: "Möblierte Vermietung und Wohnen auf Zeit – Ausnahmen vom Wohnraummietrecht § 549 Abs. 2 Nr. 1 (vorübergehender Gebrauch) und Nr. 2 BGB (möblierter Wohnraum in der Vermieterwohnung), verkürzte Kündigungsfrist § 573c Abs. 3 BGB, Befristung § 575 BGB, Möblierungszuschlag und Mietpreisbremse §§ 556d, 556g BGB, Umgehungsprüfung, Zweckentfremdungsrecht der Länder; anhängige Reform BT-Drs. 21/6807 (Höchstdauer sechs bzw. acht Monate, Möblierungszuschlag-Ausweisung § 556d Abs. 1a, § 556g Abs. 1b BGB-E) mit Übergangsrecht. Rechtsstand: Oktober 2026. Use when eine möblierte oder befristete Wohnung vermietet, ein Möblierungszuschlag geprüft oder eine Kurzzeitvermietung als Umgehung der Mietpreisbremse angegriffen wird."
+description: "Prüft, ob möbliertes Wohnen auf Zeit unter § 549 Abs. 2 BGB fällt oder volles Mietrecht samt Mietpreisbremse gilt, inklusive Möblierungszuschlag und Zweckentfremdung. Use when eine Wohnung möbliert oder auf Zeit vermietet wird oder ein Mieter Zuschlag oder Kündigung angreift."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -17,25 +21,17 @@ Möblierte Wohnungen auf Zeit sind in angespannten Märkten zum Hauptweg geworde
 - **Geltend:** § 549 Abs. 2 BGB ohne zeitliche Höchstgrenze; keine gesetzliche Regel zum Möblierungszuschlag; Mietpreisbremse bis 31.12.2029.
 - **Anhängig, nicht geltend:** Regierungsentwurf BT-Drs. 21/6807 v. 01.07.2026 (Anhörung im Rechtsausschuss am 14.10.2026; Stand 23.10.2026 nicht verabschiedet) und, parallel, der Gesetzentwurf des Bundesrates BT-Drs. 21/3509 v. 07.01.2026 (ohne bekanntes Ergebnis).
 
-## Eingaben
+## Zuerst klären
 
-- **Vertrag** im Wortlaut: Laufzeit, Befristungsgrund, Zweckangabe, Möblierungsliste, ausgewiesener Zuschlag
-- **Art der Wohnung:** abgeschlossene Wohnung oder Zimmer in der vom Vermieter selbst bewohnten Wohnung?
-- **Bedarf des Mieters:** Projektarbeit, Studium, Übergang, oder dauerhafter Lebensmittelpunkt?
-- Tatsächliche Dauer und Verlängerungen
-- **Ausstattung:** Möbel, Zeitwert, Anschaffungsjahr
-- Lage: Gebiet mit Mietpreisbremse? Zweckentfremdungssatzung / Registrierungspflicht der Gemeinde?
-- Ortsübliche Vergleichsmiete für die unmöblierte Wohnung
+Alles hängt daran, ob tatsächlich ein Ausnahmetatbestand des § 549 Abs. 2 BGB vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Art der Wohnung: abgeschlossene Wohnung oder Zimmer in der vom Vermieter selbst bewohnten Wohnung?** nur Letzteres fällt unter § 549 Abs. 2 Nr. 2 BGB.
+- **Bedarf des Mieters: Projektarbeit, Studium, Übergang, oder dauerhafter Lebensmittelpunkt?** mit der tatsächlichen Dauer und den Verlängerungen entscheidet er über den vorübergehenden Gebrauch.
+- **Lage: Gebiet mit Mietpreisbremse? Zweckentfremdungssatzung / Registrierungspflicht der Gemeinde?** bestimmt Höchstmiete und öffentlich-rechtliche Pflichten.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: **Vertrag** im Wortlaut (Laufzeit, Befristungsgrund, Zweckangabe, Möblierungsliste, ausgewiesener Zuschlag), **Ausstattung** (Möbel, Zeitwert, Anschaffungsjahr), ortsübliche Vergleichsmiete für die unmöblierte Wohnung.
 
-- Ein **Tatbestands-Prüfer** ordnet das Verhältnis einer Fallgruppe des § 549 Abs. 2 BGB zu oder verwirft sie. Davon hängt alles Weitere ab.
-- Ein **Umgehungs-Prüfer** vergleicht Vertragsetikett und tatsächliche Durchführung.
-- Ein **Zuschlags-Rechner** bestimmt den angemessenen Möblierungszuschlag und spiegelt die Gesamtmiete an § 556d BGB.
-- Ein **Beendigungs-Prüfer** bestimmt Kündigungsfrist und Befristungswirksamkeit.
-- Ein **Reform-Prüfer** zeigt, was sich nach BT-Drs. 21/6807 ändern würde und ob der Vertrag als Altvertrag geschützt bleibt.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

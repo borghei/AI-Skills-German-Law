@@ -1,6 +1,6 @@
 ---
 name: wettbewerbsverbot-nachvertraglich
-description: "Nachvertragliches Wettbewerbsverbot für Arbeitnehmer – Verweisung § 110 GewO auf §§ 74–75f HGB, Form § 74 Abs. 1 HGB (Schriftform und Aushändigung der Urkunde), Karenzentschädigung mindestens 50 % § 74 Abs. 2 HGB, Nichtigkeit bei fehlender Entschädigungszusage gegenüber Unverbindlichkeit mit Wahlrecht bei zu niedriger Entschädigung, berechtigtes geschäftliches Interesse und Höchstdauer zwei Jahre § 74a HGB, Anrechnung anderweitigen Erwerbs § 74c HGB, Lossagung § 75 HGB, Verzicht des Arbeitgebers § 75a HGB, Vertragsstrafe § 75c HGB, Kundenschutzklauseln, bedingte Wettbewerbsverbote, Abgrenzung zum Organmitglied. Use when ein nachvertragliches Wettbewerbsverbot gestaltet, auf Wirksamkeit geprüft, durch Verzicht beseitigt oder Karenzentschädigung geltend gemacht wird."
+description: "Prüft und gestaltet nachvertragliche Wettbewerbsverbote für Arbeitnehmer (§§ 74–75f HGB, § 110 GewO) und berechnet die Karenzentschädigung mit Anrechnung (§ 74c HGB). Use when ein Wettbewerbsverbot vereinbart, durchgesetzt, durch Verzicht beseitigt oder ein Jobwechsel trotz Klausel geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,24 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Das nachvertragliche Wettbewerbsverbot ist eine der teuersten Klauseln im Arbeitsvertrag — für den Arbeitgeber, der für bis zu zwei Jahre die Hälfte der letzten Bezüge zahlen muss, und für den Arbeitnehmer, der eine neue Stelle nicht antreten darf. Die Weichen stellen wenige formale Punkte: Entschädigungszusage ja oder nein, Höhe, Form, rechtzeitiger Verzicht. Dieser Skill prüft eine bestehende Klausel, gestaltet eine neue und berechnet die Karenzentschädigung einschließlich Anrechnung.
+Das nachvertragliche Wettbewerbsverbot ist eine der teuersten Klauseln im Arbeitsvertrag — für den Arbeitgeber, der für bis zu zwei Jahre die Hälfte der letzten Bezüge zahlen muss, und für den Arbeitnehmer, der eine neue Stelle nicht antreten darf. Die Weichen stellen wenige formale Punkte: Entschädigungszusage ja oder nein, Höhe, Form, rechtzeitiger Verzicht.
 
 > **Rechtsstand: Oktober 2026.** §§ 74 ff. HGB sind seit Jahren unverändert; die Klärung der Rechtsfolgen beruht auf der Rspr. des BAG.
 
-## Eingaben
+## Zuerst klären
 
-- Wortlaut der Klausel, Vertragsdatum, Unterschriften, Aushändigung der Urkunde
-- Räumlicher, sachlicher und zeitlicher Umfang; Kundenschutz- oder Abwerbeverbote
-- Zusage der Karenzentschädigung: vorhanden, Höhe, Bemessungsgrundlage (fix, variabel, Sachbezüge, Dienstwagen)
-- Beendigung: Datum, Art (ordentliche / außerordentliche Kündigung, Aufhebungsvertrag), Kündigender
-- Neue Tätigkeit: Arbeitgeber, Branche, Funktion, Vergütung, Wohnsitzwechsel?
-- Vertragsstrafe vereinbart?
+Wirksamkeit und Kosten entscheiden sich an der Entschädigungszusage und der Form. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wortlaut der Klausel:** mit Vertragsdatum, Unterschriften, Aushändigung der Urkunde; fehlt die Form nach § 74 Abs. 1 HGB, ist das Verbot nichtig.
+- **Zusage der Karenzentschädigung:** vorhanden, Höhe, Bemessungsgrundlage (fix, variabel, Sachbezüge, Dienstwagen); keine Zusage heißt Nichtigkeit, zu niedrige heißt Unverbindlichkeit mit Wahlrecht.
+- **Beendigung:** Datum, Art (ordentliche / außerordentliche Kündigung, Aufhebungsvertrag), Kündigender entscheiden über Verzicht und Lossagung.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert HGB-Normen mit URL und die BAG-Linien zu Nichtigkeit, Unverbindlichkeit und Anrechnung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Klausel, Verzichtserklärung, Lossagungserklärung oder Zahlungsklage.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Form, Höhe, Fristen des Verzichts und die Berechnung.
+Hilfreich, aber nicht entscheidend: räumlicher, sachlicher und zeitlicher Umfang, Kundenschutz- oder Abwerbeverbote, neue Tätigkeit (Arbeitgeber, Branche, Funktion, Vergütung, Wohnsitzwechsel) für die Anrechnung, Vertragsstrafe.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

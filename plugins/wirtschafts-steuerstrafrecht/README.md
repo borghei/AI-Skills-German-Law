@@ -25,7 +25,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install wirtschafts-steuerstrafrecht
+/plugin install wirtschafts-steuerstrafrecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → wirtschafts-steuerstrafrecht.zip

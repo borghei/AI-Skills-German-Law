@@ -1,6 +1,6 @@
 ---
 name: eeg-foerderpruefung
-description: "Prüfung der Anspruchsvoraussetzungen für Marktprämie und Einspeisevergütung nach EEG 2023 – Anlagenart, Inbetriebnahme (§ 3 Nr. 30 EEG), Marktstammdatenregister-Meldung (§ 8 MaStRV / § 6 EEG), Förderzeitraum, anzulegender Wert nach Ausschreibung (§§ 36 ff. EEG) oder Festwert (§§ 49 ff. EEG), Direktvermarktung (§ 21b EEG), Reduktionen (Negativstunden § 51 EEG, Anlagengröße, Marktintegration). Use when ein Anlagenbetreiber Förderfähigkeit prüfen oder gegen einen Reduktions-/Verweigerungsbescheid des Netzbetreibers vorgehen will."
+description: "Prüft den Anspruch auf Marktprämie oder Einspeisevergütung nach EEG 2023: Inbetriebnahme (§ 3 Nr. 30 EEG), MaStR-Meldung, anzulegender Wert, Kürzungen (§ 51 EEG). Use when ein Anlagenbetreiber seine EEG-Förderung klären oder gegen eine Kürzung des Netzbetreibers vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill prüft, ob für eine Erzeugungsanlage (PV, Wind, Biomasse, Wasser, Geothermie) Anspruch auf Marktprämie nach § 19 EEG oder Einspeisevergütung besteht, mit welcher Höhe (anzulegender Wert) und für welchen Zeitraum, und welche Reduktionstatbestände greifen. Er adressiert die zwei häufigsten Förderkiller: **Inbetriebnahmedatum** (technische Betriebsbereitschaft) und **MaStR-Meldung**.
 
-## Eingaben
+## Zuerst klären
 
-- Anlagenart, Leistung (kW/MW), Standort (anonymisiert)
-- geplantes oder behauptetes IBN-Datum + Belege (Probebetrieb, Einspeiseprotokoll)
-- Ausschreibungsteilnahme (BNetzA-Zuschlag mit Datum und Az.) oder Festwert-Regime
-- MaStR-Eintragungsdatum (Marktstammdatenregister-Nummer)
-- BImSchG-Genehmigungsstatus (bei Wind und Großanlagen)
-- gegenwärtige Vermarktungsform (Direktvermarktung, geförderte Direktvermarktung, Einspeisevergütung)
-- Vorgehen des Netzbetreibers (Vergütungs-Auszahlungsstop, Reduktionsbescheid, Pönalenforderung)
+Das Ergebnis hängt vor allem vom Inbetriebnahmedatum und von der rechtzeitigen MaStR-Meldung ab, denn beide bestimmen Förderregime und Sanktionen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geplantes oder behauptetes IBN-Datum mit Belegen (Probebetrieb, Einspeiseprotokoll):** legt die anwendbare EEG-Fassung, den Förderzeitraum und den Anlagenbegriff fest.
+- **MaStR-Eintragungsdatum (Marktstammdatenregister-Nummer):** eine verspätete Meldung kürzt oder sperrt den Zahlungsanspruch.
+- **Förderregime (BNetzA-Zuschlag mit Datum und Az. oder Festwert) und Vermarktungsform:** bestimmt den anzulegenden Wert und die Pflicht zur Direktvermarktung.
+- **Vorgehen des Netzbetreibers (Auszahlungsstopp, Reduktionsbescheid, Pönalenforderung):** gibt den Streitgegenstand und den Rechtsweg vor.
 
-Researcher liefert die EEG-Stellen (§§ 3, 6, 8, 19, 21b, 22, 27/27a, 36 ff., 49 ff., 51, 100), MaStRV, einschlägige BNetzA-Festlegungen zum Ausschreibungsverfahren und Rechtsprechung des BGH-VIII. Senats / OLG Düsseldorf. Drafter erstellt im Gutachtenstil die Prüfung in der Reihenfolge IBN → MaStR → Förderregime → Höhe → Reduktionen → Verfahren. Reviewer prüft vor allem IBN-Datum und MaStR-Meldung (häufigste Blocker) sowie BImSchG-Status.
+Hilfreich, aber nicht entscheidend: Anlagenart, Leistung (kW/MW), anonymisierter Standort, BImSchG-Genehmigungsstatus (bei Wind und Großanlagen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

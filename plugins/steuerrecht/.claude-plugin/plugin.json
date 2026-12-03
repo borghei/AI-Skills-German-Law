@@ -1,7 +1,7 @@
 {
   "name": "steuerrecht",
-  "version": "0.5.0",
-  "description": "Steuerrecht (Fachanwaltschaft), Verfahren mit dem Finanzamt – Rechtsstand Oktober 2026. Einspruch §§ 347 ff. AO mit Bekanntgabe per Datenabruf § 122a AO, Aussetzung der Vollziehung § 361 AO / § 69 FGO, Finanzgerichtsklage FGO, Korrekturvorschriften §§ 129, 164, 172 ff. AO, Erklärungsfristen und Verspätungszuschlag §§ 149, 152 AO, Stundung/Erlass/Vollstreckung §§ 222, 227, 258 AO, Haftungsbescheid §§ 69, 191 AO, Außenprüfung §§ 193 ff., 200a AO, Selbstanzeige § 371 AO, Grundsteuer-Einspruch, E-Rechnung und Vorsteuer §§ 14, 15 UStG.",
+  "version": "1.0.0",
+  "description": "Steuerverfahrensrecht: Einspruch §§ 347 ff. AO, Aussetzung der Vollziehung § 361 AO, Klage vor dem Finanzgericht, Korrektur §§ 172 ff. AO, Stundung und Erlass, Haftungsbescheid, Außenprüfung, Selbstanzeige, Grundsteuer.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

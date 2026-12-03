@@ -1,6 +1,6 @@
 ---
 name: stiftungsrecht-2023
-description: "Errichtung, Verwaltung und Umstrukturierung der rechtsfähigen Stiftung nach dem seit 01.01.2023 bundeseinheitlichen Stiftungsrecht der §§ 80–88 BGB – Stiftungsgeschäft § 81 BGB, Anerkennung § 82 BGB, Verbrauchsstiftung, Grundstockvermögen § 83b BGB und Vermögenserhaltungsgrundsatz mit Umschichtungsgewinnen § 83c BGB, Sorgfaltsmaßstab und kodifizierte Business Judgment Rule § 84a Abs. 2 BGB, Satzungsänderung nach der Dreiteilung des § 85 BGB, Zulegung und Zusammenlegung §§ 86–86b BGB, Auflösung und Aufhebung §§ 87–87c BGB sowie das Stiftungsregister nach dem StiftRG. Use when eine Stiftung errichtet, eine Stiftungssatzung geändert, eine Zulegung oder Zusammenlegung geprüft oder die Haftung eines Stiftungsvorstands bewertet werden soll."
+description: "Stiftungsrecht nach §§ 80–88 BGB (seit 01.01.2023): Stiftungsgeschäft und Anerkennung, Verbrauchsstiftung, Vermögenserhaltung (§§ 83b, 83c BGB), Business Judgment Rule (§ 84a BGB), Satzungsänderung (§ 85 BGB), Zulegung. Use when eine Stiftung errichtet, umgebaut oder aufgelöst werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Zum **01.01.2023** ist das Stiftungsrecht bundeseinheitlich in den §§ 80–88 BGB geregelt worden; die zuvor maßgeblichen sechzehn Landesstiftungsgesetze gelten nur noch in Restbereichen (Aufsicht, Verfahren, kirchliche Stiftungen). Dieser Skill arbeitet mit der neuen Systematik: Errichtung, Vermögensverwaltung, Organhaftung, Satzungsänderung und Umstrukturierung.
 
-## Eingaben
+## Zuerst klären
 
-- Vorhaben: Neuerrichtung, Satzungsänderung, Zulegung/Zusammenlegung, Auflösung, Haftungsfrage
-- Stiftungstyp: auf unbestimmte Zeit oder **Verbrauchsstiftung**; Errichtung unter Lebenden oder von Todes wegen
-- Gewidmetes Vermögen: Höhe, Zusammensetzung, Ertragserwartung, geplante Zustiftungen
-- Zweck in eigenen Worten; soll Gemeinnützigkeit angestrebt werden?
-- Sitzland (maßgeblich für die zuständige Anerkennungs- und Aufsichtsbehörde und das Restlandesrecht)
-- Bei Änderung: geltende Satzung, Stiftungsgeschäft im Wortlaut, dokumentierter Stifterwille, veränderte Verhältnisse
-- Bei Haftungsfrage: Beschlusslage, Informationsgrundlage, Satzungsregelung zur Haftungsbeschränkung
+Das Ergebnis hängt am Vorhaben und am dokumentierten Stifterwillen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorhaben:** Errichtung, Satzungsänderung, Zulegung oder Auflösung folgen unterschiedlichen Voraussetzungen.
+- **Stiftungstyp:** Verbrauchsstiftung oder Stiftung auf unbestimmte Zeit verändern Vermögensanforderungen und Erhaltungspflicht.
+- **Bei Änderung Stiftungsgeschäft, Satzung und veränderte Verhältnisse:** die Dreiteilung des § 85 BGB verlangt je Stufe andere Voraussetzungen.
+- **Sitzland:** es bestimmt Anerkennungs- und Aufsichtsbehörde und das Restlandesrecht.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 80–88 BGB, das StiftRG, das einschlägige Restlandesrecht und Kommentarstellen zur Reform.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft Stiftungsgeschäft, Satzung, Anerkennungsantrag und Änderungsbeschlüsse.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Mindestinhalt, Tragfähigkeit der Ertragsprognose, Zuordnung der Satzungsänderung zur richtigen Stufe des § 85 BGB und die Dokumentation der Business Judgment Rule.
+Hilfreich, aber nicht entscheidend: gewidmetes Vermögen und Zustiftungen, Zweck in eigenen Worten und angestrebte Gemeinnützigkeit, bei Haftungsfragen Beschlusslage, Informationsgrundlage und Satzungsregelung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

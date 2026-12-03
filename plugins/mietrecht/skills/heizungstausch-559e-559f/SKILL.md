@@ -1,7 +1,11 @@
 ---
 name: heizungstausch-559e-559f
-description: "Heizungstausch und Wärmepumpe im Wohnraummietrecht – Modernisierungstatbestand § 555b Nr. 1a BGB (Heizungsanlage i.S.d. § 42 GModG), Ankündigung § 555c BGB, Duldung und Härte § 555d BGB, Umlageweg: 10-%-Umlage mit Förderabzug und 15-%-Erhaltungspauschale § 559e BGB, 8-%-Umlage § 559 BGB nur ohne gewährte Förderung oder bei zugleich vorliegender Nr. 1-Maßnahme, Kappung 0,50 EUR/m² § 559 Abs. 3a S. 3, § 559e Abs. 3 BGB, Jahresarbeitszahl-Nachweis und Halbierung der umlagefähigen Kosten bei Wärmepumpen § 559f BGB (seit 29.07.2026), vereinfachtes Verfahren § 559c BGB, Folgen für CO2-Kosten §§ 5a, 5b CO2KostAufG. Rechtsstand: Oktober 2026. Use when ein Vermieter einen Heizungstausch ankündigt oder umlegt oder ein Mieter eine Mieterhöhung nach Einbau einer neuen Heizung oder Wärmepumpe prüft."
+description: "Berechnet die Mieterhöhung nach Heizungstausch: Umlageweg § 559e oder § 559 BGB, Förderabzug, Kappung und Jahresarbeitszahl bei Wärmepumpen (§ 559f BGB). Use when eine neue Heizung oder Wärmepumpe eingebaut und die Miete deswegen erhöht werden soll oder eine solche Erhöhung geprüft wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -17,25 +21,18 @@ Der Heizungstausch hat seit 2024 ein eigenes Umlageregime, und seit dem **29.07.
 - **Geltend:** Das Gebäudeenergiegesetz heißt seit dem Gesetz v. 23.07.2026 (BGBl. 2026 I Nr. 226, in Kraft 29.07.2026) **Gebäudemodernisierungsgesetz (GModG)**. § 555b Nr. 1a BGB verweist auf die Heizungsanlage i.S.d. **§ 42 GModG**, § 559e Abs. 2 BGB auf **§ 43 GModG**. **§ 559f BGB** ist neu.
 - **Anhängig, nicht geltend:** Regierungsentwurf BT-Drs. 21/6807 v. 01.07.2026 (Anhörung 14.10.2026; Stand 23.10.2026 nicht verabschiedet) mit Folgeänderungen zu § 559e BGB in §§ 555c, 556e, 557a, 561 BGB und der Anhebung der Schwelle des § 559c BGB auf 20.000 EUR.
 
-## Eingaben
+## Zuerst klären
 
-- **Maßnahme:** alte Anlage (Art, Baujahr, Zustand, defekt?), neue Anlage (Wärmepumpe, Fernwärmeanschluss, Biomasse, Hybrid, Gas/Öl nach § 43 GModG)
-- **Kosten** je Wohnung, Aufteilung Gebäude/Wohnung, Rechnungen
-- **Förderung:** beantragt, bewilligt, ausgezahlt (Höhe), zinsverbilligte Darlehen
-- Bei Wärmepumpe: **Jahresarbeitszahl** nach VDI 4650 Blatt 1 durch einen Fachunternehmer, Gebäudebaujahr, Wärmeschutzstandard, Auslegungs-Vorlauftemperatur
-- Wohnfläche, Nettokaltmiete pro m², frühere Modernisierungserhöhungen in den letzten sechs Jahren
-- Ankündigungsschreiben (Wortlaut, Zugang) und Erhöhungserklärung
-- Mietstruktur: Staffel- oder Indexmiete?
+Der richtige Umlageweg hängt an Anlagentyp und Förderung, bei Wärmepumpen zusätzlich an der Jahresarbeitszahl. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Maßnahme:** alte Anlage (Art, Baujahr, Zustand, defekt?), neue Anlage (Wärmepumpe, Fernwärmeanschluss, Biomasse, Hybrid, Gas/Öl nach § 43 GModG) entscheidet über die Qualifikation als Modernisierung.
+- **Förderung:** beantragt, bewilligt, ausgezahlt (Höhe), zinsverbilligte Darlehen steuern die Wahl zwischen § 559e und § 559 BGB.
+- **Bei Wärmepumpe: Jahresarbeitszahl nach VDI 4650 Blatt 1 durch einen Fachunternehmer:** mit Gebäudebaujahr, Wärmeschutzstandard, Auslegungs-Vorlauftemperatur; sie entscheidet, ob § 559f BGB die umlagefähigen Kosten halbiert.
+- **Mietstruktur: Staffel- oder Indexmiete?** Staffelmiete sperrt die Erhöhung, bei Indexmiete gilt eine Ausnahme.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: **Kosten** je Wohnung, Aufteilung Gebäude/Wohnung, Rechnungen; Wohnfläche, Nettokaltmiete pro m², frühere Modernisierungserhöhungen in den letzten sechs Jahren; Ankündigungsschreiben (Wortlaut, Zugang) und Erhöhungserklärung.
 
-- Ein **Qualifikations-Prüfer** ordnet die Maßnahme § 555b Nr. 1a BGB und gegebenenfalls zugleich Nr. 1 zu.
-- Ein **Wege-Prüfer** klärt, ob § 559e BGB (Förderung in Anspruch genommen) oder § 559 BGB (keine Förderung trotz Förderfähigkeit) maßgeblich ist.
-- Ein **Effizienz-Prüfer** prüft bei Wärmepumpen § 559f BGB: Nachweis, Ausnahmen, Halbierung.
-- Ein **Rechen-Prüfer** rechnet die Erhöhung und spiegelt sie an allen Deckeln.
-- Ein **Verfahrens-Prüfer** kontrolliert Ankündigung, Härteeinwand und Erhöhungserklärung.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

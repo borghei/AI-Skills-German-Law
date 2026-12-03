@@ -1,6 +1,6 @@
 ---
 name: hgb-frachtfuehrerhaftung
-description: "Prüfung der Frachtführerhaftung nach §§ 425 ff. HGB – Obhutshaftung, Haftungsausschlüsse §§ 426–427, Haftungsbegrenzung § 431 (8,33 SZR/kg), Durchbruch bei qualifiziertem Verschulden § 435, Schadensanzeige § 438 und Verjährung § 439. Use when im innerdeutschen Straßengüterverkehr Verlust, Beschädigung oder Lieferfristüberschreitung eingetreten ist und Haftung sowie Höchstbetrag zu prüfen sind."
+description: "Prüft die Frachtführerhaftung im innerdeutschen Transport nach §§ 425 ff. HGB: Obhutshaftung, Ausschlüsse, 8,33 SZR/kg (§ 431), Durchbruch (§ 435), Schadensanzeige, Verjährung. Use when bei einem Transport innerhalb Deutschlands Ware verloren, beschädigt oder zu spät geliefert wurde."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill prüft die Haftung des Frachtführers nach §§ 425 ff. HGB für Verlust, Beschädigung und Lieferfristüberschreitung. Er adressiert die Obhutshaftung, die allgemeinen und besonderen Haftungsausschlüsse, die Haftungsbegrenzung nach § 431 HGB (8,33 Rechnungseinheiten pro Kilogramm Bruttogewicht) und deren Durchbrechung bei qualifiziertem Verschulden (§ 435 HGB). Der Skill stellt zudem die Rechtzeitigkeit der Schadensanzeige (§ 438 HGB) und den Stand der Verjährung (§ 439 HGB) systematisch dar.
 
-## Eingaben
+## Zuerst klären
 
-- Beförderungsweg (Versendungs- und Ablieferungsort, innerdeutsch)
-- Versender, Frachtführer, Empfänger (Parteienrollen)
-- Frachtbriefangaben (sofern vorhanden) und Übergabezeitpunkt
-- Gut: Art, Verpackung, Bruttogewicht (kg) je Sendungsposition, Warenwert
-- Schadensbild (Verlust ganz/teilweise, Beschädigung, Lieferfristüberschreitung) und Schadensereignis (Datum, Ort, äußere Umstände)
-- Zeitpunkt und Form der Schadensanzeige des Empfängers
-- Position des Mandanten: Versender, Empfänger, Frachtführer oder Transportversicherer (Regress nach § 86 VVG)
+Das Ergebnis hängt vor allem vom Schadensbild und davon ab, ob qualifiziertes Verschulden die Haftungsgrenze durchbricht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Schadensbild (Verlust ganz/teilweise, Beschädigung, Lieferfristüberschreitung) und Schadensereignis (Datum, Ort, äußere Umstände):** tragen Haftungsgrund, Ausschlüsse und die Prüfung von § 435 HGB.
+- **Gut (Art, Verpackung, Bruttogewicht in kg je Sendungsposition, Warenwert):** bestimmt den Höchstbetrag nach § 431 HGB.
+- **Zeitpunkt und Form der Schadensanzeige des Empfängers:** entscheidet über die Vermutungen und Tatfristen des § 438 HGB.
 
-Researcher liefert HGB-Statute, BGH-I-ZS- und OLG-Rechtsprechung zu § 425, § 431, § 435 und § 438 sowie Kommentarstellen (Koller, MüKoHGB). Drafter prüft im Gutachtenstil die Anspruchsgrundlage, rechnet den Höchstbetrag nach 8,33 SZR/kg auf Basis des angegebenen Bruttogewichts durch und stellt den Fristenkalender. Reviewer prüft, ob alle Tatfristen § 438 HGB datiert sind, die Verjährung § 439 HGB präzise berechnet ist und der SZR-Tageskurs mit Datum gekennzeichnet wurde.
+Hilfreich, aber nicht entscheidend: Beförderungsweg (innerdeutsch), Parteienrollen (Versender, Frachtführer, Empfänger), Frachtbriefangaben und Übergabezeitpunkt, Position des Mandanten (Versender, Empfänger, Frachtführer oder Transportversicherer mit Regress nach § 86 VVG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -108,8 +106,8 @@ Folgen:
 | Schaden | Anzeigefrist | Folge bei Versäumnis |
 |---|---|---|
 | **Äußerlich erkennbar** | spätestens bei Ablieferung (§ 438 I HGB) | Vermutung ordnungsgemäßer Ablieferung (Beweislastumkehr zulasten Empfänger) |
-| **Äußerlich nicht erkennbar (verborgen)** | binnen **7 Werktagen** ab Ablieferung, schriftlich (§ 438 II HGB) | dito |
-| **Lieferfristüberschreitung** | binnen **21 Tagen** ab Ablieferung, schriftlich (§ 438 III HGB) | Anspruchsausschluss (str.: ggf. nur bei nicht-qualifiziertem Verschulden) |
+| **Äußerlich nicht erkennbar (verborgen)** | binnen **sieben Tagen** ab Ablieferung (§ 438 II HGB); Textform (§ 438 IV HGB) | dito |
+| **Lieferfristüberschreitung** | binnen **21 Tagen** ab Ablieferung (§ 438 III HGB); Textform (§ 438 IV HGB) | Anspruchsausschluss (str.: ggf. nur bei nicht-qualifiziertem Verschulden) |
 
 Es handelt sich um **Tatfristen**, nicht um Verjährungsfristen. Versäumung führt nicht zum Erlöschen des Anspruchs (außer in § 438 III HGB), sondern zur Beweisbelastung des Empfängers.
 

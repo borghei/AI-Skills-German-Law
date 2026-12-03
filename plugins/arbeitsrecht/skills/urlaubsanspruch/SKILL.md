@@ -1,6 +1,6 @@
 ---
 name: urlaubsanspruch
-description: "Urlaubsansprüche nach dem BUrlG – Entstehung und Wartezeit §§ 1, 4 BUrlG, gesetzlicher Mindesturlaub § 3 BUrlG in Werktagen und die Umrechnung bei abweichender Verteilung der Arbeitszeit, Festlegung und Übertragung § 7 Abs. 3 BUrlG, Abgeltung bei Beendigung § 7 Abs. 4 BUrlG, Verfall nur nach Erfüllung der arbeitgeberseitigen Hinweis- und Aufforderungsobliegenheit, Verjährung des Urlaubsanspruchs, Erkrankung im Urlaub § 9 BUrlG, 15-Monats-Frist bei durchgehender Langzeiterkrankung, Teilurlaub § 5 BUrlG, Abgrenzung von gesetzlichem und vertraglichem Mehrurlaub. Use when Urlaubsansprüche zu berechnen, Verfall oder Verjährung zu prüfen oder Abgeltungsansprüche nach Beendigung geltend zu machen sind."
+description: "Berechnet Urlaubsanspruch, Verfall, Verjährung und Abgeltung nach dem BUrlG (§§ 3, 7 BUrlG) einschließlich Hinweisobliegenheit und 15-Monats-Frist bei Krankheit. Use when Resturlaub, Urlaubsabgeltung bei Ausscheiden oder der Verfall alter Urlaubstage geklärt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,24 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Das BUrlG ist ein kurzes Gesetz, dessen praktisch wichtigste Regeln nicht darin stehen. Verfall, Verjährung und die 15-Monats-Frist bei Langzeiterkrankung sind Produkte des Zusammenspiels von EuGH und BAG — mit dem Ergebnis, dass Urlaub aus lange zurückliegenden Jahren in erheblichem Umfang fortbestehen kann, wenn der Arbeitgeber seine Obliegenheiten versäumt hat. Dieser Skill berechnet den Anspruch, prüft den Verfall und beziffert die Abgeltung.
+Das BUrlG ist ein kurzes Gesetz, dessen praktisch wichtigste Regeln nicht darin stehen. Verfall, Verjährung und die 15-Monats-Frist bei Langzeiterkrankung sind Produkte des Zusammenspiels von EuGH und BAG — mit dem Ergebnis, dass Urlaub aus lange zurückliegenden Jahren in erheblichem Umfang fortbestehen kann, wenn der Arbeitgeber seine Obliegenheiten versäumt hat.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Verzichtsverbot beim Mindesturlaub (BAG 03.06.2025).
-## Eingaben
 
-- Beschäftigungsdauer, Eintrittsdatum, ggf. Beendigungsdatum und -grund
-- Vertraglich, tariflich oder betrieblich vereinbarter Urlaub — mit dem entscheidenden Punkt: Ist der **Mehrurlaub vom gesetzlichen Urlaub eigenständig geregelt**?
-- Verteilung der Arbeitszeit: Zahl der Arbeitstage pro Woche, Änderungen im Jahresverlauf, Teilzeit
-- Genommene Urlaubstage je Kalenderjahr, dokumentierte Anträge und Ablehnungen
-- Arbeitsunfähigkeitszeiten mit Beginn und Ende; durchgehende Langzeiterkrankung?
-- **Hat der Arbeitgeber jährlich individuell aufgefordert und auf den Verfall hingewiesen?** Wenn ja: Datum, Form, Nachweis
-- Ruhenstatbestände: Elternzeit ([§ 17 BEEG](https://www.gesetze-im-internet.de/beeg/__17.html)), Pflegezeit, Sabbatical, Bezug von Krankengeld
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Ob alter Urlaub noch besteht, hängt fast immer an der Hinweisobliegenheit des Arbeitgebers und an Krankheitszeiten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert BUrlG-Normen mit URL, die Richtlinie 2003/88/EG und die EuGH-/BAG-Linien zu Verfall, Verjährung und Langzeiterkrankung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt die Urlaubskontenaufstellung, das Hinweisschreiben oder die Zahlungsklage.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Umrechnung, Verfallsvoraussetzungen, Ausschlussfristen und Bezifferung.
+- **Hat der Arbeitgeber jährlich individuell aufgefordert und auf den Verfall hingewiesen?** ohne Hinweis verfällt der Urlaub nicht; wenn ja: Datum, Form, Nachweis.
+- **Arbeitsunfähigkeitszeiten mit Beginn und Ende; durchgehende Langzeiterkrankung?** dann gilt die 15-Monats-Frist statt des regulären Verfalls.
+- **Ist der Mehrurlaub vom gesetzlichen Urlaub eigenständig geregelt?** nur dann gelten für vertraglichen, tariflichen oder betrieblichen Urlaub abweichende Verfallsregeln.
+- **Verteilung der Arbeitszeit:** Zahl der Arbeitstage pro Woche, Änderungen im Jahresverlauf, Teilzeit bestimmen die Umrechnung.
+
+Hilfreich, aber nicht entscheidend: Beschäftigungsdauer, Eintrittsdatum, ggf. Beendigungsdatum und -grund, genommene Urlaubstage je Kalenderjahr, dokumentierte Anträge und Ablehnungen, Ruhenstatbestände (Elternzeit ([§ 17 BEEG](https://www.gesetze-im-internet.de/beeg/__17.html)), Pflegezeit, Sabbatical, Bezug von Krankengeld).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

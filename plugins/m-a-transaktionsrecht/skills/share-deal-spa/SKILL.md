@@ -1,6 +1,6 @@
 ---
 name: share-deal-spa
-description: "Gestaltung und Prüfung des Anteilskaufvertrags über GmbH-Geschäftsanteile (Share Deal / SPA) – notarielle Form der Abtretung § 15 Abs. 3 GmbHG und der Verpflichtung § 15 Abs. 4 GmbHG mit Heilung durch den Abtretungsvertrag, Bestimmtheit des Kaufgegenstands, Kaufpreismechanik (Locked Box, Closing Accounts, Earn-out), aufschiebende Bedingungen und Signing/Closing-Struktur, Gesellschafterliste § 40 GmbHG, Legitimationswirkung § 16 Abs. 1 GmbHG, gutgläubiger Erwerb § 16 Abs. 3 GmbHG und Vinkulierung § 15 Abs. 5 GmbHG. Use when ein GmbH-Anteilskaufvertrag entworfen, verhandelt, auf Formwirksamkeit geprüft oder eine Closing-Checkliste erstellt werden soll."
+description: "Gestaltet und prüft den Kaufvertrag über GmbH-Anteile: Beurkundung (§ 15 Abs. 3, § 15 Abs. 4 GmbHG), Locked Box oder Closing Accounts, Bedingungen, Gesellschafterliste (§ 40 GmbHG). Use when GmbH-Anteile gekauft oder verkauft werden und ein SPA zu entwerfen oder prüfen ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Der Share Deal überträgt das Unternehmen mittelbar durch Übertragung der Geschäftsanteile — der Rechtsträger bleibt identisch, sämtliche Verträge, Genehmigungen und Verbindlichkeiten laufen unverändert weiter. Das ist die Stärke der Struktur und zugleich ihr Risiko: Der Käufer erwirbt jede Altlast mit. Dieser Skill baut den **Anteilskaufvertrag (Share Purchase Agreement, SPA)** auf, sichert die **notarielle Form** und strukturiert **Signing und Closing**.
 
-## Eingaben
+## Zuerst klären
 
-- Zielgesellschaft: Rechtsform, Registergericht und HRB-Nummer, Stammkapital, aktuelle Gesellschafterliste
-- Verkäuferstruktur: ein oder mehrere Verkäufer, gesamtschuldnerisch oder pro rata haftend, Familienstand und güterrechtliche Zustimmung (§ 1365 BGB)
-- Kaufgegenstand: laufende Nummern der Geschäftsanteile nach der im Handelsregister aufgenommenen Liste, Nennbeträge, Gewinnbezugsrecht ab welchem Stichtag
-- Kaufpreismechanik: Locked Box (mit Locked-Box-Datum) oder Closing Accounts, Earn-out-Parameter, Escrow
-- Gesellschaftsvertrag: Vinkulierung, Vorerwerbsrechte, Andienungspflichten, Nachfolgeklauseln
-- Aufschiebende Bedingungen: Fusionskontrolle, Investitionsprüfung (AWV), Gremienzustimmungen, Change-of-Control-Konsente
-- Fristen: Long-Stop-Date, Closing-Termin, Wiedervorlage für Rücktrittsrechte
+Das Ergebnis hängt an Zielgesellschaft, Gesellschaftsvertrag und Kaufpreismechanik. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zielgesellschaft mit aktueller Gesellschafterliste:** nur so lassen sich die Anteile nach laufenden Nummern bestimmt bezeichnen und der Gutglaubenserwerb prüfen.
+- **Gesellschaftsvertrag:** Vinkulierung, Vorerwerbs- und Andienungsrechte können die Abtretung blockieren.
+- **Kaufpreismechanik:** Locked Box oder Closing Accounts bestimmen Leakage-Schutz und Anpassungsmechanik.
+- **Aufschiebende Bedingungen:** Fusionskontrolle, Investitionsprüfung und Gremienzustimmungen bestimmen Struktur und Long-Stop-Date.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 15, 16, 40 GmbHG, die Formrechtsprechung zum Gesamtbeurkundungsgrundsatz und Kommentarstellen zur Vinkulierung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) entwirft Kaufgegenstand, Kaufpreisklausel, Closing-Conditions und Closing Actions und formuliert die Vollzugsbestätigung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Formwirksamkeit, Vollständigkeit der Anlagen, Gesellschafterlisten-Kette und ob jede Closing Condition einen Verantwortlichen und ein Datum hat.
+Hilfreich, aber nicht entscheidend: Verkäuferstruktur und güterrechtliche Zustimmung (§ 1365 BGB), Gewinnbezugsstichtag, Earn-out und Escrow, Closing-Termin und Fristen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

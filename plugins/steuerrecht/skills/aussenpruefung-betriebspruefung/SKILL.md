@@ -1,7 +1,11 @@
 ---
 name: aussenpruefung-betriebspruefung
-description: "Begleitung einer Außenprüfung (Betriebsprüfung) nach §§ 193 ff. AO im reformierten Recht seit 2025 – Prüfungsanordnung § 196, Vorlagefristen und Prüfungsschwerpunkte § 197, Zwischengespräche und Kooperationsvereinbarung § 199 Abs. 2, qualifiziertes Mitwirkungsverlangen mit Mitwirkungsverzögerungsgeld und Zuschlag § 200a, Teilabschlussbescheid § 180 Abs. 1a, Fünf-Jahres-Grenze der Ablaufhemmung § 171 Abs. 4 S. 3 AO, Datenzugriff § 147 Abs. 6 AO, Schätzung § 162 AO, Schlussbesprechung § 201 AO, Außenprüfungsordnung (ApO) 2026. Use when ein Mandant eine Prüfungsanordnung erhalten hat, ein Mitwirkungsverlangen eingeht oder die Schlussbesprechung vorbereitet wird."
+description: "Begleitet eine Betriebsprüfung nach §§ 193 ff. AO: Prüfungsanordnung, qualifiziertes Mitwirkungsverlangen mit Verzögerungsgeld (§ 200a AO), Teilabschlussbescheid, Ablaufhemmung, Schlussbesprechung. Use when eine Prüfungsanordnung eingeht oder eine Betriebsprüfung läuft."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,20 +16,19 @@ test: ./test.md
 
 ## Zweck
 
-Die Außenprüfung entscheidet regelmäßig über sechs- bis siebenstellige Mehrergebnisse. Seit der Reform hat die Finanzverwaltung harte Sanktionsinstrumente für verzögerte Mitwirkung (§ 200a AO), zugleich aber eine zeitliche Obergrenze für die Ablaufhemmung (§ 171 Abs. 4 S. 3 AO). Fehler in Mitwirkung und Verfahrensführung führen zu Schätzungen oder Verzögerungsgeldern, deren Bekämpfung im Einspruchs- und Klageverfahren aufwendig ist. Dieser Skill begleitet von der Prüfungsanordnung bis zur Schlussbesprechung und zum Prüfungsbericht.
+Die Außenprüfung entscheidet regelmäßig über sechs- bis siebenstellige Mehrergebnisse. Seit der Reform hat die Finanzverwaltung harte Sanktionsinstrumente für verzögerte Mitwirkung (§ 200a AO), zugleich aber eine zeitliche Obergrenze für die Ablaufhemmung (§ 171 Abs. 4 S. 3 AO). Fehler in Mitwirkung und Verfahrensführung führen zu Schätzungen oder Verzögerungsgeldern, deren Bekämpfung im Einspruchs- und Klageverfahren aufwendig ist.
 
-## Eingaben
+## Zuerst klären
 
-- Prüfungsanordnung (Datum der Bekanntgabe, Prüfer, Zeitraum, Steuerarten, angekündigte Prüfungsschwerpunkte, Vorlageverlangen)
-- Entstehungsjahre der geprüften Steuern (vor oder nach dem 01.01.2025?)
-- Größenklasse und Anschlussprüfung (Großbetrieb / Mittel / Klein)
-- Buchführungssystem (DATEV o. a.), GoBD-Verfahrensdokumentation, Tax-Compliance-Management-System
-- Vorgeschichte (frühere Prüfungen, offene Punkte, Rahmenvereinbarungen)
-- Eingegangene Mitwirkungsverlangen (einfach / qualifiziert nach § 200a AO) mit Fristen
+Welche Regeln gelten und welche Sanktionen drohen, hängt an den geprüften Jahren und an bereits eingegangenen Mitwirkungsverlangen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Prüfungsanordnung (Datum der Bekanntgabe, Prüfer, Zeitraum, Steuerarten, angekündigte Prüfungsschwerpunkte, Vorlageverlangen):** begrenzt Prüfungsumfang und Sperrwirkung für eine Selbstanzeige.
+- **Entstehungsjahre der geprüften Steuern (vor oder nach dem 01.01.2025?):** entscheiden, ob das reformierte Recht samt § 200a AO gilt.
+- **Eingegangene Mitwirkungsverlangen (einfach / qualifiziert nach § 200a AO) mit Fristen:** beim qualifizierten Verlangen drohen Mitwirkungsverzögerungsgeld und Zuschlag.
 
-Ein **Zeitlich-Anwendungs-Prüfer** ordnet jedes Prüfungsjahr dem alten oder neuen Recht zu. Ein **Verfahrens-Prüfer** führt Fristen (Vorlagefrist, Monatsfrist des § 200a AO, Einspruchsfristen) und Ablaufhemmung. Ein **Sachverhalts-Prüfer** bereitet die Risikofelder vor und plant Datenzugriff und Dokumentation. Ein **Straf-Prüfer** beobachtet laufend, ob ein steuerstrafrechtlicher Anfangsverdacht entsteht (§ 10 der Außenprüfungsordnung, § 397 AO), und stimmt Selbstanzeige- oder Berichtigungsfragen mit der Strafverteidigung ab.
+Hilfreich, aber nicht entscheidend: Größenklasse und Anschlussprüfung (Großbetrieb / Mittel / Klein), Buchführungssystem (DATEV o. a.), GoBD-Verfahrensdokumentation, Tax-Compliance-Management-System, Vorgeschichte (frühere Prüfungen, offene Punkte, Rahmenvereinbarungen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

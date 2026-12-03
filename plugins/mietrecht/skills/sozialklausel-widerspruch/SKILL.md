@@ -1,7 +1,11 @@
 ---
 name: sozialklausel-widerspruch
-description: "Sozialklausel und Widerspruch gegen die ordentliche Kündigung von Wohnraum – Härtegründe und Interessenabwägung § 574 BGB, fehlender angemessener Ersatzwohnraum § 574 Abs. 2 BGB, Fortsetzung des Mietverhältnisses § 574a BGB, Form und Frist des Widerspruchs § 574b BGB, Fortsetzung nach Wegfall der Härte § 574c BGB, Unabdingbarkeit § 574 Abs. 4 BGB, Verhältnis zur Räumungsklage und zur Räumungsfrist § 721 ZPO. Use when ein Mieter einer ordentlichen Kündigung widersprechen und Fortsetzung verlangen will oder ein Vermieter die Erfolgsaussichten eines Härteeinwands bewertet."
+description: "Strukturiert den Widerspruch gegen eine wirksame ordentliche Kündigung nach der Sozialklausel (§§ 574–574c BGB): Härtegründe, Ersatzwohnraum, Interessenabwägung, Form und Frist. Use when ein Mieter wegen Alter, Krankheit oder fehlender Ersatzwohnung trotz Kündigung bleiben will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,18 @@ test: ./test.md
 
 Die Sozialklausel ist die letzte Verteidigungslinie des Mieters: Sie greift erst, wenn die Kündigung **wirksam** ist. Sie beseitigt die Kündigung nicht, sondern verlangt die **Fortsetzung** des Mietverhältnisses — befristet oder unbefristet. Diese Skill strukturiert die Härtegründe, führt die zweiseitige Interessenabwägung, wahrt die Form- und Fristerfordernisse des § 574b BGB und ordnet den Widerspruch prozessual in das Räumungsverfahren ein.
 
-## Eingaben
+## Zuerst klären
 
-- **Kündigungsschreiben**: Kündigungsart, Grund, Zugangsdatum, Beendigungszeitpunkt, Hinweis nach § 568 Abs. 2 BGB
-- **Persönliche Lage** des Mieters und aller Haushaltsangehörigen: Alter, Gesundheit (ärztliche Atteste), Behinderung, Pflegebedürftigkeit, Schwangerschaft, Schulsituation der Kinder
-- **Mietdauer** und Verwurzelung im Wohnumfeld (soziales Netz, Betreuung, Arbeitsplatznähe)
-- **Wirtschaftliche Lage**: Einkommen, Leistungsbezug, Angemessenheitsgrenzen des Sozialleistungsträgers
-- **Ersatzwohnraumsuche**: Zahl und Ergebnis der Bewerbungen, Zeitraum, Dokumentation
-- **Vermieterinteressen**: Dringlichkeit des Eigenbedarfs, wirtschaftliche Nachteile, Alternativwohnungen im Bestand
+Die Abwägung entscheidet sich an der Schwere der Härte, an der Ersatzwohnraumsuche und an der Widerspruchsfrist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kündigungsschreiben: Kündigungsart, Grund, Zugangsdatum, Beendigungszeitpunkt, Hinweis nach § 568 Abs. 2 BGB:** fehlt der rechtzeitige Hinweis, kann der Widerspruch noch im ersten Termin des Räumungsrechtsstreits erklärt werden; bei fristloser Kündigung gilt die Sozialklausel nicht.
+- **Persönliche Lage des Mieters und aller Haushaltsangehörigen:** Alter, Gesundheit (ärztliche Atteste), Behinderung, Pflegebedürftigkeit, Schwangerschaft, Schulsituation der Kinder sind die Härtegründe.
+- **Ersatzwohnraumsuche: Zahl und Ergebnis der Bewerbungen, Zeitraum, Dokumentation:** fehlender angemessener Ersatzwohnraum ist eigener Härtegrund nach § 574 Abs. 2 BGB.
+- **Vermieterinteressen: Dringlichkeit des Eigenbedarfs, wirtschaftliche Nachteile, Alternativwohnungen im Bestand:** die Gegenseite der Abwägung.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Vorfragen-Prüfer** klärt zuerst, ob überhaupt eine ordentliche Kündigung vorliegt — gegen die außerordentliche fristlose Kündigung ist der Widerspruch gesperrt. Ein **Härte-Sammler** trägt die Härtegründe belegt zusammen und trennt Behauptung von Nachweis. Ein **Abwägungs-Prüfer** stellt Mieter- und Vermieterinteressen gegenüber. Ein **Form-Prüfer** sichert Schriftform, Frist und Begründung nach § 574b BGB. Ein **Prozess-Prüfer** verknüpft das Ergebnis mit Räumungsklage, Räumungsfrist und Vollstreckungsschutz.
+Hilfreich, aber nicht entscheidend: **Mietdauer** und Verwurzelung im Wohnumfeld (soziales Netz, Betreuung, Arbeitsplatznähe), **Wirtschaftliche Lage** (Einkommen, Leistungsbezug, Angemessenheitsgrenzen des Sozialleistungsträgers).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: unternehmenssanktion-130-owig
-description: "Sanktionierung von Unternehmen nach dem OWiG – Aufsichtspflichtverletzung § 130 OWiG mit Anknüpfungspflicht, erforderlichen Aufsichtsmaßnahmen und Kausalitätserfordernis, Verbandsgeldbuße § 30 OWiG mit Anknüpfungstat, Adressatenkreis, Bußgeldrahmen von bis zu zehn Millionen Euro bei vorsätzlicher Straftat und fünf Millionen Euro bei Fahrlässigkeit, Zumessung § 17 OWiG mit Compliance als Zumessungsfaktor, Abschöpfung des wirtschaftlichen Vorteils und Einziehung sowie Rechtsnachfolge § 30 Abs. 2a OWiG. Use when ein Bußgeldrisiko des Unternehmens nach einer Mitarbeitertat zu bewerten, eine Compliance-Organisation als Entlastung darzustellen oder eine Verbandsgeldbuße abzuwehren ist."
+description: "Sanktioniert Unternehmen nach OWiG: Aufsichtspflichtverletzung (§ 130 OWiG), Verbandsgeldbuße (§ 30 OWiG) bis 10 Mio. EUR, Zumessung und Abschöpfung (§ 17 OWiG), Compliance als Milderung, Rechtsnachfolge. Use when gegen ein Unternehmen wegen Taten von Mitarbeitern ein Bußgeld droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -18,19 +18,18 @@ Das deutsche Recht kennt keine Unternehmensstrafe. Es kennt aber mit §§ 30, 13
 
 **Gesetzgebungsstand, ehrlich benannt:** Ein Verbandssanktionengesetz ist wiederholt vorgeschlagen und **nicht in Kraft getreten**. §§ 30, 130 OWiG sind und bleiben das geltende Recht. Aussagen über anhängige oder angekündigte Reformvorhaben sind `[unverifiziert – prüfen]` und vor jeder Verwendung am aktuellen Gesetzgebungsstand zu überprüfen.
 
-## Eingaben
+## Zuerst klären
 
-- Die Anknüpfungstat: Straftat oder Ordnungswidrigkeit, Zeitpunkt, handelnde Person
-- Stellung der handelnden Person: Organ, Vorstand, vertretungsberechtigter Gesellschafter, Generalbevollmächtigter, Prokurist, Person in leitender Stellung, einfacher Mitarbeiter
-- Betriebsbezogene Pflicht, deren Verletzung im Raum steht
-- Bestehende Aufsichtsorganisation: Zuständigkeiten, Delegation, Schulungen, Kontrollen, Hinweisgebersystem, Dokumentation
-- Wirtschaftlicher Vorteil aus der Tat, brutto und netto
-- Kooperationsverhalten: Selbstanzeige, Internal Investigation, Herausgabe von Unterlagen
-- Umwandlungs- oder Übernahmevorgänge nach der Tat (Rechtsnachfolge)
+Das Ergebnis hängt an der Anknüpfungstat und an der Stellung des Handelnden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anknüpfungstat:** Straftat oder Ordnungswidrigkeit, Zeitpunkt und Täter bestimmen Bußgeldrahmen und Verjährung.
+- **Stellung der handelnden Person:** nur Leitungspersonen lösen § 30 OWiG unmittelbar aus, sonst führt der Weg über § 130 OWiG.
+- **Bestehende Aufsichtsorganisation:** sie entscheidet, ob die erforderliche Aufsicht verletzt ist, und wirkt bei der Zumessung.
+- **Wirtschaftlicher Vorteil:** er bestimmt die Abschöpfung über § 17 Abs. 4 OWiG.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet die Anknüpfungstat zu und belegt Adressatenkreis und Bußgeldrahmen. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) stellt die Aufsichtsorganisation gegen die Anforderungen des § 130 OWiG und entwirft die Stellungnahme an die Bußgeldbehörde. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft, ob Kausalität, Zumessung und Abschöpfung getrennt behandelt sind und ob die Aussage zum Gesetzgebungsstand korrekt markiert ist.
+Hilfreich, aber nicht entscheidend: betroffene betriebsbezogene Pflicht, Kooperationsverhalten (Selbstanzeige, Internal Investigation, Herausgabe), Umwandlungen oder Übernahmen nach der Tat.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

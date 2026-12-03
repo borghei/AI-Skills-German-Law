@@ -1,7 +1,7 @@
 {
   "name": "strafrecht",
-  "version": "0.5.0",
-  "description": "Strafrecht – Strafbefehl-Verteidigung (§§ 407 ff. StPO), Akteneinsicht und -aufbereitung, OWi-Verkehrsrecht, Beschuldigtenbelehrung § 136 StPO, Beweisverwertungsverbote.",
+  "version": "1.0.0",
+  "description": "Strafverteidigung: Strafbefehl §§ 407 ff. StPO, Akteneinsicht § 147 StPO, Vernehmung und Beweisverwertungsverbote, Durchsuchung, Untersuchungshaft, Einstellung §§ 153 ff. StPO, Berufung, Revision, Wiederaufnahme.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

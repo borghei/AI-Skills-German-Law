@@ -1,7 +1,11 @@
 ---
 name: e-commerce-pflichten
-description: "Prüfung der Pflichten eines Online-Shops im elektronischen Geschäftsverkehr: allgemeine Pflichten (§ 312i BGB), besondere Verbraucherpflichten und Button-Lösung (§ 312j BGB) sowie Widerrufsrecht (§ 312g, § 355 BGB), inklusive der Folgen von Verstößen. Use when ein Online-Shop oder Bestellprozess auf gesetzliche Pflichten und Abmahnrisiken geprüft werden soll."
+description: "Prüft einen Online-Shop auf gesetzliche Pflichten: allgemeine Pflichten und Eingabefehler-Korrektur (§ 312i BGB), Button-Lösung (§ 312j BGB), Widerrufsrecht (§§ 312g, 355 BGB), Abmahnrisiko. Use when ein Shop oder Bestellprozess live geht oder eine Abmahnung wegen des Checkouts droht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Online-Shops unterliegen einem dichten Pflichtenprogramm. Verstöße sind nicht nur abmahnfähig, sondern können dazu führen, dass der Vertrag gar nicht oder das Widerrufsrecht stark verlängert zustande kommt. Dieser Skill prüft einen Bestellprozess entlang der allgemeinen Pflichten (**§ 312i BGB**), der besonderen Verbraucherpflichten samt **Button-Lösung** (**§ 312j BGB**) und des Widerrufsrechts (**§ 312g BGB**, **§ 355 BGB**) und benennt die zivil- und wettbewerbsrechtlichen Folgen.
 
-## Eingaben
+## Zuerst klären
 
-- Shop-Typ und Vertragsgegenstand (Waren, digitale Inhalte, Dienstleistungen, Abonnement)
-- Adressatenkreis (B2C / B2B / gemischt)
-- Bestellstrecke (Warenkorb, Bestellübersicht, Button-Beschriftung)
-- Pflichtangaben vor Bestellung (Gesamtpreis, Lieferbeschränkungen, Zahlarten)
-- Widerrufsbelehrung und Muster-Widerrufsformular vorhanden?
-- Bestätigungsmail / Eingangsbestätigung eingerichtet?
+Am stärksten bestimmt das Ergebnis, ob der Shop an Verbraucher verkauft. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Adressatenkreis (B2C, B2B, gemischt):** Button-Lösung und Widerrufsrecht gelten nur gegenüber Verbrauchern.
+- **Bestellstrecke (Warenkorb, Bestellübersicht, Button-Beschriftung):** ein falsch beschrifteter Button verhindert nach § 312j Abs. 4 BGB den Vertragsschluss.
+- **Widerrufsbelehrung und Muster-Widerrufsformular:** fehlen sie, verlängert sich die Widerrufsfrist und es droht eine Abmahnung.
 
-Die Prüfung verteilt sich auf drei Rollen. Ein **Prozess-Agent** geht die Bestellstrecke technisch durch und prüft die allgemeinen Pflichten nach § 312i BGB (Korrekturmöglichkeit bei Eingabefehlern, Zugangsbestätigung, abrufbare Vertragsbedingungen). Ein **Verbraucher-Agent** prüft die besonderen Pflichten nach § 312j BGB — unmittelbar vor Bestellung hervorgehobene Pflichtangaben und die Button-Lösung („zahlungspflichtig bestellen") — und stellt fest, ob überhaupt ein wirksamer Vertrag zustande kommt. Ein **Widerrufs-Agent** prüft Bestehen, Belehrung und Fristlauf des Widerrufsrechts (§ 312g, § 355 BGB) und etwaige Ausschlüsse. Eine zusammenführende Bewertung leitet daraus zivilrechtliche Folgen und Abmahnrisiken ab. Zitierte Gerichtsentscheidungen werden verifiziert oder mit `[unverifiziert – prüfen]` markiert (Zero-Fabrication).
+Hilfreich, aber nicht entscheidend: Shop-Typ und Vertragsgegenstand (Waren, digitale Inhalte, Dienstleistungen, Abonnement), Pflichtangaben vor Bestellung (Gesamtpreis, Lieferbeschränkungen, Zahlarten), Eingangsbestätigung per E-Mail.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

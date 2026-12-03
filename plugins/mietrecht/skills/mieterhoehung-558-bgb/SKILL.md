@@ -1,7 +1,11 @@
 ---
 name: mieterhoehung-558-bgb
-description: "Mieterhöhung auf die ortsübliche Vergleichsmiete nach § 558 BGB – aus beiden Perspektiven: Vermieter-Entwurf und Mieter-Wirksamkeitsprüfung. Wartezeit und Jahressperre § 558 Abs. 1 BGB, ortsübliche Vergleichsmiete § 558 Abs. 2 BGB, Kappungsgrenze § 558 Abs. 3 BGB, Begründungsmittel § 558a BGB (Mietspiegel, Sachverständigengutachten, drei Vergleichswohnungen, Mietdatenbank), qualifizierter Mietspiegel §§ 558c–558e BGB, Zustimmungs- und Klagefrist § 558b BGB, Abgrenzung zur Modernisierungsmieterhöhung § 559 BGB, Mietpreisbremse §§ 556d ff. BGB, Mitteilungspflicht § 558a Abs. 3 BGB. Rechtsstand: Oktober 2026. Use when ein Vermieter ein Mieterhöhungsverlangen gestaltet oder ein Mieter ein empfangenes Verlangen auf Wirksamkeit, Höhe und Fristen prüft."
+description: "Entwirft oder prüft ein Mieterhöhungsverlangen auf die ortsübliche Vergleichsmiete (§§ 558, 558a BGB) mit Wartezeit, Kappungsgrenze und Mietspiegel. Use when ein Vermieter die Miete an den Mietspiegel anpassen will oder ein Mieter ein Zustimmungsverlangen erhalten hat."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -14,19 +18,18 @@ Die Mieterhöhung auf die ortsübliche Vergleichsmiete ist formstreng und zweise
 
 **Rechtsstand: Oktober 2026.** Die Kappungsgrenze (20 % / 15 %) und die Mietspiegelregeln sind durch den anhängigen Regierungsentwurf BT-Drs. 21/6807 nicht berührt; der Entwurf erlaubt lediglich, für die Mietspiegelerstellung Daten der Grundsteuerbehörden zu nutzen (Art. 238 EGBGB-E).
 
-## Eingaben
+## Zuerst klären
 
-- **Perspektive**: Vermieter-Entwurf oder Mieter-Prüfung eines empfangenen Verlangens
-- Das **Verlangen** im Wortlaut (bei Mieter-Prüfung), Datum des **Zugangs**, Form (Brief / E-Mail / Textform)
-- **Aktuelle Nettokaltmiete** und Datum der **letzten Mieterhöhung** bzw. des Mietbeginns
-- Wohnungsfläche, Wohnlage, Baujahr, Ausstattung, energetische Beschaffenheit
-- **Begründungsmittel**: Mietspiegel der Gemeinde / Sachverständigengutachten / drei Vergleichswohnungen / Mietdatenbank
-- Frühere Erhöhungen der letzten drei Jahre (für die Kappungsgrenze)
-- Ist der Ort **Mietpreisbremsen-Gebiet** ([§ 556d BGB](https://www.gesetze-im-internet.de/bgb/__556d.html), landesrechtliche Verordnung)?
+Das Ergebnis hängt an Perspektive, Fristen und dem Begründungsmittel. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Perspektive:** Vermieter-Entwurf oder Mieter-Prüfung eines empfangenen Verlangens bestimmt den Aufbau.
+- **Aktuelle Nettokaltmiete und Datum der letzten Mieterhöhung bzw. des Mietbeginns:** mit den früheren Erhöhungen der letzten drei Jahre entscheiden sie über Jahressperre und Kappungsgrenze.
+- **Das Verlangen im Wortlaut (bei Mieter-Prüfung), Datum des Zugangs, Form (Brief / E-Mail / Textform):** ein formfehlerhaftes Verlangen setzt keine Zustimmungsfrist in Gang.
+- **Begründungsmittel:** Mietspiegel der Gemeinde / Sachverständigengutachten / drei Vergleichswohnungen / Mietdatenbank; ein qualifizierter Mietspiegel löst die Vermutungswirkung aus.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Form-Prüfer** beurteilt zuerst allein die Wirksamkeit des Verlangens — Textform, Adressierung, Begründungsmittel, Bestimmtheit — ohne jeden Blick auf die Höhe. Erst wenn das Verlangen formwirksam ist, bewertet ein **Materiell-Prüfer** die geforderte Miete an ortsüblicher Vergleichsmiete und Kappungsgrenze. Ein **Fristen-Prüfer** kontrolliert Jahressperre, 15-Monats-Frist, Überlegungs- und Klagefrist. Ein **Abgrenzungs-Prüfer** untersucht quer, ob in Wahrheit eine Modernisierungsmieterhöhung nach § 559 BGB vorliegt, die einem anderen Regime folgt. Die häufigste Fehlerquelle — Vermengung von Form- und Begründetheitsfrage — wird durch diese Trennung strukturell ausgeschlossen.
+Hilfreich, aber nicht entscheidend: Wohnungsfläche, Wohnlage, Baujahr, Ausstattung, energetische Beschaffenheit; ob der Ort **Mietpreisbremsen-Gebiet** ist ([§ 556d BGB](https://www.gesetze-im-internet.de/bgb/__556d.html), landesrechtliche Verordnung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

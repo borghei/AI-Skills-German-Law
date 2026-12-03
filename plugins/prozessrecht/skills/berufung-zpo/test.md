@@ -16,7 +16,7 @@ must_cite:
 must_appear:
   - "Statthaftigkeit"
   - "Beschwer"
-  - "600 EUR"
+  - "1.000 EUR"
   - "ein Monat"
   - "Berufungsbegründung"
   - "Rechtsverletzung"

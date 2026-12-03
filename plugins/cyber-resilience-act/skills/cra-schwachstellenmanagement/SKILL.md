@@ -1,7 +1,11 @@
 ---
 name: cra-schwachstellenmanagement
-description: "Aufbau und Prüfung des Schwachstellenmanagements nach Anhang I Teil II VO (EU) 2024/2847 – Politik zur koordinierten Schwachstellenoffenlegung (CVD-Policy), Kontaktstelle und Eingangskanäle für Meldungen, Triage und Bewertung, Behebung durch Sicherheitsupdates, sichere Update-Verteilung mit Signatur, öffentliche Offenlegung behobener Schwachstellen und Security Advisories, Koordinierung mit CSIRT, BSI und CVE-Vergabe sowie die Schnittstellen zur Meldepflicht nach Art. 14 CRA, zu NIS2 und zur reformierten Produkthaftung ab dem 09.12.2026. Use when ein Hersteller eine CVD-Policy einführen, seinen Schwachstellenprozess CRA-fest machen oder eine eingehende Schwachstellenmeldung eines Sicherheitsforschers rechtlich und prozessual behandeln muss."
+description: "Baut Schwachstellenmanagement nach Anhang I Teil II VO (EU) 2024/2847 auf: CVD-Policy, Eingangskanal, Triage, Updates, Advisories, Schnittstelle zu Art. 14 CRA. Use when wir eine CVD-Policy einführen, den Schwachstellenprozess CRA-fest machen oder eine Schwachstellenmeldung erhalten haben."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -20,19 +24,17 @@ test: ./test.md
 >
 > **Sanktionsrahmen:** Verstöße gegen die grundlegenden Anforderungen einschließlich Anhang I Teil II sind mit **bis zu 15 Mio. EUR oder 2,5 % des weltweiten Jahresumsatzes** bewehrt, je nachdem, welcher Betrag höher ist (Art. 64 CRA).
 
-## Eingaben
+## Zuerst klären
 
-- Produktportfolio mit Versionen, Unterstützungszeiträumen und Einstufung aus dem CRA-Produktinventar
-- Vorhandene SBOM je Produktversion, Format und Aktualisierungsfrequenz
-- Bestehende Prozesse: Eingang von Sicherheitsmeldungen, Triage, Patch-Entwicklung, Release, Kommunikation
-- Vorhandene CVD-Policy, `security.txt`, Bug-Bounty-Programm, Kontaktadresse
-- Update-Infrastruktur: Signaturverfahren, Verteilkanäle, Rollback, Erreichbarkeit von Offline-Installationen
-- Konkrete eingehende Meldung, sofern vorhanden: Melder, Datum, Inhalt, Offenlegungsfrist des Melders
-- Parallele Pflichtenkreise: NIS2-Einrichtung? DORA? Produkthaftungsrisiko?
+Ob ein System aufgebaut oder eine konkrete Meldung bearbeitet wird, bestimmt das Ergebnis am stärksten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete eingehende Meldung:** Melder, Datum, Inhalt und Offenlegungsfrist des Melders setzen den Zeitplan und können die Meldepflicht nach Art. 14 CRA auslösen.
+- **Bestehende Prozesse:** Eingang, Triage, Patch und Release zeigen, wo Anhang I Teil II nicht erfüllt ist.
+- **SBOM je Produktversion:** ohne sie lässt sich die Betroffenheit von Komponenten nicht bestimmen.
 
-Drei gedankliche Rollen strukturieren die Arbeit. Ein **Prozess-Architekt** entwirft und prüft den Ablauf von der Eingangsstelle über Triage und Behebung bis zur Offenlegung und verankert ihn organisatorisch mit Rollen, Vertretung und Erreichbarkeit. Ein **Triage-Analyst** bewertet die einzelne Schwachstelle nach Ausnutzbarkeit, Schwere und Betroffenheit des Portfolios — er entscheidet insbesondere, ob eine **aktive Ausnutzung** vorliegt und damit der Meldeauslöser des Art. 14 CRA erreicht ist, und übergibt in diesem Fall unverzüglich an den Skill `cra-meldepflichten`. Ein **Kommunikations-Redakteur** verantwortet die Außendarstellung: Antwort an den Melder, Nutzerinformation, Security Advisory nach Bereitstellung des Updates und Abstimmung mit CSIRT und CVE-Vergabestelle. Der Triage-Analyst ist der zeitkritische Pfad; seine Entscheidung darf nicht auf die Patch-Entwicklung warten.
+Hilfreich, aber nicht entscheidend: Produktportfolio mit Unterstützungszeiträumen und Einstufung, vorhandene CVD-Policy, security.txt, Bug-Bounty, Update-Infrastruktur (Signatur, Verteilung, Rollback), parallele Pflichten (NIS2, DORA, Produkthaftung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

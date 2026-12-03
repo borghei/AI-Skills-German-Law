@@ -1,6 +1,6 @@
 ---
 name: betriebsratswahl-anfechtung
-description: "Anfechtung und Nichtigkeit der Betriebsratswahl nach den regelmäßigen Wahlen 2026 – Wahlzeitraum § 13 BetrVG, Wahlberechtigung und Wählbarkeit §§ 7, 8 BetrVG, Betriebsratsgröße § 9 BetrVG, Wahlgrundsätze und vereinfachtes Verfahren §§ 14, 14a BetrVG, Geschlechterquote § 15 Abs. 2 BetrVG, Wahlvorstand §§ 16–18 BetrVG, Anfechtung § 19 BetrVG mit Zwei-Wochen-Frist ab Bekanntgabe des Wahlergebnisses und Einspruchserfordernis gegen die Wählerliste § 19 Abs. 3 BetrVG, Nichtigkeit bei grobem und offensichtlichem Verstoß, Beschlussverfahren §§ 2a, 80 ff. ArbGG, Vollmacht bei Anfechtung durch Vertreter (BAG 28.01.2026), Wahlschutz § 20 BetrVG und Sonderkündigungsschutz § 15 Abs. 3–3b KSchG. Use when eine Betriebsratswahl angefochten, verteidigt oder auf Nichtigkeit geprüft wird."
+description: "Prüft eine Betriebsratswahl auf Anfechtbarkeit (Zwei-Wochen-Frist, § 19 BetrVG) und Nichtigkeit und strukturiert das Beschlussverfahren (§§ 2a, 80 ff. ArbGG). Use when eine Betriebsratswahl angefochten, verteidigt oder auf Wahlfehler geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,23 +14,22 @@ test: ./test.md
 
 ## Zweck
 
-Die regelmäßigen Betriebsratswahlen fanden vom 01.03. bis 31.05.2026 statt. Die zweiwöchigen Anfechtungsfristen sind damit für fast alle Betriebe abgelaufen; offen sind laufende Anfechtungsverfahren, Wahlen außerhalb des regelmäßigen Zeitraums und die **nicht fristgebundene Nichtigkeit**. Dieser Skill prüft Wahlfehler, trennt Anfechtbarkeit von Nichtigkeit, berechnet die Frist deterministisch und strukturiert das Beschlussverfahren.
+Die regelmäßigen Betriebsratswahlen fanden vom 01.03. bis 31.05.2026 statt. Die zweiwöchigen Anfechtungsfristen sind damit für fast alle Betriebe abgelaufen; offen sind laufende Anfechtungsverfahren, Wahlen außerhalb des regelmäßigen Zeitraums und die **nicht fristgebundene Nichtigkeit**.
 
 > **Rechtsstand: Oktober 2026.** BetrVG und Wahlordnung seit dem Betriebsrätemodernisierungsgesetz 2021 unverändert; neu sind zwei Entscheidungen des 7. Senats vom 28.01.2026.
 
-## Eingaben
+## Zuerst klären
 
-- Datum der **Bekanntgabe des Wahlergebnisses** (Aushang nach der Wahlordnung) — Fristauslöser
-- Betrieb, Zahl der in der Regel beschäftigten Arbeitnehmer, Leiharbeitnehmer, Betriebsteile, Gemeinschaftsbetrieb
-- Wahlverfahren (normal / vereinfacht), Wahlausschreiben, Wählerliste, Einsprüche gegen die Wählerliste
-- Konkreter Wahlfehler mit Belegen
-- Anfechtende: drei Wahlberechtigte, Gewerkschaft oder Arbeitgeber; bei Vertretung: Vollmacht mit Datum
+Ob überhaupt noch angefochten werden kann, hängt am Datum der Bekanntgabe; danach bleibt nur die Nichtigkeit. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Datum der Bekanntgabe des Wahlergebnisses (Aushang nach der Wahlordnung):** Fristauslöser der Zwei-Wochen-Frist des § 19 Abs. 2 BetrVG.
+- **Konkreter Wahlfehler mit Belegen:** entscheidet zwischen Anfechtbarkeit, Nichtigkeit und unbeachtlichem Fehler ohne Einfluss auf das Ergebnis.
+- **Anfechtende:** drei Wahlberechtigte, Gewerkschaft oder Arbeitgeber; bei Vertretung die Vollmacht mit Datum, sonst ist die Anfechtung unzulässig.
+- **Einsprüche gegen die Wählerliste:** ohne Einspruch ist die Anfechtung auf fehlerhafte Wählerliste nach § 19 Abs. 3 BetrVG ausgeschlossen.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert BetrVG- und ArbGG-Normen mit URL, die Wahlordnung und die Rspr. des 7. Senats.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Anfechtungsantrag, Antragserwiderung oder Feststellungsantrag auf Nichtigkeit.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Frist, Anfechtungsbefugnis, Vollmacht und Kausalität.
+Hilfreich, aber nicht entscheidend: Betrieb, Zahl der in der Regel beschäftigten Arbeitnehmer, Leiharbeitnehmer, Betriebsteile, Gemeinschaftsbetrieb, Wahlverfahren (normal / vereinfacht), Wahlausschreiben, Wählerliste.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

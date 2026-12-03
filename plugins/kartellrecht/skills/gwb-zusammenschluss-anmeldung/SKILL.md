@@ -1,6 +1,6 @@
 ---
 name: gwb-zusammenschluss-anmeldung
-description: "Prüfung der Anmeldepflicht eines Zusammenschlusses beim Bundeskartellamt nach §§ 35 ff. GWB inkl. Umsatzschwellen § 35, Transaktionswert-Schwelle § 35 Ia, Verhältnis zur EU-FK-VO 139/2004 (One-Stop-Shop), Vorprüfung und Hauptprüfung § 40, Vollzugsverbot § 41. Use when ein M&A-Vorhaben (Anteils-/Vermögenserwerb, gemeinschaftliche Kontrolle, Joint Venture) ansteht und die kartellrechtliche Genehmigungspflicht zu klären ist."
+description: "Prüft, ob ein Zusammenschluss beim Bundeskartellamt (§§ 35 ff. GWB) oder bei der EU-Kommission (FKVO 139/2004) anzumelden ist: Umsatz- und Transaktionswertschwellen, Fristen, Vollzugsverbot (§ 41 GWB). Use when ein Unternehmenskauf, Beteiligungserwerb oder Joint Venture ansteht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill klärt vor einem geplanten Unternehmenszusammenschluss, ob eine kartellrechtliche Anmeldepflicht besteht — nach deutschem Recht beim Bundeskartellamt (§§ 35–43 GWB) oder vorrangig bei der EU-Kommission nach der EU-FK-VO 139/2004 (One-Stop-Shop). Er liefert eine Anmeldeschrift-Skizze und ein Risk-Memo zur materiellen Untersagungsprüfung und zum Vollzugsverbot. Closing vor Freigabe ist bußgeldbewehrt nach § 81 II GWB bis zu 10 % des weltweiten Konzernumsatzes — Gun-Jumping ist der zentrale Blocker.
 
-## Eingaben
+## Zuerst klären
 
-- Transaktionsstruktur (Anteilserwerb / Vermögenserwerb / gemeinschaftliche Kontrolle / Joint Venture)
-- Beteiligte Unternehmen und Konzernzugehörigkeit (verbundene Unternehmen § 36 II GWB)
-- Letztabgeschlossene Geschäftsjahre — weltweite Umsätze, EU-Umsätze, Inlandsumsätze (mindestens 3 Jahre)
-- Kaufpreis / Wert der Gegenleistung (für § 35 Ia GWB Transaktionswert-Schwelle)
-- Geplanter Signing- und Closing-Termin
-- Märkte / Tätigkeitsgebiete der Parteien (Horizontal- / Vertikal- / Konglomeratüberlappung)
-- Bei JV: Vollfunktion-/Teilfunktion-Charakter; Joint-Venture-Vereinbarungen
+Das Ergebnis hängt vor allem von den Umsätzen der beteiligten Unternehmen und vom Zusammenschlusstatbestand ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Weltweite, EU- und Inlandsumsätze der letzten abgeschlossenen Geschäftsjahre (mindestens 3 Jahre), mit Konzernzugehörigkeit (verbundene Unternehmen § 36 II GWB):** entscheiden über die Schwellen des § 35 GWB und den Vorrang der EU-FK-VO.
+- **Transaktionsstruktur (Anteilserwerb / Vermögenserwerb / gemeinschaftliche Kontrolle / Joint Venture; bei JV Vollfunktion oder Teilfunktion):** bestimmt, ob ein Zusammenschluss nach § 37 GWB bzw. Art. 3 FK-VO vorliegt.
+- **Kaufpreis / Wert der Gegenleistung:** kann über die Transaktionswert-Schwelle des § 35 Ia GWB auch ohne Umsatzschwelle anmeldepflichtig machen.
 
-Researcher liefert die einschlägigen GWB- und FK-VO-Vorschriften, BKartA-Beschlusspraxis (z. B. zu Aufgreifschwellen, Transaktionswert, Vollfunktion-JV), EuGH/EuG-Entscheidungen zur Marktabgrenzung und Untersagungspraxis sowie Kommentarstellen. Drafter erstellt eine Anmeldeschrift-Skizze (Beteiligte, Transaktion, Umsätze, Märkte, materielle Würdigung) und ein Risk-Memo mit Untersagungs-Wahrscheinlichkeit und Auflagen-Optionen. Reviewer prüft Schwellenberechnung, One-Stop-Shop-Zuordnung, Frist-Kalender und Gun-Jumping-Risiko.
+Hilfreich, aber nicht entscheidend: geplanter Signing- und Closing-Termin, Märkte der Parteien (Horizontal-, Vertikal-, Konglomeratüberlappung), Joint-Venture-Vereinbarungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

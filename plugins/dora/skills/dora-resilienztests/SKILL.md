@@ -1,7 +1,11 @@
 ---
 name: dora-resilienztests
-description: "Aufbau eines DORA-Programms für Tests der digitalen operationalen Resilienz – allgemeine Testanforderungen Art. 24 DORA, Testmethoden Art. 25 DORA, bedrohungsorientierte Penetrationstests (TLPT) Art. 26 DORA, Anforderungen an Tester Art. 27 DORA. Use when ein Finanzunternehmen sein Testprogramm aufsetzt oder klärt, ob es zur TLPT verpflichtet ist."
+description: "Baut das DORA-Testprogramm auf und klärt die TLPT-Pflicht: Testanforderungen und -methoden (Art. 24, 25 DORA), bedrohungsorientierte Penetrationstests und Tester (Art. 26, 27 DORA). Use when ein Finanzinstitut seinen jährlichen Testplan erstellt oder wissen will, ob es TLPT durchführen muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-DORA verlangt ein **risikobasiertes, dokumentiertes Testprogramm** als integralen Bestandteil des IKT-Risikomanagements. Nicht jedes Finanzunternehmen muss bedrohungsorientierte Penetrationstests (TLPT) durchführen — diese treffen nur **bedeutende** Unternehmen, die von der zuständigen Behörde benannt werden. Dieser Skill trennt die allgemeine Testpflicht von der TLPT-Pflicht und liefert den Testkalender.
+DORA verlangt ein **risikobasiertes, dokumentiertes Testprogramm** als integralen Bestandteil des IKT-Risikomanagements. Nicht jedes Finanzunternehmen muss bedrohungsorientierte Penetrationstests (TLPT) durchführen — diese treffen nur **bedeutende** Unternehmen, die von der zuständigen Behörde benannt werden.
 
-## Eingaben
+## Zuerst klären
 
-- Art und Größenklasse des Finanzunternehmens (Mikrounternehmen nach Art. 16 ausgenommen?)
-- Systemische Bedeutung / Marktstellung (Kandidat für TLPT-Benennung?)
-- Inventar kritischer oder wichtiger Funktionen
-- Letzte durchgeführte Tests (Datum, Methode, Befunde)
-- Eingesetzte IKT-Drittdienstleister im TLPT-Scope
-- Interne vs. externe Testkapazität
+Am stärksten bestimmt das Ergebnis, ob das Unternehmen als bedeutend für eine TLPT-Benennung in Betracht kommt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Art und Größe des Finanzunternehmens:** Mikrounternehmen nach Art. 16 sind vom vollen Testprogramm ausgenommen, bedeutende Unternehmen trifft zusätzlich die TLPT-Pflicht.
+- **Systemische Bedeutung / Benennung durch die Behörde:** entscheidet, ob neben dem jährlichen Programm der Dreijahreszyklus der TLPT läuft.
+- **Inventar kritischer oder wichtiger Funktionen:** legt fest, welche Systeme mindestens jährlich getestet werden und was in den TLPT-Scope fällt.
 
-Drei gedankliche Rollen. Ein **Scoping-Agent** bestimmt, welche Systeme und Funktionen in das jährliche Testprogramm gehören und ob das Unternehmen als bedeutend für eine TLPT-Benennung in Betracht kommt. Ein **Methoden-Agent** ordnet jeder Funktion die passende Testmethode nach Art. 25 DORA zu (Schwachstellenbewertung, Quellcode-Review, szenariobasierte Tests etc.). Ein **TLPT-Agent** prüft die Sonderanforderungen des Art. 26/27 DORA (Live-Produktionssystem, Roter/Blauer Team, Tester-Akkreditierung, Dreijahreszyklus). Die Rollen erzeugen gemeinsam einen Testkalender; die Freigabe liegt beim Leitungsorgan.
+Hilfreich, aber nicht entscheidend: letzte Tests (Datum, Methode, Befunde), IKT-Drittdienstleister im TLPT-Scope, interne vs. externe Testkapazität.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

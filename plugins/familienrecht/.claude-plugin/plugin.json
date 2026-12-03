@@ -1,7 +1,7 @@
 {
   "name": "familienrecht",
-  "version": "0.5.0",
-  "description": "Familienrecht (Fachanwaltschaft). Ehescheidung §§ 1564 ff. BGB, Zugewinnausgleich §§ 1372 ff. BGB, Unterhalt (Trennungsunterhalt, Ehegattenunterhalt, Kindesunterhalt), Sorgerecht §§ 1626 ff. BGB, Umgangsrecht.",
+  "version": "1.0.0",
+  "description": "Familienrecht (Fachanwaltschaft): Scheidung, Zugewinn, Ehegatten- und Kindesunterhalt (Düsseldorfer Tabelle 2026), Sorge und Umgang, Versorgungsausgleich, Ehevertrag, Ehewohnung, Gewaltschutz, VKH und Verfahrenswert, Vaterschaftsanfechtung.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

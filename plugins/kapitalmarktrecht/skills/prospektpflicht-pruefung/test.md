@@ -18,7 +18,7 @@ must_cite:
   - "Art. 11 Prospekt-VO"
   - "Art. 20 Prospekt-VO"
   - "Art. 23 Prospekt-VO"
-  - "§ 3 WpPG"
+  - "§ 4 WpPG"
   - "§ 9 WpPG"
   - "§ 11 WpPG"
 
@@ -43,6 +43,6 @@ must_flag:
 
 # Test — prospektpflicht-pruefung
 
-Struktureller Smoke-Test. Trigger Art. 3 und Ausnahmenkatalog Art. 1 IV müssen sauber abgearbeitet werden; BaFin-Fristen (10/20/30 WT) müssen genannt sein; Prospekthaftung §§ 9–11 WpPG mit Verjährung 1/3 Jahre adressiert.
+Struktureller Smoke-Test. Trigger Art. 3 und Ausnahmenkatalog Art. 1 IV müssen sauber abgearbeitet werden; BaFin-Fristen (10/20/30 WT) müssen genannt sein; Prospekthaftung §§ 9–16 WpPG (Sechsmonatsfrist, Haftungsausschluss § 12, Verjährung nach BGB) adressiert; § 3 WpPG ist weggefallen.
 
 Run: `python ../../../scripts/eval.py --skill kapitalmarktrecht/skills/prospektpflicht-pruefung`

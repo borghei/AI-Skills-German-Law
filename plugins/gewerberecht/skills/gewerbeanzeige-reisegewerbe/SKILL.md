@@ -1,6 +1,6 @@
 ---
 name: gewerbeanzeige-reisegewerbe
-description: "Gewerbeanzeige und Reisegewerbe – Anzeigepflicht für stehendes Gewerbe § 14 GewO bei Beginn, Verlegung, Gegenstandswechsel, Namensänderung und Aufgabe, Empfangsbescheinigung binnen drei Tagen und Verhinderung des Betriebs ohne Zulassung § 15 Abs. 2 GewO, Abgrenzung zum Reisegewerbe § 55 Abs. 1 GewO (ohne vorhergehende Bestellung außerhalb der gewerblichen Niederlassung) mit Reisegewerbekartenpflicht § 55 Abs. 2, Befreiungen § 55a, Versagung § 57, verbotene Tätigkeiten § 56, Marktprivileg §§ 64–71a, Anwendungsausnahmen § 6 GewO einschließlich freier Berufe, Abgrenzung zum landesrechtlichen Gaststättenrecht sowie Bußgeldtatbestände §§ 145, 146 GewO. Use when eine Gewerbeanmeldung zu prüfen, eine Reisegewerbekarte zu beantragen oder der Betrieb ohne Zulassung untersagt worden ist."
+description: "Gewerbeanzeige und Reisegewerbe: Anzeigepflicht nach § 14 GewO, Betriebsverhinderung nach § 15 Abs. 2 GewO, Abgrenzung und Reisegewerbekarte nach § 55 GewO, Marktprivileg. Use when jemand ein Gewerbe anmelden, verlegen oder abmelden will oder ohne Bestellung beim Kunden oder auf Märkten verkauft."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill klärt die formale Eingangsfrage jedes gewerberechtlichen Mandats: Liegt überhaupt ein Gewerbe im Sinne der GewO vor, ist es stehendes Gewerbe oder Reisegewerbe, welche Anzeige oder Erlaubnis ist erforderlich und was folgt aus ihrem Fehlen. Er behandelt außerdem die Untersagung des Betriebs ohne Zulassung nach § 15 Abs. 2 GewO, die in der Praxis regelmäßig mit der Untersagung nach § 35 GewO verwechselt wird.
 
-## Eingaben
+## Zuerst klären
 
-- Tätigkeitsbeschreibung: was, wo, für wen, mit welcher Anbahnung
-- Ob eine gewerbliche Niederlassung iSd § 4 Abs. 3 GewO besteht
-- Wie der Kundenkontakt zustande kommt: auf Bestellung oder ohne vorhergehende Bestellung
-- Rechtsform, Beginn der Tätigkeit, Zweigniederlassungen und unselbständige Zweigstellen
-- Vorhandene Gewerbeanzeige, Empfangsbescheinigung, Erlaubnisse
-- Bei behördlichem Verfahren: Untersagungs- oder Bußgeldbescheid
-- Bei Marktveranstaltungen: Art der Veranstaltung und Festsetzungsbescheid
+Das Ergebnis hängt daran, ob stehendes Gewerbe oder Reisegewerbe vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anbahnung des Kundenkontakts:** Tätigkeit ohne vorhergehende Bestellung außerhalb der Niederlassung ist Reisegewerbe nach § 55 Abs. 1 GewO.
+- **Bestehende gewerbliche Niederlassung:** ob eine Niederlassung nach § 4 Abs. 3 GewO besteht, entscheidet über Anzeige- oder Kartenpflicht.
+- **Tätigkeitsbeschreibung:** was, wo und für wen bestimmt, ob die GewO nach § 6 überhaupt anwendbar ist und ob Erlaubnisse nötig sind.
 
-Der Researcher beschafft die Normen der GewO, die einschlägigen Landesregelungen (Zuständigkeit, Gaststättenrecht) und die Rechtsprechung zum Gewerbebegriff und zur Abgrenzung des Reisegewerbes. Der Drafter ordnet die Tätigkeit zu und entwirft Anzeige, Antrag oder Rechtsbehelf. Der Reviewer prüft die Abgrenzung nach § 6 GewO, die Zuordnung stehendes Gewerbe / Reisegewerbe und ob § 15 Abs. 2 GewO und § 35 GewO auseinandergehalten werden.
+Hilfreich, aber nicht entscheidend: Rechtsform, Beginn, Zweigniederlassungen; vorhandene Anzeige, Empfangsbescheinigung und Erlaubnisse; Untersagungs- oder Bußgeldbescheid; bei Märkten Art der Veranstaltung und Festsetzungsbescheid.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: mpu-anordnung-pruefung
-description: "Rechtmäßigkeitsprüfung einer MPU-Anordnung der Fahrerlaubnisbehörde – Trigger §§ 11, 13, 14 FeV (Alkohol ab 1,6 ‰; BTM; wiederholte Auffälligkeit), formelle und materielle Anforderungen, Schluss auf Nichteignung § 11 VIII FeV, Rechtsschutz Widerspruch/Klage § 74 VwGO und Eilantrag § 80 V VwGO. Use when ein Mandant eine MPU-Anordnung oder einen Entziehungsbescheid erhalten hat oder im Wiedererteilungsverfahren steht."
+description: "Prüft eine MPU-Anordnung (§§ 11, 13, 14 FeV): Anlass wie 1,6 ‰ oder Drogen, Form und Begründung, Schluss auf Nichteignung (§ 11 VIII FeV), Widerspruch und Eilantrag. Use when jemand zur MPU aufgefordert wurde, der Führerschein entzogen werden soll oder die Neuerteilung ansteht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,16 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob die Anordnung einer Medizinisch-Psychologischen Untersuchung (MPU) durch die Fahrerlaubnisbehörde nach §§ 11, 13, 14 FeV rechtmäßig ist, und entwirft Widerspruchs- bzw. Klagebegründung sowie Eilantrag nach § 80 V VwGO bei Sofortvollzug einer Fahrerlaubnisentziehung. Er klärt insbesondere die Triggerschwelle (Alkohol ab 1,6 ‰; ab 1,1 ‰ mit zusätzlichen Ausfallerscheinungen; BTM-Konsum) und die formellen Anforderungen an die Anordnung (Bestimmtheit, Anhörung, Frist).
 
-## Eingaben
+## Zuerst klären
 
-- Anlasstat (BAK, ggf. Drogenfund, wiederholte Verstöße, Punktestand)
-- Strafrechtliche Vorgeschichte (§§ 315c, 316 StGB; § 69 StGB-Entziehung; Sperrfrist § 69a StGB)
-- Anordnungsbescheid (Inhalt, Frist, Begründung, Sofortvollzug?)
-- Position des Mandanten: Erstbetroffener / Wiedererteilung / Anhängiger Entziehungsbescheid
+Das Ergebnis hängt vor allem von der Anlasstat und vom Inhalt der Anordnung ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlasstat (BAK, ggf. Drogenfund, wiederholte Verstöße, Punktestand):** entscheidet, ob ein Tatbestand der §§ 13, 14 FeV die Anordnung trägt.
+- **Anordnungsbescheid (Inhalt, Frist, Begründung, Sofortvollzug):** eine fehlerhafte Anordnung erlaubt keinen Schluss auf Nichteignung nach § 11 VIII FeV.
+- **Position des Mandanten (Erstbetroffener / Wiedererteilung / anhängiger Entziehungsbescheid):** wählt zwischen Abwehr der Anordnung, Eilantrag nach § 80 V VwGO und Vorbereitung der MPU.
 
-Researcher liefert FeV-Statute, StVG, VwGO, BVerwG- und OVG-Rechtsprechung zur MPU-Anordnung sowie Hentschel/König/Dauer-Belegstellen. Drafter prüft formelle und materielle Rechtmäßigkeit in Gutachtenstil und entwirft Widerspruch, Klage und ggf. Eilantrag. Reviewer prüft Klagefrist § 74 VwGO, Antragsfrist § 80 III VwGO, Hinweispflicht § 11 VIII FeV.
+Hilfreich, aber nicht entscheidend: strafrechtliche Vorgeschichte (§§ 315c, 316 StGB; Entziehung nach § 69 StGB; Sperrfrist § 69a StGB).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -62,7 +63,7 @@ Die Reichweite der einzelnen Trigger ist im Detail verwaltungsgerichtlich entwic
 
 ### 4. Folge bei Nichtbeibringung
 
-Verweigert der Betroffene die MPU oder legt er das Gutachten nicht fristgerecht vor, **darf** die Behörde nach § 11 Abs. 8 S. 1 FeV auf die Nichteignung **schließen** — Voraussetzung: rechtmäßige Anordnung und ordnungsgemäßer Hinweis nach § 11 Abs. 8 S. 2 FeV. Das BVerwG verlangt, dass die Anordnung selbst rechtmäßig war (BVerwG-Linie, `[unverifiziert – prüfen in juris]`).
+Verweigert der Betroffene die MPU oder legt er das Gutachten nicht fristgerecht vor, **darf** die Behörde nach § 11 Abs. 8 S. 1 FeV auf die Nichteignung **schließen** — Voraussetzung: rechtmäßige Anordnung und ordnungsgemäßer Hinweis nach § 11 Abs. 8 S. 2 FeV. Das BVerwG verlangt, dass die Anordnung selbst rechtmäßig, also anlassbezogen und verhältnismäßig war (BVerwG, Urt. v. 09.06.2005 – 3 C 25.04).
 
 ### 5. Rechtsschutz
 
@@ -102,7 +103,7 @@ Verbindlich: [`../../../references/zitierweise.md`](https://github.com/borghei/A
 ### Rechtsprechung (`[unverifiziert – prüfen in juris/Beck-Online]`)
 
 1. BVerwG, Urt. v. 17.11.2016 – 3 C 20/15 (Anforderungen an MPU-Anordnung nach Trunkenheitsfahrt)
-2. BVerwG, Urt. v. 09.06.2005 – 3 C 25/04, BVerwGE 123, 357 (Schluss auf Nichteignung § 11 VIII FeV)
+2. BVerwG, Urt. v. 09.06.2005 – 3 C 25.04, NJW 2005, 3081 (MPU-Anordnung nach § 14 II Nr. 2 FeV nach erwiesenem Betäubungsmittelkonsum nicht an eine feste Frist gebunden; Schluss auf Nichteignung nach § 11 VIII FeV nur bei rechtmäßiger, anlassbezogener und verhältnismäßiger Anordnung), [bverwg.de](https://www.bverwg.de/090605U3C25.04.0)
 3. OVG NRW, Beschl. v. 29.07.2009 – 16 B 895/09 (Eilrechtsschutz Fahrerlaubnisentziehung)
 4. BVerwG, Urt. v. 11.04.2019 – 3 C 14/17 (Cannabis-Mehrkonsum, § 14 FeV)
 

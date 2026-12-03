@@ -1,6 +1,6 @@
 ---
 name: reisevermittlung-informationspflichten
-description: "Rollenabgrenzung und Informationspflichten im Reisevertrieb – Reiseveranstalter § 651a BGB, Reisevermittler § 651v BGB, verbundene Reiseleistungen § 651w BGB, vorvertragliche Informationspflichten nach Art. 250 EGBGB und das gesetzliche Formblatt, Haftung des Vermittlers für Buchungsfehler, Online-Buchung im Fernabsatz und der Ausschluss des Widerrufsrechts nach § 312g Abs. 2 Nr. 9 BGB, Gutscheinlösungen. Use when zu klären ist, wer Anspruchsgegner ist, ob die vorvertragliche Information ordnungsgemäß erfolgte oder ob eine online gebuchte Reise widerrufen werden kann."
+description: "Klärt im Reisevertrieb die Rolle als Veranstalter, Vermittler (§ 651v BGB) oder verbundene Reiseleistung (§ 651w BGB), Informationspflichten nach Art. 250 EGBGB, Buchungsfehler. Use when unklar ist, ob ein Portal oder Reisebüro als Veranstalter haftet oder ob Pflichtinformationen fehlten."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Der Skill beantwortet die Vorfrage, an der die meisten Reisemandate entschieden werden, bevor über Mängel gestritten wird: **Wer haftet wofür?** Er ordnet den Vertrieb als Veranstaltung, Vermittlung oder verbundene Reiseleistung ein, prüft die vorvertraglichen Informationspflichten samt Formblatt und korrigiert den häufigsten Beratungsfehler des Gebiets — die Annahme, eine online gebuchte Reise lasse sich widerrufen.
 
-## Eingaben
+## Zuerst klären
 
-- Buchungsweg (Reisebüro, Website des Veranstalters, Online-Portal, Vergleichsportal, Telefon)
-- Auftreten des Vertriebspartners: Eigenleistungsversprechen, Preisdarstellung, AGB, Impressum
-- Anzahl und Art der gebuchten Reiseleistungen und ihre zeitliche Verknüpfung
-- Erhaltene vorvertragliche Informationen und Formblatt
-- Buchungsbestätigung, Rechnungssteller, Zahlungsempfänger
-- Konkreter Buchungsfehler mit Datum und Auswirkung
-- Etwaige Widerrufsbelehrung und erklärter Widerruf
-- Angebotene oder akzeptierte Gutscheinlösung
+Das Ergebnis hängt daran, wie der Vertriebspartner auftritt und wie die Leistungen gebucht wurden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Buchungsweg:** Reisebüro, Veranstalter-Website oder Portal bestimmt die Rollenzuordnung.
+- **Auftreten des Vertriebspartners:** Eigenleistungsversprechen und Gesamtpreis machen ihn zum Veranstalter.
+- **Art und zeitliche Verknüpfung der Leistungen:** sie trennen Pauschalreise und verbundene Reiseleistung.
+- **Erhaltene Informationen und Formblatt:** fehlen sie, drohen Haftung und Folgen nach § 651w BGB.
 
-Ein Researcher ermittelt das tatsächliche Auftreten des Vertriebspartners, beschafft Buchungsstrecke, AGB und Formblatt und ordnet die Normen zu. Ein Drafter subsumiert unter §§ 651a, 651v und 651w BGB, prüft die Informationspflichten des Art. 250 EGBGB und die Folgen ihrer Verletzung und entwirft das Anspruchsschreiben. Ein Reviewer kontrolliert die Rollenzuordnung, den Ausschluss des Widerrufsrechts und jede Fundstelle; Unbestätigtes wird mit `[unverifiziert - prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: Buchungsbestätigung, Rechnungssteller und Zahlungsempfänger, konkreter Buchungsfehler mit Datum, Widerrufsbelehrung und erklärter Widerruf, Gutscheinlösung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: mbo-aerzte-pruefung
-description: "Berufsrechtliche Prüfung ärztlicher Pflichten nach der Musterberufsordnung MBO-Ä und der einschlägigen Landesberufsordnung – Werbung § 27 MBO-Ä iVm HWG, Schweigepflicht § 9 MBO-Ä iVm § 203 StGB, Dokumentation § 10 MBO-Ä iVm § 630f BGB, Fernbehandlung § 7 IV MBO-Ä, Fortbildung § 4 MBO-Ä iVm § 95d SGB V, Honorar § 12 MBO-Ä iVm GOÄ. Use when ein Arzt von einer Landesärztekammer berufsrechtlich in Anspruch genommen wird oder berufsrechtliche Konformität einer Praxis-/Werbekonzeption zu prüfen ist."
+description: "Prüft ärztliches Berufsrecht nach MBO-Ä und Landesberufsordnung: Werbung (§ 27 MBO-Ä, HWG), Schweigepflicht, Dokumentation, Fernbehandlung, Honorar. Use when eine Ärztekammer gegen einen Arzt ermittelt oder eine Praxis Website, Werbung oder Abläufe berufsrechtlich absichern will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein konkretes ärztliches Verhalten mit der Musterberufsordnung für Ärzte (MBO-Ä) und der einschlägigen, vom jeweiligen Bundesland normativ in Kraft gesetzten Landesberufsordnung (LBO) vereinbar ist. Er bildet die berufsrechtliche Komplementärschicht zur zivilrechtlichen Arzthaftung ab und prüft drohende Sanktionen vor den Berufsgerichten (Warnung → Verweis → Geldbuße → Entzug der Berufsausübungserlaubnis). Schnittstellen zu § 203 StGB, HWG, SGB V und BÄO werden mitgeprüft.
 
-## Eingaben
+## Zuerst klären
 
-- konkretes ärztliches Verhalten (Werbeaussage, Datenweitergabe, Honorarvereinbarung, Fernbehandlung etc.)
-- Bundesland und Fachrichtung (Allgemeinmediziner, Facharzt, Zahnarzt – Zahnärzte unterliegen der MBO-Z; nicht Gegenstand dieses Skills)
-- Status (niedergelassen, angestellt, Klinik, MVZ)
-- ggf. laufendes Verfahren der Landesärztekammer / Berufsgericht
-- Position des Mandanten (betroffener Arzt, Ärztekammer, Mitbewerber)
+Das Ergebnis hängt vor allem vom konkreten Verhalten und von der Landesberufsordnung ab, die allein verbindlich ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkretes ärztliches Verhalten (Werbeaussage, Datenweitergabe, Honorarvereinbarung, Fernbehandlung etc.):** wählt die einschlägige Pflicht und die Schnittstellen zu HWG, § 203 StGB, § 630f BGB oder GOÄ.
+- **Bundesland und Fachrichtung:** die MBO-Ä gilt nur über die jeweilige Landesberufsordnung; Zahnärzte unterliegen der MBO-Z und sind nicht Gegenstand dieses Skills.
+- **Laufendes Verfahren der Landesärztekammer / Berufsgericht:** entscheidet zwischen Präventivberatung und Verteidigung und bestimmt den Sanktionsspielraum.
 
-Researcher liefert MBO-Ä, die im konkreten Bundesland einschlägige LBO, HeilBerKG/HKaG (Berufsgerichtsbarkeit), § 203 StGB, HWG, GOÄ, SGB V (insb. § 95d Fortbildung), BÄO sowie Kommentar (Ratzel/Lippert/Prütting zur MBO-Ä, Spickhoff Medizinrecht) und BVerfG/BGH-Rspr. zu Heilberufler-Werbung. Drafter prüft die Berufspflicht, Pflichtverletzung, Verschulden und Sanktionierungsspielraum im Gutachtenstil. Reviewer kontrolliert insb., dass die **konkrete LBO** (nicht nur MBO-Ä) zitiert wird und Schnittstellen zu § 203 StGB und HWG erkannt sind.
+Hilfreich, aber nicht entscheidend: Status (niedergelassen, angestellt, Klinik, MVZ), Position des Mandanten (betroffener Arzt, Ärztekammer, Mitbewerber).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

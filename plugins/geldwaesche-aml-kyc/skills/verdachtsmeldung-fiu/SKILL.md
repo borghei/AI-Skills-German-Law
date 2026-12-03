@@ -1,6 +1,6 @@
 ---
 name: verdachtsmeldung-fiu
-description: "Prüfung und Entwurf einer Verdachtsmeldung an die FIU nach § 43 GwG – niedrige Meldeschwelle ('Tatsachen darauf hindeuten'), Form über goAML, § 46 Stillhaltefrist (3 Werktage), § 47 Tippoff-Verbot, § 48 Haftungsfreistellung, Berufsrechts-Sondervorschrift § 43 II GwG für RAe / Notare / StB. Use when ein Verpflichteter eine auffällige Geschäftsbeziehung oder Transaktion bewerten und ggf. melden muss."
+description: "Prüft, ob eine Verdachtsmeldung an die FIU nach § 43 GwG fällig ist, und entwirft sie für goAML, mit Stillhaltefrist (§ 46 GwG) und Tipping-off-Verbot (§ 47 GwG). Use when ein Verpflichteter eine auffällige Transaktion oder Geschäftsbeziehung bewerten und ggf. melden muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft die Meldepflicht nach § 43 I GwG („Tatsachen, die darauf hindeuten"), entwirft den Meldetext für das elektronische FIU-Portal **goAML** und stellt die flankierenden Pflichten sicher: **Unverzüglichkeit** (§ 43 I GwG), **Stillhaltefrist** drei Werktage (§ 46 GwG), **Tippoff-Verbot** (§ 47 GwG), **Anonymitäts- und Haftungsschutz** der meldenden Person (§§ 47 II, 48 GwG). Berufsrechtliche Sondervorschriften für Anwälte / Notare / StB (§ 43 II GwG) werden gesondert geprüft.
 
-## Eingaben
+## Zuerst klären
 
-- Verpflichteten-Typ nach § 2 GwG (mit besonderer Markierung bei § 2 I Nr. 10–12 GwG: RAe / Patentanwälte / Notare / StB / WP)
-- konkreter Anlass (Transaktionsmuster, KYC-Auffälligkeit, Drittinformation, Medien)
-- bisherige KYC-Erkenntnisse (Sorgfaltspflichtniveau, Transparenzregister)
-- Zeitdruck (geplante Transaktion / Beurkundungstermin)
-- bei Berufsgeheimnisträgern: liegt eine Konstellation des § 43 II GwG vor (wissentliche Beteiligung an GW)?
+Das Ergebnis hängt vor allem vom konkreten Anlass und davon ab, ob der Meldende Berufsgeheimnisträger ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkreter Anlass (Transaktionsmuster, KYC-Auffälligkeit, Drittinformation, Medien):** entscheidet, ob Tatsachen auf Geldwäsche hindeuten und die niedrige Meldeschwelle des § 43 I GwG erreicht ist.
+- **Verpflichteten-Typ nach § 2 GwG, bei RAe / Patentanwälten / Notaren / StB / WP (§ 2 I Nr. 10–12 GwG) die Konstellation des § 43 II GwG:** für Informationen aus Rechtsberatung oder Prozessvertretung entfällt die Meldepflicht, es sei denn, der Berufsträger weiß, dass der Mandant die Beratung bewusst für GW / TF nutzt.
+- **Zeitdruck (geplante Transaktion / Beurkundungstermin):** steuert Unverzüglichkeit und die Stillhaltefrist von 3 Werktagen nach § 46 GwG.
 
-Researcher liefert § 43 GwG mit § 46 (Stillhaltepflicht) und § 47 (Tippoff-Verbot, Anonymitätsschutz), § 48 (Haftungsfreistellung), Berufsrechts-Sondervorschriften (§ 43e BRAO, § 14a BNotO), FIU-Anwendungshinweise, Rspr. (BVerwG zur Meldeschwelle) und Kommentarstellen. Drafter entwirft den goAML-Meldetext (Sachverhalt → Auffälligkeiten → Risikoindikatoren, **ohne** rechtliche Subsumtion). Reviewer prüft Pflicht-Blocker § 43 (Unverzüglichkeit), § 46 (3 Werktage), § 47 (Tippoff) und Berufsrechts-Privileg.
+Hilfreich, aber nicht entscheidend: bisherige KYC-Erkenntnisse (Sorgfaltspflichtniveau, Transparenzregister).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: datenzugang-oeffentliche-stellen
-description: "Datenzugang öffentlicher Stellen und Datenintermediäre – Bereitstellungspflicht wegen außergewöhnlicher Notwendigkeit Art. 14 Data Act, enge Voraussetzungen Art. 15 mit Bereichsausnahme für Kleinst- und Kleinunternehmen Art. 15 Abs. 2, Anforderungen an das Verlangen Art. 17, Erfüllung und Ablehnung Art. 18 mit 5 Arbeitstagen im öffentlichen Notstand und 30 Arbeitstagen im Übrigen, Zweckbindung und Löschpflicht der Behörde Art. 19, Ausgleich Art. 20 (unentgeltlich im Notstand, faire Gegenleistung mit Marge im Übrigen), Weitergabe an Forschung Art. 21; daneben Datenvermittlungsdienste und Datenaltruismus nach der VO (EU) 2022/868 und dem DGG. Use when eine Behörde Unternehmensdaten anfordert oder ein Datenintermediär bzw. eine altruistische Organisation registriert werden soll."
+description: "Prüft behördliche Datenverlangen nach Art. 14–22 Data Act (außergewöhnliche Notwendigkeit, Form, Fristen, Ausgleich) sowie Datenvermittlung und Datenaltruismus nach DGA. Use when eine Behörde von uns Daten verlangt oder wir als Datenintermediär tätig werden wollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill bearbeitet die B2G-Seite der Datenwirtschaft: Er prüft ein behördliches Datenverlangen an den engen Voraussetzungen des Art. 15, arbeitet die Formanforderungen des Art. 17 ab, bestimmt die Ablehnungsgründe und -fristen des Art. 18 und rechnet den Ausgleichsanspruch nach Art. 20. Ergänzend ordnet er Datenvermittlungsdienste und Datenaltruismus dem Regime des Daten-Governance-Rechtsakts und des DGG zu.
 
-## Eingaben
+## Zuerst klären
 
-- Wortlaut des behördlichen Verlangens mit Datum des Eingangs
-- Anfragende Stelle und die Rechtsvorschrift, die ihr die Aufgabe zuweist
-- Behauptete Notwendigkeit: öffentlicher Notstand oder sonstiger Fall
-- Datenkatalog: welche Daten verlangt werden, ob personenbezogen, ob Geschäftsgeheimnisse enthalten
-- Größenklasse des Dateninhabers nach Empfehlung 2003/361/EG
-- Ob dieselben Daten bereits an eine andere Stelle geliefert wurden
-- Bei Intermediären: Geschäftsmodell, Trennung der Vermittlungstätigkeit, Registrierungsstand
+Das Ergebnis hängt an der behaupteten Notwendigkeit und an der Form des Verlangens. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wortlaut und Eingangsdatum des Verlangens:** es setzt die Frist von 5 oder 30 Arbeitstagen nach Art. 18 in Gang.
+- **Behauptete Notwendigkeit:** öffentlicher Notstand oder sonstiger Fall entscheiden über Voraussetzungen, Frist und Unentgeltlichkeit.
+- **Größenklasse des Dateninhabers:** Kleinst- und Kleinunternehmen sind außerhalb des Notstands nach Art. 15 Abs. 2 ausgenommen.
 
-Der Researcher beschafft Normtext, Erwägungsgründe, das DADG und das DGG sowie die Registerpraxis der Bundesnetzagentur. Der Drafter prüft das Verlangen Punkt für Punkt gegen Art. 17 Abs. 1 Buchst. a bis j und entwirft Erfüllung, Änderungsantrag oder Ablehnung. Der Reviewer kontrolliert die Fristen des Art. 18 Abs. 2, die Anonymisierungspflicht des Art. 18 Abs. 4 und die Ausgleichsberechnung nach Art. 20; er verhindert insbesondere, dass ein Notstandsverlangen und ein Regelverlangen gleich behandelt werden.
+Hilfreich, aber nicht entscheidend: anfragende Stelle und ihre Aufgabennorm, Datenkatalog mit Personenbezug und Geschäftsgeheimnissen, frühere Lieferung derselben Daten, bei Intermediären Geschäftsmodell und Registrierungsstand.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

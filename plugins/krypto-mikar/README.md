@@ -26,7 +26,7 @@
 ### Claude Code
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install krypto-mikar
+/plugin install krypto-mikar@ai-skills-german-law
 ```
 
 ### Gemini Gems

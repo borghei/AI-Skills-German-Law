@@ -1,7 +1,11 @@
 ---
 name: versaeumnisurteil
-description: "Versäumnisurteil und Einspruch im Zivilprozess nach §§ 330 ff. ZPO. VU gegen Kläger (§ 330 ZPO) und Beklagten (§ 331 ZPO), Schlüssigkeitsprüfung, Einspruch (§ 338 ZPO), zweiwöchige Einspruchsfrist als Notfrist (§ 339 ZPO), Form des Einspruchs (§ 340 ZPO), zweites Versäumnisurteil. Use when bei Säumnis in der mündlichen Verhandlung ein Versäumnisurteil beantragt, abgewehrt oder per Einspruch angegriffen wird."
+description: "Prüft Versäumnisurteil und Einspruch: VU gegen Kläger oder Beklagten (§§ 330, 331 ZPO), Schlüssigkeit, Einspruch binnen zwei Wochen als Notfrist (§§ 338, 339 ZPO), Form (§ 340 ZPO), zweites VU. Use when jemand einen Gerichtstermin verpasst hat oder ein Versäumnisurteil erhalten hat."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,21 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Erscheint eine Partei in der mündlichen Verhandlung nicht oder verhandelt sie nicht, kann gegen sie ein Versäumnisurteil ergehen. Der Skill prüft die Voraussetzungen für ein Versäumnisurteil gegen Kläger oder Beklagten, die Schlüssigkeit des Klägervortrags und die fristgerechte Einlegung des Einspruchs. Fehler — vor allem das Versäumen der zweiwöchigen Notfrist — führen zur Rechtskraft des Versäumnisurteils und zum endgültigen Prozessverlust ohne Sachprüfung.
+Erscheint eine Partei in der mündlichen Verhandlung nicht oder verhandelt sie nicht, kann gegen sie ein Versäumnisurteil ergehen. Fehler — vor allem das Versäumen der zweiwöchigen Notfrist — führen zur Rechtskraft des Versäumnisurteils und zum endgültigen Prozessverlust ohne Sachprüfung.
 
-## Eingaben
+## Zuerst klären
 
-- Verfahrensstand (welcher Termin, welche Partei säumig)
-- Welche Partei ist säumig: Kläger oder Beklagter
-- Wurde ordnungsgemäß und rechtzeitig geladen (Ladungsfrist, § 274 ZPO)
-- Klägervortrag und dessen Schlüssigkeit (bei VU gegen den Beklagten)
-- Zeitpunkt der Zustellung des Versäumnisurteils (für die Fristberechnung)
-- Liegt bereits ein erstes Versäumnisurteil vor (Frage des zweiten VU)
-- Entschuldigungsgründe für die Säumnis
+Am stärksten bestimmt das Ergebnis, wann das Versäumnisurteil zugestellt wurde und ob es schon das zweite ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zustellungsdatum des Versäumnisurteils:** ab ihm läuft die zweiwöchige Notfrist für den Einspruch.
+- **Erstes oder zweites Versäumnisurteil:** gegen ein zweites VU gibt es keinen Einspruch mehr, nur eingeschränkte Rechtsmittel.
+- **Welche Partei ist säumig:** gegen den Kläger ergeht das VU ohne Sachprüfung, gegen den Beklagten nur bei schlüssigem Klägervortrag.
 
-Der Skill arbeitet mit drei gedanklichen Prüfeinheiten. Eine **Säumnis-Einheit** stellt fest, welche Partei säumig ist und ob die formellen Voraussetzungen (ordnungsgemäße Ladung, kein Vertagungsgrund, keine Entschuldigung) für ein Versäumnisurteil vorliegen. Eine **Schlüssigkeits-Einheit** prüft bei Säumnis des Beklagten, ob der als zugestanden geltende Klägervortrag den Antrag trägt — denn ein unschlüssiger Vortrag führt trotz Säumnis zur Klageabweisung (unechtes Versäumnisurteil). Eine **Rechtsbehelfs-Einheit** berechnet die zweiwöchige Einspruchsfrist als Notfrist und prüft Form und Begründung des Einspruchs. Die Einheiten arbeiten nacheinander; ihre Ergebnisse fließen in den Ausgabeblock.
+Hilfreich, aber nicht entscheidend: Verfahrensstand und Termin, ordnungsgemäße und rechtzeitige Ladung (Ladungsfrist, § 274 ZPO), Entschuldigungsgründe für die Säumnis.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

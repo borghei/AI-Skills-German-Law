@@ -1,7 +1,7 @@
 {
   "name": "nis2",
-  "version": "0.5.0",
-  "description": "NIS2-Richtlinie (EU 2022/2555) / NIS2UmsuCG – Risikomanagement Art. 21, 24-Stunden-Frühwarnung und 72h-Bericht Art. 23, Geschäftsleitungs-Haftung, KRITIS-Schnittstelle, BSI-Meldepflichten.",
+  "version": "1.0.0",
+  "description": "NIS2 (RL (EU) 2022/2555) und NIS2UmsuCG: Betroffenheitsprüfung, Risikomanagement nach § 30 BSIG, Meldepflichten 24 h / 72 h / 1 Monat, Registrierung beim BSI, Haftung der Geschäftsleitung.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

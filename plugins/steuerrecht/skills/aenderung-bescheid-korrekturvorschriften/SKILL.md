@@ -1,7 +1,11 @@
 ---
 name: aenderung-bescheid-korrekturvorschriften
-description: "Korrektur bestandskräftiger oder noch offener Steuerbescheide zugunsten oder zulasten des Steuerpflichtigen – offenbare Unrichtigkeit § 129 AO, Vorbehalt der Nachprüfung § 164 AO, vorläufige Festsetzung § 165 AO, schlichter Änderungsantrag § 172 Abs. 1 S. 1 Nr. 2 a AO, neue Tatsachen § 173 AO (grobes Verschulden), Schreib- und Rechenfehler § 173a AO, widerstreitende Festsetzungen § 174 AO, Grundlagenbescheid und rückwirkendes Ereignis § 175 AO, Datenübermittlung § 175b AO, Vertrauensschutz § 176 AO, Mitberichtigung § 177 AO, Festsetzungsverjährung §§ 169–171 AO. Rechtsstand Oktober 2026. Use when die Einspruchsfrist abgelaufen ist oder geprüft wird, ob und auf welcher Grundlage ein Steuerbescheid noch geändert werden kann."
+description: "Prüft, ob ein Steuerbescheid nach Ablauf der Einspruchsfrist noch geändert werden kann: Festsetzungsfrist und Korrekturnormen (§§ 129, 164, 165, 172–175 AO), zugunsten wie zulasten. Use when ein bestandskräftiger Bescheid falsch ist oder das Finanzamt nachträglich ändern will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,23 +15,24 @@ test: ./test.md
 
 # /steuerrecht:aenderung-bescheid-korrekturvorschriften
 
-> **Rechtsstand: Oktober 2026.** Die Korrekturvorschriften der §§ 129, 164, 165, 172–177 AO sind 2025–2026 nicht geändert worden. Neu für die Verjährung ist die Fünf-Jahres-Grenze der Ablaufhemmung nach Außenprüfung (§ 171 Abs. 4 S. 3 AO, für nach dem 31.12.2024 entstandene Steuern). Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): Die Gesamtaufrollung im Einspruch soll vom Pflicht- zum Prüfungsrecht werden (§ 367 Abs. 2 S. 1 AO) — damit gewinnt die punktgenaue Korrekturnorm noch an Gewicht.
+> **Rechtsstand: Oktober 2026.** Die Korrekturvorschriften der §§ 129, 164, 165, 172–177 AO sind 2025–2026 nicht geändert worden. Neu für die Verjährung ist die Fünf-Jahres-Grenze der Ablaufhemmung nach Außenprüfung (§ 171 Abs. 4 S. 3 AO, für nach dem 31.12.2024 entstandene Steuern). Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Die Gesamtaufrollung im Einspruch soll vom Pflicht- zum Prüfungsrecht werden (§ 367 Abs. 2 S. 1 AO) — damit gewinnt die punktgenaue Korrekturnorm noch an Gewicht. Neu in der Ausschussfassung: § 172 Abs. 1 S. 3 AO soll gestrichen werden (Art. 20 Nr. 16 der Ausschussfassung).
 
 ## Zweck
 
 Nach Ablauf der Einspruchsfrist ist ein Steuerbescheid bestandskräftig. Geändert werden kann er nur, wenn eine **Korrekturnorm** greift und die **Festsetzungsfrist** noch läuft. Umgekehrt muss der Mandant wissen, ob das Finanzamt einen für ihn günstigen Bescheid noch zu seinen Lasten ändern darf. Dieser Skill prüft die Korrekturnormen in der Reihenfolge ihrer praktischen Reichweite, die Festsetzungsfrist und die Mitberichtigung und formuliert Änderungsantrag oder Abwehr.
 
-## Eingaben
+## Zuerst klären
 
-- Bescheid (Art, Jahr, Datum, Bekanntgabe), Nebenbestimmungen (Vorbehalt § 164, Vorläufigkeitsvermerk § 165 mit Umfang)
-- Ist die Einspruchsfrist abgelaufen? Liegt ein Einspruch vor?
-- Fehlerart: Schreib-/Rechenfehler, vergessene Angabe, neue Belege, Rechtsfehler des Finanzamts, geänderter Grundlagenbescheid, rückwirkendes Ereignis, Datenübermittlung Dritter
-- Zeitpunkt, zu dem der Mandant / das Finanzamt die Tatsache kannte oder kennen musste
-- Abgabedatum der Erklärung, Außenprüfung, Rechtsbehelfe (für die Festsetzungsfrist)
+Ob geändert werden kann, hängt an der Festsetzungsfrist und an einer passenden Korrekturnorm. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bescheid (Art, Jahr, Datum, Bekanntgabe), Nebenbestimmungen (Vorbehalt § 164, Vorläufigkeitsvermerk § 165 mit Umfang):** unter Vorbehalt bleibt der Bescheid insgesamt änderbar.
+- **Fehlerart:** Schreib-/Rechenfehler, vergessene Angabe, neue Belege, Rechtsfehler des Finanzamts, geänderter Grundlagenbescheid, rückwirkendes Ereignis, Datenübermittlung Dritter bestimmt die einschlägige Korrekturnorm.
+- **Zeitpunkt, zu dem der Mandant / das Finanzamt die Tatsache kannte oder kennen musste:** bei neuen Tatsachen zugunsten schließt grobes Verschulden die Änderung aus.
+- **Abgabedatum der Erklärung, Außenprüfung, Rechtsbehelfe (für die Festsetzungsfrist):** nach Ablauf der Festsetzungsfrist greift keine Korrekturnorm mehr.
 
-Ein **Verjährungs-Prüfer** berechnet zuerst die Festsetzungsfrist mit allen Anlauf- und Ablaufhemmungen — ist sie abgelaufen, endet die Prüfung (§ 169 Abs. 1 S. 1 AO). Ein **Korrekturnorm-Prüfer** durchläuft die Normen nach Reichweite. Ein **Verschuldens-Prüfer** bewertet bei § 173 Abs. 1 Nr. 2 AO das grobe Verschulden. Ein **Saldierungs-Prüfer** prüft, welche gegenläufigen Fehler nach § 177 AO mitzuberichtigen sind.
+Hilfreich, aber nicht entscheidend: ob die Einspruchsfrist abgelaufen ist oder ein Einspruch vorliegt (solange sie läuft, genügt ein Einspruch oder ein schlichter Änderungsantrag nach § 172 Abs. 1 S. 1 Nr. 2 a AO).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -55,6 +60,7 @@ Ein **Verjährungs-Prüfer** berechnet zuerst die Festsetzungsfrist mit allen An
 - Vorteil: keine Gesamtaufrollung, kein Verböserungsrisiko. Nachteil: Der Antrag muss das Änderungsbegehren konkret bezeichnen; Nachschieben neuer Punkte nach Ablauf der Einspruchsfrist ist ausgeschlossen. Keine AdV.
 - **Faustregel**: Bei unklarer Lage und knapper Zeit Einspruch statt schlichten Antrag — der Einspruch erlaubt Nachbesserung.
 - § 172 Abs. 1 S. 1 Nr. 2 c AO: Rücknahme bei unlauteren Mitteln (Täuschung, Drohung, Bestechung) des Steuerpflichtigen.
+- **Entwurf JStG 2026 (Ausschussfassung, nicht in Kraft):** Der schlichte Änderungsantrag nach Ergehen der Einspruchsentscheidung (§ 172 Abs. 1 S. 3 AO) soll entfallen; nach Art. 97 § 9 Abs. 6 EGAO-Entwurf bleibt er anwendbar, wenn die Einspruchsentscheidung vor dem 01.07.2027 wirksam geworden ist. Danach bleibt nur die Klage. Geltendes Recht bis zur Verkündung: Der Antrag ist innerhalb der Klagefrist zulässig.
 
 ### 5. Neue Tatsachen oder Beweismittel ([§ 173 AO](https://www.gesetze-im-internet.de/ao_1977/__173.html))
 
@@ -144,6 +150,10 @@ M hat in der ESt-Erklärung 2022 (abgegeben 10.05.2023) Handwerkerleistungen von
 - [§ 172 AO](https://www.gesetze-im-internet.de/ao_1977/__172.html), [§ 173 AO](https://www.gesetze-im-internet.de/ao_1977/__173.html), [§ 173a AO](https://www.gesetze-im-internet.de/ao_1977/__173a.html), [§ 174 AO](https://www.gesetze-im-internet.de/ao_1977/__174.html), [§ 175 AO](https://www.gesetze-im-internet.de/ao_1977/__175.html), [§ 175b AO](https://www.gesetze-im-internet.de/ao_1977/__175b.html), [§ 176 AO](https://www.gesetze-im-internet.de/ao_1977/__176.html), [§ 177 AO](https://www.gesetze-im-internet.de/ao_1977/__177.html)
 - [§ 169 AO](https://www.gesetze-im-internet.de/ao_1977/__169.html), [§ 170 AO](https://www.gesetze-im-internet.de/ao_1977/__170.html), [§ 171 AO](https://www.gesetze-im-internet.de/ao_1977/__171.html)
 - [§ 351 AO](https://www.gesetze-im-internet.de/ao_1977/__351.html), [§ 367 AO](https://www.gesetze-im-internet.de/ao_1977/__367.html)
+
+### Gesetzgebung
+
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

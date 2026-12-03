@@ -1,6 +1,6 @@
 ---
 name: eigentuemerversammlung-beschlussfassung
-description: "Vorbereitung, Durchführung und Kontrolle der Eigentümerversammlung nach WEG – Einberufung in Textform mit Drei-Wochen-Frist und Einberufungsverlangen von mehr als einem Viertel § 24 WEG, Ankündigung des Gegenstands § 23 Abs. 2 WEG, Online-Teilnahme (Hybridversammlung) § 23 Abs. 1 S. 2 WEG, virtuelle Eigentümerversammlung § 23 Abs. 1a WEG (Drei-Viertel-Beschluss, höchstens drei Jahre, jährliche Präsenzversammlung bis 2028 nach § 48 Abs. 6 WEG), Umlaufbeschluss § 23 Abs. 3 WEG, Mehrheit, Kopfprinzip, Vollmacht in Textform und Stimmverbot § 25 WEG, Niederschrift und Beschluss-Sammlung § 24 Abs. 6–8 WEG, Verwaltungsbeirat § 29 WEG. Rechtsstand: Oktober 2026. Use when eine Eigentümerversammlung einberufen, als hybride oder virtuelle Versammlung organisiert, ein Umlaufbeschluss vorbereitet oder die formelle Ordnungsmäßigkeit einer Beschlussfassung geprüft werden soll."
+description: "Bereitet Eigentümerversammlung und Beschlussfassung anfechtungsfest vor: Einberufung (§ 24 WEG), Tagesordnung, Hybrid- und virtuelle Versammlung (§ 23 Abs. 1, 1a WEG), Umlaufbeschluss, Abstimmung (§ 25 WEG). Use when ein Verwalter oder Beirat eine Versammlung einlädt, leitet oder protokolliert."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,19 +21,17 @@ Fast jede erfolgreiche Beschlussanfechtung beginnt mit einem Formfehler: falsche
 
 **Rechtsstand: Oktober 2026.** Seit dem **17.10.2024** können die Eigentümer die **virtuelle Eigentümerversammlung** beschließen ([§ 23 Abs. 1a WEG](https://www.gesetze-im-internet.de/woeigg/__23.html); G v. 10.10.2024, BGBl. 2024 I Nr. 306). Für Beschlüsse, die vor dem 01.01.2028 gefasst werden, gilt eine **Präsenzpflicht einmal jährlich bis einschließlich 2028** ([§ 48 Abs. 6 WEG](https://www.gesetze-im-internet.de/woeigg/__48.html)). Ein Beschlussfähigkeitsquorum gibt es seit dem WEMoG nicht mehr. Das BMJV befragt derzeit die Eigentümer (bis 12.11.2026) zur Vorbereitung der für **2027** geplanten Evaluation des WEG; ein Änderungsentwurf liegt nicht vor.
 
-## Eingaben
+## Zuerst klären
 
-- Gemeinschaftsordnung (Einberufungsregeln, Stimmrecht, Vertretungsbeschränkungen, Öffnungsklauseln)
-- bestehende Beschlüsse zu Online-Teilnahme (§ 23 Abs. 1 S. 2 WEG) oder virtueller Versammlung (§ 23 Abs. 1a WEG)
-- Einladung: Datum des Versands, Form, Tagesordnung, Beschlussanträge
-- Teilnehmerliste, Vollmachten, Stimmverhältnisse, Protokoll
-- Anzahl der Einheiten und Eigentümer (Kopfprinzip; Mitberechtigte)
+Formfehler bei Einberufung, Format und Abstimmung sind die häufigsten Anfechtungsgründe. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gemeinschaftsordnung (Einberufungsregeln, Stimmrecht, Vertretungsbeschränkungen, Öffnungsklauseln):** sie kann Stimmprinzip und Vollmachten abweichend vom Gesetz regeln.
+- **Bestehende Beschlüsse zu Online-Teilnahme (§ 23 Abs. 1 S. 2 WEG) oder virtueller Versammlung (§ 23 Abs. 1a WEG):** ohne sie ist nur die Präsenzversammlung zulässig.
+- **Einladung: Datum des Versands, Form, Tagesordnung, Beschlussanträge:** entscheiden über Drei-Wochen-Frist und ausreichende Ankündigung.
 
-- **Researcher** liefert §§ 23–25, 29, 48 WEG und die verifizierte Rechtsprechung zu Hybridversammlung, Umlaufbeschluss und Stimmrecht.
-- **Drafter** erstellt Einladung, Tagesordnung mit bestimmten Beschlussanträgen, Beschluss über das Versammlungsformat oder die Prüfung eines gefassten Beschlusses.
-- **Reviewer** prüft Fristen, Formate, Stimmrechte und die Kausalität etwaiger Fehler.
+Hilfreich, aber nicht entscheidend: Teilnehmerliste, Vollmachten, Stimmverhältnisse, Protokoll; Anzahl der Einheiten und Eigentümer (Kopfprinzip; Mitberechtigte).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

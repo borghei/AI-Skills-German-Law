@@ -1,6 +1,6 @@
 ---
 name: arbeitszeugnis
-description: "Erteilung, Prüfung und Berichtigung des Arbeitszeugnisses – Anspruch auf einfaches und qualifiziertes Zeugnis § 109 GewO, § 630 BGB, Gebot der Zeugnisklarheit und Verbot verdeckter Aussagen § 109 Abs. 2 GewO, Notenstufen der Zeugnissprache und Geheimcodes, Verteilung der Darlegungslast (ab der Note 'befriedigend' trägt der Arbeitnehmer die Darlegungslast für eine bessere Beurteilung), Zwischenzeugnis, Berichtigungs- und Erfüllungsklage, Form und Ausstellungsdatum. Use when ein Arbeitnehmer ein Zeugnis verlangt oder ein erteiltes Zeugnis auf verdeckte Abwertungen prüfen lässt, oder wenn ein Arbeitgeber ein rechtssicheres Zeugnis formulieren will."
+description: "Formuliert, benotet und prüft Arbeitszeugnisse auf verdeckte Abwertungen und Geheimcodes (§ 109 GewO, § 630 BGB) inklusive Berichtigungsverlangen. Use when ein Zeugnis erstellt, ein erhaltenes Zeugnis entschlüsselt oder eine bessere Note durchgesetzt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -14,23 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Das Arbeitszeugnis ist der einzige Bereich des Arbeitsrechts, in dem eine überwiegend außergesetzliche, von der Praxis entwickelte Kunstsprache über den Marktwert eines Menschen entscheidet. Der Gesetzestext ([§ 109 GewO](https://www.gesetze-im-internet.de/gewo/__109.html)) umfasst drei Absätze; der Streit dreht sich fast immer um eine Formulierung, die dort nicht steht. Dieser Skill übersetzt die Zeugnissprache in Noten, prüft auf verdeckte Abwertungen und formuliert Berichtigungsverlangen.
+Das Arbeitszeugnis ist der einzige Bereich des Arbeitsrechts, in dem eine überwiegend außergesetzliche, von der Praxis entwickelte Kunstsprache über den Marktwert eines Menschen entscheidet. Der Gesetzestext ([§ 109 GewO](https://www.gesetze-im-internet.de/gewo/__109.html)) umfasst drei Absätze; der Streit dreht sich fast immer um eine Formulierung, die dort nicht steht.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: elektronisches Zeugnis mit Einwilligung (§ 109 Abs. 3 GewO, seit 01.01.2025).
-## Eingaben
 
-- Zeugnisart: **einfaches** (Art und Dauer) oder **qualifiziertes** Zeugnis (zusätzlich Leistung und Verhalten)
-- Anlass: Beendigung / Zwischenzeugnis (Vorgesetztenwechsel, Versetzung, Elternzeit, Bewerbung) / vorläufiges Zeugnis
-- Tätigkeitsbeschreibung, Dauer, Position, wesentliche Projekte und Verantwortungsbereiche
-- Vorliegendes Zeugnis im Volltext (bei Prüfung)
-- Vorhandene Leistungsbeurteilungen, Zielerreichungen, frühere Zwischenzeugnisse — die Beweismittel für eine überdurchschnittliche Note
-- Beendigungsgrund (steuert die Zulässigkeit einer Beendigungsangabe)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Ergebnis hängt von Zeugnisart und Zielnote ab, und davon, wer für diese Note die Darlegungslast trägt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 109 GewO, § 630 BGB und die BAG-Linien zur Darlegungslast und zur Schlussformel.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt den Zeugnistext bzw. das Berichtigungsverlangen mit konkreter Ersatzformulierung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Notenkonsistenz, Vollständigkeit, Form und Datierung.
+- **Zeugnisart:** ein **einfaches** Zeugnis (Art und Dauer) enthält keine Leistungsbeurteilung, das **qualifizierte** Zeugnis zusätzlich Leistung und Verhalten.
+- **Vorliegendes Zeugnis im Volltext (bei Prüfung):** verdeckte Abwertungen stecken in einzelnen Formulierungen und Auslassungen.
+- **Vorhandene Leistungsbeurteilungen, Zielerreichungen, frühere Zwischenzeugnisse:** sie sind die Beweismittel für eine überdurchschnittliche Note, für die der Arbeitnehmer darlegungsbelastet ist.
+
+Hilfreich, aber nicht entscheidend: Anlass (Beendigung, Zwischenzeugnis bei Vorgesetztenwechsel, Versetzung, Elternzeit, Bewerbung, vorläufiges Zeugnis), Tätigkeitsbeschreibung, Dauer, Position, wesentliche Projekte, Beendigungsgrund (steuert die Zulässigkeit einer Beendigungsangabe).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

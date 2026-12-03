@@ -1,6 +1,6 @@
 ---
 name: brao-pflichtenpruefung
-description: "Checkliste anwaltlicher Grundpflichten vor Mandatsannahme und im laufenden Mandat – Verschwiegenheit § 43a II BRAO + § 2 BORA + § 203 StGB, Interessenkollision § 43a IV BRAO + § 3 BORA + § 356 StGB (mit Sozietätszurechnung), Sachlichkeit § 43a III/§ 44, Werbung § 43b/§§ 6 ff. BORA, Auslagerung/KI § 43e, Vergütung § 49b, Fremdgeld § 43a V, GwG-Hinweispflichten § 50 BRAO. Use when ein Anwalt vor Mandatsannahme die berufsrechtliche Zulässigkeit prüfen muss, eine Sozietät einen Konflikt-Check braucht, ein RAK-Aufsichtsverfahren droht oder KI-/Cloud-Auslagerung berufsrechtlich abzusichern ist."
+description: "Prüft anwaltliche Grundpflichten: Verschwiegenheit und Interessenkollision (§ 43a BRAO, §§ 2, 3 BORA), Werbung, Auslagerung an KI/Cloud (§ 43e BRAO), Vergütung. Use when ein Anwalt ein Mandat annehmen will, eine Sozietät einen Konflikt-Check braucht oder die RAK ermittelt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill prüft die zentralen Grundpflichten der BRAO entlang einer festen Reihenfolge — Verschwiegenheit zuerst, Interessenkollision zweitens, dann die konkreten Pflichtenkomplexe (Werbung, Auslagerung, Vergütung, Fremdgeld). Er ist sowohl Mandatsannahme-Checkliste als auch Verteidigungsraster, wenn ein Rüge- oder anwaltsgerichtliches Verfahren droht. Der Skill zeigt für jede Pflicht die strafrechtlichen Reflexe (§§ 203, 356 StGB) und die verfahrensrechtliche Folgenseite (§§ 73 ff., §§ 113 ff. BRAO).
 
-## Eingaben
+## Zuerst klären
 
-- Kanzleistruktur (Einzelanwalt, Sozietät, PartG mbB, RA-GmbH; Standort)
-- Mandatsbeschreibung (Gegner, Sachverhalt, Vorbefassung in der Sozietät?)
-- Frühere Mandate, die berührt sein könnten (Sozietätsdatenbank!)
-- Drittanbieter im Workflow (Cloud, KI-Tools, externe Schreibkraft, Aktenscannen) — Vertragsstatus, AVV vorhanden?
-- Honorarmodell (Stundensatz, Pauschal, Vergütungsvereinbarung, Erfolgshonorar erwogen?)
-- Werbung/Außenauftritt (Website, Social Media, Akquise-Schreiben)
-- Anlass der Prüfung: Mandatsanbahnung / laufendes Mandat / Rüge-Verfahren / Aufsichtsanhörung RAK
+Das Ergebnis hängt vor allem davon ab, ob die Sozietät schon für die Gegenseite tätig war und wer im Workflow Mandatsdaten sieht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Mandatsbeschreibung mit Gegner und Vorbefassung, frühere Mandate der Sozietät:** tragen die Prüfung desselben Rechtsfalls nach § 43a IV BRAO, § 3 BORA mit Sozietätszurechnung und das Strafbarkeitsrisiko nach § 356 StGB.
+- **Kanzleistruktur (Einzelanwalt, Sozietät, PartG mbB, RA-GmbH; Standort):** bestimmt, wem eine Vorbefassung zugerechnet wird und wer Adressat der Pflichten ist.
+- **Drittanbieter im Workflow (Cloud, KI-Tools, externe Schreibkraft, Aktenscannen) mit Vertragsstatus und AVV:** entscheidet, ob die Auslagerung nach § 43e BRAO zulässig ist oder § 203 StGB droht.
+- **Anlass der Prüfung (Mandatsanbahnung / laufendes Mandat / Rüge-Verfahren / Aufsichtsanhörung RAK):** wählt zwischen Vorab-Check und Verteidigungsstrategie.
 
-Researcher liefert BRAO-/BORA-Statute, BGH-Anwaltssenat-Rspr. zu Verschwiegenheit, Interessenkollision, Werbung und Auslagerung, BVerfG zu Art. 12 GG-Werbung, sowie Standardkommentare (Henssler/Prütting, Feuerich/Weyland, Kleine-Cosack, Hartung/Scharmer). Drafter prüft die sechs Pflichtenkomplexe in Gutachtenstil mit Sozietäts-zurechnung und schreibt Mandatsannahme- oder -ablehnungsvermerk. Reviewer setzt Verschwiegenheit (§ 203 StGB) und Interessenkollision (§ 43a IV BRAO + § 3 BORA) als zwingende Pflichtpunkte 1 und 2 — Lücken sind Blocker.
+Hilfreich, aber nicht entscheidend: Honorarmodell (Stundensatz, Pauschal, Vergütungsvereinbarung, Erfolgshonorar erwogen?), Werbung und Außenauftritt (Website, Social Media, Akquise-Schreiben).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

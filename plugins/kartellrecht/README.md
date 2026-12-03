@@ -24,7 +24,7 @@ Lauterkeitsrecht (UWG) ist Gegenstand des Plugins `wettbewerbsrecht`; die DMA-Pf
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install kartellrecht
+/plugin install kartellrecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → kartellrecht.zip

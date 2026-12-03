@@ -355,15 +355,15 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
     <h1 class="page-title">Anpassung</h1>
     <p class="page-subtitle">Skills forken, überschreiben und an Ihre Kanzlei oder Ihr Compliance-Team anpassen.</p>
   </div>
-  <p>Jeder Skill in diesem Repository ist ein Ausgangspunkt. Passen Sie ihn an Ihre Kanzlei, Ihren internen Stil oder Ihr Mandat an.</p>
-<h3>Was Sie anpassen können</h3>
-<ul><li><strong>Stil</strong>: die voreingestellte Sie-Form durch die Du-Form ersetzen, wenn Ihre Unternehmenskultur das trägt.</li><li><strong>Vorlagen</strong>: jeder <code>Ausgabeformat</code>-Block lässt sich durch Ihren Briefkopf und Ihre Gliederung ersetzen.</li><li><strong>Zitierdichte</strong>: die Zahl der Kommentarnachweise erhöhen oder verringern, je nachdem, ob die Ausgabe an Partner, Mandantschaft oder Gericht geht.</li><li><strong>Risikoschwellen</strong>: die Risikohinweise unter <code>Risiken / typische Fehler</code> strenger oder großzügiger fassen.</li></ul>
-<h3>Anpassen, ohne Updates zu verlieren</h3>
-<p>Forken Sie das Repository. Legen Sie einen Overlay-Ordner <code>local/</code> an, der den Pfad des Ursprungs-Rechtsgebiets spiegelt, aber nur Ihre Überschreibungen enthält. Ihre <code>SKILL.md</code> unter <code>local/arbeitsrecht/skills/abmahnung/SKILL.md</code> verdrängt die stromaufwärts gelegene Fassung, wenn Sie <code>local/</code> zuerst laden.</p>
-<h3>Eigene Normen und Kommentare ergänzen</h3>
-<p>Ergänzen Sie <code>references/kommentare.md</code> und <code>references/zitierweise.md</code> in Ihrem Fork. Zitieren Sie daraus wie gewohnt aus Ihrer SKILL.md.</p>
-<h3>Anbietervarianten</h3>
-<p>Das Frontmatter-Feld <code>provider_variants:</code> steuert, welchen Anbietern ein Skill bereitgestellt wird. Wenn Sie ausschließlich Gemini nutzen, entfernen Sie <code>claude</code> und <code>openai</code>. Der Skill-Text selbst ändert sich dadurch nicht; es ändert sich nur, welche Adapter anbieterspezifische Manifeste erzeugen.</p>
+  <p>Jeder Skill ist ein Ausgangspunkt. Passen Sie ihn an Ihre Kanzlei, Ihren Hausstil oder Ihr Mandat an.</p>
+<h3>Was Sie ändern können</h3>
+<ul><li><strong>Anrede</strong>: standardmäßig <code>Sie</code>; <code>Du</code>, wenn Ihre Kultur das trägt.</li><li><strong>Vorlagen</strong>: jeden <code>Ausgabeformat</code>-Block durch Ihren Briefkopf und Ihre Gliederung ersetzen.</li><li><strong>Zitierdichte</strong>: mehr Kommentarnachweise für das Gericht, weniger für das Mandantenschreiben.</li><li><strong>Risikoschwellen</strong>: <code>Risiken / typische Fehler</code> strenger oder großzügiger fassen.</li></ul>
+<h3>Änderungen bei Updates behalten</h3>
+<p>Forken Sie das Repository und halten Sie Ihre Änderungen auf einem Branch, den Sie auf <code>main</code> rebasen. In Claude Code wird ein Skill unter <code>.claude/skills/&lt;name&gt;/</code> Ihres Projekts neben dem Plugin geladen; eine lokale Kopie mit eigenem <code>name</code> kann also Ihre Hausfassung tragen.</p>
+<h3>Eigene Quellen</h3>
+<p>Kommentare und Zitierregeln in <code>docs/references/zitierweise.md</code> Ihres Forks ergänzen (<a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/references/zitierweise.md">aktuelle Fassung</a>).</p>
+<h3>Anbieter</h3>
+<p><code>provider_variants:</code> im Frontmatter steuert, welche Adapter <code>scripts/route_provider.py</code> erzeugt. Der Skill-Text ändert sich dadurch nicht.</p>
 </article>
 </main>
 <footer class="footer">

@@ -1,7 +1,11 @@
 ---
 name: berufung-strafsachen
-description: "Prüfung und Strategie der Berufung in Strafsachen – Statthaftigkeit § 312 StPO, Einlegungsfrist § 314 StPO, Berufungsbeschränkung § 318 StPO, Verschlechterungsverbot § 331 StPO, Umfang und Entscheidung §§ 327, 328 StPO; Beschränkung auf die Rechtsfolgen, reformatio in peius. Use when gegen ein amtsgerichtliches Strafurteil Berufung zu prüfen, einzulegen oder zu beschränken ist."
+description: "Prüft die Berufung gegen ein Urteil des Amtsgerichts: Statthaftigkeit und Wochenfrist (§§ 312, 314 StPO), Beschränkung auf die Rechtsfolgen (§ 318 StPO), Verschlechterungsverbot (§ 331 StPO). Use when jemand vom Amtsgericht verurteilt wurde und eine neue Tatsacheninstanz am Landgericht erwägt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,17 +19,17 @@ test: ./test.md
 
 Die Berufung ist die **zweite Tatsacheninstanz** gegen amtsgerichtliche Urteile — vollständige neue Hauptverhandlung vor dem Landgericht. Dieser Skill prüft Statthaftigkeit und die **Einlegungsfrist von einer Woche**, klärt die strategisch zentrale Frage der **Berufungsbeschränkung** (etwa nur auf die Rechtsfolgen) und sichert das **Verschlechterungsverbot** (reformatio in peius) ab.
 
-## Eingaben
+## Zuerst klären
 
-- angefochtenes Urteil (Amtsgericht — Strafrichter oder Schöffengericht, Datum)
-- Anwesenheit bei Verkündung / Zustellungsdatum
-- Ziel: Freispruch, niedrigere Strafe, nur Rechtsfolgen?
-- wer legt ein (Angeklagter / StA zu seinen Gunsten / zu seinen Lasten)?
-- Beweislage zum Schuldspruch vs. Angemessenheit der Rechtsfolgen
+Am stärksten bestimmt das Ergebnis, wann das Urteil verkündet oder zugestellt wurde, denn die Einlegungsfrist beträgt nur eine Woche. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verkündungs- bzw. Zustellungsdatum und Anwesenheit:** davon hängt ab, ab wann die Wochenfrist des § 314 StPO läuft und ob sie noch offen ist.
+- **Ziel (Freispruch oder nur mildere Rechtsfolgen):** entscheidet über eine Beschränkung nach § 318 StPO und damit, ob der Schuldspruch in Rechtskraft erwächst.
+- **Wer legt ein (Angeklagter, StA zugunsten oder zulasten):** nur wenn allein zugunsten eingelegt wird, schützt das Verschlechterungsverbot vor einer höheren Strafe.
 
-Die Bearbeitung verteilt sich auf drei Prosa-Rollen. Ein Statthaftigkeits-Agent prüft, ob gegen das konkrete Urteil die Berufung eröffnet ist, und wahrt die Einlegungsfrist. Ein Beschränkungs-Agent entscheidet, ob die Berufung auf einzelne Beschwerdepunkte — insbesondere auf die Rechtsfolgen — beschränkt werden soll, und prüft die Wirksamkeit der Beschränkung (Trennbarkeit, widerspruchsfreie Feststellungen zum Schuldspruch). Ein Schutz-Agent überwacht das Verschlechterungsverbot und warnt, sobald durch eine gegenläufige Berufung der StA das Risiko einer reformatio in peius entsteht. Die Rollen sind gedankliche Arbeitsschritte, keine getrennten technischen Prozesse.
+Hilfreich, aber nicht entscheidend: angefochtenes Urteil (Strafrichter oder Schöffengericht, Datum), Beweislage zum Schuldspruch und Angemessenheit der Rechtsfolgen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

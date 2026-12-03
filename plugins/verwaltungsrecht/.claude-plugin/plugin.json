@@ -1,7 +1,7 @@
 {
   "name": "verwaltungsrecht",
-  "version": "0.5.0",
-  "description": "Verwaltungsrecht (Fachanwaltschaft). Widerspruchsverfahren §§ 68 ff. VwGO, Anfechtungs- und Verpflichtungsklage §§ 42, 113 VwGO, einstweiliger Rechtsschutz § 80 VwGO, Vollstreckung VwVG.",
+  "version": "1.0.0",
+  "description": "Verwaltungsrecht: Widerspruch §§ 68 ff. VwGO, Anfechtungs-, Verpflichtungs- und Fortsetzungsfeststellungsklage, Eilrechtsschutz §§ 80, 123 VwGO, Normenkontrolle § 47 VwGO, Rücknahme und Widerruf §§ 48, 49 VwVfG.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

@@ -1,7 +1,11 @@
 ---
 name: ki-transparenzpflichten
-description: "Prüfung der Transparenzpflichten nach Art. 50 KI-VO – Offenlegung der KI-Interaktion, Kennzeichnung synthetischer Inhalte und Deepfakes, Information bei Emotionserkennung und biometrischer Kategorisierung samt Bußgeldrisiko Art. 99 KI-VO. Use when ein Anbieter oder Betreiber eines KI-Systems prüfen muss, ob und wie er Nutzer über KI-Einsatz oder KI-generierte Inhalte informieren und kennzeichnen muss."
+description: "Prüft die Kennzeichnungspflichten nach Art. 50 KI-VO: Hinweis auf KI-Interaktion, maschinenlesbare Markierung synthetischer Inhalte, Deepfakes, Emotionserkennung; Bußgeld Art. 99 KI-VO. Use when ein Chatbot oder Bild- und Textgenerator eingesetzt wird und zu klären ist, wie zu kennzeichnen ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -31,17 +35,17 @@ test: ./test.md
 >
 > Amtsblatt-Fundstelle der Änderungsverordnung `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Funktion des Systems (Interaktion mit Menschen, Inhaltserzeugung, Emotionserkennung)
-- Rolle des Mandanten (Anbieter / Betreiber — Art. 3 KI-VO)
-- Art der erzeugten Inhalte (Bild, Audio, Video, Text; synthetisch oder Deepfake)
-- Einsatzkontext (Kundendialog, redaktioneller Inhalt, Kunst/Satire)
-- Bereits vorhandene Kennzeichnung/Hinweise
+Am stärksten bestimmt das Ergebnis, was das System tut und ob der Mandant Anbieter oder Betreiber ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Funktion des Systems:** Interaktion mit Menschen, Inhaltserzeugung und Emotionserkennung lösen je eigene Absätze des Art. 50 KI-VO aus.
+- **Rolle des Mandanten (Art. 3 KI-VO):** die maschinenlesbare Kennzeichnung trifft den Anbieter, die Deepfake-Offenlegung den Betreiber.
+- **Art der Inhalte und Einsatzkontext:** Deepfakes, redaktionelle Texte und Kunst oder Satire haben unterschiedliche Pflichten und Ausnahmen.
 
-Drei gedankliche Rollen teilen die Prüfung. Ein **Pflichten-Zuordner** ordnet die Funktion einer der vier Säulen des Art. 50 KI-VO zu (Interaktionsoffenlegung, Markierung synthetischer Inhalte, Emotionserkennung, Deepfake-Offenlegung) und bestimmt, ob Anbieter- oder Betreiberpflicht greift. Ein **Kennzeichnungs-Designer** legt fest, wie die Markierung technisch (maschinenlesbar) und gegenüber dem Menschen erfolgen muss und welche Ausnahmen gelten. Ein **Sanktions-Bewerter** beziffert das Bußgeldrisiko nach Art. 99 KI-VO. Der Pflichten-Zuordner übergibt jede bejahte Pflicht an den Kennzeichnungs-Designer.
+Hilfreich, aber nicht entscheidend: bereits vorhandene Kennzeichnung und Hinweise.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

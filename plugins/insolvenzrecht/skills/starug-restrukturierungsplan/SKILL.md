@@ -1,7 +1,11 @@
 ---
 name: starug-restrukturierungsplan
-description: "Aufstellung und Annahme eines Restrukturierungsplans nach StaRUG. Anzeige § 31 StaRUG, Restrukturierungsbeauftragter § 73 StaRUG, Stabilisierungsanordnung § 49 StaRUG, Planabstimmung in Gruppen § 24 StaRUG, gerichtliche Bestätigung § 60 StaRUG. Use when ein Unternehmen in drohender Zahlungsunfähigkeit eine vorinsolvenzliche Sanierung anstrebt."
+description: "Steuert eine Sanierung nach dem StaRUG: Anzeige (§ 31 StaRUG), Gruppenbildung und Planabstimmung (§ 25 StaRUG), Stabilisierungsanordnung, Cross-Class Cram-Down, Bestätigung. Use when ein Unternehmen bei drohender Zahlungsunfähigkeit Gläubiger ohne Insolvenzverfahren zu Zugeständnissen bringen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,14 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Das StaRUG (in Kraft seit 01.01.2021) ist Deutschlands Umsetzung der EU-Restrukturierungs-Richtlinie 2019/1023. Es eröffnet bei **drohender Zahlungsunfähigkeit** ([§ 18 InsO](https://www.gesetze-im-internet.de/inso/__18.html)) einen vorinsolvenzlichen Restrukturierungsrahmen: Mehrheitsabstimmung über Forderungen, ohne ein Insolvenzverfahren auszulösen. Dieser Skill strukturiert den Weg von der Anzeige bis zur gerichtlichen Bestätigung.
+Das StaRUG (in Kraft seit 01.01.2021) ist Deutschlands Umsetzung der EU-Restrukturierungs-Richtlinie 2019/1023. Es eröffnet bei **drohender Zahlungsunfähigkeit** ([§ 18 InsO](https://www.gesetze-im-internet.de/inso/__18.html)) einen vorinsolvenzlichen Restrukturierungsrahmen: Mehrheitsabstimmung über Forderungen, ohne ein Insolvenzverfahren auszulösen.
 
-## Eingaben
+## Zuerst klären
 
-- Aktuelle Liquiditäts- und Bilanzlage (Vorprüfung: drohende ZU, **nicht** bereits ZU oder Überschuldung — sonst § 15a InsO greift)
-- Gläubigerlandschaft (Anzahl, Beträge, Sicherheiten, Rangstellung)
-- Geplante Eingriffe (Forderungsverzicht, Stundung, Debt-Equity-Swap, Vertragsbeendigung § 51 StaRUG)
-- Stakeholder-Position (Banken, Lieferanten, AN, Gesellschafter)
+Am stärksten bestimmt das Ergebnis, dass nur drohende und noch keine eingetretene Zahlungsunfähigkeit oder Überschuldung vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Liquiditäts- und Bilanzlage:** liegt schon Zahlungsunfähigkeit oder Überschuldung vor, ist das StaRUG versperrt und § 15a InsO greift.
+- **Gläubigerlandschaft (Anzahl, Beträge, Sicherheiten, Rang):** sie bestimmt die Gruppenbildung und ob die Mehrheiten oder ein Cross-Class Cram-Down erreichbar sind.
+- **Geplante Eingriffe:** Forderungsverzicht, Stundung, Debt-Equity-Swap oder Vertragsbeendigung (§ 51 StaRUG) bestimmen, welche Gläubiger planbetroffen sind.
+
+Hilfreich, aber nicht entscheidend: Stakeholder-Position (Banken, Lieferanten, Arbeitnehmer, Gesellschafter).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -65,9 +74,10 @@ Gläubiger in Gruppen mit gleichartigen Rechten:
 - Stabilisierungsanordnung (§ 49): Vollstreckungssperre bis 3 Monate, verlängerbar auf 8 Monate.
 - **Beendigung wechselseitig nicht erfüllter Verträge** (§ 51): Schuldner kann auswählen, ähnlich § 103 InsO.
 
-### 5. Planabstimmung ([§ 24 StaRUG](https://www.gesetze-im-internet.de/starug/__24.html))
+### 5. Planabstimmung ([§§ 24, 25 StaRUG](https://www.gesetze-im-internet.de/starug/__25.html))
 
-- **75 % der Forderungssummen** in jeder Gruppe (Kopf- und Summenmehrheit, eigentlich nur Summe — § 24 Abs. 1, kein Kopfquotum erforderlich, abweichend von InsO).
+- Stimmrecht nach dem Betrag der Forderung bzw. dem Wert der Absonderungsanwartschaft oder Beteiligung (§ 24 StaRUG).
+- **Mindestens drei Viertel (75 %) der Stimmrechte** in jeder Gruppe (§ 25 Abs. 1 StaRUG); reine Summenmehrheit, kein Kopfquorum, abweichend von der InsO.
 - **Cross-Class Cram-Down** (§ 26 StaRUG): Eine ablehnende Gruppe kann überstimmt werden, wenn sie nicht schlechter gestellt wird als in der Vergleichsalternative und die Mehrheit der Gruppen zugestimmt hat.
 
 ### 6. Gerichtliche Bestätigung ([§§ 60 ff. StaRUG](https://www.gesetze-im-internet.de/starug/__60.html))
@@ -90,7 +100,7 @@ Bei Misslingen oder Eintritt von ZU / Überschuldung während des StaRUG-Verfahr
 ### Statute
 
 - [StaRUG (Volltext)](https://www.gesetze-im-internet.de/starug/)
-- [§ 1, § 5, § 9, § 24, § 26, § 29, § 31, § 49, § 51, § 60, § 73 StaRUG](https://www.gesetze-im-internet.de/starug/)
+- [§ 1, § 5, § 9, § 24, § 25, § 26, § 29, § 31, § 49, § 51, § 60, § 73 StaRUG](https://www.gesetze-im-internet.de/starug/)
 - [§ 18 InsO](https://www.gesetze-im-internet.de/inso/__18.html), [§ 15a InsO](https://www.gesetze-im-internet.de/inso/__15a.html)
 - [Richtlinie (EU) 2019/1023](https://eur-lex.europa.eu/eli/dir/2019/1023/oj)
 

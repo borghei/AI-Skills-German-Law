@@ -1,6 +1,6 @@
 ---
 name: kuendigungs-pruefung
-description: "Rechtliche Vollprüfung einer ordentlichen oder außerordentlichen Kündigung im deutschen Arbeitsrecht – KSchG (allgemeiner und besonderer Kündigungsschutz), § 102 BetrVG (BR-Anhörung), §§ 622 und 626 BGB (Fristen und wichtiger Grund), Sozialauswahl § 1 Abs. 3 KSchG, Sonderkündigungsschutz (MuSchG, BEEG, SGB IX, § 15 KSchG). Use when ein Arbeitgeber eine Kündigung plant oder ein Arbeitnehmervertretender eine empfangene Kündigung auf Klagewert prüft."
+description: "Prüft eine geplante oder erhaltene ordentliche oder fristlose Kündigung auf Wirksamkeit: KSchG, Sonderkündigungsschutz, § 102 BetrVG, §§ 622, 626 BGB. Use when ein Arbeitgeber kündigen will oder ein Arbeitnehmer wissen will, ob seine Kündigung angreifbar ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -20,19 +20,19 @@ test: ./test.md
 Die meisten Kündigungen sind rechtlich unproblematisch. Einige sind Klagen, die noch nicht eingereicht wurden. Dieser Skill identifiziert die Hochrisikofälle, **bevor** die 3-Wochen-Frist des [§ 4 KSchG](https://www.gesetze-im-internet.de/kschg/__4.html) zu laufen beginnt: Sonderkündigungsschutz, fehlende BR-Anhörung, mangelhafte Sozialauswahl, unzureichende Dokumentation, vergessene Massenentlassungsanzeige.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Drei-Stufen-Modell zu §§ 17, 18 KSchG (BAG 2026), Fehlgeburtsschutz § 3 Abs. 5 MuSchG (seit 01.06.2025), Fünftelregelung nur noch in der Veranlagung (seit VZ 2025).
-## Eingaben
 
-- **Kündigungsanlass:** betriebsbedingt / verhaltensbedingt / personenbedingt
-- **Arbeitnehmer-Daten:** Beschäftigungsdauer, Position, Familienstand (für Sozialauswahl), Schwerbehinderung, BR-Mandat, Schwangerschaft / Elternzeit / Pflegezeit
-- **Betriebs-Daten:** Anzahl AN nach § 23 KSchG, BR vorhanden? Tarifbindung?
-- **Vorhistorie:** Vorherige Abmahnungen (für verhaltensbedingte Kündigung)? BEM durchgeführt (für personenbedingte / krankheitsbedingte)?
-- **Geplante Maßnahme:** ordentlich vs. außerordentlich, Frist, Abfindungsangebot § 1a KSchG?
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Ob die Kündigung hält, entscheidet sich zuerst an Kündigungsschutz und Sonderschutz, erst danach am Kündigungsgrund. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute mit URL, einschlägige Kommentarstellen (ErfK, APS, KR), bis zu drei BAG-Entscheidungen pro Frage (mit `[unverifiziert]`-Markern wo nötig).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt die Prüfung im Gutachtenstil mit eingebauter Anspruchsgrundlagen-Reihenfolge (KSchG → BGB → BetrVG → Sonderschutz → Massenentlassung).
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Fristen, Sonderschutzlücken, Quellenmarker, Berufsrecht und gibt das finale Pass/Fix.
+- **Betriebsgröße nach § 23 KSchG und Beschäftigungsdauer:** unter elf Arbeitnehmern oder vor sechs Monaten gilt das KSchG nicht, die Prüfung reduziert sich auf Form, Frist und Sonderschutz.
+- **Sonderkündigungsschutz:** Schwerbehinderung, BR-Mandat, Schwangerschaft / Elternzeit / Pflegezeit machen die Kündigung ohne behördliche Zustimmung unwirksam.
+- **Kündigungsanlass: betriebsbedingt / verhaltensbedingt / personenbedingt:** bestimmt Prüfprogramm und Vorbedingungen (Abmahnung, BEM, Sozialauswahl).
+- **Zugangsdatum einer bereits erhaltenen Kündigung:** startet die 3-Wochen-Frist des § 4 KSchG.
+
+Hilfreich, aber nicht entscheidend: Position, Familienstand (für Sozialauswahl), BR vorhanden, Tarifbindung, Vorhistorie (vorherige Abmahnungen, BEM durchgeführt), geplante Maßnahme (ordentlich vs. außerordentlich, Frist, Abfindungsangebot § 1a KSchG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

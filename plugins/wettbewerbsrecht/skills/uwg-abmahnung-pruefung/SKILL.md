@@ -1,6 +1,6 @@
 ---
 name: uwg-abmahnung-pruefung
-description: "Prüfung einer wettbewerbsrechtlichen Abmahnung nach § 13 UWG aus Abmahner- und Abgemahnten-Perspektive – Aktivlegitimation §§ 8, 8b, formelle Anforderungen § 13 II, Aufwendungsersatz § 13 III, Vertragsstrafe § 13a, Rechtsmissbrauchsindizien § 8c. Use when Mandant eine UWG-Abmahnung erhalten hat oder eine Abmahnung gegen einen Wettbewerber prüfen / aussprechen will."
+description: "Prüft wettbewerbsrechtliche Abmahnungen nach § 13 UWG für Abmahner und Abgemahnte: Befugnis (§§ 8, 8b UWG), Formalien, Kostenersatz, Vertragsstrafe (§ 13a UWG), Rechtsmissbrauch (§ 8c UWG). Use when jemand eine UWG-Abmahnung erhalten hat oder einen Wettbewerber abmahnen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Die wettbewerbsrechtliche Abmahnung nach § 13 UWG ist Tor zum Unterlassungsprozess und Voraussetzung des Aufwendungsersatzes (§ 13 III). Wirksam ist sie nur, wenn Aktivlegitimation, formelle Anforderungen und materieller UWG-Verstoß zusammentreffen — und sie darf nicht rechtsmissbräuchlich iSv § 8c UWG sein. Dieser Skill prüft beide Seiten: den Abmahner (Wirksamkeit, Kostenerstattung, Vertragsstrafe) und den Abgemahnten (Verteidigungsstrategie, modifizierte UE, negative Feststellungsklage).
 
-## Eingaben
+## Zuerst klären
 
-- Abmahnschreiben (Wortlaut der Beanstandung, geforderte Unterlassungserklärung, geforderter Aufwendungsersatz, Frist)
-- Abmahnender: Mitbewerber oder Verband (mit Registereintrag)?
-- konkrete geschäftliche Handlung des Abgemahnten (Werbung, AGB-Klausel, Impressum, Preisangabe, Kennzeichnung)
-- Vorgeschichte (frühere Abmahnungen desselben Abmahners, Branchengewohnheit)
-- Position des Mandanten: Abmahner oder Abgemahnter
-- Fristlage (Erstkenntnis, Verjährung § 11 UWG)
+Das Ergebnis hängt vor allem davon ab, wer abmahnt, was beanstandet wird und ob die Abmahnung den Formvorgaben genügt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Abmahnschreiben (Wortlaut der Beanstandung, geforderte Unterlassungserklärung, Aufwendungsersatz, Frist):** wird an § 13 II UWG gemessen; Formfehler entziehen den Kostenersatz.
+- **Abmahnender (Mitbewerber oder Verband mit Registereintrag) und Vorgeschichte (frühere Abmahnungen desselben Abmahners, Branchengewohnheit):** entscheiden über Aktivlegitimation und Rechtsmissbrauchsindizien.
+- **Konkrete geschäftliche Handlung des Abgemahnten (Werbung, AGB-Klausel, Impressum, Preisangabe, Kennzeichnung):** trägt die Prüfung des Verstoßes selbst.
 
-Researcher liefert UWG-Statute (§§ 3 ff., 8 ff., 13, 13a, 8c), BGH-Rspr. zu Abmahnerfordernissen und Rechtsmissbrauch, sowie Kommentarstellen. Drafter prüft Wirksamkeit der Abmahnung in Gutachtenstil und entwirft je nach Mandantenseite: (a) Abmahnschreiben mit UE-Entwurf und Kostenrechnung, oder (b) modifizierte UE / Zurückweisungsschreiben / Schutzschrift-Vorbereitung. Reviewer prüft Fristen (insb. § 11 UWG-Verjährung) und § 8c-Indizien.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Abmahner oder Abgemahnter), Fristlage (Erstkenntnis, Verjährung § 11 UWG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

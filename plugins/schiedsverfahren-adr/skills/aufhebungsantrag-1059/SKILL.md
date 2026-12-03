@@ -1,6 +1,6 @@
 ---
 name: aufhebungsantrag-1059
-description: "Aufhebung eines Schiedsspruchs nach § 1059 ZPO – abschließender Katalog der Aufhebungsgründe Abs. 2 mit den vier Rügegründen Nr. 1 lit. a bis d (Unwirksamkeit der Schiedsvereinbarung, Gehörsverletzung, Überschreitung der Schiedsvereinbarung mit Teilaufhebung, fehlerhafte Bildung oder Verfahrensführung mit Kausalitätserfordernis) und den beiden von Amts wegen zu prüfenden Gründen Nr. 2 (fehlende Schiedsfähigkeit, ordre public), Dreimonatsfrist ab Empfang des Schiedsspruchs Abs. 3 mit Verlängerung um höchstens einen Monat nach einem Antrag nach § 1058, Sperre nach Vollstreckbarerklärung, Zurückverweisung Abs. 4 und Wiederaufleben der Schiedsvereinbarung Abs. 5, dazu OLG-Zuständigkeit § 1062, Verfahren § 1063 und Rechtsbeschwerde § 1065. Use when ein Schiedsspruch angegriffen oder ein Aufhebungsantrag abgewehrt werden soll."
+description: "Greift einen Schiedsspruch mit dem Aufhebungsantrag nach § 1059 ZPO an: Dreimonatsfrist, abschließende Aufhebungsgründe (Abs. 2), Präklusion, OLG-Zuständigkeit. Use when ein Schiedsspruch ergangen ist und die unterlegene Partei ihn aufheben lassen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,20 @@ test: ./test.md
 
 Der Skill prüft, ob ein Schiedsspruch angreifbar ist, und entwirft den Aufhebungsantrag oder dessen Abwehr. Er hält die entscheidende Grenze durch: Das Aufhebungsverfahren ist **keine zweite Tatsacheninstanz**. Eine inhaltlich falsche Rechtsanwendung ist kein Aufhebungsgrund; angreifbar sind nur die im Katalog des § 1059 Abs. 2 ZPO abschließend benannten Mängel.
 
-## Eingaben
-
-- Schiedsspruch im Wortlaut mit Datum des Erlasses und Datum des **Empfangs** durch den Mandanten
-- Schiedsvereinbarung und Verfahrensordnung
-- Verfahrensakte: Rügen, Protokolle, Beweisbeschlüsse, Schriftsatzfristen
-- Ob ein Antrag nach § 1058 ZPO gestellt wurde und wann darüber entschieden wurde
-- Ob bereits ein Antrag auf Vollstreckbarerklärung anhängig oder beschieden ist
-- Schiedsort (bestimmt das zuständige OLG) und Sitz des Antragsgegners
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft die Normen, die Rechtsprechung des BGH und der Oberlandesgerichte zum ordre public und zur Gehörsrüge sowie die Kommentarliteratur. Der Drafter ordnet jeden Mangel einem Katalogtatbestand zu und formuliert den Antrag. Der Reviewer prüft zuerst die Dreimonatsfrist, dann die Präklusion nicht gerügter Verfahrensfehler, dann ob der Vortrag in Wahrheit auf eine révision au fond hinausläuft.
-
 > **Hinweis zum Rechtsstand.** Das Zehnte Buch der ZPO ist Gegenstand des Gesetzes vom 20.05.2026 (BGBl. 2026 I Nr. 152); die Änderungen sind auf gesetze-im-internet.de textlich nachgewiesen, dokumentarisch aber noch nicht abschließend eingearbeitet. Der konsolidierte Stand ist gegen das Bundesgesetzblatt abzugleichen `[unverifiziert – prüfen]`.
+
+## Zuerst klären
+
+Das Ergebnis hängt zuerst an der Frist und dann daran, ob ein Aufhebungsgrund aus dem abschließenden Katalog trägt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Datum des Empfangs des Schiedsspruchs:** ab ihm läuft die Dreimonatsfrist des § 1059 Abs. 3 ZPO.
+- **Antrag nach § 1058 ZPO und Entscheidungsdatum:** er verschiebt den Fristbeginn.
+- **Verfahrensakte mit erhobenen Rügen:** nicht rechtzeitig gerügte Mängel sind präkludiert.
+- **Anhängige oder beschiedene Vollstreckbarerklärung:** sie kann den Aufhebungsantrag verdrängen.
+
+Hilfreich, aber nicht entscheidend: Schiedsspruch im Wortlaut, Schiedsvereinbarung und Verfahrensordnung, Schiedsort (zuständiges OLG) und Sitz des Antragsgegners.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

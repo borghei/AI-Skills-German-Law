@@ -1,6 +1,6 @@
 ---
 name: entgelttransparenz
-description: "Entgelttransparenz und Entgeltgleichheit im Übergang von nationalem zu europäischem Recht – geltendes deutsches Recht nach dem EntgTranspG (individueller Auskunftsanspruch §§ 10 ff., Reichweite § 12, betriebliches Prüfverfahren §§ 17 ff., Berichtspflicht §§ 21 f.) und die ab dem 08.06.2026 wirkende Richtlinie (EU) 2023/970 (Entgelttransparenz vor der Einstellung, Verbot der Frage nach der Entgelthistorie, Auskunftsanspruch ohne Schwellenwert, Gender-Pay-Gap-Berichterstattung ab 100/150/250 Beschäftigten, gemeinsame Entgeltbewertung bei einem ungeklärten Gefälle von mindestens 5 %, Beweislastumkehr), unmittelbare Wirkung gegenüber staatlichen Stellen und richtlinienkonforme Auslegung im Privatsektor. Use when ein Arbeitgeber die Umsetzung der Entgelttransparenzrichtlinie vorbereitet, ein Auskunftsverlangen beantwortet oder eine Entgeltgleichheitsklage bewertet wird."
+description: "Prüft Auskunftsanspruch und Prüfpflichten nach dem EntgTranspG und die ab 08.06.2026 wirkende Richtlinie (EU) 2023/970 (Gehaltsspannen, Bericht, Beweislast). Use when ein Arbeitgeber die Entgelttransparenz umsetzen, eine Gehaltsauskunft beantworten oder eine Equal-Pay-Klage bewerten muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,21 +17,18 @@ test: ./test.md
 Dies ist ein Mandat, das man nicht abwarten kann. Deutschland hat die Umsetzungsfrist der Richtlinie (EU) 2023/970 zum **07.06.2026 versäumt**; die Pflichten der Richtlinie greifen gleichwohl ab dem **08.06.2026**. Für öffentliche Arbeitgeber bedeutet das unmittelbare Anwendbarkeit, für private Arbeitgeber richtlinienkonforme Auslegung des EntgTranspG und erheblichen Druck aus Betriebsrat und Öffentlichkeit — und für **alle** Arbeitgeber ab 150 Beschäftigten, dass die Datenerhebung für den ersten Bericht **jetzt** laufen muss, weil dieser bereits das Kalenderjahr 2026 abbildet.
 
 > **Rechtsstand: Oktober 2026.** Deutsches Umsetzungsgesetz zur RL (EU) 2023/970 nicht verabschiedet; berücksichtigt: BAG 23.10.2025 zum Paarvergleich.
-## Eingaben
 
-- Beschäftigtenzahl (Schwellen 100 / 150 / 250) und Rechtsform: **privater** oder **öffentlicher** Arbeitgeber / sonstige staatliche Stelle
-- Bestehende Entgeltstruktur: Tarifbindung, Entgeltgruppen, Stellenarchitektur, Bewertungssystem
-- Existiert eine dokumentierte **Arbeitsbewertung** für die Bestimmung „gleichwertiger Arbeit"? (Der Langläufer des Projekts)
-- Vorhandene Entgeltdaten nach Geschlecht: Median, arithmetisches Mittel, variable Bestandteile, Quartile
-- Bisherige Auskunftsverlangen nach §§ 10 ff. EntgTranspG und deren Beantwortung
-- Stellenausschreibungspraxis: Werden Entgeltspannen genannt? Wird nach dem bisherigen Gehalt gefragt?
-- Betriebsrat vorhanden? (§ 13 EntgTranspG i.V.m. § 80 Abs. 1 Nr. 2a BetrVG)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Welche Pflichten schon greifen, hängt an Arbeitgebertyp und Beschäftigtenzahl. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert EntgTranspG-Normen mit URL, den Text der Richtlinie (EU) 2023/970 und den aktuellen Stand des deutschen Gesetzgebungsverfahrens.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Auskunftsantwort, Gap-Analyse-Struktur oder Umsetzungs-Roadmap.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Schwellenzuordnung, Datenschutz, Fristen und die Trennung zwischen geltendem und künftigem Recht.
+- **Beschäftigtenzahl (Schwellen 100 / 150 / 250):** steuert Berichtspflicht und deren erste Frist.
+- **Rechtsform: privater oder öffentlicher Arbeitgeber / sonstige staatliche Stelle:** die Richtlinie wirkt gegenüber staatlichen Stellen unmittelbar, im Privatsektor nur über richtlinienkonforme Auslegung.
+- **Existiert eine dokumentierte Arbeitsbewertung für die Bestimmung „gleichwertiger Arbeit"?** ohne sie ist weder Auskunft noch Bericht belastbar (der Langläufer des Projekts).
+
+Hilfreich, aber nicht entscheidend: bestehende Entgeltstruktur (Tarifbindung, Entgeltgruppen, Stellenarchitektur, Bewertungssystem), vorhandene Entgeltdaten nach Geschlecht (Median, arithmetisches Mittel, variable Bestandteile, Quartile), bisherige Auskunftsverlangen nach §§ 10 ff. EntgTranspG, Stellenausschreibungspraxis (Entgeltspannen, Frage nach dem bisherigen Gehalt), Betriebsrat (§ 13 EntgTranspG i.V.m. § 80 Abs. 1 Nr. 2a BetrVG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

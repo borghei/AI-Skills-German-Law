@@ -24,7 +24,7 @@ Abgedeckt sind der **Oberschwellenbereich** (GWB Teil 4, VgV, SektVO, KonzVgV, V
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install vergaberecht
+/plugin install vergaberecht@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → vergaberecht.zip

@@ -1,6 +1,6 @@
 ---
 name: kuendigungsschutzklage
-description: "Erhebung und Führung der Kündigungsschutzklage – 3-Wochen-Frist § 4 KSchG ab Zugang der schriftlichen Kündigung, Präklusion § 7 KSchG, nachträgliche Zulassung § 5 KSchG, verlängerte Anrufungsfrist § 6 KSchG, allgemeiner Feststellungsantrag, Weiterbeschäftigungsantrag (§ 102 Abs. 5 BetrVG und allgemeiner Weiterbeschäftigungsanspruch), Auflösungsantrag §§ 9, 10 KSchG, Güte- und Kammertermin § 54 ArbGG, Kostentragung § 12a ArbGG. Use when ein Arbeitnehmer eine Kündigung erhalten hat und Klage zu erheben ist, oder wenn ein Arbeitgeber die Erfolgsaussichten einer bereits erhobenen Klage bewertet."
+description: "Sichert die 3-Wochen-Frist (§ 4 KSchG), formuliert die Anträge der Kündigungsschutzklage und bewertet Auflösung und Abfindung (§§ 9, 10 KSchG). Use when nach Erhalt einer Kündigung Klage eingereicht werden muss oder eine erhobene Klage und ihr Vergleichswert bewertet werden sollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,20 +17,18 @@ test: ./test.md
 Die Kündigungsschutzklage ist ein Fristenmandat, kein Argumentationsmandat. Wer die drei Wochen des [§ 4 KSchG](https://www.gesetze-im-internet.de/kschg/__4.html) versäumt, verliert **jeden** Unwirksamkeitsgrund — auch die fehlende BR-Anhörung, auch die Formnichtigkeit nach § 623 BGB (§ 7 KSchG). Dieser Skill sichert zuerst die Frist, formuliert dann die Anträge und bewertet erst zuletzt die materielle Erfolgsaussicht.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: Zugangsbeweis beim Einwurf-Einschreiben (BAG 30.01.2025) und nachträgliche Zulassung bei Schwangerschaft (BAG 03.04.2025).
-## Eingaben
 
-- **Zugangsdatum** der schriftlichen Kündigung (Datum, Zugangsart: Übergabe / Einwurf-Einschreiben / Bote) — der rechtlich entscheidende Wert
-- Kündigungsart: ordentlich / außerordentlich / Änderungskündigung (§ 2 KSchG)
-- Behördliche Zustimmung erforderlich? (§ 168 SGB IX, § 17 MuSchG, § 18 BEEG) — dann Fristbeginn erst ab Bekanntgabe der Behördenentscheidung (§ 4 S. 4 KSchG)
-- Betriebsgröße (§ 23 KSchG), Beschäftigungsdauer (§ 1 Abs. 1 KSchG), BR vorhanden und Widerspruch erklärt?
-- Bruttomonatsentgelt (für Streitwert und Abfindungsprognose)
-- Mandantenziel: **Bestandsschutz** oder **Abfindung** — steuert Antragswahl und Vergleichsstrategie
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Das Zugangsdatum entscheidet über alles andere; danach steuert das Mandantenziel die Anträge. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert die Fristnormen mit URL, die Rspr. zum Zugangsbegriff und zur nachträglichen Zulassung, Kommentarstellen zu §§ 4–7 KSchG.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) formuliert Klageschrift, Anträge und Begründung im Urteilsstil.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft ausschließlich zuerst die Frist, dann Antragsfassung, Streitwert, Quellenmarker.
+- **Zugangsdatum der schriftlichen Kündigung:** Datum und Zugangsart (Übergabe / Einwurf-Einschreiben / Bote) sind der rechtlich entscheidende Wert für die Frist nach § 4 KSchG.
+- **Behördliche Zustimmung erforderlich? (§ 168 SGB IX, § 17 MuSchG, § 18 BEEG):** dann Fristbeginn erst ab Bekanntgabe der Behördenentscheidung (§ 4 S. 4 KSchG).
+- **Mandantenziel: Bestandsschutz oder Abfindung:** steuert Antragswahl und Vergleichsstrategie.
+
+Hilfreich, aber nicht entscheidend: Kündigungsart (ordentlich / außerordentlich / Änderungskündigung nach § 2 KSchG), Betriebsgröße (§ 23 KSchG), Beschäftigungsdauer (§ 1 Abs. 1 KSchG), BR vorhanden und Widerspruch erklärt, Bruttomonatsentgelt (für Streitwert und Abfindungsprognose).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

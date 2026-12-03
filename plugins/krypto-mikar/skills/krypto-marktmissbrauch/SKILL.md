@@ -1,6 +1,6 @@
 ---
 name: krypto-marktmissbrauch
-description: "Marktmissbrauch bei Kryptowerten – Geltungsbereich der Vorschriften über Marktmissbrauch Art. 86 VO (EU) 2023/1114, Begriff der Insiderinformation Art. 87, Pflicht zur Offenlegung von Insiderinformationen Art. 88 nebst zulässigem Aufschub, Verbot von Insidergeschäften Art. 89, Verbot der unrechtmäßigen Offenlegung Art. 90, Verbot der Marktmanipulation Art. 91 mit den Fallgruppen falscher Signale, Kursbeeinflussung und irreführender Handlungen, Pflicht zur Vorbeugung und Aufdeckung Art. 92 mit Systemen zur Erkennung und Meldung verdächtiger Aufträge, Verfolgung durch die BaFin §§ 31 bis 36 KMAG einschließlich Verschwiegenheit § 32, Anzeige straftatbegründender Tatsachen § 33, Handelsaussetzung § 34 und Übermittlung von Insiderinformationen § 36 sowie Straf- und Bußgeldvorschriften §§ 46, 47 KMAG. Use when ein Verdacht auf Insiderhandel oder Marktmanipulation besteht, ein Meldesystem aufzubauen oder eine Ad-hoc-Entscheidung zu treffen ist."
+description: "Marktmissbrauch bei Kryptowerten nach Art. 86–92 MiCAR: Insiderinformation, Offenlegung und Aufschub, Insiderhandel, Marktmanipulation, Sanktionen nach KMAG. Use when eine kursrelevante Token-Information vorliegt oder Verdacht auf Insiderhandel oder Manipulation besteht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,18 @@ test: ./test.md
 
 Der Skill überträgt das aus dem Wertpapierrecht bekannte Marktmissbrauchsregime auf Kryptowerte — mit den Abweichungen, die MiCAR und KMAG vorsehen. Er beantwortet die drei operativen Fragen: Liegt eine Insiderinformation vor, ist sie offenzulegen oder darf der Aufschub greifen, und welche Systeme schuldet ein Betreiber zur Erkennung verdächtiger Aufträge.
 
-## Eingaben
+## Zuerst klären
 
-- Betroffene Kryptowerte und deren Handelszulassung
-- Rolle des Mandanten: Emittent, Anbieter, Betreiber einer Handelsplattform, Anbieter von Kryptowerte-Dienstleistungen, Person mit Führungsaufgaben
-- Sachverhalt: Information, Zeitpunkt der Entstehung, Kreis der Wissenden, geplante oder erfolgte Transaktionen
-- Bestehende Compliance-Systeme: Insiderverzeichnis, Handelsüberwachung, Meldeprozesse
-- Ob bereits eine Offenlegung erfolgt ist oder ein Aufschub beschlossen wurde
-- Ob die BaFin bereits Auskunft verlangt oder Maßnahmen angekündigt hat
+Das Ergebnis hängt daran, ob eine Insiderinformation vorliegt und wann sie entstanden ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Betroffene Kryptowerte und Handelszulassung:** ohne Zulassung oder Antrag auf Zulassung greifen die Art. 86 ff. nicht.
+- **Information, Entstehungszeitpunkt und Kreis der Wissenden:** sie entscheiden über Insiderinformation, Offenlegungspflicht und Aufschub.
+- **Rolle des Mandanten:** Emittent, Plattformbetreiber oder Führungsperson tragen unterschiedliche Pflichten.
+- **Stand von Offenlegung oder Aufschub und BaFin-Kontakt:** sie bestimmen, ob Prävention oder Verteidigung im Vordergrund steht.
 
-Der Researcher beschafft MiCAR Titel VI, das KMAG und — als Auslegungshilfe — die Praxis zur Marktmissbrauchsverordnung. Der Drafter nimmt die Subsumtion vor und entwirft Offenlegung, Aufschubdokumentation oder Verdachtsmeldung. Der Reviewer prüft, ob die MAR-Praxis nicht unbesehen übertragen wurde und ob die Aufschubvoraussetzungen dokumentiert sind.
+Hilfreich, aber nicht entscheidend: geplante oder erfolgte Transaktionen, bestehende Compliance-Systeme (Insiderverzeichnis, Handelsüberwachung, Meldeprozesse).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: lwanpg-pruefung
-description: "Prüfung und Durchsetzung von Auseinandersetzungsansprüchen ehemaliger LPG-Mitglieder bzw. ihrer Erben gegen die LPG-Nachfolgegesellschaft nach §§ 44 ff. LwAnpG vor dem Landwirtschaftsgericht – Anspruchsgrundlagen, Ermittlung des Auseinandersetzungsguthabens, Verjährung § 51a LwAnpG, Klagebefugnis, Verfahren nach LwVG/FamFG. Use when ein Mandant (Mitglied oder Erbe) Ansprüche gegen die LPG-Nachfolgegesellschaft (e.G., GmbH, GbR) geltend macht, ein Bescheid der Nachfolgegesellschaft angefochten werden soll oder die Verjährung zu prüfen ist."
+description: "Prüft Auseinandersetzungsansprüche früherer LPG-Mitglieder oder ihrer Erben gegen die Nachfolgegesellschaft (§§ 44 ff., 49 LwAnpG), inkl. Verjährung und Verfahren vor dem Landwirtschaftsgericht. Use when ein früheres LPG-Mitglied oder ein Erbe Geld von der LPG-Nachfolgerin verlangt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft Ansprüche ehemaliger LPG-Mitglieder bzw. ihrer Erben auf **Vermögensauseinandersetzung** nach den §§ 44 ff. des Landwirtschaftsanpassungsgesetzes (LwAnpG) gegen die Nachfolgegesellschaft (eingetragene Genossenschaft, GmbH, GbR oder Liquidatoren). Er adressiert die Ermittlung des Auseinandersetzungsguthabens, den **Auskunftsanspruch** nach § 49 LwAnpG, die **Verjährung** nach § 51a LwAnpG sowie das Verfahren vor dem **Landwirtschaftsgericht** (§ 9 LwVG i.V.m. FamFG). Praxisrelevant insbesondere in den ostdeutschen Bundesländern auch noch mehr als drei Jahrzehnte nach der Wiedervereinigung.
 
-## Eingaben
+## Zuerst klären
 
-- Identität des Anspruchsberechtigten (ehem. LPG-Mitglied, Erbe, Gesamtrechtsnachfolger) — Namensangaben als `[Mandant]` / `[Erblasser]` redigieren
-- Identität der Nachfolgegesellschaft (e.G., GmbH, GbR, ggf. Liquidator)
-- Datum des Ausscheidens des Mitglieds bzw. Stichtag der LPG-Umwandlung (§§ 23 ff. LwAnpG)
-- Bisherige Zahlungen / Bescheide / Auskünfte der Nachfolgegesellschaft
-- Beweismittel (LPG-Aufnahmevertrag, Inventarbeiträge, Tilgungspläne, Abschlussbilanz LPG)
-- Bundesland (Sachsen, Sachsen-Anhalt, Thüringen, Brandenburg, Mecklenburg-Vorpommern, Berlin-Ost)
+Das Ergebnis hängt vor allem von der Aktivlegitimation, den Stichtagen und der Verjährungslage ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anspruchsberechtigter (ehem. LPG-Mitglied, Erbe, Gesamtrechtsnachfolger):** entscheidet über Klagebefugnis und Nachweis der Erbfolge.
+- **Datum des Ausscheidens bzw. Stichtag der LPG-Umwandlung (§§ 23 ff. LwAnpG):** bestimmt Bewertungsstichtag und den Lauf der Verjährung.
+- **Bisherige Zahlungen, Bescheide und Auskünfte der Nachfolgegesellschaft:** zeigen, ob zunächst der Auskunftsanspruch nach § 49 LwAnpG zu verfolgen ist und ob die Verjährung gehemmt wurde.
 
-Researcher liefert die LwAnpG-Vorschriften (§§ 27 ff., 44 ff., 49, 51a, 64), das LwVG mit FamFG-Verweisung, BGH-Landwirtschaftssenat-Beschlüsse zur Auseinandersetzungshöhe und Verjährung sowie Schweizer/Düsing-Martinez-Kommentarstellen. Drafter erstellt im Urteilsstil eine Antragsschrift an das Landwirtschaftsgericht oder im Gutachtenstil ein Memo zur Verjährungslage. Reviewer prüft die Klagebefugnis, die Verjährung, die Zuständigkeit Landwirtschaftsgericht und die Beweislastverteilung.
+Hilfreich, aber nicht entscheidend: Identität der Nachfolgegesellschaft (e.G., GmbH, GbR, ggf. Liquidator), Beweismittel (LPG-Aufnahmevertrag, Inventarbeiträge, Tilgungspläne, Abschlussbilanz LPG), Bundesland; Namen als `[Mandant]` / `[Erblasser]` redigieren.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -89,7 +88,7 @@ Verbindlich: [`../../../references/zitierweise.md`](https://github.com/borghei/A
 
 ### Statute
 
-- [LwAnpG](https://www.gesetze-im-internet.de/lwanpg/) (insb. §§ 27 ff., 44 ff., 49, 51a, 64)
+- [LwAnpG](https://www.gesetze-im-internet.de/lanpg/) (insb. §§ 27 ff., 44 ff., 49, 51a, 64)
 - [LwVG](https://www.gesetze-im-internet.de/lwvg/) (gerichtliches Verfahren in Landwirtschaftssachen)
 - [FamFG](https://www.gesetze-im-internet.de/famfg/) (Verfahrensordnung)
 - [§ 1922 BGB](https://www.gesetze-im-internet.de/bgb/__1922.html) (Erbfolge)
@@ -152,7 +151,7 @@ Begründung
   III. Anspruchshöhe (Stufe 1: Auskunft; Stufe 2: Zahlung)
 
   IV. Verjährung
-      § 51a LwAnpG; ggf. Hemmung § 203 BGB
+      § 3b LwAnpG (zehn Jahre ab Jahresschluss); ggf. Hemmung § 203 BGB
 
   V. Zuständigkeit
      § 1, § 9 LwVG i.V.m. FamFG
@@ -174,7 +173,7 @@ Beweismittel:
 - **Zivilkammer statt Landwirtschaftsgericht** angerufen — Verweisung kostet Zeit und Gebühren.
 - **Erbengemeinschaft nicht vollständig** als Antragsteller aufgeführt — fehlende Aktivlegitimation.
 - **Stufenklage nicht genutzt**, obwohl die Auskunft nach § 49 LwAnpG offen ist — vermeidbare Beweisnot.
-- **Verjährungseinrede nicht antizipiert**, obwohl § 51a LwAnpG eine eigenständige Verjährungsregelung enthält.
+- **Verjährungseinrede nicht antizipiert**, obwohl § 3b LwAnpG eine eigenständige zehnjährige Verjährung auch für Ansprüche nach § 51a LwAnpG Abs. 1 und 2 enthält.
 - **Bewertung Übergangsbilanz** ohne Sachverständigengutachten (§ 30 FamFG / § 144 ZPO entsprechend) angreifbar.
 - **Verschmelzung der Nachfolgegesellschaft übersehen** — Passivlegitimation falsch (§ 20 UmwG).
 - **Konkrete EUR-Beträge** der Auseinandersetzung sind einzelfallabhängig — keine Pauschalformeln ohne Bilanzgrundlage.

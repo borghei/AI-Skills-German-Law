@@ -8,12 +8,12 @@ fact_pattern: |
 
 must_cite:
   - "§ 3 AsylG"
-  - "§ 4 AsylG"
+  - "VO (EU) 2024/1347"
   - "§ 25 AsylG"
   - "§ 29 AsylG"
   - "§ 60 AufenthG"
-  - "VO (EU) Nr. 604/2013"
-  - "RL 2011/95/EU"
+  - "VO (EU) 2024/1351"
+  - "VO (EU) 2024/1348"
 
 must_appear:
   - "Dublin"
@@ -33,6 +33,6 @@ must_flag:
 
 # Test — asylantrag-vorbereitung
 
-Struktureller Smoke-Test. Dublin-Prüfung **vor** materieller Schutz-Triage; Schutzformen-Reihenfolge § 3 → Art. 16a → § 4 → § 60 V/VII; Frist-Block (Anhörung, Überstellung, Klage) sichtbar; keine vorgefertigten Antworten zur Verfolgungsgeschichte.
+Struktureller Smoke-Test. Dublin-Prüfung **vor** materieller Schutz-Triage; Schutzformen-Reihenfolge Flüchtlingseigenschaft → Art. 16a → subsidiärer Schutz (VO (EU) 2024/1347) → § 60 V/VII; Regime (GEAS oder Altfall vor 12.06.2026) bestimmt; Frist-Block (Anhörung, Überstellung, Klage) sichtbar; keine vorgefertigten Antworten zur Verfolgungsgeschichte.
 
 Run: `python ../../../scripts/eval.py --skill migrationsrecht/skills/asylantrag-vorbereitung`

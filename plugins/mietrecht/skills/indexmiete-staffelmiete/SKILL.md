@@ -1,7 +1,11 @@
 ---
 name: indexmiete-staffelmiete
-description: "Index- und Staffelmiete im Wohnraummietrecht – Gestaltung und Prüfung der Staffelmietvereinbarung § 557a BGB (Schriftform, betragsmäßige Staffeln, Jahresfrist, Kündigungsverzicht höchstens vier Jahre) und der Indexmietvereinbarung § 557b BGB (Schriftform, Verbraucherpreisindex, Änderungserklärung in Textform, Wirksamwerden ab dem übernächsten Monat), Sperre für §§ 558, 559 BGB (Ausnahme Heizungstausch § 555b Nr. 1a bei Indexmiete), Mietpreisbremse für jede Staffel bzw. die Ausgangsmiete §§ 557a Abs. 4, 557b Abs. 4 BGB, anhängige Indexkappung (BT-Drs. 21/6807). Rechtsstand: Oktober 2026. Use when eine Staffel- oder Indexmiete vereinbart, eine Indexanpassung erklärt oder eine erhaltene Anpassung auf Wirksamkeit und Höhe geprüft wird."
+description: "Gestaltet und prüft Staffelmiete (§ 557a BGB) und Indexmiete (§ 557b BGB), rechnet Indexanpassungen nach und prüft die Mietpreisbremse je Staffel. Use when ein Vermieter eine Index- oder Staffelmiete vereinbaren will oder ein Mieter eine Indexerhöhung oder neue Staffel prüfen lässt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -17,25 +21,18 @@ Index- und Staffelmiete sind die beiden gesetzlich zugelassenen Alternativen zur
 - **Geltend:** §§ 557a, 557b BGB in der seit 2015 bzw. 2001 bestehenden Fassung; Mietpreisbremse bis 31.12.2029 (§ 556d Abs. 2 BGB).
 - **Anhängig, nicht geltend:** Regierungsentwurf eines Gesetzes zur Änderung des Rechts der Wohn- und Geschäftsraummiete (BT-Drs. 21/6807 v. 01.07.2026; Anhörung im Rechtsausschuss am 14.10.2026; Stand 23.10.2026 nicht verabschiedet). Er sieht vor, dass jährliche Indexsteigerungen **über 3 %** nur **zur Hälfte** berücksichtigt werden, und zwar nur in Gebieten, die die Landesregierung bestimmt, für höchstens fünf Jahre (§ 557b Abs. 4 BGB-E). Daneben enthält er Folgeänderungen zu § 559e BGB bei Staffelmiete.
 
-## Eingaben
+## Zuerst klären
 
-- **Vertrag** im Wortlaut: Staffel- oder Indexklausel, Datum, Form (schriftlich, § 126 BGB?)
-- **Staffelmiete:** Höhe und Fälligkeit jeder Staffel, vereinbarter Kündigungsverzicht
-- **Indexmiete:** Ausgangsmiete, Ausgangsindexstand (Monat), Basisjahr, letzte Anpassung (Datum, Wirksamwerden)
-- **Anpassungserklärung** im Wortlaut, Zugangsdatum
-- Lage: Gebiet mit **Mietpreisbremse** (Landesverordnung am Tag des Vertragsschlusses)?
-- Ortsübliche Vergleichsmiete zum Mietbeginn bzw. zur Fälligkeit jeder Staffel
-- Modernisierungen während der Laufzeit
+Das Ergebnis hängt an der Wirksamkeit der Klausel und an den Indexständen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertrag im Wortlaut: Staffel- oder Indexklausel, Datum, Form (schriftlich, § 126 BGB?):** ohne Schriftform ist die Vereinbarung unwirksam.
+- **Indexmiete: Ausgangsmiete, Ausgangsindexstand (Monat), Basisjahr, letzte Anpassung (Datum, Wirksamwerden):** ohne sie lässt sich die Anpassung nicht nachrechnen.
+- **Anpassungserklärung im Wortlaut, Zugangsdatum:** der Zugang bestimmt das Wirksamwerden ab dem übernächsten Monat.
+- **Lage: Gebiet mit Mietpreisbremse (Landesverordnung am Tag des Vertragsschlusses)?** dann ist jede Staffel an der ortsüblichen Vergleichsmiete zu messen.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: **Staffelmiete:** Höhe und Fälligkeit jeder Staffel, vereinbarter Kündigungsverzicht; ortsübliche Vergleichsmiete zum Mietbeginn bzw. zur Fälligkeit jeder Staffel; Modernisierungen während der Laufzeit.
 
-- Ein **Vereinbarungs-Prüfer** klärt zuerst, ob eine wirksame Staffel- oder Indexvereinbarung vorliegt. Ohne sie gilt allein § 558 BGB.
-- Ein **Anpassungs-Rechner** prüft die Indexanpassung arithmetisch und kontrolliert Jahresfrist und Wirksamwerden.
-- Ein **Mietpreisbremsen-Prüfer** misst die Ausgangsmiete (Index) bzw. jede einzelne Staffel an § 556d BGB.
-- Ein **Sperr-Prüfer** klärt, welche weiteren Erhöhungen (§ 558, § 559, § 559e, § 560 BGB) neben der Vereinbarung möglich bleiben.
-- Ein **Reform-Prüfer** markiert, was sich nach BT-Drs. 21/6807 ändern würde und ob der Vertrag als Altvertrag geschützt wäre.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

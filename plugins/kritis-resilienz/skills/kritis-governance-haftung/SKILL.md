@@ -1,6 +1,6 @@
 ---
 name: kritis-governance-haftung
-description: "Geschäftsleiterpflichten und Haftung nach dem KRITIS-Dachgesetz – Umsetzungs- und Überwachungspflicht der Geschäftsleitung § 20 Abs. 1 für die Resilienzmaßnahmen nach § 13 Abs. 1 einschließlich Sicherstellung durch geeignete Organisationsmaßnahmen, Innenhaftung gegenüber der eigenen Einrichtung § 20 Abs. 2 nach den gesellschaftsrechtlichen Regeln der jeweiligen Rechtsform mit subsidiärer Haftung nach dem Dachgesetz, Berichtspflichten § 21, Bußgeldkatalog § 24 mit Rahmen von 100.000 bis 1.000.000 EUR und der Zuständigkeitsverteilung zwischen BBK und Sektorbehörde, Ausnahmebescheid § 22 sowie das Zusammenspiel mit §§ 43 GmbHG, 93 AktG, § 130 OWiG und der Verbandsgeldbuße § 30 OWiG. Use when die Geschäftsleitung ihre KRITIS-Pflichten organisieren, dokumentieren oder ein Haftungs- und Bußgeldrisiko bewerten muss."
+description: "Geschäftsleiterpflichten nach § 20 KRITIS-Dachgesetz: Umsetzung und Überwachung der Resilienzmaßnahmen, Innenhaftung, Berichtspflichten (§ 21), Bußgelder, Delegation und D&O. Use when die Geschäftsleitung eines KRITIS-Betreibers wissen will, wofür sie persönlich einsteht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill übersetzt die KRITIS-Pflichten in Governance: Wer in der Geschäftsleitung schuldet was, wie wird es dokumentiert, und welches Haftungs- und Bußgeldrisiko entsteht bei Versäumnissen. Er hält dabei die drei Ebenen auseinander, die in der Praxis vermengt werden: **Innenhaftung** der Geschäftsleitung, **Bußgeld** gegen Person und Verband, und **Delegation**, die Überwachungspflichten nicht beseitigt.
 
-## Eingaben
+## Zuerst klären
 
-- Rechtsform der Einrichtung und Zusammensetzung der Geschäftsleitung; Ressortverteilung
-- Vorhandene Geschäftsordnung, Ressortzuweisung, Delegationsdokumente
-- Stand von Registrierung (§ 8), Risikoanalyse (§ 12) und Resilienzplan (§ 13)
-- Berichtswege: wer berichtet der Geschäftsleitung wann, mit welcher Tiefe
-- Behördliche Anordnungen, Auditverlangen, laufende Bußgeldverfahren
-- D&O-Deckung und deren Ausschlüsse
-- Ob eine Bereichsausnahme nach § 4 Abs. 2 greift — § 20 gehört zu den ausgenommenen Vorschriften
+Das Ergebnis hängt an der Anwendbarkeit des § 20 und an der Organisation der Geschäftsleitung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bereichsausnahme nach § 4 Abs. 2:** § 20 gehört zu den ausgenommenen Vorschriften.
+- **Rechtsform und Ressortverteilung:** die Innenhaftung folgt dem Gesellschaftsrecht der jeweiligen Rechtsform; Delegation entlastet nur mit Überwachung.
+- **Stand von Registrierung, Risikoanalyse und Resilienzplan:** Lücken dort sind die Anknüpfung für Pflichtverletzungen.
+- **Behördliche Anordnungen und Bußgeldverfahren:** sie machen das Haftungsrisiko konkret.
 
-Der Researcher beschafft §§ 20, 21, 24 KRITISDachG, die gesellschaftsrechtlichen Haftungsnormen, §§ 30, 130 OWiG und die Verlautbarungen des BBK. Der Drafter entwirft Beschlussvorlage, Ressort- und Delegationsdokumentation sowie den Berichtsturnus. Der Reviewer prüft, ob die Überwachungspflicht trotz Delegation abgebildet ist, ob die Bereichsausnahme geprüft wurde und ob Bußgeldrahmen tatbestandsgenau zugeordnet sind.
+Hilfreich, aber nicht entscheidend: Geschäftsordnung und Delegationsdokumente, Berichtswege an die Geschäftsleitung, D&O-Deckung und Ausschlüsse.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

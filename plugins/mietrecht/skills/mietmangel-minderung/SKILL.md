@@ -1,7 +1,11 @@
 ---
 name: mietmangel-minderung
-description: "Mietmangel und Mietminderung im Wohnraummietrecht – Mangelbegriff und kraft Gesetzes eintretende Minderung § 536 BGB, Ausschluss bei Kenntnis § 536b BGB, Schadensersatz und Selbstvornahme mit Aufwendungsersatz § 536a BGB, Mängelanzeige und Anzeigeobliegenheit § 536c BGB, Zurückbehaltungsrecht § 320 BGB, Symptomtheorie und Darlegungslast, Minderungsquote und Bezugsgröße Bruttomiete. Rechtsstand: Oktober 2026. Use when ein Mieter wegen eines Mangels mindern, Mängelbeseitigung verlangen oder Schadensersatz geltend machen will oder ein Vermieter eine Minderung prüft."
+description: "Bestimmt Mangel, Minderungsquote und Bezugsgröße (§ 536 BGB), prüft Mängelanzeige (§ 536c BGB) und Ausschluss bei Kenntnis und warnt vor Überminderung. Use when Schimmel, Heizungsausfall, Lärm oder ein anderer Mangel auftritt und die Miete gekürzt oder eine Kürzung abgewehrt werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,19 +16,18 @@ test: ./test.md
 
 Die Minderung tritt **kraft Gesetzes** ein — sie muss nicht erklärt werden. Genau das erzeugt die typische Fehlkonstellation: Der Mieter mindert zu hoch oder ohne Anzeige, gerät in Zahlungsrückstand und verliert die Wohnung. Diese Skill bestimmt den Mangel, die Bezugsgröße, die Quote und die Grenzen der Minderung, ordnet Zurückbehaltungsrecht und Selbstvornahme ein und formuliert die Mängelanzeige, an der in der Praxis fast alles hängt.
 
-## Eingaben
+## Zuerst klären
 
-- **Mangelbeschreibung**: Erscheinungsbild, betroffene Räume, Beginn, Dauer, Intensität, Jahreszeit
-- **Mietvertrag**: vereinbarte Beschaffenheit, Wohnflächenangabe, Zustand bei Übergabe
-- **Bruttomiete** (Grundmiete + Vorauszahlungen) — Bezugsgröße der Minderung
-- **Mängelanzeige**: Datum, Form, Zugangsnachweis, Reaktion des Vermieters
-- Ob der Mangel bei Vertragsschluss **bekannt** oder grob fahrlässig unbekannt war
-- Ob bereits **gemindert** wurde und in welcher Höhe; Zahlungsstand
-- Bei Selbstvornahme: Kostenbelege, Zustand des Verzugs
+Die Höhe der Minderung hängt am Mangelbild; ob sie zulässig ist, an Anzeige und Kenntnis. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Mangelbeschreibung: Erscheinungsbild, betroffene Räume, Beginn, Dauer, Intensität, Jahreszeit:** bestimmt Quote und Zeitraum.
+- **Mängelanzeige: Datum, Form, Zugangsnachweis, Reaktion des Vermieters:** unterbleibt sie, entfällt die Minderung, soweit der Vermieter deshalb nicht abhelfen konnte, und es droht Schadensersatz.
+- **Ob der Mangel bei Vertragsschluss bekannt oder grob fahrlässig unbekannt war:** dann ist die Minderung nach § 536b BGB ausgeschlossen.
+- **Ob bereits gemindert wurde und in welcher Höhe; Zahlungsstand:** eine überhöhte Minderung kann einen kündigungsrelevanten Rückstand erzeugen.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Mangel-Prüfer** bestimmt die vertraglich geschuldete Sollbeschaffenheit und stellt die Abweichung fest — ohne Sollbeschaffenheit gibt es keinen Mangel. Ein **Anzeige-Prüfer** kontrolliert Mängelanzeige, Zugang und die Folgen ihrer Unterlassung nach § 536c Abs. 2 BGB. Ein **Quoten-Rechner** bestimmt Bezugsgröße, Zeitraum und Höhe der Minderung. Ein **Sekundäranspruchs-Prüfer** untersucht Schadensersatz, Aufwendungsersatz, Selbstvornahme und Zurückbehaltungsrecht. Ein **Risiko-Prüfer** spiegelt die vorgenommene Minderung gegen die Kündigungsschwelle des § 543 Abs. 2 Nr. 3 BGB.
+Hilfreich, aber nicht entscheidend: **Mietvertrag** (vereinbarte Beschaffenheit, Wohnflächenangabe, Zustand bei Übergabe), **Bruttomiete** (Grundmiete + Vorauszahlungen) als Bezugsgröße der Minderung, bei Selbstvornahme Kostenbelege und Zustand des Verzugs.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

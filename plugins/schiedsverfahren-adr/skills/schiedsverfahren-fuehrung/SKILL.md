@@ -1,6 +1,6 @@
 ---
 name: schiedsverfahren-fuehrung
-description: "Führung eines Schiedsverfahrens nach dem Zehnten Buch der ZPO – Zusammensetzung § 1034 (drei Schiedsrichter als Auffangregel, gerichtliche Ersatzbestellung bei Übergewicht binnen zwei Wochen), Bestellung § 1035, Offenlegungspflicht und Ablehnung §§ 1036, 1037 mit Zweiwochen- und Monatsfrist, Verfahrensgrundsätze § 1042 (Gleichbehandlung, rechtliches Gehör, Anwaltszulassung), Schiedsort § 1043, Klage und Klagebeantwortung § 1046, Säumnis § 1048, Sachverständige § 1049, gerichtliche Unterstützung bei der Beweisaufnahme § 1050, einstweiliger Rechtsschutz §§ 1033, 1041, Rechtswahl § 1051, Vergleich § 1053, Form und Inhalt des Schiedsspruchs § 1054, Wirkung § 1055, Beendigung § 1056, Kosten § 1057, Berichtigung § 1058 sowie das Zusammenspiel mit der DIS-Schiedsgerichtsordnung 2018. Use when ein Schiedsverfahren einzuleiten, zu verteidigen oder verfahrensrechtlich zu steuern ist."
+description: "Führt ein Schiedsverfahren nach §§ 1034 ff. ZPO: Bildung und Ablehnung des Schiedsgerichts (§§ 1034–1037), Verfahrensgrundsätze (§ 1042), Säumnis, Beweis, Eilmaßnahmen. Use when ein Schiedsverfahren eingeleitet oder geführt wird oder ein Schiedsrichter abgelehnt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,20 @@ test: ./test.md
 
 Der Skill steuert das Schiedsverfahren von der Konstituierung des Schiedsgerichts bis zum Kostenschiedsspruch. Sein Schwerpunkt liegt auf den Punkten, die später zum Aufhebungsgrund werden: Bildung des Schiedsgerichts, rechtliches Gehör, Beweisaufnahme und die formalen Anforderungen an den Schiedsspruch. Er entwirft Schiedsklage, Klagebeantwortung, Ablehnungsgesuch und Verfahrensanträge.
 
-## Eingaben
-
-- Schiedsvereinbarung und in Bezug genommene Verfahrensordnung
-- Schiedsort und Verfahrenssprache; auf die Hauptsache anwendbares Recht
-- Verfahrensstand: Schiedsklage zugestellt, Schiedsgericht gebildet, Verfahrenskonferenz, Beweisaufnahme
-- Personen der Schiedsrichter und deren Offenlegungserklärungen
-- Streitwert und Kostenvorschusslage
-- Eilbedürfnis: Sicherungsbedarf, drohende Vermögensverschiebung
-- Bei Beweisaufnahme: benötigte Zeugen, Urkunden Dritter, Zwangsmittelbedarf
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft die Normen des Zehnten Buchs, die konkrete Verfahrensordnung und die Rechtsprechung zu Gehörsverstößen und Ablehnungsgründen. Der Drafter entwirft Schriftsätze und Verfahrensanträge. Der Reviewer kontrolliert die Fristenkette der §§ 1034, 1037, 1040, prüft jeden Verfahrensschritt darauf, ob er einen Aufhebungsgrund nach § 1059 Abs. 2 erzeugt, und stellt sicher, dass Rügen rechtzeitig protokolliert werden.
-
 > **Hinweis zum Rechtsstand.** Das Zehnte Buch der ZPO ist Gegenstand des Gesetzes vom 20.05.2026 (BGBl. 2026 I Nr. 152); die Änderungen sind auf gesetze-im-internet.de textlich nachgewiesen, dokumentarisch aber noch nicht abschließend eingearbeitet. Der konsolidierte Stand ist gegen das Bundesgesetzblatt abzugleichen `[unverifiziert – prüfen]`.
+
+## Zuerst klären
+
+Das Ergebnis hängt an Verfahrensordnung, Verfahrensstand und daran, wie dringend gehandelt werden muss. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Schiedsvereinbarung und Verfahrensordnung:** institutionelle Regeln verdrängen die Auffangregeln der ZPO.
+- **Verfahrensstand:** er bestimmt, welche Frist gerade läuft, etwa die Zweiwochenfrist für die Ablehnung.
+- **Offenlegungserklärungen der Schiedsrichter:** sie sind der Anknüpfungspunkt für eine Ablehnung nach §§ 1036, 1037 ZPO.
+- **Eilbedürfnis:** drohende Vermögensverschiebung verlangt Eilmaßnahmen des Schiedsgerichts oder des staatlichen Gerichts.
+
+Hilfreich, aber nicht entscheidend: Schiedsort und Sprache, anwendbares Recht, Streitwert und Kostenvorschuss, benötigte Zeugen, Urkunden Dritter, Zwangsmittel.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

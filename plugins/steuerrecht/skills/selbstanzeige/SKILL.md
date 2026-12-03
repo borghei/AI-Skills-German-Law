@@ -1,7 +1,11 @@
 ---
 name: selbstanzeige
-description: "Prüfung der strafbefreienden Selbstanzeige bei Steuerhinterziehung – Vollständigkeitsgebot und Zehn-Jahres-Berichtigungsverbund § 371 Abs. 1 AO, Sperrgründe § 371 Abs. 2 AO (Prüfungsanordnung beschränkt auf den angekündigten Prüfungsumfang, Einleitung, Erscheinen, Nachschau, Tatentdeckung, 25.000-EUR-Grenze, besonders schwerer Fall), Teilselbstanzeige bei Voranmeldungen § 371 Abs. 2a, Nachzahlungsfrist § 371 Abs. 3, Dritte § 371 Abs. 4, Hinterziehungszinsen § 235 AO, Zuschlag und Absehen von Verfolgung § 398a AO, Abgrenzung zu § 153 AO und § 378 Abs. 3 AO. Use when eine strafbefreiende Selbstanzeige nach § 371 AO vorbereitet oder auf Wirksamkeit geprüft wird."
+description: "Prüft Wirksamkeit und Sperrgründe der strafbefreienden Selbstanzeige (§ 371 AO): Vollständigkeit über zehn Jahre, Sperrgründe, 25.000-EUR-Grenze und Zuschlag (§ 398a AO), Nachzahlung. Use when nicht erklärte Einkünfte oder Umsätze nachgemeldet werden sollen, bevor das Finanzamt sie entdeckt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,25 +15,24 @@ test: ./test.md
 
 # /steuerrecht:selbstanzeige
 
-> **Rechtsstand: Oktober 2026.** § 371 AO beruht auf der Reform zum 01.01.2015 und wurde seither punktuell geändert: § 371 Abs. 2 S. 1 Nr. 4 AO verweist seit dem Steuerumgehungsbekämpfungsgesetz vom 23.06.2017 auf § 370 Abs. 3 S. 2 Nr. 2 **bis 6** AO (zuvor bis 5), und § 371 Abs. 3 S. 1 AO erfasst seit dem JStG 2022 auch Verzugszinsen nach dem Zollkodex der Union. In den Jahren 2025–2026 ist keine Gesetzesänderung und keine Leitentscheidung bekannt geworden, die den Prüfungsmaßstab verschiebt (vor Abgabe in juris prüfen). Mittelbar relevant ist der Entwurf JStG 2026 (BT-Drs. 21/8283): Die nach § 235 Abs. 4 AO anzurechnenden Zinsen nach § 233a AO sollen ab 01.01.2027 mit 0,3 % statt 0,15 % je Monat bemessen werden; die Hinterziehungszinsen bleiben bei 0,5 % je Monat.
+> **Rechtsstand: Oktober 2026.** § 371 AO beruht auf der Reform zum 01.01.2015 und wurde seither punktuell geändert: § 371 Abs. 2 S. 1 Nr. 4 AO verweist seit dem Steuerumgehungsbekämpfungsgesetz vom 23.06.2017 auf § 370 Abs. 3 S. 2 Nr. 2 **bis 6** AO (zuvor bis 5), und § 371 Abs. 3 S. 1 AO erfasst seit dem JStG 2022 auch Verzugszinsen nach dem Zollkodex der Union. In den Jahren 2025–2026 ist keine Gesetzesänderung und keine Leitentscheidung bekannt geworden, die den Prüfungsmaßstab verschiebt (vor Abgabe in juris prüfen). Mittelbar relevant ist der Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Die nach § 235 Abs. 4 AO anzurechnenden Zinsen nach § 233a AO sollen ab 01.01.2027 mit 0,3 % statt 0,15 % je Monat bemessen werden; die Hinterziehungszinsen bleiben bei 0,5 % je Monat.
 
 ## Zweck
 
-Die strafbefreiende Selbstanzeige nach [§ 371 AO](https://www.gesetze-im-internet.de/ao_1977/__371.html) ist der einzige Weg, nach vollendeter Steuerhinterziehung ([§ 370 AO](https://www.gesetze-im-internet.de/ao_1977/__370.html)) noch Straffreiheit zu erlangen. Sie ist ein „Alles-oder-Nichts"-Instrument: Wirkt sie nicht vollständig, entfaltet sie keine Sperrwirkung gegen die Strafverfolgung und liefert der Behörde zugleich ein Geständnis. Dieser Skill prüft die Wirksamkeitsvoraussetzungen, identifiziert Sperrgründe und steuert die fristgerechte Nachzahlung. Für die Strafverteidigung im eingeleiteten Verfahren siehe das Gebiet `wirtschafts-steuerstrafrecht`.
+Die strafbefreiende Selbstanzeige nach [§ 371 AO](https://www.gesetze-im-internet.de/ao_1977/__371.html) ist der einzige Weg, nach vollendeter Steuerhinterziehung ([§ 370 AO](https://www.gesetze-im-internet.de/ao_1977/__370.html)) noch Straffreiheit zu erlangen. Sie ist ein „Alles-oder-Nichts"-Instrument: Wirkt sie nicht vollständig, entfaltet sie keine Sperrwirkung gegen die Strafverfolgung und liefert der Behörde zugleich ein Geständnis. Für die Strafverteidigung im eingeleiteten Verfahren siehe das Gebiet `wirtschafts-steuerstrafrecht`.
 
-## Eingaben
+## Zuerst klären
 
-- Betroffene Steuerarten und Veranlagungs-/Voranmeldungszeiträume (ESt, KSt, USt, LSt, ErbSt)
-- Hinterziehungsvolumen **je Tat** (je Steuerart und Zeitraum), Anhaltspunkte für einen besonders schweren Fall
-- Laufende Prüfung (Prüfungsanordnung mit Umfang), Nachschau, Ermittlung oder bekannt gegebene Einleitung
-- Datenlage der Behörde (Kontrollmitteilungen, CRS-/DAC-Meldungen, Datenankäufe, Presseberichte)
-- Vollständigkeit und Belegbarkeit der nachzuerklärenden Angaben
-- Beteiligte (Steuerpflichtiger, Mittäter, Gehilfen, Begünstigte, Erben)
-- Liquidität zur fristgerechten Nachzahlung von Steuer, Zinsen und ggf. Zuschlag
+Wirksam ist die Selbstanzeige nur vollständig und ohne Sperrgrund; das hängt an Volumen je Tat und am Stand behördlicher Maßnahmen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Laufende Prüfung (Prüfungsanordnung mit Umfang), Nachschau, Ermittlung oder bekannt gegebene Einleitung:** jeder Sperrgrund schließt die Straffreiheit aus.
+- **Hinterziehungsvolumen je Tat (je Steuerart und Zeitraum), Anhaltspunkte für einen besonders schweren Fall:** über 25.000 EUR je Tat nur Absehen von Verfolgung gegen Zuschlag.
+- **Datenlage der Behörde (Kontrollmitteilungen, CRS-/DAC-Meldungen, Datenankäufe, Presseberichte):** entscheidet über Tatentdeckung.
+- **Vollständigkeit und Belegbarkeit der nachzuerklärenden Angaben:** eine unvollständige Anzeige wirkt nicht.
 
-Ein **Tatbestands-Prüfer** klärt, ob vorsätzliche Steuerhinterziehung, leichtfertige Verkürzung (§ 378 AO) oder eine schlichte Berichtigung nach § 153 AO vorliegt. Ein **Wirksamkeits-Prüfer** rekonstruiert das Vollständigkeitsgebot, durchmustert sämtliche Sperrgründe je Tat und bestimmt das noch offene Zeitfenster. Ein **Folgen-Prüfer** berechnet Nachzahlung, Hinterziehungszinsen und Zuschlag nach § 398a AO und plant die Liquidität. Die Rollen arbeiten streng sequentiell, weil jede Stufe die nächste sperren kann; das Ergebnis wird mit der Strafverteidigung abgestimmt.
+Hilfreich, aber nicht entscheidend: betroffene Steuerarten und Veranlagungs-/Voranmeldungszeiträume (ESt, KSt, USt, LSt, ErbSt), Beteiligte (Steuerpflichtiger, Mittäter, Gehilfen, Begünstigte, Erben), Liquidität zur fristgerechten Nachzahlung von Steuer, Zinsen und ggf. Zuschlag.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -171,7 +174,8 @@ M hat Kapitalerträge aus einem Schweizer Depot für 2016–2024 nicht erklärt;
 
 ### Gesetzgebung (nicht in Kraft)
 
-- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 14 (§ 238 Abs. 1a AO: 0,3 % für § 233a-Zinsen ab 01.01.2027)
+- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 14 (§ 238 Abs. 1a AO: 0,3 % für § 233a-Zinsen ab 01.01.2027); in der Ausschussfassung unverändert als Art. 20 Nr. 17
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

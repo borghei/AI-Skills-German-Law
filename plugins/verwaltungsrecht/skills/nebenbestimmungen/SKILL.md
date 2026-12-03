@@ -1,7 +1,11 @@
 ---
 name: nebenbestimmungen
-description: "Prüfung von Nebenbestimmungen zum Verwaltungsakt nach § 36 VwVfG (Befristung, Bedingung, Auflage, Widerrufsvorbehalt, Auflagenvorbehalt) und ihres Rechtsschutzes, insbesondere der isolierten Anfechtbarkeit der Auflage. Use when ein begünstigender Verwaltungsakt mit einer belastenden Nebenbestimmung versehen ist und nur die Nebenbestimmung beseitigt werden soll."
+description: "Prüft Nebenbestimmungen zum Verwaltungsakt (§ 36 VwVfG): Befristung, Bedingung, Auflage, Widerrufs- und Auflagenvorbehalt, isolierte Anfechtbarkeit, modifizierende Gewährung. Use when eine Genehmigung erteilt wurde, aber mit einer belastenden Auflage oder Befristung, die weg soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,17 +16,17 @@ test: ./test.md
 
 Begünstigende Verwaltungsakte (Genehmigung, Erlaubnis) werden häufig mit belastenden Nebenbestimmungen verbunden. Der Mandant will regelmäßig den Hauptverwaltungsakt behalten und nur die Belastung loswerden. Diese Skill ordnet die Nebenbestimmung der richtigen Kategorie des [§ 36 VwVfG](https://www.gesetze-im-internet.de/vwvfg/__36.html) zu, prüft ihre Rechtmäßigkeit und bestimmt die statthafte Klageart, insbesondere die isolierte Anfechtbarkeit der Auflage.
 
-## Eingaben
+## Zuerst klären
 
-- Begünstigender Hauptverwaltungsakt (Inhalt, Adressat)
-- Wortlaut der Nebenbestimmung(en)
-- Ermächtigungslage: gebundener VA oder Ermessens-VA
-- Belastung durch die Nebenbestimmung (Kosten, Pflichten, Befristung)
-- Anliegen: Hauptbegünstigung behalten, Nebenbestimmung beseitigen
+Am stärksten bestimmt das Ergebnis, ob die Nebenbestimmung eine Auflage ist oder ein unselbständiger Teil der Genehmigung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wortlaut der Nebenbestimmung:** nur aus ihm ergibt sich die Qualifikation nach § 36 Abs. 2 VwVfG und damit, ob isolierte Anfechtung möglich ist.
+- **Gebundener oder Ermessens-Verwaltungsakt:** bei gebundenem VA sind Nebenbestimmungen nur nach § 36 Abs. 1 VwVfG zulässig.
+- **Ziel (Hauptbegünstigung behalten):** bestimmt, ob Anfechtung der Nebenbestimmung oder Verpflichtung auf eine uneingeschränkte Genehmigung die richtige Klageart ist.
 
-Die Prüfung läuft in drei Strängen in Prosa. Der **Qualifikations-Agent** ordnet die Nebenbestimmung einer der fünf Kategorien des § 36 Abs. 2 VwVfG zu (Befristung, Bedingung, Auflage, Widerrufsvorbehalt, Auflagenvorbehalt) und grenzt die Auflage von der modifizierenden Gewährung ab. Der **Rechtmäßigkeits-Agent** prüft die Zulässigkeit nach § 36 Abs. 1 VwVfG (gebundener VA nur bei Sicherung der Voraussetzungen) und Abs. 3 (kein Zweckwiderspruch). Der **Rechtsschutz-Agent** bestimmt die statthafte Klageart und entscheidet, ob die Nebenbestimmung isoliert anfechtbar ist. Die Stränge werden zu einer Empfehlung zur Klageart zusammengeführt.
+Hilfreich, aber nicht entscheidend: begünstigender Hauptverwaltungsakt (Inhalt, Adressat), Belastung durch die Nebenbestimmung (Kosten, Pflichten, Befristung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

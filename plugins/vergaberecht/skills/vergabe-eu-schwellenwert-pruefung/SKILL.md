@@ -1,6 +1,6 @@
 ---
 name: vergabe-eu-schwellenwert-pruefung
-description: "Schwellenwert- und Verfahrensprüfung im deutschen Vergaberecht – geschätzter Auftragswert nach § 3 VgV (Vollwertprinzip, Loseregelung § 3 Abs. 7 VgV), Abgleich mit aktuellen EU-Schwellenwerten (VO (EU) – regelmäßig prüfen), Auftraggebereigenschaft § 99 GWB und Empfehlung der Verfahrensart. Use when ein Auftraggeber vor Bekanntmachung klären muss, ob Oberschwellen- (GWB Teil 4 / VgV / SektVO / KonzVgV / VSVgV) oder Unterschwellenbereich (UVgO / VOB/A) gilt."
+description: "Schätzt den Auftragswert nach § 3 VgV, gleicht ihn mit den EU-Schwellenwerten ab, prüft die Auftraggebereigenschaft (§ 99 GWB) und empfiehlt die Verfahrensart. Use when ein öffentlicher Auftraggeber vor einer Beschaffung klären muss, ob EU-weit oder national ausgeschrieben werden muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -29,18 +29,18 @@ Vor jeder Beschaffung muss der Auftraggeber prüfen, **welches Vergaberegime gil
 >
 > Die Einzelnormen beider Gesetze sind vor mandantengerichteter Verwendung am verkündeten Text zu verifizieren. `[unverifiziert - prüfen]`
 
-## Eingaben
+## Zuerst klären
 
-- Auftraggeber (Rechtsform, ggf. öffentliche Finanzierung > 50 %, Sektorentätigkeit Anlage I SektVO)
-- Auftragsgegenstand (Lieferleistung, Dienstleistung, Bauleistung, Konzession; Beschreibung)
-- Geschätzte Vertragslaufzeit (inkl. Verlängerungsoptionen)
-- Geschätzter monetärer Wert pro Jahr und Gesamtwert (netto)
-- Aufteilung in Lose (geplant, Anzahl, jeweiliger Wert)
-- Etwaige verbundene Beschaffungen in den letzten 12 Monaten (§ 3 Abs. 6 VgV)
+Das Ergebnis hängt vor allem vom geschätzten Gesamtwert einschließlich Optionen und Losen ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geschätzter Wert pro Jahr und Gesamtwert (netto) mit Vertragslaufzeit inkl. Verlängerungsoptionen:** wird nach dem Vollwertprinzip mit dem Schwellenwert verglichen.
+- **Aufteilung in Lose und verbundene Beschaffungen der letzten 12 Monate (§ 3 Abs. 6 VgV):** Lose werden zusammengerechnet; eine künstliche Aufteilung ist unzulässig.
+- **Auftraggeber (Rechtsform, öffentliche Finanzierung > 50 %, Sektorentätigkeit Anlage I SektVO):** entscheidet, ob § 99 GWB greift und welches Regime (VgV, SektVO, KonzVgV, VSVgV) gilt.
+- **Auftragsgegenstand (Liefer-, Dienst-, Bauleistung, Konzession):** bestimmt den maßgeblichen Schwellenwert.
 
-Researcher liefert die einschlägigen Normen (GWB, VgV / SektVO / KonzVgV / VSVgV, UVgO, VOB/A), die aktuelle Schwellenwert-VO und die Rspr. zum Auftraggeberbegriff sowie zur Loseregelung. Drafter führt die dreistufige Prüfung (Auftraggeber → Auftragswert → Verfahrensart) im Gutachtenstil durch. Reviewer prüft, ob die Schwellenwerte korrekt zugeordnet, der Auftragswert nicht künstlich in Lose aufgeteilt (§ 3 Abs. 7 S. 1 VgV) und die Verfahrensart vertretbar empfohlen wurde.
+Hilfreich, aber nicht entscheidend: Beschreibung des Beschaffungsbedarfs.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

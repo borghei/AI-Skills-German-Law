@@ -1,6 +1,6 @@
 ---
 name: patentanmeldung-vorpruefung
-description: "Vor-Check der Patentierbarkeit einer Erfindung nach §§ 1–5 PatG / Art. 52, 54, 56 EPÜ – technischer Charakter (auch CII / Software-Grenze § 1 III/IV PatG), Neuheit § 3 PatG mit Neuheitsschonfrist, erfinderische Tätigkeit § 4 PatG nach Aufgabe-Lösungs-Ansatz, gewerbliche Anwendbarkeit § 5 PatG. Use when ein Erfinder oder Anmelder vor der Anmeldung beim DPMA, EPA oder über PCT klären will, ob ein Patent / Gebrauchsmuster aussichtsreich ist und welcher Anmeldeweg sinnvoll ist."
+description: "Prüft vor der Anmeldung die Patentfähigkeit (§§ 1–5 PatG, Art. 52 ff. EPÜ): technischer Charakter, Neuheit, erfinderische Tätigkeit, und wählt den Weg über DPMA, EPA oder PCT. Use when ein Erfinder oder Unternehmen wissen will, ob sich eine Patent- oder Gebrauchsmusteranmeldung lohnt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft vor einer Patent- oder Gebrauchsmusteranmeldung, ob die Erfindung die materiellen Schutzvoraussetzungen erfüllt, und empfiehlt einen Anmeldeweg (DPMA, EPA mit Option Einheitspatent, PCT). Er soll vermeidbare Ablehnungen, Einsprüche und Nichtigkeitsangriffe durch frühzeitige Schwachstellenanalyse minimieren.
 
-## Eingaben
+## Zuerst klären
 
-- Erfindungsbeschreibung (technisches Problem, Lösung, Ausführungsbeispiele)
-- bekannter Stand der Technik (eigene Recherche, fremde Schutzrechte)
-- eigene Vorveröffentlichungen (Konferenzbeiträge, Messeauftritte, Publikationen, Webseiten) mit Datum
-- gewünschte Schutzländer / Schutzstrategie (DE, EU/EPÜ, ausgewählte Länder, weltweit)
-- bestehende Prioritätsanmeldungen (in- und ausländisch)
-- bei Arbeitnehmererfindung: ArbnErfG-Stand (Meldung, Inanspruchnahme, Vergütung)
+Das Ergebnis hängt vor allem davon ab, was die Erfindung technisch leistet und ob sie schon öffentlich gemacht wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Erfindungsbeschreibung (technisches Problem, Lösung, Ausführungsbeispiele) und bekannter Stand der Technik:** tragen Technizität, Neuheit und den Aufgabe-Lösungs-Ansatz.
+- **Eigene Vorveröffentlichungen (Konferenzbeiträge, Messeauftritte, Publikationen, Webseiten) mit Datum:** können die Neuheit zerstören; beim Patent gibt es keine allgemeine Neuheitsschonfrist, beim Gebrauchsmuster schon.
+- **Gewünschte Schutzländer und bestehende Prioritätsanmeldungen (in- und ausländisch):** bestimmen Anmeldeweg und Prioritätsfristen.
 
-Researcher liefert PatG- und EPÜ-Statute, BGH-X-ZS- und EPA-Beschwerdekammer-Rechtsprechung zu Patentierbarkeit (insb. CII, Aufgabe-Lösungs-Ansatz) sowie Kommentarstellen aus Benkard, Schulte, Singer/Stauder. Drafter erstellt das Vorprüfungsgutachten und ein Skelett der Patentanmeldung (Beschreibung, Ansprüche, Zeichnungen) plus Strategie-Memo zum Anmeldeweg. Reviewer prüft, ob alle vier Schutzvoraussetzungen sauber durchgeprüft sind und Neuheitsschonfrist / Prioritätsfristen korrekt adressiert sind.
+Hilfreich, aber nicht entscheidend: bei Arbeitnehmererfindung der ArbnErfG-Stand (Meldung, Inanspruchnahme, Vergütung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

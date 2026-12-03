@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Installation - AI Skills German Law</title>
-  <meta name="description" content="AI Skills German Law in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.">
+  <meta name="description" content="Claude-Code-Marketplace, ein Klon des Repositorys oder ein Rechtsgebiet als Kopie im eigenen Projekt.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/installation/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/installation/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <meta property="og:title" content="Installation - AI Skills German Law">
-  <meta property="og:description" content="AI Skills German Law in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.">
+  <meta property="og:description" content="Claude-Code-Marketplace, ein Klon des Repositorys oder ein Rechtsgebiet als Kopie im eigenen Projekt.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/installation/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -353,34 +353,23 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Installation</h1>
-    <p class="page-subtitle">AI Skills German Law in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.</p>
+    <p class="page-subtitle">Claude-Code-Marketplace, ein Klon des Repositorys oder ein Rechtsgebiet als Kopie im eigenen Projekt.</p>
   </div>
-  <p>Es gibt drei Wege, AI Skills German Law zu nutzen: als Plugin-Marketplace in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.</p>
-<h3>Variante 1 — Claude Code (empfohlen)</h3>
-<pre><code># Marketplace hinzufügen
-/plugin marketplace add borghei/AI-Skills-German-Law
-
-# Ein Rechtsgebiet installieren
-/plugin install arbeitsrecht
-/plugin install datenschutzrecht
-/plugin install kartellrecht
-
-# Einen Skill ausführen
-/arbeitsrecht:kuendigungs-pruefung</code></pre>
-<h3>Variante 2 — Repository klonen</h3>
+  <h3>Claude Code (empfohlen)</h3>
+<pre><code>/plugin marketplace add borghei/AI-Skills-German-Law
+/plugin install arbeitsrecht@ai-skills-german-law
+/plugin install mietrecht@ai-skills-german-law</code></pre>
+<p>Installieren Sie die Rechtsgebiete, in denen Sie arbeiten, nicht alle: Claude hält die Beschreibung jedes installierten Skills im Kontext. Die Namen entsprechen den Ordnern unter <a href="https://github.com/borghei/AI-Skills-German-Law/tree/main/plugins"><code>plugins/</code></a>. Danach fragen Sie einfach, oder Sie rufen einen Skill direkt auf: <code>/arbeitsrecht:kuendigungs-pruefung</code>.</p>
+<h3>Repository klonen</h3>
 <pre><code>git clone https://github.com/borghei/AI-Skills-German-Law.git
 cd AI-Skills-German-Law
-
-# Einen Skill ansehen
-cat arbeitsrecht/skills/abmahnung/SKILL.md</code></pre>
-<h3>Variante 3 — Einzelnen Skill kopieren</h3>
-<p>Wählen Sie den Ordner des gewünschten Rechtsgebiets und kopieren Sie ihn in Ihr Projekt.</p>
-<pre><code># Beispiel: die Skills zum Datenschutzrecht in Ihr Projekt übernehmen
-git clone https://github.com/borghei/AI-Skills-German-Law.git
-cp -r AI-Skills-German-Law/datenschutzrecht your-project/</code></pre>
-<h3>Prüfen</h3>
-<p>Sehen Sie nach der Installation in <code>VERIFICATION_STATUS.md</code> nach, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.</p>
-<pre><code>cat VERIFICATION_STATUS.md</code></pre>
+cat plugins/arbeitsrecht/skills/abmahnung/SKILL.md</code></pre>
+<h3>Ein Rechtsgebiet in ein Projekt kopieren</h3>
+<pre><code>mkdir -p ihr-projekt/.claude/skills ihr-projekt/.claude/agents
+cp -r AI-Skills-German-Law/plugins/datenschutzrecht/skills/* ihr-projekt/.claude/skills/
+cp AI-Skills-German-Law/plugins/datenschutzrecht/agents/*.md ihr-projekt/.claude/agents/</code></pre>
+<h3>Vor dem ersten echten Mandat</h3>
+<p>Prüfen Sie das Rechtsgebiet in <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/VERIFICATION_STATUS.md"><code>docs/VERIFICATION_STATUS.md</code></a>: Für die meisten Rechtsgebiete steht eine externe Prüfung der Rechtsprechungsnachweise noch aus.</p>
 </article>
 </main>
 <footer class="footer">

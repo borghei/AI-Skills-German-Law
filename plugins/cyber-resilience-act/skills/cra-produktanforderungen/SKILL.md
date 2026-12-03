@@ -1,7 +1,11 @@
 ---
 name: cra-produktanforderungen
-description: "Bestimmung der grundlegenden Cybersicherheitsanforderungen nach Anhang I VO (EU) 2024/2847 – Sicherheitseigenschaften des Produkts nach Anhang I Teil I, Anforderungen an die Schwachstellenbehandlung nach Anhang I Teil II, Cybersicherheits-Risikobewertung nach Art. 13 CRA, Software-Stückliste (SBOM), Unterstützungszeitraum und unentgeltliche Sicherheitsupdates, Wahl des Konformitätsbewertungsverfahrens nach Anhang VIII, technische Dokumentation nach Anhang VII, EU-Konformitätserklärung und CE-Kennzeichnung. Use when ein Hersteller vor dem 11.12.2027 eine Gap-Analyse gegen Anhang I durchführt, den Konformitätsbewertungsweg für ein Produkt festlegt oder die technische Dokumentation und die CE-Kennzeichnung vorbereitet."
+description: "Gap-Analyse gegen die Anforderungen aus Anhang I VO (EU) 2024/2847: Risikobewertung nach Art. 13 CRA, SBOM, Unterstützungszeitraum, Konformitätsbewertung nach Anhang VIII, CE. Use when ein Hersteller sein Produkt bis 11.12.2027 CRA-konform machen oder den Konformitätsweg festlegen muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -20,20 +24,18 @@ Ab dem **11.12.2027** darf ein Produkt mit digitalen Elementen nur noch auf dem 
 >
 > **Sanktionsrahmen:** Verstöße gegen die grundlegenden Cybersicherheitsanforderungen sind mit **bis zu 15 Mio. EUR oder 2,5 % des weltweiten Jahresumsatzes** bewehrt, je nachdem, welcher Betrag höher ist (Art. 64 CRA).
 
-## Eingaben
+## Zuerst klären
 
-- Produkt, Version, Architektur und Einsatzkontext; Abgrenzung des Produkts einschließlich Fernverarbeitungslösungen
-- CRA-Einstufung aus dem Produktinventar: Standard, wichtiges Produkt Anhang III Klasse I oder II, kritisches Produkt Anhang IV
-- Vorhandene Risikobewertung, Bedrohungsmodell und Sicherheitsarchitektur
-- Bestandsaufnahme der Fremd- und quelloffenen Komponenten samt Versionen und Lizenzen
-- Bestehende Zertifizierungen und Prüfberichte (ISO/IEC 27001, IEC 62443, Common Criteria, Penetrationstests)
-- Geplanter **Unterstützungszeitraum** und Update-Infrastruktur (Signatur, Verteilung, Rollback)
-- Bestehende Nutzerdokumentation, Sicherheitshinweise, Konfigurationsanleitungen
-- Zeitplan bis zum 11.12.2027 und verfügbare interne Kapazität
+Die Einstufung des Produkts und die vorhandene Risikobewertung bestimmen Umfang und Weg der Konformität. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **CRA-Einstufung:** Standard, Anhang III Klasse I oder II oder Anhang IV entscheiden, ob Selbstbewertung genügt oder eine Stelle einzubinden ist.
+- **Produkt, Architektur und Einsatzkontext:** sie bestimmen, welche Anforderungen aus Anhang I Teil I einschlägig sind, Fernverarbeitung eingeschlossen.
+- **Vorhandene Risikobewertung und Bedrohungsmodell:** Art. 13 CRA macht sie zur Grundlage aller weiteren Maßnahmen.
+- **Geplanter Unterstützungszeitraum:** er bestimmt die Dauer der Pflicht zu unentgeltlichen Sicherheitsupdates.
 
-Drei gedankliche Rollen strukturieren die Analyse. Ein **Anforderungs-Analyst** übersetzt Anhang I Teil I und Teil II in eine produktspezifische Anforderungsliste und markiert je Anforderung, ob sie erfüllt, teilweise erfüllt oder offen ist; er stützt sich dabei zwingend auf die Cybersicherheits-Risikobewertung, denn Anhang I gilt **nach Maßgabe des Risikos** und nicht schematisch. Ein **Konformitäts-Architekt** leitet aus der Einstufung nach Anhang III/IV den zulässigen Bewertungsweg nach Anhang VIII ab, prüft die Verfügbarkeit harmonisierter Normen und plant die Einschaltung einer notifizierten Stelle rückwärts vom 11.12.2027. Ein **Dokumentations-Prüfer** stellt die technische Dokumentation nach Anhang VII, die EU-Konformitätserklärung und die Nutzerinformationen zusammen und prüft sie auf Vollständigkeit. Der Anforderungs-Analyst liefert die Grundlage; die beiden anderen Rollen bauen darauf auf.
+Hilfreich, aber nicht entscheidend: Fremd- und Open-Source-Komponenten mit Versionen und Lizenzen, bestehende Zertifizierungen (ISO/IEC 27001, IEC 62443, Common Criteria, Pentests), Update-Infrastruktur, Nutzerdokumentation, Zeitplan und Kapazität bis 11.12.2027.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

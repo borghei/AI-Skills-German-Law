@@ -1,6 +1,6 @@
 ---
 name: ruecktritt-schadensersatz
-description: "Prüfung von Rücktritt und Schadensersatz wegen Leistungsstörung – Schadensersatz statt der Leistung §§ 280, 281 BGB, Unmöglichkeit §§ 275, 283, 326 BGB, Rücktritt nach Fristsetzung § 323 BGB und Entbehrlichkeit § 323 Abs. 2 BGB, Nebeneinander von Rücktritt und Schadensersatz § 325 BGB sowie Rückabwicklung mit Nutzungs- und Wertersatz §§ 346, 347 BGB. Use when eine Vertragspartei nicht, zu spät oder schlecht leistet und geklärt werden soll, ob eine Nachfrist zu setzen ist und welche Sekundärrechte in welcher Kombination bestehen."
+description: "Prüft Rücktritt und Schadensersatz bei Leistungsstörungen außerhalb des Mängelrechts: Unmöglichkeit (§§ 275, 326 BGB), Nachfrist (§§ 281, 323 BGB), Rückabwicklung (§ 346 BGB). Use when ein Vertragspartner nicht, zu spät oder pflichtwidrig leistet und man aus dem Vertrag will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Das Leistungsstörungsrecht der §§ 280 ff. BGB ist ein Weichensystem: Fast jeder Sekundäranspruch hängt davon ab, ob eine **Nachfrist** gesetzt wurde oder entbehrlich war. Dieser Skill bestimmt zuerst die Störungsart (Unmöglichkeit, Verzögerung, Schlechtleistung, Nebenpflichtverletzung), setzt dann die richtige Weiche und liefert die Formulierungshilfen für Nachfristschreiben und Rücktrittserklärung samt Rückabwicklungsbilanz.
 
-## Eingaben
+## Zuerst klären
 
-- Vertrag (Typ, Datum, geschuldete Leistung, Gegenleistung, Termine)
-- Störungsart: Nichtleistung, Verspätung, Schlechtleistung, Verletzung einer Rücksichtnahmepflicht (§ 241 Abs. 2 BGB)
-- Bereits gesetzte Fristen (Datum, Wortlaut, Zugang) und Reaktion der Gegenseite
-- Vertretenmüssen: Verschulden, Übernahme einer Garantie, Beschaffungsrisiko (§ 276 BGB)
-- Bereits erbrachte Leistungen, gezogene Nutzungen, Verschlechterung oder Untergang des Leistungsgegenstands
-- Bezifferter Schaden und Belege; Mitverschulden (§ 254 BGB)
+Fast jeder Sekundäranspruch hängt an Störungsart und Nachfrist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Störungsart:** Nichtleistung, Verspätung, Schlechtleistung, Verletzung einer Rücksichtnahmepflicht (§ 241 Abs. 2 BGB) bestimmt die Anspruchsgrundlage.
+- **Bereits gesetzte Fristen (Datum, Wortlaut, Zugang) und Reaktion der Gegenseite:** ohne angemessene Nachfrist kein Rücktritt und kein Schadensersatz statt der Leistung, sofern sie nicht entbehrlich war.
+- **Vertretenmüssen: Verschulden, Übernahme einer Garantie, Beschaffungsrisiko (§ 276 BGB):** Schadensersatz setzt es voraus, der Rücktritt nicht.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute mit URL, Kommentarstellen (Grüneberg, MüKoBGB, Staudinger) und nur belegbare Rechtsprechung mit Verifikationsmarker.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Störungsart → Fristsetzung/Entbehrlichkeit → Rücktritt → Schadensersatz → Rückabwicklung und entwirft die Erklärungen.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Bestimmtheit und Angemessenheit der Frist, Zugangsnachweis, Erheblichkeitsschwelle und Verjährung.
+Hilfreich, aber nicht entscheidend: Vertrag (Typ, Datum, geschuldete Leistung, Gegenleistung, Termine), bereits erbrachte Leistungen, gezogene Nutzungen, Verschlechterung oder Untergang des Leistungsgegenstands, bezifferter Schaden und Belege, Mitverschulden (§ 254 BGB).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

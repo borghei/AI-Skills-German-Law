@@ -1,6 +1,6 @@
 ---
 name: ki-richtlinie-entwurf
-description: "Entwurf einer internen KI-Richtlinie / KI-Policy für Unternehmen und Kanzleien – Geltungsbereich, Grundsätze, verbotene Einsätze, Genehmigungsprozess, Rollen, Lieferantenmanagement (AVV Art. 28 DSGVO, § 43e BRAO), Schulung Art. 4 KI-VO, Vorfallsmanagement. Use when eine Organisation erstmals eine verbindliche KI-Richtlinie einführen oder eine bestehende Policy konsolidieren will."
+description: "Entwirft eine interne KI-Richtlinie: erlaubte und verbotene Nutzung, Freigabeprozess, Rollen, Anbieterverträge (Art. 28 DSGVO, § 43e BRAO), KI-Kompetenz (Art. 4 KI-VO). Use when eine Firma oder Kanzlei Regeln für die Nutzung von ChatGPT, Copilot und Co. durch Mitarbeitende aufstellen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill liefert eine **verbindliche interne KI-Richtlinie** (Policy) und ihre Anlagen als Template – inklusive Geltungsbereich, ethischer und rechtlicher Leitplanken, Genehmigungsprozess, Rollen, Lieferantenmanagement, Schulungskonzept und Vorfallsmanagement. Die Richtlinie ist das organisatorische Dach eines KI-Management-Systems iSv **ISO/IEC 42001** (Kap. 5 Leadership, Kap. 6 Planning) und das Pendant zum gesetzlichen Pflichtensystem der KI-VO (Detail in `ki-vo-compliance`).
 
-## Eingaben
+## Zuerst klären
 
-- Organisationstyp (Unternehmen, Konzern, Kanzlei, Berufsgesellschaft) und Größe
-- Sektorzugehörigkeit (Finanz, Gesundheit, Anwaltschaft, Steuerberatung, WP, öffentlicher Sektor)
-- Bestehendes Managementsystem (ISMS nach ISO/IEC 27001, QMS, Compliance-Management)
-- Vorhandene Tools (Microsoft Copilot, ChatGPT Enterprise, Google Gemini, sektor-spezifische Lösungen)
-- Berufsrechtliche Bindungen (BRAO, BORA, MBO-Ä, StBerG, WPO)
+Das Ergebnis hängt vor allem von Organisationstyp und berufsrechtlichen Bindungen ab, denn daran hängen Verbote und Lieferantenanforderungen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Organisationstyp (Unternehmen, Konzern, Kanzlei, Berufsgesellschaft), Größe und Sektor (Finanz, Gesundheit, Anwaltschaft, Steuerberatung, WP, öffentlicher Sektor):** bestimmen Regelungstiefe, Rollenmodell und sektorale Zusatzpflichten.
+- **Berufsrechtliche Bindungen (BRAO, BORA, MBO-Ä, StBerG, WPO):** verschärfen Verschwiegenheit und Anforderungen an Dienstleister, etwa nach § 43e BRAO.
+- **Vorhandene Tools (Microsoft Copilot, ChatGPT Enterprise, Google Gemini, sektorspezifische Lösungen):** entscheiden, welche Anbieterverträge und Freigaben die Richtlinie abdecken muss.
 
-Researcher liefert KI-VO-Anker (Art. 4, 5, 26, 50), DSGVO-Anker (Art. 5, 22, 28, 32, 35), berufsrechtliche Anker (§§ 43a, 43e BRAO, § 203 StGB), AGG, Standards (ISO/IEC 42001 Kap. 5–8) und Kommentarstellen. Drafter erstellt das Richtlinien-Template mit Klausel-Nummerierung, plus Anlagen (Rollenkatalog, Genehmigungs-Workflow, Lieferantencheckliste, Schulungsplan, Vorfallsformular). Reviewer prüft, ob Art. 4 KI-VO adressiert ist, AVV-Pflicht klar ist, § 43e BRAO bei anwaltlichen Mandantinnen integriert wurde und die Richtlinie KI-VO-Pflichten nicht doppelt.
+Hilfreich, aber nicht entscheidend: bestehendes Managementsystem (ISMS nach ISO/IEC 27001, QMS, Compliance-Management).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

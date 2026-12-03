@@ -1,6 +1,6 @@
 ---
 name: produkt-rueckruf-anordnung
-description: "Zivilrechtliche Rückrufpflicht des Herstellers aus § 823 I BGB (Produktbeobachtung, BGH „Pflegebetten") und öffentlich-rechtliche Anordnung der Marktaufsicht nach Art. 36 GPSR / sektoralen ProdSV mit Maßnahmenstufung (Warnung → Empfehlung → Reparatur → Rückruf → Vernichtung), Anhörung § 28 VwVfG, Sofortvollzug und Rechtsbehelf VwGO. Use when ein Hersteller die Rückruferforderlichkeit prüfen muss oder eine Marktaufsichtsbehörde eine Rückrufanordnung erlassen oder ihn der Adressat einer solchen Anordnung anfechten will."
+description: "Prüft, ob ein Produktrückruf zivilrechtlich (§ 823 I BGB, Produktbeobachtung) oder behördlich (Art. 36 GPSR) geboten ist, und begleitet Anhörung, Sofortvollzug und Rechtsbehelf. Use when ein Hersteller vor einem Rückruf steht oder die Marktaufsicht einen Rückruf anordnet oder ankündigt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft die **doppelte Rückrufdimension**: einerseits die zivilrechtliche Pflicht des Herstellers zu Rückrufmaßnahmen aus seiner Produktbeobachtungs-Verkehrssicherungspflicht (§ 823 I BGB, BGH „Pflegebetten"), andererseits die öffentlich-rechtliche Anordnung der Marktaufsichtsbehörde nach Art. 36 GPSR und sektoralen Verordnungen. Er strukturiert die Maßnahmenstufung nach Verhältnismäßigkeit und unterstützt sowohl bei der Erstellung einer Rückruf-Kommunikation als auch beim Vorgehen gegen eine behördliche Anordnung.
 
-## Eingaben
+## Zuerst klären
 
-- Sicherheitsproblem (Schadensbild, betroffene Charge, Häufigkeit, Risikogruppe)
-- Position des Mandanten: Hersteller / Importeur / Händler / Marktaufsichtsbehörde / Adressat einer Anordnung
-- Bisherige Maßnahmen (interne Risikobewertung, Vorfallsmeldungen, Information der Vertriebspartner)
-- Stand des Verfahrens (interne Prüfung / behördliche Anhörung § 28 VwVfG / Anordnung erlassen / Sofortvollzug angeordnet)
-- ggf. parallele Vorfallsmeldung Art. 20 GPSR über Safety Business Gateway
+Das Ergebnis hängt vor allem vom Gewicht des Sicherheitsproblems und vom Stand des Verfahrens ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Sicherheitsproblem (Schadensbild, betroffene Charge, Häufigkeit, Risikogruppe):** entscheidet, welche Maßnahmenstufe von der Warnung bis zum Rückruf verhältnismäßig ist.
+- **Stand des Verfahrens (interne Prüfung / behördliche Anhörung § 28 VwVfG / Anordnung erlassen / Sofortvollzug angeordnet):** wählt zwischen eigener Maßnahme, Stellungnahme und Eilrechtsschutz.
+- **Position des Mandanten (Hersteller / Importeur / Händler / Marktaufsichtsbehörde / Adressat einer Anordnung):** bestimmt Pflichten und Blickrichtung.
 
-Researcher liefert § 823 BGB, BGH „Pflegebetten", Art. 36 und Art. 20 GPSR, sektorale ProdSV, VwVfG und VwGO. Drafter erstellt Maßnahmenplan, Rückruf-Bekanntmachung an Verbraucher und ggf. Stellungnahme zur Behördenanhörung oder Widerspruchsbegründung. Reviewer prüft Verhältnismäßigkeit, Anhörung, Verjährungs- und Klagefristen sowie Vollständigkeit der Safety-Business-Gateway-Meldung.
+Hilfreich, aber nicht entscheidend: bisherige Maßnahmen (interne Risikobewertung, Vorfallsmeldungen, Information der Vertriebspartner), parallele Vorfallsmeldung nach Art. 20 GPSR über das Safety Business Gateway.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

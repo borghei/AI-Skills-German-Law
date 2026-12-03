@@ -1,6 +1,6 @@
 ---
 name: organstreit-bund-laender
-description: "Abgrenzung Organstreit (Art. 93 I Nr. 1 GG, §§ 63 ff. BVerfGG), Bund-Länder-Streit (Art. 93 I Nr. 3 GG, §§ 68 ff. BVerfGG) und abstrakte Normenkontrolle (Art. 93 I Nr. 2 GG, §§ 76 ff. BVerfGG) inkl. Antragsberechtigung, Antragsgegenstand und Frist. Use when ein Verfassungsorgan, eine Bundes- oder Landesregierung oder ein Bundestagsdrittel eine Kompetenz- oder Verfahrensfrage vor das BVerfG bringen will."
+description: "Wählt die Verfahrensart vor dem BVerfG zwischen Organstreit (Art. 93 I Nr. 1 GG), Bund-Länder-Streit (Nr. 3) und abstrakter Normenkontrolle (Nr. 2) und prüft Antragsbefugnis und Frist. Use when ein Verfassungsorgan, eine Regierung oder Fraktion einen Kompetenzstreit nach Karlsruhe bringen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,16 +19,17 @@ test: ./test.md
 
 Die drei objektiven Verfahren — Organstreit, Bund-Länder-Streit, abstrakte Normenkontrolle — sehen ähnlich aus, haben aber unterschiedliche Antragsberechtigte, Antragsgegenstände und Fristen. Vor jeder weiteren Prüfung steht daher die **Verfahrenswahl**. Dieser Skill trennt die drei Verfahren sauber und führt die jeweilige Zulässigkeitsprüfung durch.
 
-## Eingaben
+## Zuerst klären
 
-- Antragsteller (Verfassungsorgan / Teil eines Verfassungsorgans / Bundesregierung / Landesregierung / Bundestagsdrittel)
-- gerügte Maßnahme (Akt eines Verfassungsorgans / Bundesrecht / Landesrecht / Unterlassen)
-- behauptete Verletzung (verfassungsrechtliche Kompetenz / Recht aus dem GG / Vereinbarkeit einer Norm mit dem GG)
-- Zeitpunkt der Kenntniserlangung
+Das Ergebnis hängt vor allem davon ab, wer den Antrag stellt und was angegriffen wird, denn daraus folgt die Verfahrensart. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Antragsteller (Verfassungsorgan / Teil eines Verfassungsorgans / Bundesregierung / Landesregierung / Bundestagsdrittel):** entscheidet über Antragsberechtigung und Verfahrensart.
+- **Gerügte Maßnahme (Akt eines Verfassungsorgans / Bundesrecht / Landesrecht / Unterlassen) und behauptete Verletzung (Kompetenz, Recht aus dem GG, Vereinbarkeit einer Norm mit dem GG):** trennen kontradiktorische Verfahren von der objektiven Normenkontrolle.
+- **Zeitpunkt der Kenntniserlangung:** setzt die Sechsmonatsfrist für Organstreit und Bund-Länder-Streit in Gang; die abstrakte Normenkontrolle ist nicht fristgebunden.
 
-Researcher liefert GG, BVerfGG und BVerfG-Rechtsprechung zu den drei Verfahrensarten. Drafter ordnet das Begehren der richtigen Verfahrensart zu und führt die Zulässigkeitsprüfung im Gutachtenstil. Reviewer prüft Fristen, Antragsbefugnis und Subsidiarität gegenüber konkurrierenden Verfahren.
+Hilfreich, aber nicht entscheidend: Vorkorrespondenz und politische Zielsetzung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

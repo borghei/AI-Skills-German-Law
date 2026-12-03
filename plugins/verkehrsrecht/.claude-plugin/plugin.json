@@ -1,7 +1,7 @@
 {
   "name": "verkehrsrecht",
-  "version": "0.5.0",
-  "description": "Deutsches Straßenverkehrsrecht in drei Säulen: zivilrechtliche Haftung (StVG §§ 7, 17, 18; BGB §§ 823, 249–254; PflVG) mit Quotenrechtsprechung und Schadensposten (130%-Grenze, Nutzungsausfall, Mietwagen), verwaltungsrechtliche Fahreignungsprüfung (FeV §§ 11, 13, 14, 46; MPU-Anordnung; § 80 V VwGO einstweiliger Rechtsschutz), und Verkehrs-OWi (StVO, BKatV, OWiG §§ 67 Einspruch, 71 Hauptverhandlung) mit Schnittstelle Verkehrsstrafrecht §§ 142, 315c, 316 StGB. Mit Researcher/Drafter/Reviewer-Subagenten.",
+  "version": "1.0.0",
+  "description": "Verkehrsrecht: Unfallhaftung §§ 7, 17, 18 StVG mit Quoten und Schadensposten, Fahrerlaubnis und MPU nach FeV §§ 11, 13, 14, Bußgeldverfahren nach StVO, BKatV und OWiG.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

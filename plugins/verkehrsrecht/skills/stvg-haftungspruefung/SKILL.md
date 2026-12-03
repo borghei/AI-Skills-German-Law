@@ -1,6 +1,6 @@
 ---
 name: stvg-haftungspruefung
-description: "Haftungsprüfung nach Verkehrsunfall – Halterhaftung § 7 StVG, Fahrerhaftung § 18 StVG, Quotelung § 17 StVG bei beidseitiger Betriebsgefahr, Mitverschulden § 9 StVG iVm § 254 BGB, Schadensbezifferung mit 130%-Grenze, Nutzungsausfall, Mietwagen, Schmerzensgeld. Use when nach einem Verkehrsunfall die Haftungsquote und der ersatzfähige Schaden gegen Halter, Fahrer und Pflichtversicherer (§ 115 VVG) zu prüfen sind."
+description: "Prüft nach einem Verkehrsunfall die Haftung von Halter und Fahrer (§§ 7, 18 StVG), die Quote (§ 17 StVG) und den Schaden: Reparatur, 130-%-Grenze, Nutzungsausfall, Schmerzensgeld. Use when nach einem Autounfall geklärt werden soll, wer zu welchem Anteil zahlt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft Ansprüche des Unfallgeschädigten gegen Halter (§ 7 StVG), Fahrer (§ 18 StVG) und Pflichtversicherer (§ 115 VVG) sowie die Quote nach § 17 StVG bei Beteiligung mehrerer Kraftfahrzeuge. Er beziffert den ersatzfähigen Schaden (Reparatur vs. Totalschaden, 130%-Grenze, Nutzungsausfall, Mietwagen, Schmerzensgeld) und liefert eine prozessfähige Quotenargumentation für die typischen Konstellationen (Auffahrunfall, Spurwechsel, Vorfahrtverletzung).
 
-## Eingaben
+## Zuerst klären
 
-- Unfallort, -zeit, Witterung, Sichtverhältnisse
-- Beteiligte Fahrzeuge (Halter, Fahrer, Zulassung, Pflichtversicherer)
-- Hergangsbeschreibung beider Seiten (ggf. Polizeibericht)
-- Schadensbild (Reparaturkosten brutto/netto, Wiederbeschaffungswert, Restwert, Sachverständigengutachten)
-- Personenschäden (Verletzungsbild, Heilbehandlungsdauer, Arbeitsunfähigkeit)
-- Bisheriger Schriftverkehr mit Versicherer
+Das Ergebnis hängt vor allem vom Unfallhergang und vom Schadensbild ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Hergangsbeschreibung beider Seiten (ggf. Polizeibericht) mit Unfallort, -zeit, Witterung und Sichtverhältnissen:** trägt die Abwägung der Betriebsgefahren und den Anscheinsbeweis.
+- **Schadensbild (Reparaturkosten brutto/netto, Wiederbeschaffungswert, Restwert, Sachverständigengutachten):** entscheidet zwischen Reparatur, Totalschaden und 130-%-Grenze.
+- **Personenschäden (Verletzungsbild, Heilbehandlungsdauer, Arbeitsunfähigkeit):** bestimmen Schmerzensgeld und Erwerbsschaden.
 
-Researcher liefert StVG, BGB-Schadensrecht, BGH-VI-ZS-Rechtsprechung zur Quotelung und Schadensposten sowie Hentschel/König/Dauer- und Geigel-Belegstellen. Drafter erstellt ein Haftungsgutachten in Gutachtenstil mit Quote, Schadensposition und Forderungsschreiben an den Pflichtversicherer. Reviewer prüft Quotelungsschema, 130%-Grenze, Verjährung (§§ 195, 199 BGB; § 14 StVG) und Schmerzensgeldhöhe.
+Hilfreich, aber nicht entscheidend: beteiligte Fahrzeuge (Halter, Fahrer, Zulassung, Pflichtversicherer), bisheriger Schriftverkehr mit dem Versicherer.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

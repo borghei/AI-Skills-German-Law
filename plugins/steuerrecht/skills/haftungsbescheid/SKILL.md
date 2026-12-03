@@ -1,7 +1,11 @@
 ---
 name: haftungsbescheid
-description: "Abwehr und Prüfung eines Haftungsbescheids des Finanzamts – Haftung der Geschäftsführer und Vertreter §§ 34, 35, 69 AO (Grundsatz anteiliger Tilgung, Sonderfall Lohnsteuer), Haftung des Steuerhinterziehers § 71 AO, Betriebsübernehmer § 75 AO, Organschaft § 73 AO, Arbeitgeberhaftung § 42d EStG, Haftungsbescheid und Ermessen § 191 AO, Festsetzungsfrist § 191 Abs. 3 AO, Akzessorietät § 191 Abs. 5 AO, Subsidiarität der Zahlungsaufforderung § 219 AO, Drittwirkung § 166 AO, Insolvenzlage und § 15b Abs. 8 InsO, Ressortaufteilung. Rechtsstand Oktober 2026. Use when ein Geschäftsführer, Vorstand, Liquidator oder Erwerber für Steuerschulden einer Gesellschaft oder eines Dritten in Anspruch genommen wird oder dies droht."
+description: "Wehrt Haftungsbescheide des Finanzamts ab, vor allem gegen Geschäftsführer (§§ 34, 69 AO) mit anteiliger Tilgung und Lohnsteuer-Sonderfall, dazu Ermessen (§ 191 AO). Use when ein Geschäftsführer nach Krise oder Insolvenz der GmbH vom Finanzamt persönlich in Anspruch genommen wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,24 @@ test: ./test.md
 
 # /steuerrecht:haftungsbescheid
 
-> **Rechtsstand: Oktober 2026.** §§ 69 ff., 191, 219 AO und § 15b InsO sind 2025–2026 unverändert. Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): Zuständigkeitsregeln bei Gesellschaften in Liquidation und „faktischer Liquidation" (§ 26 S. 3 Nr. 3, 4 AO-Entwurfsfassung; § 28 AO) — relevant für die Frage, welches Finanzamt den Haftungsbescheid erlassen darf.
+> **Rechtsstand: Oktober 2026.** §§ 69 ff., 191, 219 AO und § 15b InsO sind 2025–2026 unverändert. Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Zuständigkeitsregeln bei Gesellschaften in Liquidation und „faktischer Liquidation" (§ 26 S. 3 Nr. 3, 4 AO-Entwurfsfassung; § 28 AO) — relevant für die Frage, welches Finanzamt den Haftungsbescheid erlassen darf.
 
 ## Zweck
 
-Wird eine GmbH zahlungsunfähig, greift das Finanzamt auf die Geschäftsführer zu — mit einem eigenen Verwaltungsakt, dem Haftungsbescheid. Er ist ermessensgebunden, akzessorisch zur Steuerschuld und nur unter engen Voraussetzungen vollstreckbar. Dieser Skill prüft Haftungstatbestand, Verschulden, Kausalität und Ermessen, berechnet die Haftungsquote und bereitet Einspruch und AdV vor. Er dient zugleich der Prävention: Geschäftsführer in der Krise sollen wissen, welche Steuern sie vorrangig abführen müssen.
+Wird eine GmbH zahlungsunfähig, greift das Finanzamt auf die Geschäftsführer zu — mit einem eigenen Verwaltungsakt, dem Haftungsbescheid. Er ist ermessensgebunden, akzessorisch zur Steuerschuld und nur unter engen Voraussetzungen vollstreckbar. Er dient zugleich der Prävention: Geschäftsführer in der Krise sollen wissen, welche Steuern sie vorrangig abführen müssen.
 
-## Eingaben
+## Zuerst klären
 
-- Haftungsbescheid (Datum, Haftungsschuldner, Haftungsnorm, Steuerarten, Zeiträume, Betrag) oder Anhörungsschreiben
-- Rolle des Haftungsschuldners (Geschäftsführer, faktischer Geschäftsführer, Liquidator, Vorstand, Vermögensverwalter, Erwerber, Arbeitgeber) und Zeitraum der Organstellung
-- Ressortverteilung in der Geschäftsführung (schriftlich? wann?)
-- Liquiditätsentwicklung der Gesellschaft: Fälligkeiten, gezahlte Verbindlichkeiten, Lohnzahlungen, Insolvenzantrag (Datum), Insolvenzeröffnung
-- Steuerfestsetzungen gegenüber der Gesellschaft (bestandskräftig? angefochten? vom Haftungsschuldner als Vertreter angefochten?)
-- Strafverfahren (§ 370 AO, § 266a StGB)
+Die Haftung hängt an Rolle, Zeitraum der Organstellung und der Liquidität der Gesellschaft bei Fälligkeit. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle des Haftungsschuldners und Zeitraum der Organstellung:** Geschäftsführer, faktischer Geschäftsführer, Liquidator, Vorstand, Vermögensverwalter, Erwerber, Arbeitgeber bestimmen die Haftungsnorm.
+- **Liquiditätsentwicklung der Gesellschaft: Fälligkeiten, gezahlte Verbindlichkeiten, Lohnzahlungen, Insolvenzantrag (Datum), Insolvenzeröffnung:** begrenzt die Haftung auf die Quote, die bei gleichmäßiger Tilgung auf das Finanzamt entfallen wäre.
+- **Ressortverteilung in der Geschäftsführung (schriftlich? wann?):** kann das Verschulden eines nicht zuständigen Geschäftsführers mindern.
+- **Steuerfestsetzungen gegenüber der Gesellschaft (bestandskräftig? angefochten? vom Haftungsschuldner als Vertreter angefochten?):** entscheidet über die Drittwirkung nach § 166 AO.
 
-Ein **Tatbestands-Prüfer** bestimmt die Haftungsnorm und die Pflichtenstellung. Ein **Quoten-Prüfer** berechnet die Haftung nach dem Grundsatz anteiliger Tilgung (Ausnahme Lohnsteuer). Ein **Ermessens-Prüfer** prüft Entschließungs- und Auswahlermessen und deren Begründung. Ein **Verfahrens-Prüfer** prüft Festsetzungsfrist, Akzessorietät, Drittwirkung, Subsidiarität und Zuständigkeit und bereitet Einspruch und AdV vor.
+Hilfreich, aber nicht entscheidend: Haftungsbescheid (Datum, Haftungsschuldner, Haftungsnorm, Steuerarten, Zeiträume, Betrag) oder Anhörungsschreiben, Strafverfahren (§ 370 AO, § 266a StGB).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -153,7 +157,8 @@ G war bis zum Insolvenzantrag vom 14.08.2026 alleiniger Geschäftsführer der X-
 
 ### Gesetzgebung (nicht in Kraft)
 
-- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 3, 4 (§§ 26, 28 AO)
+- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 3, 4 (§§ 26, 28 AO); in der Ausschussfassung unverändert als Art. 20 Nr. 3, 4
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

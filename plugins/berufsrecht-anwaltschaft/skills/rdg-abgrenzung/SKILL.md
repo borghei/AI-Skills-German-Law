@@ -1,6 +1,6 @@
 ---
 name: rdg-abgrenzung
-description: "Abgrenzung erlaubter Rechtsdienstleistungen Nicht-Anwälte nach RDG – Anwaltsmonopol §§ 1, 3 RDG, Nebenleistung § 5 RDG (Schwerpunkt-Test), Inkassodienstleistung § 10 RDG (registrierte Personen), Behörden § 6, Verbraucherzentralen § 8; Folge unerlaubter RDL: § 134 BGB-Nichtigkeit und § 3a UWG-Rechtsbruch. Use when ein Legal-Tech-Startup, eine Inkasso-Plattform oder ein Nicht-Anwalt-Berater die RDG-Grenze prüfen muss, oder ein Anwalt einen Wettbewerber wegen unerlaubter Rechtsdienstleistung abmahnen will."
+description: "Grenzt erlaubte Rechtsdienstleistung von Nicht-Anwälten ab: §§ 2, 3 RDG, Nebenleistung § 5 RDG, Inkasso § 10 RDG; Folgen nach § 134 BGB und § 3a UWG. Use when ein Legal-Tech-Anbieter oder Nicht-Anwalt wissen will, ob er rechtlich beraten darf, oder abgemahnt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill ordnet ein Geschäftsmodell entlang des RDG ein: Liegt überhaupt eine Rechtsdienstleistung iSd § 2 RDG vor? Greift das Anwaltsmonopol (§ 3 RDG), oder rechtfertigt sich die Tätigkeit als Nebenleistung (§ 5 RDG), Inkassodienstleistung (§ 10 RDG) oder durch einen anderen Erlaubnistatbestand? Er erfasst die für Legal-Tech-Plattformen einschlägige BGH-Linie (wenigermiete.de, financialright/lexfox, weitere Inkasso-Erweiterung) und ordnet die zivil-/wettbewerbsrechtlichen Folgen unerlaubter RDL ein.
 
-## Eingaben
+## Zuerst klären
 
-- Geschäftsmodell des Anbieters (Anwalt? Inkassodienstleister? Steuerberater? Versicherungsmakler? Verbraucherzentrale? Plattformbetreiber?)
-- konkrete Leistung (rechtliche Prüfung, Schreiben an Gegner, Klage-Vorbereitung, Vergleichsverhandlung)
-- Vertragsstruktur (Erfolgshonorar? Forderungsabtretung? Treuhandmodell?)
-- Zielgruppe (Verbraucher / Gewerbliche)
-- ggf. Registrierung im Rechtsdienstleistungsregister § 10 RDG
-- Anlass: Gründung / Anpassung Geschäftsmodell / Abmahnung / Klage gegen Anbieter / Verteidigung
+Das Ergebnis hängt vor allem davon ab, welche Leistung der Anbieter konkret erbringt und auf welcher Erlaubnisgrundlage. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete Leistung (rechtliche Prüfung, Schreiben an Gegner, Klage-Vorbereitung, Vergleichsverhandlung):** entscheidet, ob eine Rechtsdienstleistung iSv § 2 RDG vorliegt und wo ihr Schwerpunkt liegt.
+- **Geschäftsmodell und Registrierung (Inkassodienstleister mit Eintrag nach § 10 RDG, Steuerberater, Versicherungsmakler, Verbraucherzentrale, Plattformbetreiber):** bestimmt, welcher Erlaubnistatbestand greifen kann.
+- **Vertragsstruktur (Erfolgshonorar, Forderungsabtretung, Treuhandmodell):** entscheidet, ob ein Inkassomodell die Grenze zur unerlaubten Rechtsdienstleistung überschreitet.
 
-Researcher liefert RDG-Statute, BGH-Linie zu Inkasso-Reichweite (wenigermiete.de, financialright/lexfox, smartlaw `[unverifiziert]`), BVerfG-Linie (Tarifkollektion, Bestimmtheit), Standardkommentare (Deckenbrock/Henssler, Krenzler) sowie OLG-Rspr. zu § 5 RDG-Nebenleistung. Drafter prüft schrittweise § 2 → § 3 → Erlaubnistatbestände → Folgen unerlaubter RDL. Reviewer kontrolliert den Schwerpunkt-Test bei § 5 RDG, die Registrierung bei § 10 RDG und die parallelen Folgen § 134 BGB und § 3a UWG.
+Hilfreich, aber nicht entscheidend: Zielgruppe (Verbraucher / Gewerbliche), Anlass (Gründung, Anpassung des Geschäftsmodells, Abmahnung, Klage gegen Anbieter, Verteidigung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

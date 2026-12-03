@@ -1,6 +1,6 @@
 ---
 name: vorvertragliche-phase
-description: "Gestaltung und Haftungsprüfung der vorvertraglichen Phase – vorvertragliches Schuldverhältnis § 311 Abs. 2 BGB, Rücksichtnahme- und Aufklärungspflichten § 241 Abs. 2 BGB, culpa in contrahendo (c.i.c.) nach § 280 Abs. 1 BGB mit Vertragsaufhebung als Schadensersatz, Geheimhaltungsvereinbarung (NDA) mit GeschGehG-Bezug, Letter of Intent und Term Sheet sowie Exklusivitätsvereinbarung und Break-up Fee. Use when Verhandlungen aufgenommen, abgebrochen oder eine Vorfeldvereinbarung entworfen oder auf Bindungswirkung geprüft werden soll."
+description: "Gestaltet NDA, Letter of Intent, Term Sheet und Exklusivität und prüft Haftung aus culpa in contrahendo (§§ 311 Abs. 2, 280 BGB) bei Aufklärungsfehlern oder Verhandlungsabbruch. Use when Vertragsverhandlungen laufen oder abgebrochen wurden und Bindung oder Kostenersatz geklärt werden sollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Vor dem Vertrag entsteht bereits ein **Schuldverhältnis mit Pflichten** ([§ 311 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__311.html)) — und mit ihm Haftung für Aufklärungsfehler und Verhandlungsabbruch. Zugleich werden hier die Instrumente gesetzt, die den späteren Deal steuern: NDA, Letter of Intent, Term Sheet, Exklusivität, Break-up Fee. Dieser Skill klärt, **welche dieser Dokumente binden**, und prüft die Haftung aus **culpa in contrahendo (c.i.c. — Verschulden bei Vertragsanbahnung)**.
 
-## Eingaben
+## Zuerst klären
 
-- Verhandlungsstand: erste Kontaktaufnahme, Due Diligence, ausverhandelte Eckpunkte, Signing bevorstehend
-- Vorhandene Vorfelddokumente: NDA, LOI, Term Sheet, Exklusivitätsvereinbarung, Prozessbrief — jeweils Wortlaut und Datum
-- Getätigte Aufwendungen: Berater-, Gutachter-, Finanzierungskosten; abgelehnte Alternativangebote
-- Bei Abbruch: wer hat abgebrochen, wann, mit welcher Begründung, welcher Vertrauenstatbestand wurde zuvor gesetzt
-- Bei Aufklärungsvorwurf: welche Information, wem bekannt, Erkennbarkeit der Bedeutung für die Gegenseite
-- Formbedürftigkeit des Zielvertrags (§ 311b BGB Grundstück, § 15 GmbHG Geschäftsanteile)
+Haftung vor Vertragsschluss hängt am gesetzten Vertrauenstatbestand und an der Form des Zielvertrags; die Bindung an den Vorfelddokumenten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorhandene Vorfelddokumente: NDA, LOI, Term Sheet, Exklusivitätsvereinbarung, Prozessbrief — jeweils Wortlaut und Datum:** bestimmen, was bindend ist und was nur Absicht.
+- **Bei Abbruch: wer hat abgebrochen, wann, mit welcher Begründung, welcher Vertrauenstatbestand wurde zuvor gesetzt:** nur ein Abbruch ohne triftigen Grund nach gesetztem Vertrauen begründet Haftung.
+- **Formbedürftigkeit des Zielvertrags (§ 311b BGB Grundstück, § 15 GmbHG Geschäftsanteile):** dann haftet der Abbrechende nur bei schwerem Treueverstoß.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 241, 280, 311 BGB, das GeschGehG und Kommentarstellen zu Aufklärungspflichten und Abbruchhaftung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Schuldverhältnis → Pflichtverletzung → Vertretenmüssen → Schaden → Kausalität und entwirft NDA, LOI oder Exklusivitätsklausel.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft insbesondere, ob ein LOI ungewollt Bindungswirkung entfaltet, ob die Formfrage beachtet wurde und ob die Break-up Fee der AGB-Kontrolle standhält.
+Hilfreich, aber nicht entscheidend: Verhandlungsstand (erste Kontaktaufnahme, Due Diligence, ausverhandelte Eckpunkte, Signing bevorstehend), getätigte Aufwendungen (Berater-, Gutachter-, Finanzierungskosten; abgelehnte Alternativangebote), bei Aufklärungsvorwurf welche Information, wem bekannt, Erkennbarkeit der Bedeutung für die Gegenseite.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

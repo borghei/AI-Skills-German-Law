@@ -25,7 +25,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install vereins-stiftungs-gemeinnuetzigkeitsrecht
+/plugin install vereins-stiftungs-gemeinnuetzigkeitsrecht@ai-skills-german-law
 ```
 
 ### Gemini Gems

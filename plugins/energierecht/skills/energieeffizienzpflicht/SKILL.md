@@ -1,6 +1,6 @@
 ---
 name: energieeffizienzpflicht
-description: "Überblicksprüfung der Energieeffizienzpflichten für Unternehmen – EnMS-/UMS-Pflicht nach § 8 EnEfG ab Endenergieverbrauch >7,5 GWh/a, Energieaudit-Pflicht für Nicht-KMU alle 4 Jahre nach § 8 EDL-G, Veröffentlichungs- und Umsetzungspflichten wesentlicher Effizienzmaßnahmen, Schnittstellen GEG (Gebäude) und CSRD/ESRS E1 (Berichterstattung). Use when ein Unternehmen seine Pflichten nach EnEfG/EDL-G erstmals oder turnusmäßig überprüft oder ein BAFA-Nachweis vorbereitet werden muss."
+description: "Prüft Energieeffizienzpflichten von Unternehmen: Energieaudit (§ 8 EDL-G), Energiemanagementsystem und Effizienzmaßnahmen (§§ 8, 9 EnEfG). Use when ein Unternehmen wissen will, ob es ein Energieaudit oder ISO 50001 braucht, oder einen BAFA-Nachweis vorbereitet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -34,19 +34,17 @@ Der Skill liefert eine **Übersicht** über die in einem Unternehmen einschlägi
 >
 > Weitergeltend bleiben die **Anforderungen an den Primärenergiebedarf** und die **Energieausweis-Pflichten (§§ 79 ff. GEG)**. Das **EnEfG** und das **EDL-G** sind von der Novelle **nicht** betroffen. Das genaue **Inkrafttreten** (erwartet Ende Juli / Anfang August 2026) und die BGBl.-Fundstelle sind `[unverifiziert - prüfen]`; Verkündung war zum Stand 07/2026 nicht belegbar.
 
-## Eingaben
+## Zuerst klären
 
-- Unternehmensgröße (MA, Umsatz, Bilanzsumme – für KMU-Einstufung nach Empfehlung 2003/361/EG)
-- Endenergieverbrauch des Unternehmens (GWh/a, gemittelt über drei Jahre)
-- bestehende Zertifizierungen (ISO 50001, EMAS, ISO 14001)
-- Konzernstruktur (verbundene Unternehmen für KMU-Berechnung)
-- bisherige Energieaudits (Datum, Auditor, BAFA-Meldung)
-- CSRD-Berichtspflicht (ja / nein / ab welchem Geschäftsjahr)
-- Standort(e) der Betriebsgebäude und **Stand der kommunalen Wärmeplanung (WPG)** je Standort (Wärmeplan vorgelegt? ausgewiesenes Gebiet?)
+Das Ergebnis hängt vor allem von der KMU-Einstufung und vom Endenergieverbrauch ab, denn sie lösen die Pflichten aus. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Unternehmensgröße (MA, Umsatz, Bilanzsumme) und Konzernstruktur:** die KMU-Einstufung nach Empfehlung 2003/361/EG mit verbundenen Unternehmen entscheidet über die Auditpflicht nach § 8 EDL-G.
+- **Endenergieverbrauch (GWh/a, gemittelt über drei Jahre):** die Schwellen des EnEfG lösen die EnMS-/UMS-Pflicht und die Pflichten zu wesentlichen Effizienzmaßnahmen nach § 9 EnEfG aus.
+- **Bestehende Zertifizierungen (ISO 50001, EMAS, ISO 14001) und bisherige Energieaudits (Datum, Auditor, BAFA-Meldung):** können von der Auditpflicht befreien und bestimmen den nächsten Stichtag.
 
-Researcher liefert §§ 8, 12 EnEfG, § 8 EDL-G, KMU-Empfehlung 2003/361/EG, EU-Energieeffizienz-Richtlinie (RL (EU) 2023/1791), GEG-Schnittstellen sowie BAFA-Merkblätter und CSRD/ESRS-E1-Bezüge. Drafter erstellt im Behörden-/Memo-Stil eine Pflicht-Matrix mit konkretem To-Do und Nachweis-Anlagen. Reviewer prüft Schwellenwerte, Fristen und Sanktionsrisiken nach § 12 EnEfG / § 8 EDL-G.
+Hilfreich, aber nicht entscheidend: CSRD-Berichtspflicht (ja / nein / ab welchem Geschäftsjahr), Standorte der Betriebsgebäude und Stand der kommunalen Wärmeplanung (WPG) je Standort.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

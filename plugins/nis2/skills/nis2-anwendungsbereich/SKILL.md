@@ -1,7 +1,11 @@
 ---
 name: nis2-anwendungsbereich
-description: "Betroffenheitsprüfung und Registrierung nach NIS2 / neuem BSIG – wesentliche und wichtige Einrichtungen Art. 3 NIS2-RL / § 28 BSIG, Sektoren nach Anhang I/II, Größenschwellen sowie Registrierungspflicht §§ 33/34 BSIG. Use when eine Einrichtung klären muss, ob sie unter NIS2 fällt und sich beim BSI registrieren muss."
+description: "Prüft, ob eine Einrichtung unter NIS2 fällt und wie sie sich einstuft: Sektoren Anhang I/II, Größenschwellen (§ 28 BSIG, Art. 3 NIS2-RL), Registrierungspflicht (§§ 33, 34 BSIG). Use when ein Unternehmen wissen will, ob es vom neuen BSIG betroffen ist und sich beim BSI registrieren muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Das **NIS2-Umsetzungsgesetz** (in Kraft seit 06.12.2025) hat das BSIG neu gefasst und den Adressatenkreis von rund 2.100 auf etwa 29.000 Einrichtungen erweitert. Wer betroffen ist, ergibt sich aus dem Zusammenspiel von **Sektor** (Anhang I/II zum BSIG), **Größenschwellen** und Einrichtungskategorie. Anders als früher gibt es **keine behördliche Einzelfeststellung** mehr — die Einrichtung muss sich **selbst einstufen** und registrieren. Dieser Skill führt die Betroffenheitsprüfung und die Registrierung durch.
+Das **NIS2-Umsetzungsgesetz** (in Kraft seit 06.12.2025) hat das BSIG neu gefasst und den Adressatenkreis von rund 2.100 auf etwa 29.000 Einrichtungen erweitert. Wer betroffen ist, ergibt sich aus dem Zusammenspiel von **Sektor** (Anhang I/II zum BSIG), **Größenschwellen** und Einrichtungskategorie. Anders als früher gibt es **keine behördliche Einzelfeststellung** mehr — die Einrichtung muss sich **selbst einstufen** und registrieren.
 
-## Eingaben
+## Zuerst klären
 
-- Tätigkeit / Sektor der Einrichtung (Energie, Gesundheit, Verkehr, digitale Dienste, Maschinenbau usw.)
-- Beschäftigtenzahl, Jahresumsatz, Jahresbilanzsumme
-- KRITIS-Status (Betreiber kritischer Anlagen?)
-- Qualifizierter Vertrauensdiensteanbieter / DNS / TLD / Cloud / Rechenzentrum?
-- Konzernstruktur (verbundene Unternehmen für Schwellenberechnung)
+Am stärksten bestimmt das Ergebnis die Sektor-Zuordnung der tatsächlichen Tätigkeit, kombiniert mit den Größenschwellen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tätigkeit / Sektor:** ohne Treffer in Anhang I oder II gibt es keine Betroffenheit, gleich wie groß das Unternehmen ist.
+- **Beschäftigte, Jahresumsatz, Jahresbilanzsumme:** trennen besonders wichtige von wichtigen Einrichtungen und von nicht betroffenen.
+- **Sonderstatus (KRITIS-Betreiber, qualifizierter Vertrauensdiensteanbieter, DNS, TLD, Cloud, Rechenzentrum):** diese Einrichtungen fallen teils unabhängig von den Größenschwellen unter das BSIG.
+- **Konzernstruktur:** verbundene Unternehmen werden bei der Schwellenberechnung mitgezählt und können die Einstufung kippen.
 
-Drei gedankliche Rollen. Ein **Sektor-Agent** ordnet die Tätigkeit den Einrichtungstypen aus Anhang I und Anhang II zum BSIG zu. Ein **Schwellen-Agent** prüft die **Größenschwellen** (Beschäftigte, Umsatz, Bilanzsumme) und die Sonderfälle, in denen die Schwelle entfällt. Ein **Registrierungs-Agent** bestimmt die Einrichtungskategorie nach § 28 BSIG und den richtigen Registrierungspfad (§ 33 oder § 34 BSIG) samt Frist. Die finale Einstufung verantwortet die Einrichtung selbst.
+Hilfreich, aber nicht entscheidend: keine weiteren; Unterlagen zum Unternehmensgegenstand und zu Kunden im Lieferketten-Kontext helfen beim Begründen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

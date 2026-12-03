@@ -1,7 +1,11 @@
 ---
 name: eigenbedarfskuendigung
-description: "Wirksamkeitsprüfung einer Eigenbedarfskündigung im Wohnraummietrecht – berechtigtes Interesse und begünstigter Personenkreis § 573 Abs. 2 Nr. 2 BGB, Begründungspflicht § 573 Abs. 3 BGB, Kündigungssperrfrist nach Umwandlung § 577a BGB, Kündigungsfristen § 573c BGB, Anbietpflicht, Widerspruch und Sozialklausel § 574 BGB, Schadensersatz bei vorgetäuschtem Eigenbedarf. Rechtsstand: Oktober 2026. Use when ein Vermieter eine Eigenbedarfskündigung gestaltet oder ein Mieter eine erhaltene Kündigung auf Wirksamkeit und Härtefall prüft."
+description: "Prüft oder entwirft eine Eigenbedarfskündigung: Personenkreis und Begründung (§ 573 Abs. 2 Nr. 2, Abs. 3 BGB), Sperrfrist nach Umwandlung (§ 577a BGB), Anbietpflicht, vorgetäuschter Eigenbedarf. Use when ein Vermieter wegen Eigenbedarf kündigen will oder ein Mieter so gekündigt wurde."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -17,27 +21,18 @@ Die Eigenbedarfskündigung ist die praktisch häufigste ordentliche Kündigung d
 
 **Rechtsstand: Oktober 2026.** Neu zu beachten sind die Entscheidungen des VIII. Zivilsenats vom 24.09.2025 (Kontrolle des Nutzungswunsches nur auf Missbrauch, Nr. 1) und vom 21.01.2026 (§ 577a BGB auch nach Einbringung in eine Familien-GbR, Nr. 3). Zuständig ist der **VIII. Zivilsenat**.
 
-## Eingaben
+## Zuerst klären
 
-- Kündigungsschreiben (Wortlaut der angegebenen Gründe, Datum, Form, Zugang)
-- Begünstigte Person und ihr Verhältnis zum Vermieter (Verwandtschaft, Haushaltszugehörigkeit)
-- Konkreter Nutzungswunsch: wer, wofür, ab wann, warum gerade diese Wohnung
-- Eigentumsgeschichte: Umwandlung in Wohnungseigentum? Veräußerung nach Überlassung an den Mieter? Erwerb durch eine GbR oder mehrere Erwerber?
-- Andere freie oder frei werdende Wohnungen des Vermieters im selben Haus oder derselben Wohnanlage
-- Mietdauer und Beginn des Mietverhältnisses (für Kündigungsfrist und Härteabwägung)
-- Persönliche Lage des Mieters (Alter, Gesundheit, Verwurzelung — für die Sozialklausel)
+Ob die Kündigung hält, entscheidet sich an Person und Begründung des Nutzungswunsches und an einer etwaigen Sperrfrist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Begünstigte Person und ihr Verhältnis zum Vermieter:** Verwandtschaft oder Haushaltszugehörigkeit entscheidet, ob sie zum privilegierten Personenkreis gehört.
+- **Konkreter Nutzungswunsch: wer, wofür, ab wann, warum gerade diese Wohnung:** ein nur vager oder vorgeschobener Bedarf trägt die Kündigung nicht und begründet Schadensersatz.
+- **Eigentumsgeschichte:** Umwandlung in Wohnungseigentum, Veräußerung nach Überlassung an den Mieter, Erwerb durch eine GbR oder mehrere Erwerber lösen die Sperrfrist des § 577a BGB aus.
+- **Kündigungsschreiben (Wortlaut der angegebenen Gründe, Datum, Form, Zugang):** nur im Schreiben genannte Gründe zählen (§ 573 Abs. 3 BGB).
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen, nicht von einem `agents`-Block:
+Hilfreich, aber nicht entscheidend: andere freie oder frei werdende Wohnungen des Vermieters im selben Haus oder derselben Wohnanlage (Anbietpflicht), Mietdauer und Beginn des Mietverhältnisses (für Kündigungsfrist und Härteabwägung), persönliche Lage des Mieters (Alter, Gesundheit, Verwurzelung — für die Sozialklausel).
 
-- Ein **Tatbestands-Prüfer** klärt das berechtigte Interesse und den begünstigten Personenkreis.
-- Ein **Sperrfrist-Prüfer** rekonstruiert die Eigentumsgeschichte und prüft § 577a BGB.
-- Ein **Form-Prüfer** kontrolliert Schriftform, Begründung und Frist.
-- Ein **Schutz-Prüfer** bewertet Widerspruch, Sozialklausel und Härtefall.
-- Ein **Missbrauchs-Prüfer** untersucht Anzeichen für vorgetäuschten Eigenbedarf, die Anbietpflicht und die Schadensersatzfolge.
-
-Der Ablauf fasst die Einzelergebnisse zu einem Gesamturteil zusammen.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

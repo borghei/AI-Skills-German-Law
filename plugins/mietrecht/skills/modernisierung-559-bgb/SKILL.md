@@ -1,7 +1,11 @@
 ---
 name: modernisierung-559-bgb
-description: "Modernisierung und Modernisierungsmieterhöhung im Wohnraummietrecht – Begriff der Modernisierungsmaßnahme § 555b BGB, Modernisierungsankündigung § 555c BGB, Duldungspflicht und Härteeinwand § 555d BGB, Aufwendungsersatz § 555a Abs. 3 BGB, Sonderkündigungsrecht § 555e BGB, Mieterhöhung nach § 559 BGB mit 8-%-Umlage, Heizungsanlage § 555b Nr. 1a BGB mit 10-%-Umlage § 559e BGB und Wärmepumpen-Nachweis § 559f BGB (GModG, seit 29.07.2026), vereinfachtes Verfahren § 559c BGB, Kappung § 559 Abs. 3a BGB und Härteeinwand § 559 Abs. 4 BGB, Abgrenzung Erhaltung / Modernisierung, Verhältnis zu § 558 BGB. Use when ein Vermieter eine Modernisierung ankündigt oder umlegt oder ein Mieter Ankündigung, Duldungspflicht und Modernisierungsmieterhöhung prüft."
+description: "Führt durch Modernisierungsankündigung, Duldung und Härteeinwand (§§ 555b–555e BGB) bis zur Mieterhöhung mit 8-%-Umlage und Kappung (§ 559 BGB). Use when eine Dämmung, neue Fenster, ein Aufzug oder andere Modernisierung angekündigt ist oder die Miete danach erhöht wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -14,20 +18,18 @@ Die Modernisierungsmieterhöhung ist das dauerhafteste Instrument des Vermieters
 
 **Rechtsstand: Oktober 2026.** Das Gebäudeenergiegesetz heißt seit dem Gesetz v. 23.07.2026 (BGBl. 2026 I Nr. 226, in Kraft 29.07.2026) **Gebäudemodernisierungsgesetz (GModG)**; § 555b Nr. 1a BGB verweist auf die Heizungsanlage i.S.d. § 42 GModG, und der neue **§ 559f BGB** knüpft die volle Umlage nach dem Einbau einer Wärmepumpe an eine Jahresarbeitszahl von mindestens 2,5. Anhängig, **nicht** geltend: BT-Drs. 21/6807 (Anhebung der Schwelle des § 559c BGB von 10.000 auf 20.000 EUR; Folgeänderungen zu § 559e BGB).
 
-## Eingaben
+## Zuerst klären
 
-- **Maßnahmenbeschreibung**: Was wird gebaut, an welchem Bauteil, mit welchem Ziel
-- **Kostenaufstellung** getrennt nach Modernisierungs- und Erhaltungsanteil
-- **Ankündigungsschreiben** (Wortlaut, Zugangsdatum) bzw. Entwurf
-- **Bauzeitraum**, voraussichtlicher Beginn und Dauer, Umfang der Beeinträchtigung
-- **Aktuelle Nettokaltmiete** und Wohnfläche (für die 8-%-Umlage und die Kappung)
-- Frühere Erhöhungen nach § 559 BGB in den letzten sechs Jahren
-- **Persönliche Lage des Mieters** (Alter, Gesundheit, Einkommen — für Härteeinwand)
-- Öffentliche Fördermittel / Zuschüsse (§ 559a BGB — Anrechnung)
+Was umgelegt werden darf, hängt an der Trennung von Modernisierung und Erhaltung und an einer ordnungsgemäßen Ankündigung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Maßnahmenbeschreibung: Was wird gebaut, an welchem Bauteil, mit welchem Ziel:** entscheidet über die Qualifikation nach § 555b BGB und den Umlageweg.
+- **Kostenaufstellung getrennt nach Modernisierungs- und Erhaltungsanteil:** nur der Modernisierungsanteil ist umlagefähig.
+- **Ankündigungsschreiben (Wortlaut, Zugangsdatum) bzw. Entwurf:** Fehler verschieben die Erhöhung und eröffnen Sonderkündigung und Härteeinwand.
+- **Persönliche Lage des Mieters (Alter, Gesundheit, Einkommen — für Härteeinwand):** kann Duldung oder Erhöhung ausschließen.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Qualifikations-Prüfer** ordnet jede einzelne Baumaßnahme dem Katalog des § 555b BGB zu oder verwirft sie als Erhaltungsaufwand — dieser Schritt entscheidet über die gesamte Umlage. Ein **Verfahrens-Prüfer** kontrolliert Ankündigung, Fristen und Duldungsverlangen. Ein **Härte-Prüfer** bewertet den doppelten Härteeinwand: baubezogen nach § 555d Abs. 2 BGB und wirtschaftlich nach § 559 Abs. 4 BGB. Ein **Rechen-Prüfer** ermittelt die umlagefähige Jahresmiete und spiegelt sie gegen die Kappung des § 559 Abs. 3a BGB. Die Trennung ist erforderlich, weil ein Fehler in der Qualifikation den gesamten Rechenweg wertlos macht.
+Hilfreich, aber nicht entscheidend: **Bauzeitraum**, voraussichtlicher Beginn und Dauer, Umfang der Beeinträchtigung; **Aktuelle Nettokaltmiete** und Wohnfläche (für die 8-%-Umlage und die Kappung); frühere Erhöhungen nach § 559 BGB in den letzten sechs Jahren; öffentliche Fördermittel / Zuschüsse (§ 559a BGB — Anrechnung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

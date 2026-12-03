@@ -1,6 +1,6 @@
 ---
 name: spendenrecht-haftung
-description: "Zuwendungen an steuerbegünstigte Körperschaften und die Haftung des Zuwendungsempfängers – Zuwendungsbestätigung nach amtlichem Muster, Sonderausgabenabzug und Höchstbeträge § 10b Abs. 1 EStG mit Vortrag, Großspendenregelung für den Vermögensstock § 10b Abs. 1a EStG, Sachspenden und Aufwandsspenden als Rückspende § 10b Abs. 3 EStG, Vertrauensschutz des Spenders sowie Aussteller- und Veranlasserhaftung § 10b Abs. 4 EStG mit 30 Prozent Haftungssatz und § 9 Nr. 5 GewStG mit 15 Prozent, Abgrenzung Sponsoring zur Spende und Zuwendungsempfängerregister § 60b AO. Use when eine Zuwendungsbestätigung ausgestellt oder geprüft, ein Sponsoringvertrag abgegrenzt oder eine Spendenhaftung abgewehrt werden soll."
+description: "Spendenrecht nach § 10b EStG: Zuwendungsbestätigung, Sach- und Aufwandsspenden (§ 10b Abs. 3 EStG), Sponsoring, Vertrauensschutz und Spendenhaftung (§ 10b Abs. 4 EStG). Use when eine gemeinnützige Körperschaft Spendenbescheinigungen ausstellt oder Haftung für eine falsche Bestätigung droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Die Zuwendungsbestätigung ist das einzige Dokument, mit dem eine gemeinnützige Körperschaft eine **persönliche Haftung ihrer Handelnden** auslösen kann — und sie wird routinemäßig von Ehrenamtlichen ausgestellt. Dieser Skill sichert die formale Richtigkeit der Bestätigung, ordnet Sachspende, Aufwandsspende und Sponsoring richtig zu und arbeitet das Haftungsregime des § 10b Abs. 4 EStG ab.
 
-## Eingaben
+## Zuerst klären
 
-- Körperschaft: Rechtsform, Status (Feststellung § 60a AO, Freistellungsbescheid, Anlage zum Körperschaftsteuerbescheid mit Datum)
-- Art der Zuwendung: Geldspende, Mitgliedsbeitrag, Sachspende, Aufwands- oder Vergütungsverzicht
-- Bei Sachspende: Herkunft (Privatvermögen oder Betriebsvermögen), Anschaffungszeitpunkt, Wertermittlung
-- Bei Aufwandsspende: Anspruchsgrundlage (Satzung oder Vertrag), Datum der Einräumung, Datum des Verzichts, Leistungsfähigkeit der Körperschaft
-- Bei Sponsoring: Vertrag, Gegenleistung, Werbewirkung, Rechnungstellung
-- Beim Spender: natürliche Person oder Körperschaft, Gesamtbetrag der Einkünfte bzw. Umsätze und Löhne
-- Bei Haftungsfall: beanstandete Bestätigung, Prüfungsfeststellung, handelnde Personen
+Das Ergebnis hängt an Status der Körperschaft und Art der Zuwendung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Status der Körperschaft mit Datum:** ohne gültigen Bescheid darf keine Zuwendungsbestätigung ausgestellt werden.
+- **Art der Zuwendung:** Geld, Mitgliedsbeitrag, Sachspende oder Aufwandsverzicht folgen unterschiedlichen Regeln.
+- **Bei Aufwandsspende Anspruchsgrundlage und Verzichtsdatum:** der Anspruch muss vorher eingeräumt und ernsthaft sein, sonst ist die Bestätigung falsch.
+- **Bei Haftungsfall die beanstandete Bestätigung:** sie bestimmt, ob Aussteller- oder Veranlasserhaftung droht.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 10b EStG, § 9 Nr. 5 GewStG, § 9 Abs. 1 Nr. 2 KStG, §§ 60a, 60b, 63 AO und die einschlägigen BMF-Schreiben.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Zuwendungsbestätigung, Abgrenzungsvermerk Sponsoring/Spende und Verteidigungsschrift gegen einen Haftungsbescheid.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft die Bestätigung gegen das amtliche Muster, die Bewertung der Sachspende und ob eine Aufwandsspende die Werthaltigkeitsprüfung besteht.
+Hilfreich, aber nicht entscheidend: bei Sachspenden Herkunft, Anschaffungszeitpunkt und Wertermittlung; bei Sponsoring Vertrag und Gegenleistung; beim Spender Person und Höchstbetragsgrundlage; handelnde Personen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

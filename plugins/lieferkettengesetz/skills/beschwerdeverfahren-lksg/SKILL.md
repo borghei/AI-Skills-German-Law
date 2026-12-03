@@ -1,7 +1,11 @@
 ---
 name: beschwerdeverfahren-lksg
-description: "Einrichtung und Wirksamkeitsprüfung des Beschwerdeverfahrens nach § 8 LkSG – Verfahrensordnung, Zugänglichkeit, Vertraulichkeit und Schutz vor Benachteiligung sowie der anlassbezogene Bezug zu mittelbaren Zulieferern (§ 9 LkSG). Use when ein Beschwerdeverfahren aufgesetzt, überarbeitet oder auf seine Wirksamkeit geprüft werden soll."
+description: "Richtet das LkSG-Beschwerdeverfahren ein und prüft seine Wirksamkeit: Verfahrensordnung, Zugänglichkeit, Vertraulichkeit (§ 8 LkSG), Hinweise zu mittelbaren Zulieferern (§ 9 LkSG). Use when ein Unternehmen seinen Beschwerdekanal für die Lieferkette aufsetzen oder überarbeiten will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -22,16 +26,17 @@ Das **Beschwerdeverfahren** (**§ 8 LkSG**) ist das Frühwarnsystem der Lieferke
 >
 > **CSDDD-Ausblick:** Nach **Omnibus I** (Änderungs-RL (EU) 2026/470, in Kraft 18.03.2026) liegt die CSDDD-Schwelle bei **> 5.000 Beschäftigten UND > 1,5 Mrd. EUR Nettoumsatz**; Umsetzungsfrist **26.07.2028**, materielle Pflichten ab **26.07.2029**. Die alte Phasierung (6.000 / 900 Mio. EUR, 2027/2028) ist überholt; die meisten LkSG-pflichtigen Mandanten sind **nicht** CSDDD-betroffen. Ein Ausbau des Beschwerdeverfahrens auf CSDDD-Niveau lohnt nur nach positiver Schwellenprüfung `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Bestehendes Hinweisgeber-/Beschwerdesystem (Schnittstelle HinSchG)
-- Stakeholder-/Zuliefererstruktur, betroffene Sprachen und Regionen
-- Risikoanalyse (priorisierte Risiken als Beschwerde-Schwerpunkte)
-- Bisher eingegangene Beschwerden und ihre Bearbeitung
+Am stärksten bestimmt das Ergebnis, ob ein Hinweisgeber- oder Beschwerdesystem schon existiert, das erweitert werden kann. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bestehendes Hinweisgeber- oder Beschwerdesystem:** eine HinSchG-Meldestelle kann mitgenutzt werden, deckt aber externe Beschwerdeführer in der Lieferkette nicht automatisch ab.
+- **Stakeholder- und Zuliefererstruktur, Sprachen und Regionen:** die Zugänglichkeit nach § 8 LkSG misst sich daran, ob die potenziell Betroffenen das Verfahren tatsächlich nutzen können.
+- **Priorisierte Risiken aus der Risikoanalyse:** sie bestimmen, auf welche Beschwerdegegenstände und Regionen das Verfahren zugeschnitten wird.
 
-Ein **Design-Agent** entwirft die **Verfahrensordnung** und die Zugangswege (Kanäle, Sprachen, Niedrigschwelligkeit). Ein **Wirksamkeits-Agent** prüft das Verfahren gegen die Kriterien des § 8 LkSG (Zugänglichkeit, Vertraulichkeit, Schutz vor Benachteiligung, Unparteilichkeit). Ein **Eskalations-Agent** verknüpft eingehende Beschwerden mit der Risikoanalyse und prüft, ob eine Beschwerde substantiierte Kenntnis nach **§ 9 LkSG** auslöst. Ein **Dokumentations-Agent** sichert die Nachweise für die BAFA-Berichterstattung (§ 10 LkSG) und markiert offene Punkte mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: bisher eingegangene Beschwerden und ihre Bearbeitung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -98,7 +103,7 @@ Das Verfahren muss wirksam sein. Maßgebliche Kriterien:
 
 ### BAFA / Sekundärliteratur
 
-- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/ueberblick_node.html) — Handreichung Beschwerdeverfahren; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
+- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html) · [BAFA – Handreichungen](https://www.bafa.de/DE/Lieferketten/Handreichungen/handreichungen_node.html) — Handreichung Beschwerdeverfahren; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
 - Grabosch, LkSG, 1. Aufl. 2023
 
 ## Ausgabeformat

@@ -1,6 +1,6 @@
 ---
 name: nachbarrechtlicher-baustreit
-description: "Nachbarliche Abwehr gegen Bauvorhaben in beiden Spuren: öffentlich-rechtlich Drittanfechtung der Baugenehmigung (drittschützende Norm – Abstandsflächen LBO, Rücksichtnahmegebot § 34 I 2 / § 35 III BauGB iVm § 15 BauNVO) mit Eilrechtsschutz § 80 V iVm § 80a VwGO trotz Sofortvollzug § 212a BauGB; zivilrechtlich Beseitigungs- und Unterlassungsansprüche § 1004 BGB iVm § 906 BGB (Immissionen, Wesentlichkeit, Ortsüblichkeit, Geldausgleich) sowie Ansprüche aus Landes-Nachbarrechtsgesetzen. Use when ein Mandant gegen ein Nachbarvorhaben vorgehen oder als Bauherr die Erfolgsaussichten einer Nachbarklage einschätzen will."
+description: "Prüft die Abwehr eines Nachbarvorhabens: Drittanfechtung der Baugenehmigung mit Eilantrag (§ 80a VwGO, § 212a BauGB) und zivilrechtlich §§ 1004, 906 BGB. Use when ein Nachbar gegen einen Neubau nebenan vorgehen oder ein Bauherr eine Nachbarklage abschätzen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft beide Rechtsschutzspuren des Nachbarn gegen ein Bauvorhaben: öffentlich-rechtlich (Drittanfechtung der erteilten Baugenehmigung; Eilrechtsschutz nach § 80 V iVm § 80a VwGO wegen Sofortvollzug § 212a BauGB) und zivilrechtlich (§ 1004 iVm § 906 BGB; Landes-Nachbarrechtsgesetze). Voraussetzung der öffentlich-rechtlichen Klage ist eine **drittschützende Norm**, deren Verletzung der Nachbar gerade in eigener Sache rügen kann.
 
-## Eingaben
+## Zuerst klären
 
-- Position des Mandanten (Nachbar oder Bauherr)
-- Baugenehmigung (Datum, Adressat, Anlage)
-- Lage der Grundstücke, Bundesland (LBO), B-Plan / Innen- / Außenbereich
-- Konkrete Beeinträchtigungen (Abstand, Verschattung, Lärm, Geruch, Erschütterung, Sicht)
-- Datum der Kenntnis vom Bauvorhaben / der Baugenehmigung; Rechtsbehelfsbelehrung
-- Bisheriger Verfahrensstand (Widerspruch eingelegt? Klage erhoben?)
+Das Ergebnis hängt vor allem davon ab, ob eine drittschützende Norm verletzt ist und ob die Rechtsbehelfsfristen noch laufen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete Beeinträchtigung (Abstand, Verschattung, Lärm, Geruch, Erschütterung, Sicht):** nur sie kann eine drittschützende Norm (Abstandsflächen LBO, Rücksichtnahmegebot) oder eine wesentliche Immission nach § 906 BGB tragen.
+- **Datum der Kenntnis bzw. Bekanntgabe der Baugenehmigung und Rechtsbehelfsbelehrung:** entscheidet, ob Widerspruch oder Klage noch fristgerecht ist oder Verwirkung droht.
+- **Lage der Grundstücke, Bundesland (LBO), B-Plan / Innen- / Außenbereich:** bestimmt den Maßstab, etwa den Gebietserhaltungsanspruch im Plangebiet oder § 34 I 2 / § 35 III BauGB.
 
-Researcher liefert §§ BauGB / BauNVO / der einschlägigen LBO, BVerwG-/OVG-Rechtsprechung zum Drittschutz und Rücksichtnahmegebot sowie zur Immissionsabwehr nach BGH-Linie (§ 906 BGB). Drafter prüft drittschützende Norm, ihre Verletzung im konkreten Fall und entwirft Anfechtungsklage + Antrag § 80 V iVm § 80a VwGO; daneben Klageentwurf § 1004 BGB. Reviewer prüft, ob die drittschützende Norm konkret benannt ist, ob § 212a BauGB adressiert ist, ob die 1-Monats-Klagefrist (§ 74 VwGO) eingehalten ist, und ob § 906 BGB-Schritte (Wesentlichkeit, Ortsüblichkeit, Geldausgleich) sauber abgearbeitet sind.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Nachbar oder Bauherr), Baugenehmigung (Datum, Adressat, Anlage), bisheriger Verfahrensstand (Widerspruch, Klage).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,7 @@
 {
   "name": "gesellschaftsrecht",
-  "version": "0.5.0",
-  "description": "Gesellschaftsrecht – GmbH-Recht (GmbHG), Geschäftsführerhaftung §§ 43, 64 GmbHG, Gesellschafterbeschlüsse und Anfechtungsklage §§ 47 ff. GmbHG, Stammkapitalerhaltung §§ 30, 31 GmbHG, AG-Grundzüge, Umwandlungsrecht-Einstieg.",
+  "version": "1.0.0",
+  "description": "GmbH-, UG- und GbR-Recht: Gründung und Satzung, Anteilsabtretung, Einziehung und Abfindung, GbR nach MoPeG, Transparenzregister, Beschlussmängel, Geschäftsführer-Abberufung und -Haftung, Kapitalerhaltung.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

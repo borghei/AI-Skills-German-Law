@@ -1,6 +1,6 @@
 ---
 name: garantien-freistellungen
-description: "Aufbau und Verhandlung des Garantie- und Freistellungsregimes im Unternehmenskaufvertrag – selbständige Garantieversprechen nach § 311 Abs. 1 BGB statt Beschaffenheitsgarantie § 443 BGB, Abbedingung des gesetzlichen Gewährleistungsrechts der §§ 434 ff. BGB mit der Arglistgrenze § 444 BGB, Garantiekatalog (Legal, Tax, Financial, Operational), Rechtsfolgenregime mit Ausschluss der Naturalrestitution, De-minimis, Basket als Freibetrag oder Freigrenze, Cap, vertragliche Verjährung, Kenntnis des Käufers § 442 BGB und ihre Modifikation, Steuerfreistellung und W&I-Versicherung. Use when ein Garantiekatalog entworfen, eine Haftungsbegrenzung verhandelt oder ein Garantieverstoß nach Closing geltend gemacht wird."
+description: "Garantie- und Freistellungsregime im Unternehmenskauf: selbständige Garantien nach § 311 Abs. 1 BGB, Ausschluss der §§ 434 ff. BGB bis zur Arglistgrenze (§ 444 BGB), De-minimis, Basket, Cap, W&I. Use when der Garantiekatalog eines SPA verhandelt oder ein Garantiefall geltend gemacht wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Das Garantieregime ist das wirtschaftliche Herzstück des Unternehmenskaufvertrags: Es verteilt die Risiken, die die Due Diligence nicht ausräumen konnte. Der deutsche Vertrag arbeitet dabei **nicht** mit dem gesetzlichen Mängelrecht, sondern mit einem geschlossenen, **selbständigen Garantieversprechen** samt eigenem Rechtsfolgenregime. Dieser Skill baut dieses System auf und prüft es auf Lücken.
 
-## Eingaben
+## Zuerst klären
 
-- Transaktionsstruktur: Share Deal oder Asset Deal, Zielgesellschaft, Kaufpreis
-- Verhandlungsposition und Verkäufertyp (Gründer, Familie, Private Equity, Insolvenzverwalter)
-- Due-Diligence-Findings und Disclosure Schedules — Stand und Vollständigkeit
-- Bereits verhandelte Eckwerte: De-minimis, Basket, Cap, Verjährungsfristen, Escrow
-- Steuerhistorie: laufende Betriebsprüfung, offene Veranlagungszeiträume, Organschaften
-- Ist eine W&I-Versicherung (Warranty & Indemnity) vorgesehen oder ausgeschrieben?
-- Bei Geltendmachung: Verstoß, Kenntniszeitpunkt, bereits eingetretener Schaden, Fristenlage
+Das Ergebnis hängt an Verhandlungsposition, DD-Stand und daran, ob gestaltet oder ein Anspruch geltend gemacht wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verhandlungsposition und Verkäufertyp:** Gründer, Private Equity oder Insolvenzverwalter akzeptieren sehr unterschiedliche Haftung.
+- **DD-Findings und Disclosure:** sie bestimmen, was durch Garantie und was durch Freistellung abzusichern ist und was als bekannt gilt.
+- **W&I-Versicherung:** sie verschiebt Cap und Haftungsstruktur.
+- **Bei Geltendmachung:** Verstoß, Kenntniszeitpunkt, Schaden und Fristenlage entscheiden über den Anspruch.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 311, 434 ff., 442, 444 BGB, die Kommentarliteratur zur selbständigen Garantie und die Rechtsprechung zur Reichweite des § 444 BGB.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) formuliert Garantiekatalog, Rechtsfolgenklausel, Haftungsbegrenzungen und Steuerfreistellung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft, ob der Ausschluss des gesetzlichen Rechts vollständig und wirksam ist, ob jede Begrenzung an die richtige Garantiegruppe anknüpft und ob Fristen und Escrow-Laufzeit zusammenpassen.
+Hilfreich, aber nicht entscheidend: Transaktionsstruktur und Kaufpreis, bereits verhandelte Eckwerte (De-minimis, Basket, Cap, Verjährung, Escrow), Steuerhistorie.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: grundsteuer-einspruch
-description: "Rechtsschutz gegen die reformierte Grundsteuer (ab 2025) – dreistufiges Verfahren Grundsteuerwertbescheid / Grundsteuermessbescheid (Finanzamt) / Grundsteuerbescheid (Gemeinde), Bindung des Folgebescheids §§ 182, 351 Abs. 2 AO, Einspruch gegen den richtigen Bescheid, Nachweis des niedrigeren gemeinen Werts (40-%-Grenze, § 220 Abs. 2 BewG), Fortschreibung und Fehlerbeseitigung, Bundesmodell §§ 252–257 BewG (BFH II R 25/24) und Landesmodelle (BW, BY, HH, HE, NI), Ruhen § 363 Abs. 2 AO wegen anhängiger Verfassungsbeschwerden, Aussetzung der Vollziehung § 361 Abs. 3 AO. Rechtsstand Oktober 2026. Use when ein Eigentümer Grundsteuerwert, Messbetrag oder Grundsteuer angreifen oder einen niedrigeren Wert nachweisen will."
+description: "Ordnet Einwände gegen die neue Grundsteuer dem richtigen Bescheid zu (Wert-, Mess-, Grundsteuerbescheid; § 351 Abs. 2 AO) und prüft den Nachweis eines niedrigeren Werts (§ 220 Abs. 2 BewG). Use when der Grundsteuerbescheid der Gemeinde oder der Grundsteuerwert zu hoch erscheint."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,24 @@ test: ./test.md
 
 # /steuerrecht:grundsteuer-einspruch
 
-> **Rechtsstand: Oktober 2026.** Bundesmodell: vom BFH für verfassungsgemäß gehalten (BFH, Urt. v. 12.11.2025 – II R 25/24, II R 31/24, II R 3/25) `[unverifiziert – prüfen]`; Verfassungsbeschwerden beim BVerfG anhängig (1 BvR 472/26, 1 BvR 551/26) `[unverifiziert – prüfen]`. Landesmodell Baden-Württemberg: vom BFH für verfassungsgemäß gehalten (BFH, Urt. v. 22.04.2026 – II R 26/24, II R 27/24) `[unverifiziert – prüfen]`. Hamburg und Hessen: Verhandlung beim BFH am 11.11.2026 (II R 12/25, II R 15/25); Bayern: II R 33/25 anhängig `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): § 1 Abs. 2 Nr. 7 AO soll die AdV-Begrenzung des § 361 Abs. 2 S. 4 AO und § 361 Abs. 3 AO auch für die Gemeinden anwendbar machen.
+> **Rechtsstand: Oktober 2026.** Bundesmodell: vom BFH für verfassungsgemäß gehalten (BFH, Urt. v. 12.11.2025 – II R 25/24, II R 31/24, II R 3/25) `[unverifiziert – prüfen]`; Verfassungsbeschwerden beim BVerfG anhängig (1 BvR 472/26, 1 BvR 551/26) `[unverifiziert – prüfen]`. Landesmodell Baden-Württemberg: vom BFH für verfassungsgemäß gehalten (BFH, Urt. v. 22.04.2026 – II R 26/24, II R 27/24) `[unverifiziert – prüfen]`. Hamburg und Hessen: Verhandlung beim BFH am 11.11.2026 (II R 12/25, II R 15/25); Bayern: II R 33/25 anhängig `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): § 1 Abs. 2 Nr. 7 AO soll die AdV-Begrenzung des § 361 Abs. 2 S. 4 AO und § 361 Abs. 3 AO auch für die Gemeinden anwendbar machen.
 
 ## Zweck
 
 Seit dem 01.01.2025 wird die Grundsteuer auf Grundlage der neuen Grundsteuerwerte (Hauptfeststellung auf den 01.01.2022) erhoben. Die meisten Fehler im Rechtsschutz entstehen dadurch, dass Eigentümer den **falschen Bescheid** angreifen: Einwendungen gegen den Wert müssen gegen den Grundsteuerwertbescheid des Finanzamts erhoben werden, nicht gegen den Grundsteuerbescheid der Gemeinde. Dieser Skill ordnet die Einwendung der richtigen Stufe zu, prüft Fristen, Bewertungsfehler und den Nachweis eines niedrigeren Werts und steuert Ruhen und AdV im Licht der anhängigen Verfassungsverfahren.
 
-## Eingaben
+## Zuerst klären
 
-- Bundesland und Belegenheitsgemeinde (Bundesmodell oder Landesmodell?)
-- Vorliegende Bescheide mit Datum: Grundsteuerwertbescheid (bzw. Grundsteueräquivalenzbetrags-/Flächenbescheid in Landesmodellen), Grundsteuermessbescheid, Grundsteuerbescheid der Gemeinde
-- Stand: Einspruch eingelegt? Bestandskraft? Bereits Fortschreibung beantragt?
-- Objektart (Ein-/Zweifamilienhaus, Wohnungseigentum, Mietwohngrundstück, Geschäftsgrundstück, unbebaut), Fläche, Baujahr, Bodenrichtwert
-- Anhaltspunkte für einen deutlich niedrigeren Verkehrswert (Kaufpreis, Gutachten, Belastungen, Bauschäden)
-- Hebesatz und dessen Entwicklung (ggf. differenzierte Hebesätze)
+Der häufigste Fehler ist der falsche Adressat; deshalb zählen Bundesland und Bescheidlage zuerst. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bundesland und Belegenheitsgemeinde (Bundesmodell oder Landesmodell?):** bestimmt Bewertungsmethode und Bescheidarten.
+- **Vorliegende Bescheide mit Datum:** Grundsteuerwertbescheid (bzw. Grundsteueräquivalenzbetrags-/Flächenbescheid in Landesmodellen), Grundsteuermessbescheid, Grundsteuerbescheid der Gemeinde; Einwände gegen den Wert gehören nur gegen den Wertbescheid.
+- **Stand: Einspruch eingelegt? Bestandskraft? Bereits Fortschreibung beantragt?** nach Bestandskraft bleibt nur die Fortschreibung.
+- **Anhaltspunkte für einen deutlich niedrigeren Verkehrswert (Kaufpreis, Gutachten, Belastungen, Bauschäden):** nur bei mindestens 40 % Abweichung trägt der Nachweis nach § 220 Abs. 2 BewG.
 
-Ein **Stufen-Prüfer** ordnet jede Einwendung dem richtigen Bescheid zu. Ein **Fristen-Prüfer** rechnet Einspruchs- und Widerspruchsfristen und prüft bei Bestandskraft die Fortschreibungswege. Ein **Bewertungs-Prüfer** rechnet den Grundsteuerwert nach und bewertet die Nachweismöglichkeit des niedrigeren gemeinen Werts. Ein **Verfassungs-Prüfer** entscheidet über Ruhen, AdV und den Umgang mit den anhängigen BFH- und BVerfG-Verfahren.
+Hilfreich, aber nicht entscheidend: Objektart (Ein-/Zweifamilienhaus, Wohnungseigentum, Mietwohngrundstück, Geschäftsgrundstück, unbebaut), Fläche, Baujahr, Bodenrichtwert, Hebesatz und dessen Entwicklung (ggf. differenzierte Hebesätze).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -75,7 +79,7 @@ Ein **Stufen-Prüfer** ordnet jede Einwendung dem richtigen Bescheid zu. Ein **F
 
 - **Bundesmodell**: Der BFH hat die Bewertungsregeln für Wohnungseigentum (§§ 252–257 BewG) für verfassungsgemäß gehalten und nicht vorgelegt; der Gesetzgeber habe seine Spielräume nicht ausgeschöpft, ohne dass dies zur Verfassungswidrigkeit führe (BFH, Urt. v. 12.11.2025 – II R 25/24) `[unverifiziert – prüfen]`.
 - Gegen die Urteile sind **Verfassungsbeschwerden** anhängig (1 BvR 472/26, 1 BvR 551/26) `[unverifiziert – prüfen]`. Ein Einspruch, der sich darauf stützt, **ruht kraft Gesetzes** ([§ 363 Abs. 2 S. 2 AO](https://www.gesetze-im-internet.de/ao_1977/__363.html)) — Aktenzeichen im Einspruch ausdrücklich benennen.
-- **Allgemeinverfügung**: Nach Abschluss der Musterverfahren kann die Verwaltung anhängige Masseneinsprüche per Allgemeinverfügung zurückweisen (§ 367 Abs. 2b AO; Entwurf JStG 2026: § 367 Abs. 2c AO). Wer individuelle Bewertungsfehler hat, muss sie gesondert vortragen, damit der Einspruch nicht mit der Verfassungsfrage untergeht.
+- **Allgemeinverfügung**: Nach Abschluss der Musterverfahren kann die Verwaltung anhängige Masseneinsprüche per Allgemeinverfügung zurückweisen (§ 367 Abs. 2b AO; Entwurf JStG 2026, vom Bundestag beschlossen, nicht in Kraft: § 367 Abs. 2c AO). Wer individuelle Bewertungsfehler hat, muss sie gesondert vortragen, damit der Einspruch nicht mit der Verfassungsfrage untergeht.
 - **Landesmodelle**: Verfahrensstand je Land beobachten (BW entschieden, HH/HE Verhandlung 11.11.2026, BY anhängig).
 
 ### 6. Aussetzung der Vollziehung
@@ -148,7 +152,8 @@ E, Eigentümerin einer Eigentumswohnung in Köln (Bundesmodell), erhält im Okto
 
 ### Gesetzgebung (nicht in Kraft)
 
-- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 2 (§ 1 Abs. 2 Nr. 7 AO)
+- Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 2 (§ 1 Abs. 2 Nr. 7 AO); in der Ausschussfassung unverändert als Art. 20 Nr. 2
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

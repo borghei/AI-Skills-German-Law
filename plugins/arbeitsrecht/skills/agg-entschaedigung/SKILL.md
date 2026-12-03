@@ -1,6 +1,6 @@
 ---
 name: agg-entschaedigung
-description: "Entschädigung und Schadensersatz wegen Benachteiligung nach § 15 AGG – Benachteiligungsverbot §§ 1, 3, 7 AGG, Rechtfertigung §§ 8–10 AGG, Indizienbeweis und Beweislastumkehr § 22 AGG, zweistufiges Fristenregime (§ 15 Abs. 4 AGG: 2 Monate schriftliche Geltendmachung; § 61b Abs. 1 ArbGG: 3 Monate Klagefrist), Bewerberfälle und Deckelung § 15 Abs. 2 S. 2 AGG, kein Einstellungsanspruch § 15 Abs. 6 AGG, AGG-Hopping als Rechtsmissbrauchseinwand. Use when ein abgelehnter Bewerber oder ein Beschäftigter Entschädigung geltend macht oder ein Arbeitgeber eine AGG-Forderung abwehrt."
+description: "Prüft Entschädigung und Schadensersatz wegen Benachteiligung nach § 15 AGG mit Indizienbeweis (§ 22 AGG) und Zwei-Monats-Frist (§ 15 Abs. 4 AGG, § 61b ArbGG). Use when ein abgelehnter Bewerber oder Beschäftigter sich diskriminiert fühlt oder ein Arbeitgeber eine AGG-Forderung abwehren will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,20 +17,19 @@ test: ./test.md
 AGG-Verfahren werden fast nie über die Diskriminierung entschieden, sondern über zwei Vorfragen: Ist die **2-Monats-Frist** des § 15 Abs. 4 AGG gewahrt, und reichen die vorgetragenen **Indizien** für die Vermutungswirkung des § 22 AGG? Dieser Skill arbeitet beide Fragen zuerst ab und bewertet erst danach Höhe und Rechtfertigung.
 
 > **Rechtsstand: Oktober 2026.** Berücksichtigt: BAG 23.10.2025 (Paarvergleich bei Entgeltgleichheit) und BAG 19.09.2024 (AGG-Hopping).
-## Eingaben
 
-- **Rolle:** abgelehnter Bewerber / Beschäftigter / Arbeitgeber (Abwehr)
-- **Merkmal** nach [§ 1 AGG](https://www.gesetze-im-internet.de/agg/__1.html): Rasse oder ethnische Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter, sexuelle Identität
-- **Benachteiligungshandlung:** Ablehnung, Nichtbeförderung, Entgeltdifferenz, Belästigung, Kündigung
-- **Zeitpunkt des Zugangs der Ablehnung** bzw. der Kenntniserlangung — Fristauslöser des § 15 Abs. 4 S. 2 AGG
-- **Indizien:** Ausschreibungstext, Absageschreiben, Gesprächsprotokolle, Statistik, Zeugen
-- Bruttomonatsentgelt bzw. hypothetisches Einstiegsgehalt (für die Bemessung)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+AGG-Fälle entscheiden sich fast immer an der Frist und an den Indizien, erst danach an der Höhe. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert AGG- und ArbGG-Normen mit URL, EuGH-Linien zu Richtlinie 2000/78/EG und 2006/54/EG, Kommentarstellen (ErfK, BeckOK, MüKoBGB).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt das Geltendmachungsschreiben bzw. die Klageschrift oder — auf Arbeitgeberseite — die Erwiderung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft zuerst beide Fristen, dann Indizienkette und Bezifferung.
+- **Zeitpunkt des Zugangs der Ablehnung bzw. der Kenntniserlangung:** Fristauslöser des § 15 Abs. 4 S. 2 AGG; nach zwei Monaten ohne schriftliche Geltendmachung ist der Anspruch verloren.
+- **Merkmal nach [§ 1 AGG](https://www.gesetze-im-internet.de/agg/__1.html):** Rasse oder ethnische Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter, sexuelle Identität; ohne Merkmal kein Anspruch, und die Rechtfertigung nach §§ 8–10 AGG hängt am Merkmal.
+- **Indizien:** Ausschreibungstext, Absageschreiben, Gesprächsprotokolle, Statistik, Zeugen entscheiden, ob die Beweislastumkehr des § 22 AGG greift.
+- **Rolle:** abgelehnter Bewerber, Beschäftigter oder Arbeitgeber (Abwehr) steuert Deckelung, Einwand AGG-Hopping und Verteidigungslinie.
+
+Hilfreich, aber nicht entscheidend: Benachteiligungshandlung (Ablehnung, Nichtbeförderung, Entgeltdifferenz, Belästigung, Kündigung), Bruttomonatsentgelt bzw. hypothetisches Einstiegsgehalt für die Bemessung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

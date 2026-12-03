@@ -1,7 +1,11 @@
 ---
 name: finanzgerichtsklage
-description: "Klage vor dem Finanzgericht nach der FGO – Klagearten §§ 40, 41 FGO, Vorverfahren § 44, Sprungklage § 45, Untätigkeitsklage § 46, Klagefrist von einem Monat § 47 FGO (Jahresfrist nach Allgemeinverfügung § 367 Abs. 2b AO), elektronische Einreichungspflicht § 52d FGO, Muss-Inhalt § 65, Präklusion §§ 65 Abs. 2, 79b FGO und § 76 Abs. 3 FGO, Änderungsbescheid im Prozess § 68, Videoverhandlung (§ 91a a. F. der FGO seit 19.07.2024 aufgehoben), Nichtzulassungsbeschwerde und Revision §§ 115 ff. FGO, Kosten (GKG-Mindeststreitwert 1.500 EUR, KV GKG Nr. 6110). Rechtsstand Oktober 2026. Use when nach einer Einspruchsentscheidung Klage zum Finanzgericht erhoben, vorbereitet oder gegen ein FG-Urteil vorgegangen werden soll."
+description: "Prüft Zulässigkeit und strukturiert die Klage vor dem Finanzgericht: Klageart, Vorverfahren, Monatsfrist (§ 47 FGO), elektronische Einreichung, Präklusion, Kostenrisiko. Use when eine Einspruchsentscheidung negativ ausgefallen ist, das Finanzamt untätig bleibt oder eine Sprungklage erwogen wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,23 @@ test: ./test.md
 
 # /steuerrecht:finanzgerichtsklage
 
-> **Rechtsstand: Oktober 2026.** Die FGO wurde zuletzt durch das 9. Gesetz zur Änderung des Steuerberatungsrechts vom 29.06.2026 (BGBl. 2026 I Nr. 197) geändert; deren Inhalt für das Klageverfahren ist hier **nicht ausgewertet** `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): Neufassung der Klagebefugnis bei Feststellungsbescheiden für rechtsfähige Personenvereinigungen (§ 48 Abs. 1 FGO) und Zurückweisung von Masseneinsprüchen per Allgemeinverfügung (§ 367 Abs. 2c AO), die die Jahresklagefrist auslöst.
+> **Rechtsstand: Oktober 2026.** Die FGO wurde zuletzt durch das 9. Gesetz zur Änderung des Steuerberatungsrechts vom 29.06.2026 (BGBl. 2026 I Nr. 197) geändert; deren Inhalt für das Klageverfahren ist hier **nicht ausgewertet** `[unverifiziert – prüfen]`. Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Neufassung der Klagebefugnis bei Feststellungsbescheiden für rechtsfähige Personenvereinigungen (§ 48 Abs. 1 FGO) und Zurückweisung von Masseneinsprüchen per Allgemeinverfügung (§ 367 Abs. 2c AO), die die Jahresklagefrist auslöst.
 
 ## Zweck
 
 Das Finanzgericht ist die einzige Tatsacheninstanz der Finanzgerichtsbarkeit; der BFH prüft nur Rechtsfragen. Was vor dem FG nicht vorgetragen und bewiesen wird, ist in der Revision verloren. Dieser Skill prüft Zulässigkeit (Klageart, Vorverfahren, Frist, Form, Klagebefugnis), strukturiert die Klagebegründung entlang Amtsermittlung und Mitwirkungslast und steuert Kosten, Termin und Rechtsmittel.
 
-## Eingaben
+## Zuerst klären
 
-- Einspruchsentscheidung (Datum, Bekanntgabeweg, Rechtsbehelfsbelehrung) bzw. Untätigkeit seit Einspruch vom …
-- Angefochtene Bescheide (Art, Jahr, Betrag), zwischenzeitliche Änderungsbescheide
-- Streitpunkte, Beweismittel (Urkunden, Zeugen, Sachverständige), Präklusionsfristen aus dem Einspruchsverfahren (§ 364b AO)
-- Bevollmächtigter (Rechtsanwalt / Steuerberater → beA/beSt-Pflicht)
-- Streitwert (Differenz der festgesetzten Steuer zum begehrten Betrag), Kostenrisiko
-- Laufende AdV
+Zulässigkeit und Frist hängen an der Einspruchsentscheidung; die Erfolgsaussicht an dem, was vor dem FG bewiesen wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Einspruchsentscheidung (Datum, Bekanntgabeweg, Rechtsbehelfsbelehrung) bzw. Untätigkeit seit Einspruch vom …:** startet die Monatsfrist oder eröffnet die Untätigkeitsklage.
+- **Streitpunkte, Beweismittel (Urkunden, Zeugen, Sachverständige), Präklusionsfristen aus dem Einspruchsverfahren (§ 364b AO):** das FG ist die einzige Tatsacheninstanz, präkludierter Vortrag kann zurückgewiesen werden.
+- **Bevollmächtigter (Rechtsanwalt / Steuerberater → beA/beSt-Pflicht):** eine nicht elektronisch eingereichte Klage eines Beraters ist unzulässig.
 
-Ein **Zulässigkeits-Prüfer** klärt Klageart, Vorverfahren und Klagebefugnis. Ein **Fristen-Prüfer** berechnet Bekanntgabe und Klagefrist deterministisch und hält alle richterlichen Ausschlussfristen nach. Ein **Begründungs-Prüfer** ordnet den Vortrag nach Tatsachen, Beweisangeboten und Rechtsausführungen und prüft die Feststellungslast. Ein **Kosten-Prüfer** berechnet Streitwert, Gerichts- und Anwaltskosten und die Erstattungsfähigkeit der Vorverfahrenskosten.
+Hilfreich, aber nicht entscheidend: angefochtene Bescheide (Art, Jahr, Betrag), zwischenzeitliche Änderungsbescheide, Streitwert (Differenz der festgesetzten Steuer zum begehrten Betrag), Kostenrisiko, laufende AdV.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -52,7 +55,7 @@ Ein **Zulässigkeits-Prüfer** klärt Klageart, Vorverfahren und Klagebefugnis. 
 - Bekanntgabe: Post vier Tage nach Aufgabe (§ 122 Abs. 2 AO), Datenabruf vier Tage nach Bereitstellung (§ 122a Abs. 4 AO); Einspruchsentscheidungen werden in der Praxis häufig förmlich zugestellt — dann gilt das Zustellungsdatum.
 - Fristwahrend auch die Anbringung bei der Behörde, die den Verwaltungsakt erlassen hat (§ 47 Abs. 2 FGO).
 - Fristberechnung: § 54 Abs. 2 FGO i. V. m. § 222 ZPO, §§ 187 ff. BGB; Fristende am Wochenende/Feiertag → nächster Werktag.
-- **Allgemeinverfügung** (§ 367 Abs. 2b AO): Klagefrist **ein Jahr** nach Bekanntgabe der Allgemeinverfügung (§ 367 Abs. 2b S. 5 AO). Entwurf JStG 2026: gleiche Folge für Zurückweisungen nach dem geplanten § 367 Abs. 2c AO.
+- **Allgemeinverfügung** (§ 367 Abs. 2b AO): Klagefrist **ein Jahr** nach Bekanntgabe der Allgemeinverfügung (§ 367 Abs. 2b S. 5 AO). Entwurf JStG 2026 (vom Bundestag beschlossen, nicht in Kraft): gleiche Folge für Zurückweisungen nach dem geplanten § 367 Abs. 2c AO.
 - Fehlende/unrichtige Rechtsbehelfsbelehrung → Jahresfrist (§ 55 Abs. 2 FGO). Wiedereinsetzung: § 56 FGO (zwei Wochen nach Wegfall des Hindernisses).
 
 ```bash
@@ -163,6 +166,7 @@ Die Einspruchsentscheidung zur ESt 2024 wurde am Dienstag, 06.10.2026, förmlich
 
 - 9. Gesetz zur Änderung des Steuerberatungsrechts sowie im Steuerrecht vom 29.06.2026, BGBl. 2026 I Nr. 197 (ändert u. a. die FGO; Inhalt prüfen) `[unverifiziert – prüfen]`
 - Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 23 (§ 48 Abs. 1 FGO) und Art. 18 Nr. 18 (§ 367 Abs. 2c AO) — nicht in Kraft
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf — unverändert als Art. 24 (§ 48 Abs. 1 FGO) und Art. 20 Nr. 21 (§ 367 Abs. 2c AO)
 
 ### Rechtsprechung
 

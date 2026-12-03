@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Platforms - AI Skills German Law</title>
-  <meta name="description" content="Provider-specific setup for Claude Code, Claude.ai, Gemini, ChatGPT, Cursor, and other AI assistants.">
+  <meta name="description" content="Claude Code, Claude.ai, Gemini, ChatGPT and other assistants.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/platforms/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/platforms/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/platforms/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/platforms/">
   <meta property="og:title" content="Platforms - AI Skills German Law">
-  <meta property="og:description" content="Provider-specific setup for Claude Code, Claude.ai, Gemini, ChatGPT, Cursor, and other AI assistants.">
+  <meta property="og:description" content="Claude Code, Claude.ai, Gemini, ChatGPT and other assistants.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/getting-started/platforms/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -353,28 +353,23 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Platforms</h1>
-    <p class="page-subtitle">Provider-specific setup for Claude Code, Claude.ai, Gemini, ChatGPT, Cursor, and other AI assistants.</p>
+    <p class="page-subtitle">Claude Code, Claude.ai, Gemini, ChatGPT and other assistants.</p>
   </div>
-  <p>Every skill is provider-neutral. The same <code>SKILL.md</code> runs on Claude, Gemini, and GPT — the only difference is how you load it.</p>
+  <p>The same <code>SKILL.md</code> runs everywhere. Only the way you load it differs.</p>
 <h3>Claude Code</h3>
-<p>The fastest setup. Install once, run with a slash command.</p>
 <pre><code>/plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht
-/arbeitsrecht:abmahnung</code></pre>
+/plugin install arbeitsrecht@ai-skills-german-law</code></pre>
+<p>Skills load on their own when a question fits. The area's subagents (<code>arbeitsrecht-researcher</code>, <code>-drafter</code>, <code>-reviewer</code>) are installed with it.</p>
 <h3>Claude.ai (Projects)</h3>
-<p>Create a Project, paste the <code>SKILL.md</code> body into Project Knowledge, then prompt as normal.</p>
-<ol><li>Open <code>claude.ai</code> → Projects → New project.</li><li>Name it after the skill (e.g. <code>Abmahnung</code>).</li><li>In Project Knowledge, add the <code>SKILL.md</code> content as text.</li><li>Set Custom Instructions to: <em>"You are an expert in the {Domain} domain. Use the project knowledge as your expertise. Output in German."</em></li></ol>
-<h3>Gemini (Gems)</h3>
-<p>Create a Gem in <code>gemini.google.com</code>, paste the <code>SKILL.md</code> body into the system prompt.</p>
-<h3>Gemini CLI</h3>
-<pre><code># Reference the SKILL.md in your Gemini settings:
-.gemini/skills/abmahnung/SKILL.md</code></pre>
-<h3>ChatGPT (Custom GPTs)</h3>
-<ol><li><code>chatgpt.com</code> → Explore GPTs → Create.</li><li>Name the GPT after the skill.</li><li>Paste the <code>SKILL.md</code> body into the Instructions field.</li><li>Test with the sample prompt at the bottom of the <code>SKILL.md</code>.</li></ol>
-<h3>Cursor / Cline / Aider</h3>
-<p>Reference the <code>SKILL.md</code> from your <code>.cursorrules</code> (or equivalent) or paste its content into the system prompt.</p>
-<h3>Notes</h3>
-<ul><li>Skill outputs are in German regardless of provider — that is intentional.</li><li>Each <code>SKILL.md</code> carries provider variants in the frontmatter under <code>provider_variants:</code>.</li></ul>
+<ol><li>Projects → New project, named after the skill (e.g. <code>Abmahnung</code>).</li><li>Paste everything below the <code>SKILL.md</code> frontmatter into the project instructions.</li><li>Describe the case in a new chat.</li></ol>
+<h3>Gemini (Gems) and ChatGPT (Custom GPTs)</h3>
+<p>Render a ready instruction block from a clone of the repo:</p>
+<pre><code>python3 scripts/route_provider.py --provider gemini --skill arbeitsrecht/skills/abmahnung
+python3 scripts/route_provider.py --provider openai --skill arbeitsrecht/skills/abmahnung</code></pre>
+<p>This writes <code>plugins/arbeitsrecht/skills/abmahnung/providers/gemini.md</code> (or <code>openai.md</code>). Paste the block between the <code>BEGIN</code> and <code>END</code> markers into a new Gem or into the Instructions field of a GPT.</p>
+<h3>Cursor, Cline, Aider and others</h3>
+<p>Reference the <code>SKILL.md</code> from your rules file, or paste its body into the system prompt.</p>
+<p>Outputs are in German on every platform. That is intentional.</p>
 </article>
 </main>
 <footer class="footer">

@@ -1,7 +1,11 @@
 ---
 name: kreditvertragspruefung
-description: "Prüfung von Verbraucherdarlehensverträgen nach §§ 491 ff. BGB. Informationspflichten und Pflichtangaben Art. 247 EGBGB, Widerrufsrecht §§ 495, 355 ff. BGB, vorzeitige Rückzahlung § 502 BGB mit Vorfälligkeitsentschädigung, Kopplungsverbote, AGB-Kontrolle. Use when ein Verbraucherdarlehensvertrag bewertet oder eine Forderung der Bank aus solchem Vertrag geprüft wird."
+description: "Prüft einen Darlehensvertrag als Ganzes: Verbraucherdarlehen (§§ 491 ff. BGB), Pflichtangaben (Art. 247 EGBGB), Vorfälligkeitsentschädigung (§ 502 BGB), Bearbeitungsgebühr, Restschuldversicherung. Use when ein Kredit bewertet, abgelöst oder eine Bankforderung daraus geprüft werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,15 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Verbraucherdarlehen sind hochgradig regulierungsdicht. Formfehler bei Pflichtangaben können das Widerrufsrecht „ewig" laufen lassen (vor BGH/EuGH-Konkretisierungen) und damit den Darlehensvertrag rückabwickeln. Dieser Skill prüft die Wirksamkeit und identifiziert Streichungs-/Verteidigungsoptionen.
+Verbraucherdarlehen sind hochgradig regulierungsdicht. Formfehler bei Pflichtangaben können das Widerrufsrecht „ewig" laufen lassen (vor BGH/EuGH-Konkretisierungen) und damit den Darlehensvertrag rückabwickeln.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (Verbraucherdarlehen, Unternehmerkredit, Hypothekendarlehen, Anschlussfinanzierung)
-- Vertragsschluss-Datum (für Anwendbarkeit der jeweiligen Fassung von §§ 491 ff. BGB)
-- Darlehensbetrag, Laufzeit, Sollzinssatz, effektiver Jahreszins
-- Verbundene Verträge (z. B. mit gekauftem Gut, Restschuldversicherung)
-- Widerrufsbelehrung im Vertrag
+Am stärksten bestimmt das Ergebnis, ob ein Verbraucherdarlehen vorliegt und wann es geschlossen wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Vertragstyp:** nur Verbraucherdarlehen unterliegen §§ 491 ff. BGB; Unternehmerkredite werden nur nach AGB-Recht kontrolliert.
+- **Datum des Vertragsschlusses:** es bestimmt die anwendbare Fassung der §§ 491 ff. BGB und des Art. 247 EGBGB.
+- **Ziel des Mandanten (Ablösung, Widerruf, Rückforderung):** bei vorzeitiger Rückzahlung rückt § 502 BGB in den Mittelpunkt, bei Rückforderung die Bearbeitungsgebühr und die AGB-Kontrolle.
+
+Hilfreich, aber nicht entscheidend: Darlehensbetrag, Laufzeit, Sollzinssatz, effektiver Jahreszins, verbundene Verträge (finanziertes Gut, Restschuldversicherung), Widerrufsbelehrung im Vertrag.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

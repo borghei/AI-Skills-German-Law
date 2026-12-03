@@ -1,6 +1,6 @@
 ---
 name: bauliche-veraenderung
-description: "Einordnung einer baulichen Veränderung im Wohnungseigentum nach der WEMoG-Reform – Beschluss oder Gestattungsbeschluss mit einfacher Mehrheit § 20 Abs. 1 WEG (Beschlusszwang auch in der Zweiergemeinschaft), privilegierter Anspruch auf Barrierefreiheit, E-Mobilität, Einbruchsschutz, Glasfaser und Steckersolargeräte § 20 Abs. 2 WEG (Steckersolar seit 17.10.2024), Gestattungsanspruch bei Einverständnis aller Beeinträchtigten § 20 Abs. 3 WEG, Grenzen § 20 Abs. 4 WEG, Kosten und Nutzungen § 21 Abs. 1–5 WEG, Duldungspflicht von Mietern § 15 WEG. Rechtsstand: Oktober 2026. Use when eine geplante oder bereits ausgeführte bauliche Maßnahme eines Wohnungseigentümers auf Beschlusserfordernis, privilegierten Anspruch, Beseitigung und Kostentragung geprüft wird."
+description: "Ordnet bauliche Veränderungen nach WEMoG ein: Gestattungsbeschluss (§ 20 Abs. 1 WEG), privilegierte Ansprüche wie Wallbox, Barrierefreiheit, Steckersolar (§ 20 Abs. 2 WEG), Grenzen und Kosten (§§ 20 Abs. 4, 21 WEG). Use when ein Eigentümer etwas am Gemeinschaftseigentum umbauen oder anbringen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -23,19 +23,18 @@ Daneben bestehen **privilegierte Maßnahmen**, auf die der einzelne Eigentümer 
 
 **Rechtsstand: Oktober 2026.** Letzte Änderung des § 20 WEG durch G v. 10.10.2024 (BGBl. 2024 I Nr. 306): **Steckersolargeräte** als fünfte privilegierte Maßnahme seit **17.10.2024**. Der V. Zivilsenat hat 2024–2026 den **Beschlusszwang** auch für ausgeführte Maßnahmen bekräftigt. Das GModG (seit 29.07.2026) ändert das WEG nicht; die früheren Sonderregeln für Gemeinschaften mit Etagenheizungen (§§ 71l und 71n der früheren GEG-Fassung) sind entfallen, ein Heizungstausch folgt den allgemeinen Regeln der §§ 19–21 WEG.
 
-## Eingaben
+## Zuerst klären
 
-- geplante oder bereits ausgeführte Maßnahme (genaue Beschreibung, Ort am Gemeinschafts- oder Sondereigentum, Sichtbarkeit von außen)
-- Antragsteller (einzelner Eigentümer / mehrere / Verwalter / Mieter des Eigentümers)
-- privilegierte Kategorie (Barrierefreiheit, E-Mobilität, Einbruchsschutz, Glasfaser, Steckersolar)?
-- Beeinträchtigung anderer Eigentümer (optisch, baulich, Lärm, Nutzung)
-- Kosten und wer sie zu tragen bereit ist
-- Gemeinschaftsordnung (Öffnungsklauseln, abweichende Kostenregeln), frühere Beschlüsse
-- Anzahl der Einheiten (Zweiergemeinschaft?)
+Das Ergebnis hängt daran, ob die Maßnahme privilegiert ist, wen sie beeinträchtigt und wer sie bezahlt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geplante oder bereits ausgeführte Maßnahme:** genaue Beschreibung, Ort am Gemeinschafts- oder Sondereigentum, Sichtbarkeit von außen entscheiden, ob überhaupt eine bauliche Veränderung vorliegt und ob sie die Anlage grundlegend umgestaltet.
+- **Privilegierte Kategorie (Barrierefreiheit, E-Mobilität, Einbruchsschutz, Glasfaser, Steckersolar)?** dann besteht ein Anspruch auf Gestattung nach § 20 Abs. 2 WEG.
+- **Beeinträchtigung anderer Eigentümer (optisch, baulich, Lärm, Nutzung):** ohne Beeinträchtigung oder mit Einverständnis aller Beeinträchtigten besteht ein Gestattungsanspruch nach § 20 Abs. 3 WEG.
+- **Kosten und wer sie zu tragen bereit ist:** steuert die Kostenverteilung nach § 21 WEG.
 
-Researcher liefert die Normfassung der §§ 20, 21 WEG nach WEMoG und die verifizierte Rechtsprechung des V. Zivilsenats. Drafter erstellt die Einordnung samt Beschlussvorschlag und Kostenfolge. Reviewer prüft Beschlusserfordernis, Grenzen des § 20 Abs. 4 WEG, Beseitigungsrisiko und Schlüssigkeit der Kostenverteilung.
+Hilfreich, aber nicht entscheidend: Antragsteller (einzelner Eigentümer / mehrere / Verwalter / Mieter des Eigentümers), Gemeinschaftsordnung (Öffnungsklauseln, abweichende Kostenregeln), frühere Beschlüsse, Anzahl der Einheiten (Zweiergemeinschaft?).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

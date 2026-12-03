@@ -1,6 +1,6 @@
 ---
 name: cmr-grenzueberschreitender-transport
-description: "Prüfung der Frachtführerhaftung im grenzüberschreitenden Straßengüterverkehr nach CMR – Anwendungsbereich Art. 1, Frachtbrief Art. 4–9, Obhutshaftung Art. 17, Höchstbetrag 8,33 SZR/kg Art. 23, Durchbruch Art. 29, Schadensanzeige Art. 30, Gerichtsstand Art. 31, Verjährung Art. 32. Use when eine entgeltliche Beförderung per LKW über mind. eine Staatsgrenze geht und einer der Staaten Vertragsstaat der CMR ist."
+description: "Prüft die Haftung des Frachtführers im grenzüberschreitenden Lkw-Transport nach CMR: Obhutshaftung (Art. 17), 8,33 SZR/kg (Art. 23), Durchbruch (Art. 29), Schadensanzeige, Verjährung. Use when bei einem internationalen Lkw-Transport Ware verloren, beschädigt oder zu spät geliefert wurde."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,20 +19,18 @@ test: ./test.md
 
 Der Skill prüft die Haftung des Frachtführers bei grenzüberschreitenden Straßenbeförderungen nach dem Übereinkommen über den Beförderungsvertrag im internationalen Straßengüterverkehr (CMR, BGBl. 1961 II S. 1119), das in Deutschland als innerstaatlich anwendbares Bundesrecht gilt und dem HGB-Frachtrecht für seinen Anwendungsbereich vorgeht. Er adressiert Anwendungsbereich, Frachtbrief, Obhutshaftung, Haftungsausschlüsse, den mit § 431 HGB identischen Höchstbetrag von 8,33 SZR/kg, qualifiziertes Verschulden, Schadensanzeige, Gerichtsstand und Verjährung.
 
-## Eingaben
+## Zuerst klären
 
-- Beförderungsweg (Versendungs- und Ablieferungsort – mind. einer in einem Vertragsstaat der CMR, mind. eine Staatsgrenze überquert)
-- Versender, Frachtführer (ggf. Unterfrachtführer Art. 34 ff. CMR), Empfänger
-- Frachtbriefangaben (CMR-Frachtbrief? Vorbehalte? Wertangabe Art. 24 / Interesse Art. 26?)
-- Übergabe- und Ablieferungszeitpunkt
-- Gut: Art, Verpackung, Bruttogewicht (kg), Warenwert
-- Schadensbild (Verlust ganz/teilweise, Beschädigung, Lieferfristüberschreitung), Schadensereignis
-- Datum und Form der Schadensanzeige des Empfängers
-- Position des Mandanten: Versender, Empfänger, Frachtführer/Subfrachtführer, Transportversicherer
+Das Ergebnis hängt vor allem davon ab, ob die CMR anwendbar ist und ob die Haftungsgrenze durchbrochen werden kann. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beförderungsweg (Versendungs- und Ablieferungsort, mind. einer in einem Vertragsstaat der CMR, mind. eine Staatsgrenze überquert):** entscheidet über die Anwendbarkeit der CMR nach Art. 1.
+- **Schadensbild (Verlust ganz/teilweise, Beschädigung, Lieferfristüberschreitung) und Schadensereignis:** bestimmt Haftungsgrund, Ausschlüsse und ob qualifiziertes Verschulden nach Art. 29 die Begrenzung aufhebt.
+- **Gut (Art, Verpackung, Bruttogewicht in kg, Warenwert) und Frachtbriefangaben (Vorbehalte, Wertangabe Art. 24, Interesse Art. 26):** tragen die Berechnung des Höchstbetrags.
+- **Datum und Form der Schadensanzeige des Empfängers:** eine verspätete Anzeige kehrt die Beweislast um oder lässt Verspätungsansprüche erlöschen.
 
-Researcher liefert CMR-Statute, BGH-I-ZS- und OLG-Rechtsprechung zu Art. 17, Art. 23, Art. 29 und Art. 32 sowie Kommentarstellen (Thume, Beck'scher CMR-Handkommentar, Koller). Drafter prüft im Gutachtenstil den Anwendungsbereich Art. 1 CMR, die Haftung Art. 17 ff., berechnet den Höchstbetrag nach 8,33 SZR/kg Bruttogewicht und stellt Fristenkalender (Art. 30, Art. 32) sowie Gerichtsstandwahl (Art. 31) dar. Reviewer prüft Tatfrist Art. 30 CMR, Verjährung Art. 32 CMR mit Anfangs- und Endtag und SZR-Tageskurs mit Datum.
+Hilfreich, aber nicht entscheidend: Versender, Frachtführer (ggf. Unterfrachtführer Art. 34 ff. CMR), Empfänger, Übergabe- und Ablieferungszeitpunkt, Position des Mandanten (Versender, Empfänger, Frachtführer/Subfrachtführer, Transportversicherer).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

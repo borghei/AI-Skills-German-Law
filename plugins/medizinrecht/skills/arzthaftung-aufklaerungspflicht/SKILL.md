@@ -1,6 +1,6 @@
 ---
 name: arzthaftung-aufklaerungspflicht
-description: "Prüfung der ärztlichen Aufklärungspflicht und der daraus folgenden zivilrechtlichen Arzthaftung – Selbstbestimmungsaufklärung § 630e BGB, Aufklärungsumfang, Form/Adressat, Bedenkzeit, Beweislast § 630h II BGB, hypothetische Einwilligung. Use when ein Patient einen Aufklärungsmangel rügt oder eine Behandlerseite (Arzt, Klinik, Haftpflichtversicherer) Aufklärung und Einwilligung verteidigen muss."
+description: "Prüft ärztliche Aufklärung und Einwilligung als Haftungsgrund: Umfang und Form (§ 630e BGB), Bedenkzeit, Beweislast (§ 630h II BGB), hypothetische Einwilligung. Use when ein Patient rügt, vor einem Eingriff nicht richtig aufgeklärt worden zu sein, oder Arzt oder Klinik das abwehren."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob eine Aufklärung den Anforderungen des § 630e BGB genügt und welche zivilrechtlichen Folgen ein Aufklärungsmangel auslöst. Ohne wirksame Einwilligung ist der ärztliche Heileingriff nach BGH-Linie rechtswidrige Körperverletzung iSv §§ 823 I BGB, 223 StGB – auch bei lege artis durchgeführter Behandlung. Der Skill prüft zudem die Beweislastsonderregel § 630h II BGB und die enge Verteidigungslinie der hypothetischen Einwilligung.
 
-## Eingaben
+## Zuerst klären
 
-- Behandlungsverlauf (Diagnose, geplanter Eingriff, Aufklärungsgespräch mit Datum, Uhrzeit, Aufklärendem, Aufklärungsbogen, Einwilligungserklärung)
-- Eingriffsart (diagnostisch / therapeutisch; vital indiziert / relativ indiziert / kosmetisch)
-- bekannte / realisierte Risiken
-- Position des Mandanten (Patient, Erbe, Arzt, Klinik, Haftpflichtversicherer)
-- Frist- / Verjährungssituation
+Das Ergebnis hängt vor allem davon ab, was zu welchem Zeitpunkt nachweisbar aufgeklärt wurde und wie dringlich der Eingriff war. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Behandlungsverlauf mit Aufklärungsgespräch (Datum, Uhrzeit, Aufklärender), Aufklärungsbogen und Einwilligungserklärung:** trägt die Beweislast des Behandlers nach § 630h II BGB und die Prüfung der Bedenkzeit.
+- **Eingriffsart (diagnostisch / therapeutisch; vital indiziert / relativ indiziert / kosmetisch):** je weniger dringlich, desto umfassender und früher muss aufgeklärt werden.
+- **Bekannte und realisierte Risiken:** entscheiden, ob gerade über das verwirklichte Risiko aufzuklären war und ob hypothetische Einwilligung plausibel ist.
 
-Researcher liefert §§ 630a–630h BGB, § 823 BGB, §§ 223 ff. StGB, BGH-VI.-Zivilsenat-Rspr. (Bedenkzeit, Adressat, hypothetische Einwilligung, grober Behandlungsfehler) sowie Kommentarstellen aus Laufs/Katzenmeier/Lipp, Spickhoff, MüKoBGB. Drafter prüft Aufklärung und Einwilligung in Gutachtenstil, arbeitet § 630h II BGB Schritt für Schritt ab und ordnet die hypothetische Einwilligung ein. Reviewer prüft 30-Jahre-Höchstfrist § 199 II BGB, alle fünf Absätze § 630h BGB und § 203 StGB-Berührungspunkte.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Patient, Erbe, Arzt, Klinik, Haftpflichtversicherer), Frist- und Verjährungssituation.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: einwilligungsvorbehalt
-description: "Prüfung der Anordnung eines Einwilligungsvorbehalts § 1825 BGB (Reform 2023): Abwehr einer erheblichen Gefahr für Person oder Vermögen, Verhältnismäßigkeit, Reichweite und Ausnahmen. Use when geprüft wird, ob ein Einwilligungsvorbehalt angeordnet, beschränkt oder aufgehoben werden soll."
+description: "Prüft Anordnung, Umfang oder Aufhebung eines Einwilligungsvorbehalts (§ 1825 BGB): erhebliche Gefahr für Person oder Vermögen, Verhältnismäßigkeit, Reichweite, Ausnahmen. Use when Geschäfte eines Betreuten an die Zustimmung des Betreuers gebunden werden sollen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Der Einwilligungsvorbehalt ist der schwerste Eingriff des Betreuungsrechts in die Handlungsfreiheit: Willenserklärungen der betreuten Person werden von der Einwilligung des Betreuers abhängig gemacht. Nach der Reform 2023 ist er nur als letztes Mittel zur Abwehr einer erheblichen Gefahr zulässig. Dieser Skill prüft Voraussetzungen, Verhältnismäßigkeit und Reichweite.
+Der Einwilligungsvorbehalt ist der schwerste Eingriff des Betreuungsrechts in die Handlungsfreiheit: Willenserklärungen der betreuten Person werden von der Einwilligung des Betreuers abhängig gemacht. Nach der Reform 2023 ist er nur als letztes Mittel zur Abwehr einer erheblichen Gefahr zulässig.
 
-## Eingaben
+## Zuerst klären
 
-- Bestehende Betreuung und ihre Aufgabenbereiche (§ 1815 BGB)
-- Konkrete erhebliche Gefahr für Person oder Vermögen
-- Bisherige mildere Maßnahmen und deren Wirkungslosigkeit
-- Geäußerter Wille der betreuten Person
-- Vorgesehener Umfang des Vorbehalts (Vermögens-/Personenangelegenheiten)
-- Ärztliche/sachverständige Einschätzung zur Gefahrenlage
+Am stärksten bestimmt das Ergebnis, ob eine konkrete erhebliche Gefahr besteht, die mildere Mittel nicht abwenden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkrete erhebliche Gefahr für Person oder Vermögen:** ohne sie scheidet der Einwilligungsvorbehalt nach § 1825 Abs. 1 BGB aus.
+- **Bisherige mildere Maßnahmen und ihre Wirkung:** der Vorbehalt ist nur als letztes Mittel verhältnismäßig.
+- **Geäußerter Wille der betreuten Person:** gegen ihren freien Willen darf kein Vorbehalt angeordnet werden.
 
-Der **Researcher** bestätigt § 1825 BGB in der seit 2023 geltenden Fassung über gesetze-im-internet.de und ordnet die flankierenden §§ 1814, 1815 BGB ein; ungesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** prüft die erhebliche Gefahr, die Verhältnismäßigkeit (Erforderlichkeit milderer Mittel) und die Reichweite einschließlich der gesetzlichen Ausnahmen. Der **Reviewer** kontrolliert, ob der Verhältnismäßigkeitsgrundsatz konsequent durchgehalten ist, ob die Ausnahmebereiche beachtet sind und ob keine Tatsachen erfunden wurden.
+Hilfreich, aber nicht entscheidend: bestehende Betreuung und ihre Aufgabenbereiche (§ 1815 BGB), vorgesehener Umfang des Vorbehalts, ärztliche oder sachverständige Einschätzung zur Gefahrenlage.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

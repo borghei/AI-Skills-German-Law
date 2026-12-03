@@ -1,7 +1,11 @@
 ---
 name: zwangsvollstreckung-grundlagen
-description: "Prüfung der Zwangsvollstreckung im Zivilrecht – die drei Vollstreckungsvoraussetzungen Titel, Klausel und Zustellung §§ 704, 750 ZPO, Sachpfändung beweglicher Sachen § 803 ZPO, Forderungs- und Lohnpfändung mit Pfändungsschutz § 850 ZPO, Vollstreckungserinnerung § 766 ZPO. Use when aus einem Titel vollstreckt werden soll oder eine bereits begonnene Zwangsvollstreckung auf ihre Voraussetzungen und Rechtsbehelfe geprüft wird."
+description: "Prüft und plant die Zwangsvollstreckung: Titel, Klausel und Zustellung (§§ 704, 750 ZPO), Sachpfändung (§ 803 ZPO), Konto- und Lohnpfändung mit Pfändungsschutz (§ 850 ZPO), Erinnerung (§ 766 ZPO). Use when ein Gläubiger aus einem Urteil oder Titel endlich an sein Geld kommen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Ein obsiegendes Urteil ist wertlos, solange der Schuldner nicht zahlt. Die Zwangsvollstreckung setzt das titulierte Recht zwangsweise durch. Jede Vollstreckung steht auf **drei Voraussetzungen**: einem **Titel**, einer **Klausel** und der **Zustellung**. Fehlt eine, ist die Vollstreckung anfechtbar. Dieser Skill prüft die drei Voraussetzungen, wählt die Vollstreckungsart (Sachpfändung, Forderungs-/Lohnpfändung) und ordnet die Rechtsbehelfe gegen fehlerhafte Vollstreckung ein.
+Ein obsiegendes Urteil ist wertlos, solange der Schuldner nicht zahlt. Die Zwangsvollstreckung setzt das titulierte Recht zwangsweise durch. Jede Vollstreckung steht auf **drei Voraussetzungen**: einem **Titel**, einer **Klausel** und der **Zustellung**. Fehlt eine, ist die Vollstreckung anfechtbar.
 
-## Eingaben
+## Zuerst klären
 
-- **Titel** (Urteil, Vollstreckungsbescheid, notarielle Urkunde, Vergleich)
-- **Schuldner und Gläubiger** (Identität, Übereinstimmung mit dem Titel)
-- **Vollstreckungsobjekt** (bewegliche Sachen, Konten, Arbeitseinkommen, Grundbesitz)
-- **Forderungshöhe** (Hauptforderung, Zinsen, Kosten, bereits erbrachte Teilzahlungen)
-- **Zustellnachweis** (wurde der Titel zugestellt? wann?)
-- **Schuldnerverhältnisse** (Drittschuldner, Arbeitgeber, Unterhaltspflichten — für Pfändungsschutz)
+Am stärksten bestimmt das Ergebnis, ob Titel, Klausel und Zustellung vorliegen und welches Vermögen greifbar ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Titel und Zustellnachweis:** ohne vollstreckbare Ausfertigung und Zustellung nach § 750 ZPO ist jede Maßnahme anfechtbar.
+- **Vollstreckungsobjekt (bewegliche Sachen, Konten, Arbeitseinkommen, Grundbesitz):** bestimmt die Vollstreckungsart und welche Pfändungsschutzregeln greifen.
+- **Schuldnerverhältnisse (Drittschuldner, Arbeitgeber, Unterhaltspflichten):** sie legen den pfändbaren Betrag beim Arbeitseinkommen fest.
 
-Die Prüfung wird in drei gedankliche Prüfstränge zerlegt, die zusammengeführt werden. Ein erster Strang prüft die **allgemeinen Vollstreckungsvoraussetzungen** – Titel (§ 704 ZPO), vollstreckbare Ausfertigung mit Klausel und Zustellung an den Schuldner (§ 750 ZPO). Ein zweiter Strang wählt die **Vollstreckungsart** und das richtige Organ – Sachpfändung durch den Gerichtsvollzieher (§ 803 ZPO) oder Forderungs-/Lohnpfändung durch das Vollstreckungsgericht (§ 850 ZPO) – und prüft Pfändungsfreigrenzen. Ein dritter Strang ordnet die **Rechtsbehelfe** ein, insbesondere die Vollstreckungserinnerung gegen die Art und Weise (§ 766 ZPO) sowie die Vollstreckungsabwehr- und Drittwiderspruchsklage. Die Synthese empfiehlt das vorrangige Vollstreckungsobjekt und benennt Mängel der laufenden Vollstreckung.
+Hilfreich, aber nicht entscheidend: Schuldner und Gläubiger (Identität, Übereinstimmung mit dem Titel), Forderungshöhe (Hauptforderung, Zinsen, Kosten, Teilzahlungen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

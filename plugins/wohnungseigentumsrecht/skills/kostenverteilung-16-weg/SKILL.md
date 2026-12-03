@@ -1,6 +1,6 @@
 ---
 name: kostenverteilung-16-weg
-description: "Änderung des Kostenverteilungsschlüssels im Wohnungseigentum durch Beschluss – gesetzlicher Schlüssel nach Miteigentumsanteilen § 16 Abs. 2 S. 1 WEG, Beschlusskompetenz für einzelne Kosten oder bestimmte Arten von Kosten auch abweichend von einer Vereinbarung § 16 Abs. 2 S. 2 WEG, erstmalige Belastung und vollständige Befreiung einzelner Eigentümer, Änderung für eine einzelne Erhaltungsmaßnahme, Grenzen der ordnungsmäßigen Verwaltung bei objektbezogener Kostentrennung und beim Wechsel zum Objektprinzip bei unterschiedlich großen Einheiten, Bindung der Folgebeschlüsse, Abgrenzung zu § 21 WEG und zum Anpassungsanspruch § 10 Abs. 2 WEG, Wirkung gegenüber Sondernachfolgern § 10 Abs. 3, § 48 Abs. 1 WEG. Rechtsstand: Oktober 2026. Use when eine Gemeinschaft den Verteilerschlüssel für Erhaltungs-, Betriebs- oder Verwaltungskosten ändern will oder ein Eigentümer einen Kostenverteilungsbeschluss angreifen möchte."
+description: "Prüft Beschlüsse zur Änderung des Kostenverteilungsschlüssels (§ 16 Abs. 2 S. 2 WEG) auf Kompetenz und ordnungsmäßige Verwaltung, samt Änderungsanspruch (§ 10 Abs. 2 WEG). Use when Kosten für Aufzug, Tiefgarage oder Fenster anders als nach Miteigentumsanteilen verteilt werden sollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,20 +21,17 @@ Das WEMoG hat der Mehrheit eine weitreichende Kompetenz gegeben: Die Eigentümer
 
 **Rechtsstand: Oktober 2026.** § 16 WEG ist seit dem WEMoG unverändert. Seit **01.01.2026** wirken Altbeschlüsse, die auf einer **Öffnungsklausel** beruhen, gegen Sondernachfolger nur noch nach Eintragung im Grundbuch; die Übergangsfrist des § 48 Abs. 1 S. 2 WEG ist am 31.12.2025 abgelaufen.
 
-## Eingaben
+## Zuerst klären
 
-- geltender Schlüssel: Gesetz (Miteigentumsanteile), Gemeinschaftsordnung (Wohnfläche, Einheiten, Untergemeinschaften, objektbezogene Kostentrennung), frühere Änderungsbeschlüsse
-- Wortlaut des beabsichtigten oder gefassten Beschlusses
-- betroffene Kostenart (Erhaltung eines Bauteils, Betriebskosten, Verwaltervergütung, Aufzug, Tiefgarage)
-- Größe der Einheiten, Miteigentumsanteile, Nutzungsmöglichkeiten (wer profitiert?)
-- finanzielle Auswirkung je Einheit (Mehr- oder Minderbelastung in Prozent)
-- Datum der Beschlussfassung (Frist § 45 WEG)
+Die Kompetenz ist weit; die Hürde ist die ordnungsmäßige Verwaltung, gemessen an der Mehrbelastung einzelner Einheiten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geltender Schlüssel:** Gesetz (Miteigentumsanteile), Gemeinschaftsordnung (Wohnfläche, Einheiten, Untergemeinschaften, objektbezogene Kostentrennung), frühere Änderungsbeschlüsse bilden den Ausgangspunkt.
+- **Wortlaut des beabsichtigten oder gefassten Beschlusses:** und betroffene Kostenart (Erhaltung eines Bauteils, Betriebskosten, Verwaltervergütung, Aufzug, Tiefgarage); nur einzelne Kosten oder bestimmte Arten von Kosten sind erfasst.
+- **Finanzielle Auswirkung je Einheit (Mehr- oder Minderbelastung in Prozent):** mit Größe der Einheiten, Miteigentumsanteilen und Nutzungsmöglichkeiten (wer profitiert?) entscheidet sie über die Angemessenheit.
 
-- **Researcher** liefert § 16 WEG, §§ 10, 21, 48 WEG und die Leitentscheidungen des V. Zivilsenats zu § 16 Abs. 2 S. 2 WEG.
-- **Drafter** rechnet die Belastungsverschiebung je Einheit aus und formuliert den Beschluss (Kostenart, Schlüssel, Geltungsbeginn, Begründung des sachlichen Grundes).
-- **Reviewer** trennt Kompetenzfrage und Ermessensfrage und prüft die Folgebeschlüsse.
+Hilfreich, aber nicht entscheidend: Datum der Beschlussfassung (Frist § 45 WEG), entscheidend nur, wenn ein bereits gefasster Beschluss angegriffen werden soll.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

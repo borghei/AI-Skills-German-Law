@@ -1,6 +1,6 @@
 ---
 name: konkurrentenstreit
-description: "Beamtenrechtlicher Konkurrentenstreit um ein Beförderungs- oder Einstellungsamt – Bestenauslese Art. 33 Abs. 2 GG, dienstliche Beurteilungen als Auswahlgrundlage, Anforderungsprofil, Auswahlvermerk und Dokumentationspflicht, Bewerbungsverfahrensanspruch, Konkurrentenmitteilung und Wartefrist, einstweilige Anordnung § 123 VwGO, Grundsatz der Ämterstabilität und seine Durchbrechung, Rechtsschutz nach Ernennung. Use when eine Mandantin oder ein Mandant in einem Auswahlverfahren um ein öffentliches Amt unterlegen ist und die Ernennung des Mitbewerbers verhindert oder angegriffen werden soll."
+description: "Konkurrentenstreit um ein Beförderungsamt: Bestenauslese nach Art. 33 Abs. 2 GG, Auswahlvermerk, Wartefrist, einstweilige Anordnung nach § 123 VwGO, Ämterstabilität. Use when ein Bewerber im Auswahlverfahren unterlegen ist und die Ernennung des Mitbewerbers verhindern oder angreifen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill prüft die Rechtmäßigkeit einer beamtenrechtlichen Auswahlentscheidung und sichert den Rechtsschutz des unterlegenen Bewerbers. Der praktisch allein wirksame Rechtsbehelf ist die **einstweilige Anordnung nach § 123 VwGO vor der Ernennung**: Ist der Mitbewerber erst ernannt, sperrt der Grundsatz der Ämterstabilität den Zugriff auf das Amt. Der Skill arbeitet deshalb fristgetrieben und erzeugt den Eilantrag mit getrenntem Anordnungsanspruch und Anordnungsgrund.
 
-## Eingaben
+## Zuerst klären
 
-- Dienstherr (Bund / Land / Kommune) und ausgeschriebenes Amt (Besoldungsgruppe, Statusamt, Dienstposten)
-- Ausschreibungstext mit Anforderungsprofil
-- Konkurrentenmitteilung: Datum des Zugangs, gesetzte Wartefrist, benannter Auswahlgrund
-- Eigene und — soweit bekannt — fremde Beurteilungen (Stichtag, Gesamtnote, Statusamt)
-- Auswahlvermerk, soweit übersandt oder eingesehen
-- Bereits erfolgte Ernennung? Datum der Aushändigung der Urkunde
-- Etwaige Schwerbehinderung, Gleichstellung, Frauenförderplan, Personalratsbeteiligung
+Das Ergebnis hängt zuerst an der Zeit: vor der Ernennung ist Eilrechtsschutz möglich, danach greift grundsätzlich die Ämterstabilität. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Konkurrentenmitteilung mit Zugangsdatum und Wartefrist:** sie bestimmt, bis wann der Antrag nach § 123 VwGO gestellt sein muss.
+- **Erfolgte Ernennung und Aushändigung der Urkunde:** danach ist der Rechtsschutz nur noch ausnahmsweise eröffnet.
+- **Beurteilungen beider Bewerber:** Stichtag, Gesamtnote und Statusamt entscheiden über den Leistungsvergleich.
+- **Anforderungsprofil und Auswahlvermerk:** Fehler im Profil oder in der Dokumentation tragen den Bewerbungsverfahrensanspruch.
 
-Ein Researcher bestimmt den Rechtskreis (Bund oder Land), sammelt Art. 33 Abs. 2 GG, § 9 BBG bzw. § 9 BeamtStG, die einschlägige Laufbahn- und Beurteilungsregelung sowie die Rechtsprechung des 2. Senats des BVerwG und des 2. Senats des BVerfG. Ein Drafter prüft Anordnungsanspruch und Anordnungsgrund getrennt und entwirft den Antrag nach § 123 VwGO nebst eidesstattlicher Versicherung. Ein Reviewer kontrolliert die Wartefrist, die Vollständigkeit der Fehlerrügen, die Kausalität des Fehlers für das Auswahlergebnis und jede Fundstelle; nicht bestätigte Entscheidungen werden mit `[unverifiziert - prüfen]` markiert. Keine Rolle erfindet ein Aktenzeichen.
+Hilfreich, aber nicht entscheidend: Dienstherr und ausgeschriebenes Amt, Schwerbehinderung oder Gleichstellung, Frauenförderplan, Personalratsbeteiligung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

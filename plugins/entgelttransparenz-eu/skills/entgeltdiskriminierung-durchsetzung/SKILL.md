@@ -1,6 +1,6 @@
 ---
 name: entgeltdiskriminierung-durchsetzung
-description: "Durchsetzung des Entgeltgleichheitsanspruchs – Rechtsschutz Art. 14 und Verbandsverfahren Art. 15 RL (EU) 2023/970, Schadensersatz Art. 16 mit vollständigem Ausgleich einschließlich Nachzahlung und Boni, sonstige Abhilfemaßnahmen Art. 17, Verlagerung der Beweislast Art. 18 Abs. 1 und die verschärfte Vollumkehr nach Abs. 2 bei Verletzung der Transparenzpflichten der Art. 5, 6, 7, 9 und 10 mit dem engen Gegenbeweis offensichtlich unbeabsichtigter und geringfügiger Verstöße, Nachweis gleichwertiger Arbeit Art. 19, Zugang zu Beweismitteln Art. 20, Verjährung von mindestens drei Jahren ab Kenntnis Art. 21, Verfahrenskosten Art. 22, Sanktionen Art. 23 und Viktimisierungsschutz Art. 25 sowie das Zusammenspiel mit Art. 157 AEUV, § 3 und § 7 EntgTranspG, § 15 AGG und § 612a BGB. Use when ein Entgeltgleichheitsanspruch geltend gemacht oder abgewehrt werden soll."
+description: "Setzt Entgeltgleichheit durch: Schadensersatz (Art. 16 RL (EU) 2023/970), Beweislastverlagerung (Art. 18), Zugang zu Beweismitteln (Art. 20), Verjährung (Art. 21), Art. 157 AEUV. Use when eine Beschäftigte weniger verdient als Kollegen und Nachzahlung oder Schadensersatz fordern will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Der Skill führt den Entgeltgleichheitsanspruch durch den Prozess — aus Kläger- wie aus Beklagtensicht. Sein Kern ist die **Beweislast**: Art. 18 Abs. 2 RL (EU) 2023/970 kehrt sie vollständig um, wenn der Arbeitgeber seine Transparenzpflichten verletzt hat. Damit wird jede versäumte Auskunft, jeder fehlende Bericht und jede unterlassene Entgeltbewertung zum prozessualen Nachteil.
 
-## Eingaben
+## Zuerst klären
 
-- Anspruchsteller: Tätigkeit, Entgelt, Eintrittsdatum, Vergleichspersonen
-- Behauptete Vergleichstätigkeit und die dafür sprechenden objektiven Kriterien
-- Entgeltdifferenz: Grundentgelt, variable und ergänzende Bestandteile, Zeitraum
-- Erfüllungsstand der Transparenzpflichten des Arbeitgebers: Art. 5, 6, 7, 9, 10 bzw. §§ 10 ff. EntgTranspG
-- Erteilte oder verweigerte Auskünfte mit Datum
-- Ob eine gemeinsame Entgeltbewertung ausgelöst wurde und was sie ergab
-- Ob Repressalien nach dem Verlangen erfolgt sind
-- Trägerschaft des Arbeitgebers (privat oder staatlich)
+Das Ergebnis hängt an der Gleichwertigkeit der Arbeit und an der Beweislast, die sich bei verletzten Transparenzpflichten umkehrt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vergleichspersonen und objektive Kriterien der Gleichwertigkeit:** ohne sie fehlt die Grundlage der Vermutung.
+- **Entgeltdifferenz mit Zeitraum:** sie bestimmt Höhe und verjährungsrelevanten Umfang der Nachzahlung.
+- **Erfüllungsstand der Transparenzpflichten des Arbeitgebers:** ihre Verletzung führt nach Art. 18 Abs. 2 zur verschärften Beweislastumkehr.
+- **Trägerschaft des Arbeitgebers:** gegenüber staatlichen Arbeitgebern kann die Richtlinie unmittelbar wirken.
 
-Der Researcher beschafft die RL (EU) 2023/970, Art. 157 AEUV, EntgTranspG, AGG und die BAG-Rechtsprechung zur Entgeltgleichheit und zur Darlegungslast. Der Drafter baut die Anspruchsprüfung und die Beweislastkette auf. Der Reviewer prüft, ob die Beweislastumkehr richtig verortet ist, ob die Verjährung gerechnet wurde und ob nicht Richtlinienrecht unbesehen gegen einen privaten Arbeitgeber angewandt wird.
+Hilfreich, aber nicht entscheidend: Tätigkeit, Entgelt und Eintrittsdatum der Anspruchstellerin, erteilte oder verweigerte Auskünfte mit Datum, Ergebnis einer gemeinsamen Entgeltbewertung, Repressalien nach dem Verlangen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

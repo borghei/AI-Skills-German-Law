@@ -1,7 +1,11 @@
 ---
 name: liquiditaetsplanung-13-wochen
-description: "13-Wochen-Liquiditätsplanung als Frühwarn-Instrument für Krisenunternehmen und Anker der Zahlungsunfähigkeitsprüfung nach § 17 InsO. IDW-S-11-konforme Methodik, rollierende Aktualisierung, Zahlungsstockungsabgrenzung. Use when ein Mandant frühzeitig Liquiditätsentwicklung beurteilen oder die Zahlungsunfähigkeit nach § 17 InsO operativ prüfen muss."
+description: "Baut eine rollierende 13-Wochen-Liquiditätsplanung als Frühwarnsystem (§ 1 StaRUG) und Prüfung der Zahlungsunfähigkeit (§ 17 InsO, IDW S 11), mit Abgrenzung zur Zahlungsstockung und Stress Case. Use when das Geld knapp wird und jemand wissen will, ob die Zahlungen der nächsten Wochen gedeckt sind."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,13 +16,17 @@ test: ./test.md
 
 Die 13-Wochen-Liquiditätsplanung ist das Pflicht-Werkzeug der Krisenfrüherkennung nach **§ 1 StaRUG** und das operative Werkzeug zur Prüfung der Zahlungsunfähigkeit nach **§ 17 InsO**. Sie liefert die Tatsachenbasis, ohne die jede insolvenzrechtliche Bewertung haltlos bleibt.
 
-## Eingaben
+## Zuerst klären
 
-- Aktueller Kontostand und Liquiditätsreserven (Kreditlinien, ungenutzte Tranchen)
-- Fällige Verbindlichkeiten (Datum, Betrag, Gläubiger, Rang)
-- Erwartete Zahlungseingänge (Forderungen mit Zahlungsziel, Sicherheit der Realisierung)
-- Operative Auszahlungen (Löhne, Sozialversicherung, Lieferanten, Mieten, Steuern)
-- Außerordentliche Posten (Vergleichszahlungen, Investitionen)
+Am stärksten bestimmt das Ergebnis die Gegenüberstellung von verfügbaren Mitteln und fälligen Verbindlichkeiten in den nächsten drei Wochen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Kontostand und Liquiditätsreserven (Kreditlinien, ungenutzte Tranchen):** nur tatsächlich abrufbare Mittel zählen gegen die fälligen Verbindlichkeiten.
+- **Fällige Verbindlichkeiten (Datum, Betrag, Gläubiger):** sie definieren die Liquiditätslücke nach § 17 InsO; Sozialabgaben und Steuern haben eigene Haftungsfolgen.
+- **Erwartete Zahlungseingänge und ihre Sicherheit:** unsichere Eingänge gehören in den Stress Case, nicht in die Basisplanung.
+
+Hilfreich, aber nicht entscheidend: operative Auszahlungen (Löhne, Sozialversicherung, Lieferanten, Mieten, Steuern), außerordentliche Posten (Vergleichszahlungen, Investitionen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

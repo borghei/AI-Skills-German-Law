@@ -1,7 +1,11 @@
 ---
 name: einstweilige-anordnung-123
-description: "Vorläufiger Rechtsschutz außerhalb der Anfechtungssituation durch einstweilige Anordnung § 123 VwGO. Sicherungs- und Regelungsanordnung, Anordnungsanspruch und Anordnungsgrund, Glaubhaftmachung, Abgrenzung zu § 80 VwGO. Use when ein Mandant eine Leistung oder Sicherung im Eilverfahren begehrt und kein Anfechtungsfall vorliegt."
+description: "Prüft den Eilantrag nach § 123 VwGO außerhalb der Anfechtung: Sicherungs- oder Regelungsanordnung, Anordnungsanspruch und -grund, Glaubhaftmachung, Vorwegnahme der Hauptsache, Abgrenzung zu § 80 VwGO. Use when von einer Behörde schnell eine Leistung oder Erlaubnis erstritten werden muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Die einstweilige Anordnung nach § 123 VwGO ist der vorläufige Rechtsschutz in allen Fällen, die nicht der Anfechtungssituation des § 80 VwGO unterfallen, also vor allem bei Verpflichtungs- und Leistungsbegehren. Sie sichert einen bestehenden Zustand oder regelt vorläufig ein streitiges Rechtsverhältnis. Die Skill grenzt die Anordnungsart ab und prüft Anordnungsanspruch und Anordnungsgrund.
 
-## Eingaben
+## Zuerst klären
 
-- Begehren des Antragstellers (Leistung, Sicherung, vorläufige Regelung)
-- Art des zugrunde liegenden Hauptsacherechtsbehelfs (Verpflichtungs-/Leistungsklage)
-- Drohende Rechtsbeeinträchtigung (Veränderung des Zustands? wesentliche Nachteile?)
-- Dringlichkeit und drohender Schaden
-- Glaubhaftmachungsmittel (eidesstattliche Versicherung, Urkunden)
-- Liegt eine Anfechtungssituation vor? (dann § 80 VwGO)
+Am stärksten bestimmt das Ergebnis, ob in der Hauptsache eine Anfechtungsklage passt, denn dann ist § 123 VwGO gesperrt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Begehren und Hauptsacherechtsbehelf:** bei Verpflichtungs- oder Leistungsklage gilt § 123, bei Anfechtung § 80 VwGO.
+- **Dringlichkeit und drohender Schaden:** das ist der Anordnungsgrund; ohne wesentliche Nachteile scheitert der Antrag.
+- **Glaubhaftmachungsmittel:** Anordnungsanspruch und -grund müssen glaubhaft gemacht werden; bei Vorwegnahme der Hauptsache gelten erhöhte Anforderungen.
 
-Drei gedankliche Rollen wirken zusammen. Ein Abgrenzungs-Prüfer klärt zunächst, ob § 123 VwGO statthaft ist oder ob die Anfechtungssituation des § 80 VwGO vorliegt, und bestimmt die Anordnungsart (Sicherung oder Regelung). Ein Begründetheits-Prüfer arbeitet Anordnungsanspruch und Anordnungsgrund samt Glaubhaftmachung ab und beachtet das Verbot der Vorwegnahme der Hauptsache. Ein Verifizierer kontrolliert jede Norm gegen gesetze-im-internet.de und jede Entscheidung gegen das reale Aktenzeichen; Unbestätigtes wird mit `[unverifiziert - prüfen]` markiert oder weggelassen. Kein erfundenes Aktenzeichen.
+Hilfreich, aber nicht entscheidend: drohende Rechtsbeeinträchtigung (Veränderung des Zustands, wesentliche Nachteile).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

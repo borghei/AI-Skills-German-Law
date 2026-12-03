@@ -178,7 +178,7 @@ def main() -> int:
     parser.add_argument("--area", help="One area name (default: all areas)")
     parser.add_argument(
         "--skill",
-        help="One skill path relative to repo root, e.g. arbeitsrecht/skills/kuendigungs-pruefung",
+        help="One skill path relative to plugins/, e.g. arbeitsrecht/skills/kuendigungs-pruefung",
     )
     parser.add_argument(
         "--out",

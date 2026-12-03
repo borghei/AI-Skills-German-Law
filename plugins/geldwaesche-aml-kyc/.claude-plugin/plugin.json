@@ -1,7 +1,7 @@
 {
   "name": "geldwaesche-aml-kyc",
-  "version": "0.5.0",
-  "description": "Geldwäsche- und Terrorismusfinanzierungs-Prävention aus deutscher Praxisperspektive – GwG-Risikoanalyse § 5 (Methodik, Risikokategorien, Aktualisierung), KYC-Identifikationspflicht §§ 10 ff. mit wirtschaftlich Berechtigtem §§ 3 ff. und Transparenzregister, Verdachtsmeldung an die FIU § 43 inklusive § 46 Stillhaltepflicht und § 47 Tippoff-Verbot. Schnittstellen zu § 261 StGB, KWG §§ 25h–25j, MaRisk AT 4.4.3 sowie zur EU-Vollharmonisierung (AMLR / AMLA, anwendbar ab 2027 [unverifiziert]). Researcher / Drafter / Reviewer-Subagenten.",
+  "version": "1.0.0",
+  "description": "Geldwäscheprävention: GwG-Risikoanalyse § 5, KYC und wirtschaftlich Berechtigter §§ 10 ff., Transparenzregister, Verdachtsmeldung an die FIU § 43 mit Stillhaltepflicht § 46; Ausblick AMLR und AMLA.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

@@ -1,7 +1,11 @@
 ---
 name: verpflichtungsklage
-description: "Verpflichtungsklage auf Erlass eines abgelehnten oder unterlassenen Verwaltungsakts. Klagebefugnis § 42 VwGO, Vorverfahren § 68 VwGO, Klagefrist § 74 VwGO, Verpflichtungs- und Bescheidungsurteil § 113 VwGO. Use when ein Mandant einen Anspruch auf Erlass eines Verwaltungsakts durchsetzen will."
+description: "Prüft die Klage auf Erlass eines Verwaltungsakts: Versagungsgegen- und Untätigkeitsklage (§§ 42, 75 VwGO), Vorverfahren und Frist (§§ 68, 74 VwGO), Spruchreife oder Bescheidungsurteil (§ 113 VwGO). Use when eine Behörde eine Genehmigung oder Leistung verweigert oder nicht entscheidet."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,17 @@ test: ./test.md
 
 Die Verpflichtungsklage richtet sich auf den Erlass eines beantragten, aber abgelehnten oder unterlassenen Verwaltungsakts. Sie ist die Klageart des Bürgers, der eine Begünstigung (Genehmigung, Erlaubnis, Leistung) begehrt. Die Skill trennt Versagungsgegenklage (Ablehnung liegt vor) und Untätigkeitsklage (Behörde schweigt) und ermittelt, ob das Gericht durchverpflichten kann oder nur zur Neubescheidung verpflichtet.
 
-## Eingaben
+## Zuerst klären
 
-- Begehrter Verwaltungsakt (Art der Begünstigung)
-- Antrag bei der Behörde (Datum, Inhalt)
-- Behördenreaktion (Ablehnungsbescheid mit Datum / keine Reaktion)
-- Widerspruchsverfahren (durchgeführt? Widerspruchsbescheid?)
-- Anspruchsgrundlage (gebundene Entscheidung oder Ermessen?)
-- Sachverhalt vollständig ermittelt (Spruchreife?)
+Am stärksten bestimmt das Ergebnis, ob die Behörde abgelehnt hat oder untätig geblieben ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Behördenreaktion (Ablehnung mit Datum oder keine Reaktion):** Ablehnung führt zur Versagungsgegenklage mit Frist, Untätigkeit zur Untätigkeitsklage nach § 75 VwGO.
+- **Anspruchsgrundlage (gebunden oder Ermessen):** bei Ermessen ist meist nur ein Bescheidungsurteil erreichbar.
+- **Spruchreife:** nur bei vollständig ermitteltem Sachverhalt verpflichtet das Gericht zum Erlass.
 
-Drei gedankliche Rollen arbeiten nacheinander. Ein Zulässigkeits-Prüfer klärt Statthaftigkeit (Versagungsgegen- vs. Untätigkeitsklage), Klagebefugnis, Vorverfahren und Frist. Ein Begründetheits-Prüfer untersucht die Anspruchsgrundlage, ihren Tatbestand und die Rechtsfolge und entscheidet, ob Spruchreife besteht oder nur ein Bescheidungsurteil ergeht. Ein Verifizierer kontrolliert jede Norm gegen gesetze-im-internet.de und jede Entscheidung gegen das reale Aktenzeichen; Unbestätigtes wird mit `[unverifiziert - prüfen]` markiert oder weggelassen. Kein erfundenes Aktenzeichen.
+Hilfreich, aber nicht entscheidend: begehrter Verwaltungsakt (Art der Begünstigung), Antrag bei der Behörde (Datum, Inhalt), Widerspruchsverfahren (durchgeführt, Widerspruchsbescheid).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

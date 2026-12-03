@@ -1,7 +1,11 @@
 ---
 name: anfechtungsklage
-description: "Anfechtungsklage gegen rechtswidrige belastende Verwaltungsakte. Klagebefugnis § 42 VwGO, Vorverfahren § 68 VwGO, Klagefrist § 74 VwGO, Aufhebung § 113 VwGO. Use when ein Mandant einen belastenden Verwaltungsakt aufheben lassen will und in eigenen Rechten verletzt ist."
+description: "Prüft die Anfechtungsklage gegen einen belastenden Bescheid: Statthaftigkeit und Klagebefugnis (§ 42 VwGO), Vorverfahren (§ 68 VwGO), Monatsfrist (§ 74 VwGO), Aufhebung (§ 113 VwGO). Use when ein Bescheid vor dem Verwaltungsgericht aufgehoben werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,18 @@ test: ./test.md
 
 Die Anfechtungsklage ist die zentrale Gestaltungsklage gegen einen belastenden Verwaltungsakt. Ziel ist dessen Aufhebung. Die Skill prüft Zulässigkeit und Begründetheit strukturiert und sichert die fristgebundenen Zugangsvoraussetzungen, deren Versäumung den Rechtsschutz endgültig abschneidet.
 
-## Eingaben
+## Zuerst klären
 
-- Verwaltungsakt (Behörde, Datum, Inhalt, Tenor der Belastung)
-- Rechtsbehelfsbelehrung (vorhanden / korrekt?)
-- Bekanntgabe-/Zustelldatum und -art
-- Widerspruchsverfahren (durchgeführt? Widerspruchsbescheid mit Datum?)
-- Geltend gemachte Rechtsverletzung (Eigentum, Berufsfreiheit, Gleichbehandlung …)
-- Eilbedürftigkeit (sofortige Vollziehung angeordnet?)
+Am stärksten bestimmt das Ergebnis der Fristenstand, denn nach Ablauf wird der Bescheid bestandskräftig. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bekanntgabe- oder Zustelldatum und Art:** ab ihr oder ab dem Widerspruchsbescheid läuft die Monatsfrist des § 74 VwGO.
+- **Rechtsbehelfsbelehrung (vorhanden, korrekt):** fehlt sie oder ist sie falsch, gilt die Jahresfrist nach § 58 Abs. 2 VwGO.
+- **Widerspruchsverfahren:** je nach Land und Rechtsgebiet ist ein Vorverfahren Pflicht oder abgeschafft; davon hängen Zulässigkeit und Fristbeginn ab.
+- **Sofortige Vollziehung:** ist sie angeordnet, schützt die Klage allein nicht; parallel ist ein Antrag nach § 80 Abs. 5 VwGO nötig.
 
-Die Bearbeitung verteilt sich auf drei gedankliche Rollen, die nacheinander durchlaufen werden. Ein Zulässigkeits-Prüfer arbeitet Statthaftigkeit, Klagebefugnis, Vorverfahren und Frist ab und stoppt bei jedem K.-o.-Kriterium. Ein Begründetheits-Prüfer untersucht Ermächtigungsgrundlage, formelle und materielle Rechtmäßigkeit des VA sowie die Rechtsverletzung des Klägers. Ein Verifizierer kontrolliert jede zitierte Norm gegen gesetze-im-internet.de und jede Entscheidung gegen das tatsächliche Aktenzeichen; nicht bestätigte Fundstellen werden mit `[unverifiziert - prüfen]` markiert oder weggelassen. Keine Rolle erfindet Aktenzeichen.
+Hilfreich, aber nicht entscheidend: Verwaltungsakt (Behörde, Datum, Inhalt, Tenor der Belastung), geltend gemachte Rechtsverletzung (Eigentum, Berufsfreiheit, Gleichbehandlung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

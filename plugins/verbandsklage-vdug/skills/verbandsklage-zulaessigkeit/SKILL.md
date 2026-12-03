@@ -1,6 +1,6 @@
 ---
 name: verbandsklage-zulaessigkeit
-description: "Zulässigkeit der Verbandsklage nach dem VDuG – Klagearten § 1 Abs. 1 (Abhilfeklage und Musterfeststellungsklage), Gleichstellung kleiner Unternehmen mit Verbrauchern § 1 Abs. 2 (weniger als zehn Beschäftigte und höchstens 2 Mio. EUR Umsatz oder Bilanz), klageberechtigte Stellen § 2 mit der Fünf-Prozent-Grenze für Unternehmenszuwendungen und der unwiderleglichen Vermutung für überwiegend öffentlich geförderte Verbraucherzentralen, ausschließliche OLG-Zuständigkeit am allgemeinen Gerichtsstand des Unternehmers § 3, Verbraucherquorum von mindestens 50 Betroffenen § 4 Abs. 1, Verbot und Offenlegung der Drittfinanzierung § 4 Abs. 2, 3, Offenlegung von Beweismitteln § 6, Streitgenossenschaft § 7 und Sperrwirkung der Verbandsklage § 8. Use when eine Verbandsklage erhoben, abgewehrt oder auf ihre Zulässigkeit geprüft werden soll."
+description: "Prüft die Zulässigkeit einer Verbandsklage nach VDuG: Klageart (§ 1), Klageberechtigung und Finanzierung (§ 2), Zuständigkeit (§ 3), Verbraucherquorum (§ 4), Verhältnis zu Parallelverfahren. Use when ein Verband eine Verbandsklage plant oder ein Unternehmen ihre Zulässigkeit angreifen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,18 @@ test: ./test.md
 
 Der Skill prüft die Zulässigkeit einer Verbandsklage nach dem [VDuG](https://www.gesetze-im-internet.de/vdug/) — aus Sicht der klageberechtigten Stelle wie aus Sicht des beklagten Unternehmens. Er arbeitet die Zulässigkeitshürden in der Reihenfolge ab, in der sie die Praxis entscheiden: Klageberechtigung, Quorum, Finanzierung, Zuständigkeit, Sperrwirkung. Die Finanzierungsrüge ist dabei der schärfste Verteidigungsansatz des Gebiets.
 
-## Eingaben
+## Zuerst klären
 
-- Klageschrift oder Klageentwurf mit Angabe der Klageart
-- Klagende Stelle: Eintragung nach § 4 UKlaG oder Verzeichnis der Kommission nach Art. 5 Abs. 1 S. 4 RL (EU) 2020/1828
-- Mittelherkunft der klagenden Stelle; Anteil von Unternehmenszuwendungen; Prozessfinanzierer und dessen Vereinbarung
-- Zahl und Zuschnitt der betroffenen Verbraucher; ob kleine Unternehmen darunter sind
-- Allgemeiner Gerichtsstand des beklagten Unternehmers
-- Ob bereits eine Verbandsklage, ein KapMuG-Musterverfahren oder Individualklagen zum selben Lebenssachverhalt anhängig sind
+Das Ergebnis hängt an Klageberechtigung, Quorum und Parallelverfahren. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Klagende Stelle:** Eintragung nach § 4 UKlaG oder im Verzeichnis der Kommission trägt die Klageberechtigung.
+- **Mittelherkunft und Prozessfinanzierung:** Unternehmenszuwendungen über der Fünf-Prozent-Grenze und Drittfinanzierungsabreden können die Klageberechtigung kosten.
+- **Zahl der betroffenen Verbraucher:** das Quorum nach § 4 Abs. 1 VDuG muss nachvollziehbar dargelegt sein.
+- **Parallelverfahren:** eine weitere Verbandsklage, ein KapMuG-Verfahren oder Individualklagen zum selben Sachverhalt können sperren.
 
-Der Researcher beschafft VDuG, UKlaG, RL (EU) 2020/1828, das Verbandsklageregister des Bundesamts für Justiz und die noch junge OLG- und BGH-Rechtsprechung. Der Drafter prüft die Zulässigkeit Punkt für Punkt und entwirft Klage oder Zulässigkeitsrüge. Der Reviewer kontrolliert Quorum, Finanzierungsoffenlegung und Sperrwirkung und verhindert, dass eine Individualklage-Argumentation in ein Kollektivverfahren übertragen wird.
+Hilfreich, aber nicht entscheidend: Klageschrift oder Entwurf mit Klageart, kleine Unternehmen unter den Betroffenen, allgemeiner Gerichtsstand des Unternehmers.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

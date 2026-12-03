@@ -1,6 +1,6 @@
 ---
 name: obliegenheitsverletzung-vvg
-description: "Prüfung der Rechtsfolgen einer vorvertraglichen Anzeigepflichtverletzung §§ 19–22 VVG (Rücktritt, Kündigung, Vertragsanpassung, Arglistanfechtung) und einer vertraglichen Obliegenheitsverletzung § 28 VVG (Leistungsfreiheit, Quotelung, Kausalitätsgegenbeweis), jeweils inkl. Belehrungserfordernis (§ 19 Abs. 5, § 28 Abs. 4 VVG) und Fristen (§ 21 Abs. 1 VVG: 1 Monat; § 124 BGB: 1/10 Jahre). Use when ein Versicherer auf Anzeigepflicht- oder Obliegenheitsverletzung gestützt Rücktritt, Kündigung oder Leistungsfreiheit erklärt."
+description: "Prüft Rücktritt und Anfechtung wegen Anzeigepflichtverletzung (§§ 19–22 VVG) und Leistungskürzung wegen Obliegenheitsverletzung (§ 28 VVG), inkl. Belehrung und Fristen. Use when die Versicherung wegen falscher Antragsangaben oder Fehlverhaltens nach dem Schaden nicht zahlen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,18 @@ test: ./test.md
 
 Der Skill prüft, ob der Versicherer wirksam Rechtsfolgen aus einer **vorvertraglichen Anzeigepflichtverletzung** (§§ 19 ff. VVG) oder einer **vertraglichen Obliegenheitsverletzung** (§§ 28 ff. VVG) herleiten kann. Die Belehrungspflichten (§ 19 Abs. 5, § 28 Abs. 4 VVG) sind regelmäßig die Sollbruchstelle. Daneben prüft der Skill Fristen (§ 21 Abs. 1 VVG: ein Monat; § 21 Abs. 3 VVG: 5 / 10 Jahre; § 124 BGB: 1 / 10 Jahre) sowie den Kausalitätsgegenbeweis § 28 Abs. 3 VVG und die Quotelung § 28 Abs. 2 Satz 2 VVG.
 
-## Eingaben
+## Zuerst klären
 
-- Versicherungssparte und Versicherungsschein-Nr.
-- Antragsdaten, Antragsfragen im Wortlaut, Antwortverhalten des VN
-- Belehrungstext und drucktechnische Gestaltung (§ 19 Abs. 5, § 28 Abs. 4 VVG)
-- Zeitpunkt der Kenntnis des Versicherers von der Pflichtverletzung
-- Schreiben des Versicherers (Rücktritt / Kündigung / Vertragsanpassung / Anfechtung / Leistungsablehnung)
-- bei Versicherungsfall: Ablauf, Kausalitätsfragen, Verschuldensgrad des VN
+Das Ergebnis hängt vor allem von Wortlaut der Antragsfragen und Belehrung sowie vom Verschuldensgrad ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Antragsfragen im Wortlaut und Antwortverhalten des VN:** nur nach Textform gestellte Fragen begründen eine Anzeigepflicht.
+- **Belehrungstext und drucktechnische Gestaltung (§ 19 Abs. 5, § 28 Abs. 4 VVG):** ohne ordnungsgemäße Belehrung entfallen Rücktritt bzw. Leistungsfreiheit.
+- **Zeitpunkt der Kenntnis des Versicherers und sein Schreiben (Rücktritt / Kündigung / Vertragsanpassung / Anfechtung / Leistungsablehnung):** entscheiden über die Monatsfrist des § 21 Abs. 1 VVG und die Fristen des § 124 BGB.
+- **Bei Versicherungsfall: Ablauf, Kausalität und Verschuldensgrad des VN:** steuern Quotelung und Kausalitätsgegenbeweis nach § 28 VVG.
 
-Researcher liefert VVG-/BGB-Statute, BGH IV. ZS-Rspr. zu Belehrungserfordernis und Quotelung sowie Kommentarstellen (Prölss/Martin, MüKoVVG, BeckOK VVG, Bruck/Möller). Drafter prüft Tatbestand, Belehrung, Frist und Rechtsfolge im Gutachtenstil, entwirft Replik gegen Rücktritt / Kündigung / Leistungsablehnung. Reviewer prüft Fristenkalender (§ 21 VVG, § 124 BGB, §§ 195, 199 BGB), Belehrungsanforderungen und ob die VVG-2008-Rechtslage durchgehalten ist (insb. keine Anwendung des § 6 VVG aF Alles-oder-Nichts).
+Hilfreich, aber nicht entscheidend: Versicherungssparte und Versicherungsschein-Nr., Antragsdaten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

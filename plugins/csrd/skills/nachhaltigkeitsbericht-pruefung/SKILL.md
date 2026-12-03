@@ -1,7 +1,11 @@
 ---
 name: nachhaltigkeitsbericht-pruefung
-description: "Vorbereitung und Durchführung der externen Prüfung der Nachhaltigkeitsberichterstattung nach CSRD-RL (EU) 2022/2464 – Prüferbestellung, Prüfungsumfang (limited assurance), ESRS-Konformität und Verbindung zum Lagebericht (§ 289b HGB). Use when ein CSRD-pflichtiges Unternehmen die Prüfung seines Nachhaltigkeitsberichts beauftragt oder den Prüfungsumfang klären muss."
+description: "Bereitet die externe Prüfung des Nachhaltigkeitsberichts nach CSRD-RL (EU) 2022/2464 vor: Prüferbestellung, limited assurance, ESRS-Konformität, Lageberichtsbezug (§ 289b HGB). Use when wir den Prüfer für den Nachhaltigkeitsbericht beauftragen oder den Prüfungsumfang klären müssen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -21,17 +25,17 @@ Die CSRD führt erstmals eine **verpflichtende externe Prüfung** der Nachhaltig
 > - **ESRS-Überarbeitung läuft noch** — Prüfungsgegenstand und Datenpunktumfang stehen nicht abschließend fest `[unverifiziert - prüfen]`.
 > - **Deutschland:** Das **CSRD-Umsetzungsgesetz** ist weiterhin nicht in Kraft (Regierungsentwurf 03.09.2025, Anhörung im Rechtsausschuss 13.04.2026); **§ 324i HGB-E** ist Entwurfsrecht `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Entwurf des Nachhaltigkeitsberichts (Lageberichtsabschnitt)
-- Wesentlichkeitsanalyse mit Methodik und Schwellenwert-Begründung
-- ESRS-Datenpunkte mit Datenherkunft und Kontrollen
-- Bisheriger Abschlussprüfer / Prüfungsausschuss-Beschluss
-- Vorjahres-Prüfungsvermerk (falls vorhanden)
+Das Ergebnis hängt zuerst daran, ob nach RL (EU) 2026/470 überhaupt noch eine Prüfungspflicht besteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Größenmerkmale:** fällt das Unternehmen aus dem CSRD-Anwendungsbereich, entfällt die Prüfungspflicht.
+- **Wesentlichkeitsanalyse mit Methodik:** sie ist der häufigste Prüfungsschwerpunkt und bestimmt, welche Angaben geprüft werden.
+- **Prüferbestellung:** Bestellung und Unabhängigkeit entscheiden, ob der Vermerk wirksam erteilt werden kann.
 
-Ein **Bestellungs-Agent** klärt die Prüferbestellung und Unabhängigkeit (Abschlussprüfer, anderer Wirtschaftsprüfer oder unabhängiger Erbringer von Bestätigungsleistungen). Ein **Scoping-Agent** legt den **Prüfungsumfang** fest: Prozess der Wesentlichkeitsanalyse, ESRS-Angaben, Digital-Tagging, Konformität mit den ESRS. Ein **Evidenz-Agent** prüft die **ESRS-Konformität** der einzelnen Datenpunkte gegen die zugrunde liegenden Nachweise und Kontrollen. Ein **Vermerks-Agent** formuliert den Prüfungsvermerk (limited assurance) und kennzeichnet jede ungeklärte Rechts- oder Datumsfrage mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: Berichtsentwurf (Lageberichtsabschnitt), ESRS-Datenpunkte mit Datenherkunft und Kontrollen, Vorjahres-Prüfungsvermerk.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

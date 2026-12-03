@@ -1,6 +1,6 @@
 ---
 name: lieferbedingungen-adsp
-description: "Prüfung von Einbeziehung und Inhalt der Allgemeinen Deutschen Spediteurbedingungen (ADSp 2017) – Geltungsbereich Ziff. 2, Beauftragung Ziff. 6, Pfandrecht Ziff. 19, Haftungsbegrenzung Ziff. 23, Lagerhaltung Ziff. 24, Aufrechnungsverbot Ziff. 27. AGB-Kontrolle §§ 305 ff. BGB und § 449 HGB. Use when ein Speditionsvertrag oder Lagervertrag ADSp 2017 in Bezug nimmt und Wirksamkeit/Reichweite zu prüfen sind."
+description: "Prüft, ob die ADSp 2017 wirksam in einen Speditions- oder Lagervertrag einbezogen sind und ob einzelne Klauseln (Haftung Ziff. 23, Pfandrecht, Aufrechnungsverbot) der AGB-Kontrolle und § 449 HGB standhalten. Use when sich ein Spediteur oder Lagerhalter im Streit auf die ADSp beruft."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,18 +21,17 @@ Der Skill prüft, ob die Allgemeinen Deutschen Spediteurbedingungen 2017 (ADSp 2
 
 Die ADSp 2017 sind **AGB der Spediteurseite** (gemeinsam empfohlen vom Bundesverband Spedition und Logistik DSLV mit Verbänden der verladenden Wirtschaft – BDI, BGA, DIHK, HDE) und **kein Gesetz**. Sie gelten nur, soweit vertraglich einbezogen.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp (Speditionsvertrag § 453 HGB; Lagervertrag § 467 HGB; Frachtvertrag mit Selbsteintritt § 458 HGB)
-- Position des Mandanten (Spediteur, Versender/Auftraggeber, Empfänger, Versicherer)
-- B2B oder B2C?
-- Form und Zeitpunkt der ADSp-Bezugnahme (Auftragsbestätigung, Vertragsformular, Rahmenvertrag, kaufmännisches Bestätigungsschreiben, AGB-Aushang, E-Mail-Footer-Verweis)
-- Konkrete Streitklausel (Ziff. 23 Haftung / Ziff. 24 Lager / Ziff. 19 Pfandrecht / Ziff. 27 Aufrechnungsverbot / sonst)
-- Streitwert, Bruttogewicht der Sendung, Versicherung Spediteur, Vorhandensein abweichender Individualabreden (Ziff. 2.2 ADSp – Vorrang)
+Das Ergebnis hängt vor allem davon ab, wie und wem gegenüber die ADSp einbezogen wurden und um welche Klausel gestritten wird. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **B2B oder B2C:** gegenüber Verbrauchern gelten § 305 II BGB und die strengeren Klauselverbote der §§ 308, 309 BGB, im B2B die erleichterte Einbeziehung.
+- **Form und Zeitpunkt der ADSp-Bezugnahme (Auftragsbestätigung, Vertragsformular, Rahmenvertrag, kaufmännisches Bestätigungsschreiben, AGB-Aushang, E-Mail-Footer-Verweis):** entscheiden über die Einbeziehung.
+- **Konkrete Streitklausel (Ziff. 23 Haftung / Ziff. 24 Lager / Ziff. 19 Pfandrecht / Ziff. 27 Aufrechnungsverbot / sonst) und abweichende Individualabreden (Ziff. 2.2 ADSp, Vorrang):** bestimmen den Maßstab der Inhaltskontrolle.
 
-Researcher liefert ADSp-Volltext, BGB-Statute zur AGB-Kontrolle, § 449 HGB und Rechtsprechung zur ADSp-Inhaltskontrolle (BGH I. ZS) sowie Kommentar-Belegstellen (Koller, MüKoHGB, Schmidt/Bahnsen "ADSp 2017"). Drafter prüft im Gutachtenstil Einbeziehung → Inhaltskontrolle → Reichweite. Reviewer prüft Einbeziehungsvoraussetzungen (§ 305 II BGB bei Verbraucher / § 449 II HGB bei Unternehmer) und § 307-Vereinbarkeit mit den HGB-Wertungen.
+Hilfreich, aber nicht entscheidend: Vertragstyp (Speditionsvertrag § 453 HGB, Lagervertrag § 467 HGB, Frachtvertrag mit Selbsteintritt § 458 HGB), Position des Mandanten (Spediteur, Versender/Auftraggeber, Empfänger, Versicherer), Streitwert, Bruttogewicht der Sendung, Versicherung des Spediteurs.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

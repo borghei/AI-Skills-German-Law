@@ -1,6 +1,6 @@
 ---
 name: kostenfestsetzung-erstattung
-description: "Kostenerstattung im Zivilprozess – Kostengrundentscheidung §§ 91 bis 101 ZPO einschließlich Erledigung § 91a ZPO, Teilunterliegen § 92 ZPO und sofortigem Anerkenntnis § 93 ZPO, Notwendigkeit der Kosten § 91 Abs. 1 ZPO, Reisekosten und mehrere Anwälte, Kostenfestsetzungsverfahren §§ 103 bis 107 ZPO, Erinnerung und sofortige Beschwerde § 104 Abs. 3 ZPO, Kostenausgleichung § 106 ZPO sowie Streitwertbeschwerde § 68 GKG, mit deterministischer Gegenrechnung über scripts/legal_calc. Use when ein Kostenfestsetzungsantrag zu stellen, eine gegnerische Kostenrechnung zu prüfen oder ein Festsetzungsbeschluss anzugreifen ist."
+description: "Kostenerstattung im Zivilprozess: Kostengrundentscheidung (§§ 91–101 ZPO), Notwendigkeit der Kosten, Kostenfestsetzung und Rechtsbehelfe (§§ 103–107 ZPO), Ausgleichung bei Quote (§ 106 ZPO). Use when nach einem Urteil oder Vergleich Kosten festgesetzt, beantragt oder angegriffen werden sollen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Die Kostenerstattung läuft in zwei streng getrennten Stufen ab: Das Prozessgericht entscheidet **dem Grunde nach**, wer die Kosten trägt; der Rechtspfleger setzt **der Höhe nach** fest, welche Beträge erstattungsfähig sind. Wer beide Ebenen vermengt, verliert im Festsetzungsverfahren mit Einwänden, die in die Kostengrundentscheidung gehört hätten. Dieser Skill erstellt den Kostenfestsetzungsantrag, prüft eine gegnerische Aufstellung auf Notwendigkeit und benennt den richtigen Rechtsbehelf.
 
-## Eingaben
+## Zuerst klären
 
-- Kostengrundentscheidung: Tenor im Wortlaut, Datum, Rechtskraft oder vorläufige Vollstreckbarkeit
-- Festgesetzter Streitwert (§ 63 GKG) und ob dagegen vorgegangen wird
-- Eigene und gegnerische Kostenpositionen mit VV-Nummern
-- Sitz der Partei und des Prozessbevollmächtigten (Reisekostenfrage)
-- Anwaltswechsel, Verkehrsanwalt, Terminsvertreter im Verfahren?
-- Vorsteuerabzugsberechtigung der erstattungsberechtigten Partei
-- Bei Quotelung: die genauen Quoten für die Ausgleichung nach § 106 ZPO
+Das Ergebnis hängt an Tenor und Quote der Kostengrundentscheidung und an der Erstattungsfähigkeit der einzelnen Positionen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Kostengrundentscheidung im Wortlaut:** sie ist Grundlage und Grenze jeder Festsetzung; Fristen laufen ab Zustellung.
+- **Festgesetzter Streitwert:** ein angreifbarer Wert nach § 63 GKG ändert alle Gebühren.
+- **Kostenpositionen beider Seiten mit VV-Nummern:** nur notwendige Kosten nach § 91 Abs. 1 ZPO sind erstattungsfähig.
+- **Quoten:** sie bestimmen die Ausgleichung nach § 106 ZPO.
 
-Der **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet den Kostentenor der einschlägigen Norm zu (§§ 91 bis 101 ZPO) und belegt die Erstattungsfähigkeit der einzelnen Positionen. Der **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt den Kostenfestsetzungsantrag nebst Aufstellung und Erklärung zum Vorsteuerabzug. Der **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Fristen der Rechtsbehelfe, Beschwerdewert und die Übereinstimmung von Tenor und Quote.
+Hilfreich, aber nicht entscheidend: Sitz von Partei und Anwalt (Reisekosten), Anwaltswechsel, Verkehrsanwalt oder Terminsvertreter, Vorsteuerabzugsberechtigung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

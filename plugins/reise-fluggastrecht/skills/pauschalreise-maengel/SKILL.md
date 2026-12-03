@@ -1,6 +1,6 @@
 ---
 name: pauschalreise-maengel
-description: "Mängelrechte des Reisenden bei einer Pauschalreise – Pauschalreisevertrag § 651a BGB, Reisemangel § 651i BGB, Abhilfe § 651k BGB, Minderung § 651m BGB, Kündigung § 651l BGB, Schadensersatz § 651n BGB einschließlich entgangener Urlaubsfreude nach § 651n Abs. 2 BGB, Abhilfeverlangen und Anzeigeobliegenheit § 651o BGB, Frankfurter Tabelle als bloße Orientierung, Verjährung § 651j BGB. Use when ein Reisender während oder nach einer Pauschalreise Mängel geltend macht und Minderung, Kündigung und Schadensersatz gegen den Reiseveranstalter beziffert werden sollen."
+description: "Mängelrechte bei der Pauschalreise: Reisemangel (§ 651i BGB), Mängelanzeige (§ 651o BGB), Minderung (§ 651m BGB), Kündigung, Schadensersatz und entgangene Urlaubsfreude (§ 651n BGB), Verjährung. Use when ein Reisender während oder nach einer Pauschalreise Geld zurück oder Entschädigung will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Der Skill prüft die Mängelrechte des Reisenden nach Reiseantritt und beziffert sie. Er erzwingt die beiden Obliegenheiten, an denen die meisten Ansprüche scheitern — **Mängelanzeige** und **Abhilfeverlangen** — und trennt sauber zwischen der gesetzlichen Rechtsfolge (§ 651m BGB) und den in der Praxis herangezogenen Tabellenwerten, die keinerlei Bindungswirkung haben.
 
-## Eingaben
+## Zuerst klären
 
-- Reiseveranstalter, Buchungsnummer, Reisezeitraum, Gesamtreisepreis
-- Leistungsbeschreibung aus Katalog, Buchungsbestätigung und vorvertraglicher Information
-- Mängelbeschreibung je Position mit Beginn, Ende und Beweismitteln (Fotos, Zeugen, Mängelprotokoll)
-- Zeitpunkt und Form der Mängelanzeige, Adressat (Reiseleitung, Notrufnummer, Veranstalter)
-- Reaktion des Veranstalters, angebotene Abhilfe, Ersatzleistungen
-- Etwaige Kündigung mit Datum und Rückreisekosten
-- Nutzlose Aufwendungen und immaterielle Beeinträchtigung
-- Vertraglich vereinbartes Reiseende (für die Verjährung)
+Das Ergebnis hängt an der Leistungsbeschreibung, an den einzelnen Mängeln und daran, ob sie rechtzeitig angezeigt wurden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Leistungsbeschreibung:** nur Abweichungen von Katalog, Bestätigung und vorvertraglicher Information sind Reisemängel.
+- **Mängel je Position mit Dauer und Beweismitteln:** sie tragen die Minderungsquote.
+- **Zeitpunkt, Form und Adressat der Mängelanzeige:** ohne Anzeige entfallen nach § 651o BGB Minderung und Schadensersatz.
+- **Vertragliches Reiseende:** ab ihm läuft die Verjährung nach § 651j BGB.
 
-Ein Researcher ordnet den Vertrag als Pauschalreisevertrag ein, bestimmt den Veranstalter und sammelt Normen, EuGH- und BGH-Rechtsprechung sowie Kommentarstellen. Ein Drafter subsumiert jede Mangelposition unter § 651i Abs. 2 BGB, prüft Anzeige und Abhilfeverlangen, berechnet die Minderung tageweise und entwirft Mängelanzeige und Forderungsschreiben. Ein Reviewer kontrolliert die Verjährung nach § 651j BGB, die Kennzeichnung von Tabellenwerten als bloße Orientierung sowie jede Fundstelle und markiert Unbestätigtes mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: Veranstalter, Buchungsnummer, Reisezeitraum und Gesamtpreis, Reaktion und Abhilfe des Veranstalters, Kündigung mit Rückreisekosten, nutzlose Aufwendungen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

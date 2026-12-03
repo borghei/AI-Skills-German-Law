@@ -1,6 +1,6 @@
 ---
 name: patentverletzung-klage
-description: "Klageschrift-Gerüst für eine Patentverletzung nach §§ 9, 10, 14, 139–142a PatG inkl. Düsseldorfer Praxis – Schutzbereichsbestimmung mit Merkmalsgliederung und Äquivalenzlehre, Anspruchskatalog mit dreifacher Schadensberechnung, Wahl zwischen LG-Patentstreitkammer und UPC. Use when ein Patentinhaber eine Verletzung verfolgen will oder ein Beklagter Klageerwiderung vorbereiten muss."
+description: "Baut eine Patentverletzungsklage nach §§ 9, 10, 139 ff. PatG auf: Merkmalsgliederung, wortsinngemäße und äquivalente Verletzung, Ansprüche mit dreifacher Schadensberechnung, LG oder UPC. Use when ein Patentinhaber gegen einen Nachahmer klagen will oder ein Beklagter die Erwiderung vorbereitet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill strukturiert die Patentverletzungsklage nach dem Düsseldorfer Modell: Schutzrechtsbestand → Merkmalsgliederung des Hauptanspruchs → Verletzungstatbestand (Wortlaut / Äquivalenz) → Anspruchskatalog § 139 ff. PatG. Er adressiert zugleich die strategische Forumswahl (LG mit Patentstreitkammer vs. Einheitliches Patentgericht UPC bei EP-Bündelpatenten ohne Opt-out) und die Verjährung § 141 PatG.
 
-## Eingaben
+## Zuerst klären
 
-- Schutzrecht (DE-Patent / EP-validiert / Einheitspatent / Gebrauchsmuster) mit Veröffentlichungs-/Erteilungsdaten
-- Patentanspruch (Hauptanspruch + relevante Unteransprüche)
-- angegriffene Ausführungsform (technische Beschreibung der Verletzungshandlung)
-- Verletzungszeitraum (erste Kenntnis, fortlaufende Handlungen, Geltungsbereich)
-- bekannte Stand-der-Technik / Nichtigkeitsangriffe
-- UPC-Opt-out-Status (bei EP-Bündelpatent)
-- bei SEPs: FRAND-Korrespondenz mit Beklagtem (Querverweis kartellrecht)
+Das Ergebnis hängt vor allem vom Wortlaut des Patentanspruchs im Vergleich zur angegriffenen Ausführungsform ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Patentanspruch (Hauptanspruch und relevante Unteransprüche) und angegriffene Ausführungsform:** tragen Merkmalsgliederung und die Prüfung wortsinngemäßer oder äquivalenter Verletzung.
+- **Schutzrecht (DE-Patent / EP-validiert / Einheitspatent / Gebrauchsmuster) mit Veröffentlichungs- und Erteilungsdaten sowie UPC-Opt-out-Status:** entscheiden über Rechtsbestand und Forum (LG-Patentstreitkammer oder UPC).
+- **Verletzungszeitraum (erste Kenntnis, fortlaufende Handlungen, Geltungsbereich):** bestimmt Schadensersatzzeitraum und Verjährung nach § 141 PatG.
 
-Researcher liefert PatG- und EPÜ-Statute, BGH-X-ZS-Rspr. (insbesondere zu Schutzbereich und Äquivalenz), OLG-Düsseldorf-Serie sowie Kommentarstellen aus Benkard, Kühnen, Mes. Drafter erstellt das Klageschrift-Gerüst inkl. Merkmalsgliederung, Verletzungsbegründung und Anspruchskatalog mit dreifacher Schadensberechnung. Reviewer prüft Verjährung § 141 PatG, Forumwahl, UPC-Opt-out-Status und Sachkundigenvertretung § 143 PatG.
+Hilfreich, aber nicht entscheidend: bekannter Stand der Technik bzw. Nichtigkeitsangriffe, bei SEPs die FRAND-Korrespondenz mit dem Beklagten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

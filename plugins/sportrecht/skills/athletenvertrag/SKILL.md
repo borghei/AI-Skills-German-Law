@@ -1,6 +1,6 @@
 ---
 name: athletenvertrag
-description: "Entwurf und AGB-Kontrolle von Athleten-, Spielerarbeits-, Förderungs-, Sponsoring- und Vermarktungsverträgen – §§ 305 ff. BGB Inhaltskontrolle, § 611a BGB / TzBfG Befristung, KUG §§ 22, 23 Bildnisrechte, § 1 GWB / Art. 101 AEUV Loyalty-/Exklusivklauseln (Bosman/Diarra-Linie), Doping-Klauseln und Bonusrückzahlung, DSGVO Art. 9 Gesundheits- und Trainingsdaten. Use when ein Athleten- oder Spielerarbeitsvertrag, Sponsoringvertrag, Förder- oder Vermarktungsvertrag entworfen, geprüft oder verhandelt werden soll."
+description: "Entwirft und prüft Athleten-, Spieler-, Sponsoring- und Vermarktungsverträge: AGB-Kontrolle (§§ 305 ff. BGB), Befristung, Bildrechte (§§ 22, 23 KUG), Exklusivität (§ 1 GWB), Doping-Klauseln. Use when ein Sportler, Verein, Sponsor oder Agent einen Vertrag aufsetzen, prüfen oder nachverhandeln will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,21 +19,17 @@ test: ./test.md
 
 Der Skill entwirft Athleten- und Spielerverträge oder prüft fremde Entwürfe gegen die einschlägigen zivil-, arbeits-, persönlichkeits-, kartell- und datenschutzrechtlichen Maßstäbe. Er liefert modulare Klauselbausteine und eine Inhaltskontrolle nach §§ 305 ff. BGB, weil Athleten- und Sponsoringverträge regelmäßig **AGB des Verbands, Vereins oder Ausrüsters** sind.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp: Vereinsmitgliedschaft, Spielerarbeitsvertrag, Athletenförder-/Sponsoringvertrag, Vermarktungsvertrag, Ausrüstervertrag
-- Parteien (Athletin Profi/Amateur, Verein/Verband, Sponsor, Agentur)
-- Laufzeit (Befristung TzBfG / unbefristet), Ausstiegsoptionen
-- Vergütungsstruktur (Grundgehalt, Bonus, Sachleistungen, Bildrechtevergütung)
-- Exklusivität / Loyalität / Wettbewerbsverbot
-- Vermarktungs- und Bildrechte (KUG §§ 22, 23)
-- Doping- und Sanktionsklauseln
-- Datenverarbeitung (DSGVO Art. 9 – Gesundheits-, Trainings-, Biometrie-Daten)
-- nationale / EU-Bezüge (Bosman, Diarra; Ausbildungsentschädigung)
+Das Ergebnis hängt vor allem vom Vertragstyp und von der Stellung der Athletin ab, denn danach richten sich Arbeitsrecht, AGB-Maßstab und Kartellrecht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertragstyp (Vereinsmitgliedschaft, Spielerarbeitsvertrag, Athletenförder-/Sponsoringvertrag, Vermarktungsvertrag, Ausrüstervertrag) und Parteien (Athletin Profi/Amateur, Verein/Verband, Sponsor, Agentur):** bestimmen das anwendbare Recht und den Prüfungsmaßstab.
+- **Laufzeit (Befristung TzBfG / unbefristet) und Ausstiegsoptionen:** entscheiden, ob die Befristung trägt.
+- **Exklusivität, Loyalität und Wettbewerbsverbot:** werden an § 1 GWB / Art. 101 AEUV und der Bosman/Diarra-Linie gemessen.
 
-Researcher liefert §§ 305–310 BGB, § 611a BGB, TzBfG, KUG, GWB, AEUV-Statute sowie BAG-, BGH- und EuGH-Rechtsprechung (Bosman, Meca-Medina, Diarra `[unverifiziert]`) und Standardliteratur (Holla, Vieweg/Steinbach Kapitel Spielervertrag; MüKoBGB §§ 305 ff.). Drafter erstellt den Vertragsentwurf mit Klauselbausteinen + Klauselkommentar in Fußnoten. Reviewer prüft AGB-Inhaltskontrolle, Klauselverbote §§ 308, 309 BGB, KUG-Konformität, kartellrechtliche Grenzen, DSGVO Art. 9, Schiedsklausel-Wirksamkeit (Pechstein-Linie).
+Hilfreich, aber nicht entscheidend: Vergütungsstruktur (Grundgehalt, Bonus, Sachleistungen, Bildrechtevergütung), Vermarktungs- und Bildrechte (KUG §§ 22, 23), Doping- und Sanktionsklauseln, Datenverarbeitung (DSGVO Art. 9 – Gesundheits-, Trainings-, Biometrie-Daten), nationale / EU-Bezüge (Ausbildungsentschädigung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

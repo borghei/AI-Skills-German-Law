@@ -1,6 +1,6 @@
 ---
 name: handelsvertretervertrag
-description: "Entwurf und Prüfung eines Handelsvertretervertrags nach §§ 84 ff. HGB inkl. Abgrenzung zu Vertragshändler/Kommissionsagent/Franchisenehmer, Provisionsregelung §§ 87 ff. HGB, Kündigung § 89 HGB, Ausgleichsanspruch § 89b HGB und nachvertragliches Wettbewerbsverbot § 90a HGB. Use when ein Unternehmer einen Vertriebsvertrag aufsetzt, ein Handelsvertreter seinen Ausgleichsanspruch beziffert oder die Beendigung eines Vertragsverhältnisses ansteht."
+description: "Entwirft und prüft Handelsvertreterverträge nach §§ 84 ff. HGB: Vertriebsform, Provision, Kündigung, Ausgleichsanspruch (§ 89b HGB), Wettbewerbsverbot (§ 90a HGB). Use when ein Vertriebsvertrag aufgesetzt wird, ein Handelsvertreter seinen Ausgleich beziffern will oder ein Vertretervertrag endet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill unterstützt beim **Entwurf** und der **Prüfung** eines Handelsvertretervertrags nach §§ 84 ff. HGB. Schwerpunkt sind die typischen Streitpunkte: Abgrenzung zu anderen Vertriebsformen, Provisionsanspruch (Stamm-, Folge-, Bezirksprovision), Kündigung mit gestaffelten Fristen, **Ausgleichsanspruch § 89b HGB** (Berechnung, Höchstgrenze, Ausschlussgründe, Ausschlussfrist) sowie das nachvertragliche Wettbewerbsverbot § 90a HGB mit Karenzentschädigung. Bezug zur Handelsvertreter-Richtlinie 86/653/EWG wird berücksichtigt.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsparteien (Unternehmer / Handelsvertreter, Rechtsform, Niederlassungen)
-- Vertragsgegenstand (Produktportfolio, geografisches Gebiet, Branche)
-- gewollte Vertriebsform (Handelsvertreter / Vertragshändler / Kommissionsagent / Franchise)
-- Provisionsmodell (Satz, Bemessungsgrundlage, Bezirksvertretung ja/nein, Folgeprovisionen)
-- Vertragsdauer und Beendigungsabsicht (ordentliche/außerordentliche Kündigung, Eigen-/Fremdkündigung)
-- bei § 89b-Berechnung: Provisionseinnahmen der letzten 5 Jahre, Anteil Neukunden, Anteil intensivierte Altkunden, Abwanderungsquote
-- Auslandsbezug (EU/Nicht-EU; Rechtswahl)
+Das Ergebnis hängt vor allem von der gewollten Vertriebsform und, bei Beendigung, von der Provisionshistorie ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gewollte Vertriebsform (Handelsvertreter / Vertragshändler / Kommissionsagent / Franchise):** entscheidet, ob §§ 84 ff. HGB direkt oder nur analog gelten, etwa beim Ausgleichsanspruch.
+- **Vertragsdauer und Beendigungsabsicht (ordentliche/außerordentliche Kündigung, Eigen- oder Fremdkündigung):** bestimmt Kündigungsfristen und ob der Ausgleich nach § 89b III HGB ausgeschlossen ist.
+- **Für die § 89b-Berechnung: Provisionseinnahmen der letzten 5 Jahre, Anteil Neukunden und intensivierter Altkunden, Abwanderungsquote:** ohne diese Zahlen lässt sich der Ausgleich nur schätzen.
+- **Auslandsbezug (EU/Nicht-EU; Rechtswahl):** bestimmt das anwendbare Recht und ob vom zwingenden Handelsvertreterrecht abgewichen werden kann.
 
-Researcher liefert §§ 84–92c HGB, EU-RL 86/653/EWG, BGH-Rspr. zur § 89b-Berechnung, EuGH-Linie (Ingmar, Turgay Semen, Quenon) und Standardkommentare (Hopt, Emde, MüKoHGB, Röhricht/Graf von Westphalen). Drafter erstellt den Vertragsentwurf bzw. das Memo mit § 89b-Berechnung in fünf Stufen. Reviewer prüft Unabdingbarkeit, Ausschlussfristen, AGB-Kontrolle und Karenzentschädigung.
+Hilfreich, aber nicht entscheidend: Vertragsparteien (Rechtsform, Niederlassungen), Vertragsgegenstand (Produktportfolio, Gebiet, Branche), Provisionsmodell (Satz, Bemessungsgrundlage, Bezirksvertretung, Folgeprovisionen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

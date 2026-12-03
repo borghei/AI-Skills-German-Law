@@ -1,7 +1,11 @@
 ---
 name: agb-kontrolle
-description: "Inhaltskontrolle Allgemeiner Geschäftsbedingungen nach §§ 305–310 BGB – Einbeziehung (§ 305), überraschende Klauseln (§ 305c), Klauselverbote ohne Wertung (§ 309) und mit Wertung (§ 308), Generalklausel (§ 307), Anwendung im B2B-Verkehr (§ 310). Use when ein Vertragstext auf AGB-Wirksamkeit zu prüfen ist oder eine neue Klausel entworfen wird."
+description: "Prüft Vertragsklauseln in der AGB-Kontrolle: Einbeziehung und überraschende Klauseln (§§ 305, 305c BGB), Klauselverbote (§§ 308, 309 BGB), Generalklausel (§ 307 BGB), B2B (§ 310 BGB). Use when Geschäftsbedingungen, ein Vertragsmuster oder einzelne Klauseln auf Wirksamkeit geprüft werden sollen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -13,14 +17,19 @@ test: ./test.md
 
 ## Zweck
 
-AGB-Kontrolle ist Pflichtschritt jeder Vertragsprüfung in Deutschland. Standardvorlagen aus dem Internet halten häufig die §§ 307–309 BGB nicht ein. Dieser Skill liefert eine strukturierte Klauselprüfung mit Bezug auf BGH-Rechtsprechung und Standardkommentare.
+AGB-Kontrolle ist Pflichtschritt jeder Vertragsprüfung in Deutschland. Standardvorlagen aus dem Internet halten häufig die §§ 307–309 BGB nicht ein.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsvorlage (B2C / B2B / gemischt)
-- Branche (Onlineshop, IT-Dienstleistung, Mietvertrag, Beratung)
-- Verhandlungssituation (vorformuliert vs. ausgehandelt — § 305 Abs. 1 S. 3 BGB)
-- Klauseln, die fokussiert geprüft werden sollen (Haftungsbegrenzung, Gewährleistung, AGB-Änderung, Laufzeit, Verzugszinsen, salvatorische Klausel)
+Der Prüfungsmaßstab hängt davon ab, ob überhaupt AGB vorliegen und ob ein Verbraucher beteiligt ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Verhandlungssituation (vorformuliert vs. ausgehandelt — § 305 Abs. 1 S. 3 BGB):** im Einzelnen ausgehandelte Klauseln unterliegen keiner AGB-Kontrolle.
+- **Vertragsvorlage (B2C / B2B / gemischt):** gegenüber Unternehmern gelten §§ 308, 309 BGB nur über § 307 BGB (§ 310 Abs. 1 BGB).
+- **Klauseln, die fokussiert geprüft werden sollen:** Haftungsbegrenzung, Gewährleistung, AGB-Änderung, Laufzeit, Verzugszinsen, salvatorische Klausel haben je eigene Klauselverbote.
+
+Hilfreich, aber nicht entscheidend: Branche (Onlineshop, IT-Dienstleistung, Mietvertrag, Beratung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

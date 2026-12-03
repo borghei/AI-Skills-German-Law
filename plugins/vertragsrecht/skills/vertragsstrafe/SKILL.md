@@ -1,6 +1,6 @@
 ---
 name: vertragsstrafe
-description: "Gestaltung und Prüfung von Vertragsstrafeklauseln nach §§ 339–345 BGB – Verwirkung § 339 BGB, Strafe für Nichterfüllung § 340 BGB und für nicht gehörige Erfüllung § 341 BGB mit Vorbehaltserfordernis, Herabsetzung durch das Gericht § 343 BGB und deren Ausschluss für Kaufleute § 348 HGB, AGB-Grenzen nach § 309 Nr. 6 BGB und § 307 BGB sowie die Ermessensstrafe nach Hamburger Brauch. Use when eine Vertragsstrafe vereinbart, verwirkt oder auf Wirksamkeit und Höhe geprüft werden soll."
+description: "Gestaltet und prüft Vertragsstrafeklauseln (§§ 339–345 BGB): Verwirkung, Vorbehalt bei Annahme (§ 341 Abs. 3 BGB), Herabsetzung (§ 343 BGB, § 348 HGB), AGB-Grenzen und Hamburger Brauch. Use when eine Vertragsstrafe vereinbart, verwirkt, eingefordert oder als überhöht angegriffen wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Die Vertragsstrafe erfüllt zwei Funktionen zugleich: Sie übt **Erfüllungsdruck** aus und erleichtert die **Schadensliquidation** ohne Einzelnachweis. Beides macht sie in AGB angreifbar. Dieser Skill prüft Verwirkung, Höhe und Wirksamkeit einer Vertragsstrafeklausel und liefert Klauselbausteine, die der Inhaltskontrolle standhalten — einschließlich der Ermessensstrafe nach **Hamburger Brauch**, die in Unterlassungserklärungen der Standardweg ist.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragstyp und Parteirollen (B2C, B2B, beiderseitiges Handelsgeschäft)
-- Gesicherte Pflicht: Fertigstellungstermin, Wettbewerbsverbot, Geheimhaltung, Unterlassung, Abnahmepflicht
-- Klauselwortlaut (Auslöser, Höhe, Obergrenze, Verschuldenserfordernis, Anrechnungsregel)
-- Vorformuliert (AGB, §§ 305 ff. BGB) oder individuell ausgehandelt (§ 305 Abs. 1 S. 3 BGB)
-- Bei bereits eingetretenem Verstoß: Datum, Dauer, Anzahl der Verstöße, Verschulden, entstandener Schaden
-- Wurde die Leistung angenommen? Wurde der Vorbehalt nach § 341 Abs. 3 BGB erklärt?
+Ob die Strafe verlangt werden kann, hängt an AGB-Charakter, Parteirollen und, bei Verzug, am Vorbehalt bei Annahme. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorformuliert (AGB, §§ 305 ff. BGB) oder individuell ausgehandelt (§ 305 Abs. 1 S. 3 BGB):** AGB-Strafen ohne Obergrenze oder verschuldensunabhängig sind regelmäßig unwirksam.
+- **Vertragstyp und Parteirollen (B2C, B2B, beiderseitiges Handelsgeschäft):** unter Kaufleuten scheidet die Herabsetzung nach § 348 HGB aus.
+- **Wurde die Leistung angenommen? Wurde der Vorbehalt nach § 341 Abs. 3 BGB erklärt?** ohne Vorbehalt bei Annahme ist die Strafe für nicht gehörige Erfüllung verloren.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert die Statute mit URL, die AGB-rechtlichen Maßstäbe und Kommentarstellen zu Angemessenheitsgrenzen.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Wirksamkeit → Verwirkung → Vorbehalt → Höhe → Herabsetzung und entwirft die Klausel bzw. das Zahlungsverlangen.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft AGB-Kontrolle, Obergrenzen, Verschuldenserfordernis und den Vorbehalt bei Annahme.
+Hilfreich, aber nicht entscheidend: gesicherte Pflicht (Fertigstellungstermin, Wettbewerbsverbot, Geheimhaltung, Unterlassung, Abnahmepflicht), Klauselwortlaut (Auslöser, Höhe, Obergrenze, Verschuldenserfordernis, Anrechnungsregel), bei bereits eingetretenem Verstoß Datum, Dauer, Anzahl der Verstöße, Verschulden, entstandener Schaden.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

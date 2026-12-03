@@ -1,6 +1,6 @@
 ---
 name: vob-werkvertrag-mangelpruefung
-description: "Mängelprüfung am Bauwerk: Vertragsregime klären (BGB-Werkvertrag §§ 631 ff., Bauvertrag §§ 650a ff., Verbraucherbauvertrag §§ 650i ff. vs. VOB/B), Abnahme § 640 BGB und ihre Wirkungen, Mängelrechte § 634 BGB in gesetzlicher Reihenfolge, Verjährung § 634a BGB (5/2 Jahre); bei VOB/B die AGB-Inhaltskontrolle der „im Ganzen"-Privilegierung. Use when ein Bauherr oder Auftragnehmer nach Abnahme über Mängel streitet, eine Mängelrüge formuliert werden soll, oder die Wirksamkeit einer VOB/B-Klausel zur Verjährung / Sicherheit / Zahlung geprüft wird."
+description: "Prüft Baumängelrechte: BGB-Bauvertrag oder VOB/B, Abnahme (§ 640 BGB), Rechte aus § 634 BGB, Verjährung (§ 634a BGB), AGB-Kontrolle der VOB/B. Use when nach der Abnahme über Baumängel gestritten wird, eine Mängelrüge zu schreiben ist oder eine VOB/B-Klausel wackelt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,17 @@ test: ./test.md
 
 Der Skill prüft Mängelansprüche aus einem Bauvertrag und ordnet sie systematisch dem zutreffenden Vertragsregime zu. Er erzwingt vorab die Klärung, ob die VOB/B **im Ganzen** wirksam einbezogen ist – andernfalls greifen §§ 305 ff. BGB. Anschließend werden Abnahme, Mängelrechte des § 634 BGB in gesetzlicher Reihenfolge und die Verjährung nach § 634a BGB bzw. § 13 Nr. 4 VOB/B geprüft.
 
-## Eingaben
+## Zuerst klären
 
-- Parteien (Verbraucher? Unternehmer? Bauträger?)
-- Vertragstext / -typ (BGB-Werkvertrag, Bauvertrag, Verbraucherbauvertrag, Architektenvertrag)
-- Ob und wie die VOB/B einbezogen wurde (Verweisklausel? Übergabe? individuelle Abweichungen?)
-- Datum / Form der Abnahme (förmlich, konkludent, fiktiv § 640 II BGB)
-- Konkrete Mängel (Datum der Feststellung, Symptom, vermutete Ursache, Beweismittel)
-- Bisherige Mängelrügen, Fristsetzungen, Selbstvornahme
-- Sicherheiten (Bauhandwerkersicherheit § 650f BGB; Mängelsicherheit)
+Das Ergebnis hängt vor allem vom Vertragsregime und vom Zeitpunkt der Abnahme ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Parteien und Vertragstyp (Verbraucher, Unternehmer, Bauträger; Werkvertrag, Bauvertrag, Verbraucherbauvertrag, Architektenvertrag):** bestimmen, welche Vorschriften gelten und ob die VOB/B überhaupt privilegiert sein kann.
+- **Einbeziehung der VOB/B (Verweisklausel, Übergabe, individuelle Abweichungen):** entscheidet, ob die VOB/B „im Ganzen" vereinbart ist oder jede Klausel der AGB-Inhaltskontrolle unterliegt.
+- **Datum und Form der Abnahme (förmlich, konkludent, fiktiv § 640 II BGB):** setzt den Beginn der Verjährung, den Gefahrübergang und die Beweislastumkehr.
 
-Researcher liefert die BGB-/VOB/B-Normen, BGH VII. Zivilsenat-Leitentscheidungen (insb. zur „im Ganzen"-Privilegierung und konkludenten Abnahme) und Kommentarstellen (Werner/Pastor; Kniffka/Koeble; Ingenstau/Korbion). Drafter prüft im Gutachtenstil von Vertragsregime über Abnahme zu Mängelrechten und Verjährung und entwirft die Mängelrüge mit Fristsetzung. Reviewer prüft das Vertragsregime, die AGB-Kontrolle der VOB/B, die Reihenfolge der Mängelrechte und die Verjährungsberechnung.
+Hilfreich, aber nicht entscheidend: konkrete Mängel (Datum der Feststellung, Symptom, vermutete Ursache, Beweismittel), bisherige Mängelrügen, Fristsetzungen, Selbstvornahme, Sicherheiten (Bauhandwerkersicherheit § 650f BGB; Mängelsicherheit).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

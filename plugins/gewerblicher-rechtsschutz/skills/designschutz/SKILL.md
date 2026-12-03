@@ -1,7 +1,11 @@
 ---
 name: designschutz
-description: "Prüfung der Schutzvoraussetzungen eines eingetragenen Designs nach §§ 2, 6, 11, 27 DesignG – Neuheit und Eigenart, Neuheitsschonfrist, Anmeldung beim DPMA, Schutzdauer, Nichtigkeit sowie Abgrenzung Designschutz vs. Markenschutz. Use when ein Mandant ein Produktdesign anmelden oder ein bestehendes eingetragenes Design auf Bestand und Verletzung prüfen will."
+description: "Prüft Schutzfähigkeit und Bestand eines eingetragenen Designs: Neuheit und Eigenart (§ 2 DesignG), Neuheitsschonfrist (§ 6 DesignG), Anmeldung, Schutzdauer, Nichtigkeit, Abgrenzung zur Marke. Use when ein Produktdesign angemeldet oder ein eingetragenes Design auf Bestand geprüft werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Das eingetragene Design (früher „Geschmacksmuster") schützt die Erscheinungsform eines Erzeugnisses. Anders als die Marke wird es ungeprüft eingetragen — Neuheit und Eigenart prüft das DPMA **nicht** vorab. Der Bestand entscheidet sich erst im Nichtigkeits- oder Verletzungsstreit. Dieses Skill prüft die materiellen Schutzvoraussetzungen, die Anmeldung und grenzt den Designschutz vom Markenschutz ab.
+Das eingetragene Design (früher „Geschmacksmuster") schützt die Erscheinungsform eines Erzeugnisses. Anders als die Marke wird es ungeprüft eingetragen — Neuheit und Eigenart prüft das DPMA **nicht** vorab. Der Bestand entscheidet sich erst im Nichtigkeits- oder Verletzungsstreit.
 
-## Eingaben
+## Zuerst klären
 
-- Erzeugnis / Produktabbildungen (Ansichten, Wiedergaben)
-- Erste Offenbarung (Messe, Katalog, Online-Shop) mit Datum
-- Vorbekannter Formenschatz / Wettbewerberprodukte
-- Beabsichtigter Schutzbereich (DE / Gemeinschaftsgeschmacksmuster EU)
-- Verhältnis zu Marke / technischer Funktion des Produkts
+Am stärksten bestimmt das Ergebnis, wann und wie das Design erstmals offenbart wurde. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Erste Offenbarung mit Datum (Messe, Katalog, Online-Shop):** liegt sie mehr als zwölf Monate zurück, ist die Neuheitsschonfrist des § 6 DesignG verbraucht und das eigene Produkt neuheitsschädlich.
+- **Vorbekannter Formenschatz und Wettbewerberprodukte:** Eigenart misst sich am Gesamteindruck gegenüber dem Formenschatz.
+- **Technische Funktion des Produkts:** rein technisch bedingte Merkmale sind vom Designschutz ausgenommen.
 
-Drei gedankliche Rollen arbeiten zusammen. Ein **Neuheits-Agent** recherchiert den vorbekannten Formenschatz und prüft, ob ein identisches Design vor dem Anmeldetag offenbart wurde, einschließlich der Neuheitsschonfrist. Ein **Eigenart-Agent** beurteilt aus Sicht des informierten Benutzers den Gesamteindruck und den Gestaltungsspielraum des Entwerfers. Ein **Strategie-Agent** entscheidet über Anmeldeform, Sammelanmeldung, Schutzgebiet und die Abgrenzung zu Marken- oder Patentschutz und erstellt das Prüfprotokoll. Bei Spannung zwischen Neuheit (objektiv) und Eigenart (Gesamteindruck) priorisiert der Strategie-Agent die schwächere Voraussetzung als Risikohinweis.
+Hilfreich, aber nicht entscheidend: Erzeugnis und Produktabbildungen (Ansichten, Wiedergaben), beabsichtigter Schutzbereich (DE oder EU), Verhältnis zu einer Marke.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: verfassungsbeschwerde
-description: "Zulässigkeits- und Begründetheitsprüfung einer Verfassungsbeschwerde nach Art. 93 I Nr. 4a GG, §§ 90 ff. BVerfGG inklusive Schriftsatzentwurf. Use when ein Mandant gegen einen Hoheitsakt (Gesetz, Verwaltungsakt, fachgerichtliches Urteil) eine Grundrechtsverletzung rügen möchte oder ein bereits eingegangener Beschwerdeentwurf auf Zulässigkeit geprüft werden soll."
+description: "Prüft Zulässigkeit und Begründetheit einer Verfassungsbeschwerde (Art. 93 I Nr. 4a GG, §§ 90 ff. BVerfGG) und entwirft den Schriftsatz. Use when jemand nach dem Fachgerichtsweg eine Grundrechtsverletzung vor dem BVerfG rügen will oder ein Beschwerdeentwurf geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Die Verfassungsbeschwerde nach Art. 93 Abs. 1 Nr. 4a GG, §§ 90 ff. BVerfGG ist der subsidiäre außerordentliche Rechtsbehelf zur Durchsetzung von Grundrechten und grundrechtsgleichen Rechten. Die meisten Verfassungsbeschwerden scheitern in der **Zulässigkeit** — Subsidiarität, Frist, Begründungsanforderungen. Dieser Skill prüft jede der sieben Zulässigkeitsstufen, sodann die Begründetheit (Grundrechtsprüfung) und stellt einen Schriftsatzentwurf bereit.
 
-## Eingaben
+## Zuerst klären
 
-- gerügter Hoheitsakt (Gesetz / Verwaltungsakt / Urteil) inkl. Datum und ausstellender Stelle
-- gerügtes Grundrecht oder grundrechtsgleiches Recht (Art. 1–19 GG, Art. 20 Abs. 4, Art. 33, 38, 101, 103, 104 GG)
-- Verfahrensstand der Fachgerichte (Instanzenzug, letzte Entscheidung, Zustelldatum)
-- Beschwerdeführer (natürliche/juristische Person, Sitz/Staatsangehörigkeit)
-- ggf. Eilbedürftigkeit (§ 32 BVerfGG)
+Das Ergebnis hängt vor allem vom Stand des fachgerichtlichen Verfahrens und vom Zustelldatum der letzten Entscheidung ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verfahrensstand der Fachgerichte (Instanzenzug, letzte Entscheidung, Zustelldatum):** entscheidet über Rechtswegerschöpfung, Subsidiarität und die Monatsfrist des § 93 I BVerfGG.
+- **Gerügter Hoheitsakt (Gesetz / Verwaltungsakt / Urteil) mit Datum und ausstellender Stelle:** bestimmt Beschwerdegegenstand und, bei Gesetzen, die Jahresfrist des § 93 III BVerfGG.
+- **Gerügtes Grundrecht oder grundrechtsgleiches Recht (Art. 1–19 GG, Art. 20 Abs. 4, Art. 33, 38, 101, 103, 104 GG):** muss substantiiert als möglicherweise verletzt dargelegt werden.
 
-Researcher liefert Statute und BVerfG-Rechtsprechung zu Zulässigkeit und einschlägigem Grundrecht. Drafter erstellt Zulässigkeits- und Begründetheitsprüfung im Gutachtenstil sowie den Schriftsatzentwurf im Urteilsstil mit Anträgen. Reviewer prüft Frist (§ 93 BVerfGG), Substantiierung, Subsidiarität und Annahmevoraussetzungen.
+Hilfreich, aber nicht entscheidend: Beschwerdeführer (natürliche/juristische Person, Sitz/Staatsangehörigkeit), Eilbedürftigkeit (§ 32 BVerfGG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

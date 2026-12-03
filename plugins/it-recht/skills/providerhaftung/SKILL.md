@@ -1,7 +1,11 @@
 ---
 name: providerhaftung
-description: "Prüfung der Verantwortlichkeit von Diensteanbietern für fremde/nutzergenerierte Inhalte: beschränkte Verantwortlichkeit (§ 7 DDG i. V. m. Art. 4–8 DSA), Hosting (Art. 6 DSA), keine allgemeine Überwachungspflicht (Art. 8 DSA), Sperranspruch (§ 8 DDG), Auskunft (§ 10 DDG), Störerhaftung und Notice-and-Takedown. Use when die Haftung eines Host- oder Access-Providers für Drittinhalte zu beurteilen ist."
+description: "Prüft die Haftung von Plattformen für Nutzerinhalte: Privilegien (§ 7 DDG, Art. 4–8 DSA), Hosting und Notice-and-Takedown (Art. 6 DSA), keine Überwachungspflicht (Art. 8 DSA), Sperre und Auskunft (§§ 8, 10 DDG). Use when ein rechtswidriger Post oder Upload entfernt werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Seit dem 14.05.2024 hat das Digitale-Dienste-Gesetz (DDG) das TMG abgelöst; die materiellen Haftungsprivilegien für Diensteanbieter ergeben sich nun aus dem unmittelbar geltenden Digital Services Act (DSA, VO (EU) 2022/2065), auf den § 7 DDG verweist. Dieser Skill ordnet einen Anbieter der richtigen Kategorie zu, prüft, ob das Haftungsprivileg greift, und bestimmt verbleibende Unterlassungs-, Sperr- und Auskunftspflichten für fremde, nutzergenerierte Inhalte.
+Seit dem 14.05.2024 hat das Digitale-Dienste-Gesetz (DDG) das TMG abgelöst; die materiellen Haftungsprivilegien für Diensteanbieter ergeben sich nun aus dem unmittelbar geltenden Digital Services Act (DSA, VO (EU) 2022/2065), auf den § 7 DDG verweist.
 
-## Eingaben
+## Zuerst klären
 
-- Rolle des Anbieters (Access-Provider, Caching, Host-Provider, eigene Inhalte)
-- Art des beanstandeten Inhalts (Persönlichkeitsrechtsverletzung, Urheberrecht, strafbarer Inhalt)
-- Kenntnisstand des Anbieters und Zeitpunkt der Kenntniserlangung
-- Vorliegen einer Meldung/Beanstandung (Notice) und Reaktion darauf
-- Begehrtes Ziel (Schadensersatz, Unterlassung/Sperrung, Auskunft)
+Am stärksten bestimmt das Ergebnis, welche Rolle der Anbieter hat und ab wann er Kenntnis vom Inhalt hatte. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle des Anbieters (Access, Caching, Host, eigene Inhalte):** das Haftungsprivileg unterscheidet sich je Rolle; für eigene Inhalte gibt es keines.
+- **Kenntnisstand und Zeitpunkt der Meldung:** der Host-Provider haftet erst, wenn er nach Kenntnis nicht unverzüglich handelt.
+- **Begehrtes Ziel (Schadensersatz, Unterlassung, Sperrung, Auskunft):** die Privilegien schützen vor Schadensersatz, nicht vor Sperr- und Auskunftsansprüchen.
 
-Die Prüfung verteilt sich auf drei Rollen. Ein **Einordnungs-Agent** bestimmt die Diensteanbieter-Kategorie nach Art. 4–6 DSA, denn nur danach richtet sich das einschlägige Privileg; verwechselt man Access- und Host-Provider, kippt das gesamte Ergebnis. Ein **Privilegierungs-Agent** prüft sodann, ob die Voraussetzungen des Privilegs (insbesondere fehlende Kenntnis nach Art. 6 DSA) noch vorliegen oder durch eine Meldung entfallen sind. Ein **Pflichten-Agent** ermittelt schließlich die trotz Privileg bestehenden Pflichten — Sperrung nach § 8 DDG, Auskunft nach § 10 DDG, Unterlassung aus Störerhaftung — und die Grenze der fehlenden allgemeinen Überwachungspflicht (Art. 8 DSA). Übergeben werden nur Befunde; Basis ist der konkrete Sachverhalt, kein angenommener Standardfall.
+Hilfreich, aber nicht entscheidend: Art des beanstandeten Inhalts (Persönlichkeitsrecht, Urheberrecht, strafbarer Inhalt), bisherige Reaktion auf die Meldung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

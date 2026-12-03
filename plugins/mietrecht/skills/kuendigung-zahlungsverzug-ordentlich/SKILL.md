@@ -1,7 +1,11 @@
 ---
 name: kuendigung-zahlungsverzug-ordentlich
-description: "Ordentliche Kündigung des Wohnraummietverhältnisses wegen Zahlungsrückstands und unpünktlicher Zahlung – schuldhafte, nicht unerhebliche Pflichtverletzung § 573 Abs. 2 Nr. 1 BGB (Rückstand über eine Monatsmiete für mehr als einen Monat), Verschulden und Geldschuld § 286 Abs. 4 BGB, Begründung § 573 Abs. 3 BGB, Schriftform § 568 BGB, Fristen § 573c BGB, Sozialklausel § 574 BGB, Verhältnis zur Schonfristzahlung § 569 Abs. 3 Nr. 2 BGB (BGH-Bestätigung v. 30.09.2026) und § 242-Kontrolle, anhängiger § 573 Abs. 4 BGB-E (BT-Drs. 21/6807). Rechtsstand: Oktober 2026. Use when ein Vermieter wegen Mietrückstands ordentlich (auch hilfsweise) kündigen will oder ein Mieter nach Schonfristzahlung prüft, ob die ordentliche Kündigung fortwirkt."
+description: "Prüft die ordentliche Kündigung wegen Mietrückstand oder unpünktlicher Zahlung (§ 573 Abs. 2 Nr. 1 BGB): Erheblichkeit, Verschulden, Wirkung der Schonfristzahlung. Use when neben oder statt der fristlosen Kündigung ordentlich wegen Zahlungsrückstand gekündigt wird oder der Mieter nachgezahlt hat."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -17,25 +21,17 @@ Bei Mietrückständen erklärt der Vermieter in der Praxis fast immer zwei Künd
 - **Geltend:** Die Schonfristzahlung heilt die ordentliche Kündigung nicht. Der VIII. Zivilsenat hat das am 30.09.2026 bestätigt (VIII ZR 21/26) und die Gerichte verpflichtet, § 573 BGB eigenständig zu prüfen (https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=2026-09-30&Aktenzeichen=VIII%20ZR%2021/26).
 - **Anhängig, nicht geltend:** § 573 Abs. 4 BGB-E nach dem Regierungsentwurf BT-Drs. 21/6807 v. 01.07.2026 (Anhörung im Rechtsausschuss am 14.10.2026; Stand 23.10.2026 nicht verabschiedet).
 
-## Eingaben
+## Zuerst klären
 
-- **Mietkonto:** Soll, Ist, Fälligkeiten (§ 556b Abs. 1 BGB: bis zum dritten Werktag), Zahlungseingänge
-- Höhe der **Monatsmiete** (Bruttomiete einschließlich Vorauszahlungen)
-- **Ursache** des Rückstands: Zahlungsunfähigkeit, Jobcenter / Sozialamt, Minderung, Zurückbehaltung, Versehen
-- Bisherige Abmahnungen und unpünktliche Zahlungen
-- **Kündigungsschreiben** (Wortlaut, Datum, Zugang, Unterschrift)
-- Zahlungen nach Zugang der Kündigung, insbesondere innerhalb der Schonfrist
-- Mietdauer (für § 573c BGB) und Härtegründe des Mieters (§ 574 BGB)
+Das Ergebnis hängt an Höhe und Ursache des Rückstands und an Zahlungen nach Zugang. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Mietkonto: Soll, Ist, Fälligkeiten (§ 556b Abs. 1 BGB: bis zum dritten Werktag), Zahlungseingänge:** mit Höhe der **Monatsmiete** (Bruttomiete einschließlich Vorauszahlungen) entscheidet es über die Erheblichkeit.
+- **Ursache des Rückstands:** Zahlungsunfähigkeit, Jobcenter / Sozialamt, Minderung, Zurückbehaltung, Versehen; entscheidet über das Verschulden.
+- **Zahlungen nach Zugang der Kündigung, insbesondere innerhalb der Schonfrist:** beseitigen die ordentliche Kündigung nicht, können sie aber treuwidrig machen.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: bisherige Abmahnungen und unpünktliche Zahlungen, **Kündigungsschreiben** (Wortlaut, Datum, Zugang, Unterschrift), Mietdauer (für § 573c BGB) und Härtegründe des Mieters (§ 574 BGB).
 
-- Ein **Rückstands-Rechner** stellt den Rückstand zum Zeitpunkt des Zugangs der Kündigung fest; Zahlungen werden nach § 366 BGB zugeordnet und berechtigte Minderungen abgezogen.
-- Ein **Erheblichkeits-Prüfer** wendet die Schwelle der Rechtsprechung und die Gesamtabwägung an.
-- Ein **Verschuldens-Prüfer** prüft § 286 Abs. 4 BGB und die Zurechnung Dritter.
-- Ein **Form- und Fristen-Prüfer** kontrolliert Schriftform, Begründung und § 573c BGB.
-- Ein **Heilungs-Prüfer** beurteilt die Lage nach Zahlung: kein Wegfall durch Schonfristzahlung, aber Kontrolle nach § 242 BGB; außerdem markiert er den Entwurf.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

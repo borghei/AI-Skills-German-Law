@@ -1,7 +1,11 @@
 ---
 name: nis2-risikomanagement
-description: "Aufbau der Risikomanagementmaßnahmen nach NIS2 / neuem BSIG – All-Hazards-Ansatz und die zehn Mindestmaßnahmen Art. 21 NIS2-RL / § 30 BSIG, Verhältnismäßigkeit, Verzahnung mit Leitungspflichten § 38 BSIG. Use when eine besonders wichtige oder wichtige Einrichtung ihre technischen und organisatorischen Maßnahmen nach dem neuen BSIG aufsetzt oder eine Gap-Analyse durchführt."
+description: "Gap-Analyse der NIS2-Risikomanagementmaßnahmen: All-Hazards-Ansatz und zehn Mindestmaßnahmen (§ 30 BSIG, Art. 21 NIS2-RL), Verhältnismäßigkeit, Lieferkette. Use when eine betroffene Einrichtung ihre technischen und organisatorischen Maßnahmen aufsetzen oder ihr ISMS am neuen BSIG messen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Das **NIS2-Umsetzungsgesetz (NIS2UmsuCG)** ist am 06.12.2025 in Kraft getreten und hat das BSIG neu gefasst. Die Risikomanagementpflichten sitzen jetzt in **§ 30 BSIG** (n.F.) — nicht mehr in den alten §§ 8a/8b BSIG. § 30 BSIG setzt Art. 21 NIS2-RL um und verlangt einen **All-Hazards-Ansatz** mit zehn Mindestmaßnahmen. Dieser Skill liefert die Gap-Analyse gegen diesen Katalog und verankert die Verhältnismäßigkeit.
+Das **NIS2-Umsetzungsgesetz (NIS2UmsuCG)** ist am 06.12.2025 in Kraft getreten und hat das BSIG neu gefasst. Die Risikomanagementpflichten sitzen jetzt in **§ 30 BSIG** (n.F.) — nicht mehr in den alten §§ 8a/8b BSIG. § 30 BSIG setzt Art. 21 NIS2-RL um und verlangt einen **All-Hazards-Ansatz** mit zehn Mindestmaßnahmen.
 
-## Eingaben
+## Zuerst klären
 
-- Einordnung der Einrichtung (besonders wichtig / wichtig — § 28 BSIG)
-- Sektor und Größenklasse (Risiko- und Verhältnismäßigkeitsmaßstab)
-- Bestehendes ISMS (z. B. ISO 27001, BSI-Grundschutz)
-- Inventar kritischer Systeme und Lieferketten / Dienstleister
-- Vorhandene Notfall-, Backup- und Krisenkonzepte
-- Stand der Geschäftsleitungs-Einbindung (§ 38 BSIG)
+Am stärksten bestimmt das Ergebnis, wie weit das bestehende ISMS die zehn Mindestmaßnahmen schon abdeckt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Einordnung (besonders wichtig / wichtig) sowie Sektor und Größe:** das ist der Maßstab der Verhältnismäßigkeit nach § 30 Abs. 1 BSIG.
+- **Bestehendes ISMS (ISO 27001, BSI-Grundschutz):** ein zertifiziertes ISMS schließt viele Lücken, aber nicht alle; die Gap-Analyse setzt dort an.
+- **Kritische Systeme, Lieferketten und Dienstleister:** die Lieferkettensicherheit ist eine eigene Mindestmaßnahme und oft die größte Lücke.
 
-Drei gedankliche Rollen. Ein **Katalog-Agent** prüft jede der zehn Mindestmaßnahmen des § 30 BSIG / Art. 21 NIS2-RL einzeln gegen den Ist-Stand und markiert Lücken. Ein **Verhältnismäßigkeits-Agent** kalibriert Umfang und Tiefe jeder Maßnahme an Größe, Risikoexposition und Sektor der Einrichtung. Ein **Governance-Agent** verknüpft die Maßnahmen mit der Billigungs- und Überwachungspflicht der Geschäftsleitung (§ 38 BSIG) und der Meldepflicht (§ 32 BSIG). Die Rollen erzeugen eine priorisierte Maßnahmen-Roadmap; die Billigung erfolgt durch die Leitung.
+Hilfreich, aber nicht entscheidend: vorhandene Notfall-, Backup- und Krisenkonzepte, Stand der Geschäftsleitungs-Einbindung (§ 38 BSIG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

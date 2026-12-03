@@ -1,7 +1,11 @@
 ---
 name: heizkosten-co2-fernablesung
-description: "Heizkostenabrechnung, Fernablesung und CO2-Kostenaufteilung im Wohnraummietrecht – Verbrauchserfassung und Verteilung §§ 4–9 HeizkostenV (50–70 % nach Verbrauch), Nachrüstpflicht für fernablesbare Ausstattung bis 31.12.2026 § 5 Abs. 3 HeizkostenV, monatliche Verbrauchsinformation § 6a HeizkostenV, Kürzungsrechte 15 % und 3 % § 12 HeizkostenV, CO2-Stufenmodell §§ 5–7 CO2KostAufG mit 3-%-Kürzung § 7 Abs. 4, Erstattungsanspruch des selbstversorgenden Mieters § 6, hälftige Teilung von Netzentgelten, CO2- und Beimischungskosten bei neuen Gas-/Ölheizungen ab 2028/2029 §§ 5a, 5b CO2KostAufG (GModG v. 23.07.2026), CO2-Preis § 10 BEHG. Rechtsstand: Oktober 2026. Use when eine Heizkostenabrechnung erstellt oder geprüft, die Fernablese-Nachrüstung geplant oder die CO2-Aufteilung berechnet wird."
+description: "Prüft die Heizkostenabrechnung nach HeizkostenV (Verteilung, Kürzungsrechte § 12, Fernablesung bis 31.12.2026) und die CO2-Kostenaufteilung nach CO2KostAufG. Use when eine Heizkostenabrechnung geprüft, Zähler nachgerüstet oder CO2-Kosten zwischen Vermieter und Mieter verteilt werden sollen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,33 +14,25 @@ test: ./test.md
 
 ## Zweck
 
-Die Heizkostenabrechnung ist der fehleranfälligste Teil der Betriebskostenabrechnung, und sie bekommt Ende 2026 eine harte Frist: Alle nicht fernablesbaren Zähler und Heizkostenverteiler müssen bis zum **31.12.2026** nachgerüstet oder ersetzt sein. Daneben verlangt das CO2KostAufG eine eigene Aufteilungsrechnung, die durch das Gebäudemodernisierungsgesetz (GModG) ab 2028 eine zweite Stufe erhält. Diese Skill prüft die Heizkostenverteilung, rechnet die CO2-Aufteilung, bestimmt die Kürzungsrechte des Mieters und plant die Nachrüstung. Für die allgemeine Betriebskostenabrechnung: `/mietrecht:betriebskostenabrechnung`.
+Die Heizkostenabrechnung ist der fehleranfälligste Teil der Betriebskostenabrechnung, und sie bekommt Ende 2026 eine harte Frist: Alle nicht fernablesbaren Zähler und Heizkostenverteiler müssen bis zum **31.12.2026** nachgerüstet oder ersetzt sein. Daneben verlangt das CO2KostAufG eine eigene Aufteilungsrechnung, die durch das Gebäudemodernisierungsgesetz (GModG) ab 2028 eine zweite Stufe erhält. Für die allgemeine Betriebskostenabrechnung: `/mietrecht:betriebskostenabrechnung`.
 
 **Rechtsstand: Oktober 2026.**
 
 - **Geltend:** HeizkostenV in der Fassung seit 01.12.2021 (Fernablesbarkeit); CO2KostAufG seit 01.01.2023; §§ 5a, 5b CO2KostAufG durch das Gesetz v. 23.07.2026 (BGBl. 2026 I Nr. 226, in Kraft 29.07.2026) eingefügt, anwendbar ab Abrechnungszeiträumen 2028 bzw. 2029; CO2-Preiskorridor 2026: 55–65 EUR/t.
 - **Anhängig, nicht geltend:** Fortgeltung des Preiskorridors für 2027 wegen Verschiebung des EU-ETS2 auf 2028 (BEHG-Änderung, 1. Lesung 24.09.2026) `[unverifiziert – prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Heizkostenabrechnung des Messdienstleisters und Betriebskostenabrechnung des Vermieters
-- Art der Versorgung: zentrale Heizung, Fernwärme, Gasetagenheizung des Mieters (Selbstversorgung)
-- Installierte Ausstattung: Baujahr / Einbaudatum, fernablesbar ja/nein, Smart-Meter-Gateway-fähig
-- Verteilungsschlüssel (Verbrauchs- und Grundkostenanteil), Gebäudebaujahr und Dämmung der Leitungen
-- Brennstoffrechnung mit CO2-Ausweis (§ 3 CO2KostAufG): Emissionen in kg, CO2-Kosten, Emissionsfaktor
-- Wohnfläche des Gebäudes bzw. der Wohnung
-- Neue Heizungsanlage nach § 43 GModG (Gas/Öl mit Beimischungspflicht)? Einbaudatum
-- Erhaltene monatliche Verbrauchsinformationen (§ 6a HeizkostenV)
+Das Ergebnis hängt an Versorgungsart, Ausstattung und dem Verteilungsschlüssel. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Art der Versorgung:** zentrale Heizung, Fernwärme oder Gasetagenheizung des Mieters (Selbstversorgung) bestimmt, ob HeizkostenV und CO2-Aufteilung überhaupt greifen.
+- **Installierte Ausstattung: Baujahr / Einbaudatum, fernablesbar ja/nein, Smart-Meter-Gateway-fähig:** fehlende Fernablesbarkeit oder Verbrauchsinformation löst Kürzungsrechte aus.
+- **Brennstoffrechnung mit CO2-Ausweis (§ 3 CO2KostAufG): Emissionen in kg, CO2-Kosten, Emissionsfaktor:** Grundlage der Stufe im CO2-Modell.
+- **Neue Heizungsanlage nach § 43 GModG (Gas/Öl mit Beimischungspflicht)? Einbaudatum:** dann gilt die hälftige Teilung.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention).
+Hilfreich, aber nicht entscheidend: Heizkostenabrechnung des Messdienstleisters und Betriebskostenabrechnung des Vermieters, Verteilungsschlüssel (Verbrauchs- und Grundkostenanteil), Gebäudebaujahr und Dämmung der Leitungen, Wohnfläche des Gebäudes bzw. der Wohnung, erhaltene monatliche Verbrauchsinformationen (§ 6a HeizkostenV).
 
-- Ein **Ausstattungs-Prüfer** klärt Fernablesbarkeit und Nachrüststatus. Davon hängt das 3-%-Kürzungsrecht der HeizkostenV ab.
-- Ein **Verteilungs-Prüfer** kontrolliert den Verbrauchsanteil (50–70 %), die Sonderfälle mit zwingend 70 % und die Warmwassertrennung.
-- Ein **CO2-Rechner** bestimmt die Emission pro m², die Stufe und die Aufteilung.
-- Ein **GModG-Prüfer** klärt, ob ab 2028/2029 die hälftige Teilung nach §§ 5a, 5b CO2KostAufG greift.
-- Ein **Kürzungs-Prüfer** führt alle Kürzungsrechte zusammen und verhindert eine Doppelzählung.
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

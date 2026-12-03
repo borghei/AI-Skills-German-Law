@@ -1,6 +1,6 @@
 ---
 name: grundbuchverfahren
-description: "Grundbuchverfahren nach der GBO – Eintragungsantrag § 13 GBO, formelles Konsensprinzip und Eintragungsbewilligung § 19 GBO, Nachweisform § 29 GBO, Voreintragungsgrundsatz § 39 GBO und die MoPeG-Falle des § 47 Abs. 2 GBO für die eingetragene GbR, Rangverhältnisse §§ 879–881 BGB einschließlich Rangvorbehalt und Rangänderung, Eintragungsfähigkeit, Grundbuchberichtigung § 22 GBO, Amtswiderspruch § 53 GBO und Widerspruch § 899 BGB, Zwischenverfügung § 18 GBO sowie Beschwerde § 71 GBO. Use when ein Grundbuchantrag vorbereitet, eine Zwischenverfügung oder Zurückweisung des Grundbuchamts beantwortet oder eine unrichtige Eintragung berichtigt werden soll."
+description: "Grundbuchverfahren nach GBO: Antrag (§ 13), Bewilligung (§ 19), Nachweisform (§ 29), Voreintragung und eGbR (§§ 39, 47 GBO), Rang, Berichtigung, Zwischenverfügung. Use when eine Eintragung beantragt wird oder das Grundbuchamt eine Zwischenverfügung oder Zurückweisung erlassen hat."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Das Grundbuchamt prüft nicht, ob die Beteiligten materiell recht haben — es prüft, ob ihm die **formellen** Voraussetzungen in der gesetzlich vorgeschriebenen Form nachgewiesen sind. Wer diesen Unterschied nicht sauber trennt, produziert Zwischenverfügungen, verliert Rang und blockiert die Kaufpreisfälligkeit. Dieser Skill stellt den eintragungsfähigen Antrag zusammen, prüft ihn gegen die Formalprüfung des Grundbuchamts und ordnet die Rechtsbehelfe gegen Zwischenverfügung und Zurückweisung ein.
 
-## Eingaben
+## Zuerst klären
 
-- **Beantragte Eintragung**: Eigentumswechsel, Vormerkung, Grundschuld, Dienstbarkeit, Nießbrauch, Löschung, Berichtigung, Widerspruch
-- **Grundbuchblatt**: Amtsgericht, Grundbuchbezirk, Blattnummer, Bestandsverzeichnis und Abteilungen I–III im aktuellen Auszug
-- **Beteiligte** und ihre Rechtsform: natürliche Person, GmbH/AG (Handelsregisterauszug), **eGbR (Gesellschaftsregister)**, Erbengemeinschaft, Betreuter, Minderjähriger
-- Vorliegende **Erklärungen**: Bewilligung, Auflassung, Löschungsbewilligung, Rangrücktritt — jeweils in welcher Form
-- Nachweise: Erbschein / Europäisches Nachlasszeugnis / notarielles Testament mit Eröffnungsprotokoll, Vollmachten, Genehmigungen
-- Bereits ergangene **Zwischenverfügung** oder Zurückweisung mit Datum des Zugangs
-- Gewünschter **Rang** und bereits eingetragene Rechte
+Das Ergebnis hängt an der beantragten Eintragung und daran, ob die Nachweise in der Form des § 29 GBO vorliegen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beantragte Eintragung:** sie bestimmt, wessen Bewilligung nach § 19 GBO nötig ist.
+- **Beteiligte und Rechtsform:** eine GbR braucht nach § 47 Abs. 2 GBO die Eintragung im Gesellschaftsregister, Minderjährige oder Betreute eine Genehmigung.
+- **Vorliegende Erklärungen und Nachweise in ihrer Form:** fehlt die öffentliche Form, folgt eine Zwischenverfügung.
+- **Zwischenverfügung oder Zurückweisung mit Zugangsdatum:** sie setzt die Frist zur Behebung oder Beschwerde.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft GBO, GBV, BGB-Sachenrecht und MoPeG-Folgeregelungen mit URL sowie die Kommentarstellen (Demharter, Schöner/Stöber, Bauer/Schaub).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) formuliert Antrag, Bewilligung und gegebenenfalls Beschwerdeschrift.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Form § 29 GBO, Voreintragung, Rangangaben und Beschwerdefristen.
+Hilfreich, aber nicht entscheidend: aktueller Grundbuchauszug, gewünschter Rang und bereits eingetragene Rechte.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

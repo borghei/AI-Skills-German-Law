@@ -1,7 +1,11 @@
 ---
 name: markenrechtsverletzung-abmahnung
-description: "Außergerichtliche Abmahnung bei Markenrechtsverletzung nach §§ 14, 15 MarkenG. Pflichtinhalte (Verletzungshandlung, Markenschutz, Unterlassungsanspruch, Schadensersatz, Anwaltskosten), strafbewehrte Unterlassungserklärung, Reaktion auf Berechtigungsanfrage, Verjährung. Use when ein Markeninhaber einen Verletzer abmahnen will oder eine erhaltene Abmahnung auf Substantiierung und Reaktion zu prüfen ist."
+description: "Entwirft oder prüft eine markenrechtliche Abmahnung: Verletzung nach § 14 MarkenG, Unterlassung, Schadensersatz, Auskunft (§ 19 MarkenG), Unterlassungserklärung, Verjährung. Use when jemand einen Markenverletzer abmahnen will oder selbst eine Abmahnung wegen einer Marke erhalten hat."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,13 +16,18 @@ test: ./test.md
 
 Die Abmahnung ist im Markenrecht das übliche Eintrittstor zum Unterlassungsanspruch. Formal mangelhafte Abmahnungen lösen keine Kostenerstattung aus und können einen Gegenanspruch wegen unberechtigter Schutzrechtsverwarnung auslösen.
 
-## Eingaben
+## Zuerst klären
 
-- Geschützte Marke (Wort-/Bildmarke, Eintragungsnummer, DPMA / EUIPO)
-- Verletzungshandlung (Wortlaut, Bilder, Domain, Verwendungsart)
-- Bekanntheit der Marke (Standard vs. bekannt § 14 Abs. 2 Nr. 3 MarkenG)
-- Verkehrskreise und Warenähnlichkeit
-- Vorgeschichte (frühere Abmahnungen / Berechtigungsanfragen)
+Am stärksten bestimmt das Ergebnis, ob die Marke rechtsbeständig ist und die Verletzungshandlung im geschäftlichen Verkehr markenmäßig erfolgt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Seite des Mandanten:** Abmahnender braucht eine substantiierte Abmahnung, Abgemahnter eine Reaktion innerhalb der gesetzten Frist.
+- **Geschützte Marke (Eintragungsnummer, Register, Benutzungslage):** eine nicht benutzte Marke ist dem Benutzungseinwand nach § 25 ausgesetzt und trägt keine Ansprüche.
+- **Verletzungshandlung, Warenähnlichkeit, Verkehrskreise:** daran hängt die Verwechslungsgefahr nach § 14 Abs. 2.
+- **Bekanntheit der Marke:** nur eine bekannte Marke genießt den erweiterten Schutz nach § 14 Abs. 2 Nr. 3 MarkenG.
+
+Hilfreich, aber nicht entscheidend: Vorgeschichte (frühere Abmahnungen oder Berechtigungsanfragen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -96,9 +105,7 @@ Domain als markenmäßige Benutzung: BGH bejaht regelmäßig, wenn Verkehr Marke
 
 ### Rechtsprechung
 
-- BGH, Urt. v. 24.04.2014 – I ZR 22/13, NJW 2014, 3438 (Doppelidentität) `[unverifiziert – prüfen]`
 - EuGH, Urt. v. 18.06.2009 – C-487/07 (L'Oréal/Bellure) `[unverifiziert – prüfen]` (bekannte Marke)
-- BGH, Urt. v. 22.11.2007 – I ZR 60/05, GRUR 2008, 614 `[unverifiziert – prüfen]` (Abmahnung)
 
 ## Ausgabeformat
 

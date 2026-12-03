@@ -1,6 +1,6 @@
 ---
 name: gewerbeerlaubnis-34-gewo
-description: "Erlaubnispflichtige Gewerbe der GewO – Bewachungsgewerbe § 34a mit Sachkundeprüfung vor der IHK, Immobilienmakler, Darlehensvermittler, Bauträger, Baubetreuer und Wohnimmobilienverwalter § 34c mit den Versagungsgründen Unzuverlässigkeit (Regelvermutung bei Verurteilung wegen Vermögensdelikten in den letzten fünf Jahren), ungeordneten Vermögensverhältnissen (Regelvermutung bei Insolvenzeröffnung oder Eintragung nach § 882b ZPO) und fehlender Berufshaftpflichtversicherung für Wohnimmobilienverwalter, Weiterbildungspflicht von 20 Stunden in drei Kalenderjahren § 34c Abs. 2a, Pflichten nach der MaBV, Versicherungsvermittler § 34d, Finanzanlagenvermittler § 34f, Immobiliardarlehensvermittler § 34i sowie Rücknahme und Widerruf nach §§ 48, 49 VwVfG mit der Sperrwirkung des § 35 Abs. 8 GewO. Use when eine Erlaubnis zu beantragen, zu verteidigen oder ihr Widerruf abzuwehren ist."
+description: "Erlaubnis für Bewachung (§ 34a GewO), Makler, Bauträger und Verwalter (§ 34c GewO): Unzuverlässigkeit, ungeordnete Vermögensverhältnisse, Sachkunde, MaBV, Rücknahme und Widerruf. Use when jemand eine Erlaubnis nach § 34a oder § 34c GewO beantragt oder die Behörde sie versagen oder widerrufen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill bearbeitet die erlaubnispflichtigen Gewerbe des Titels II der GewO: Er ordnet die Tätigkeit der richtigen Erlaubnisnorm zu, prüft die Versagungsgründe einschließlich der gesetzlichen Regelvermutungen, kontrolliert die begleitenden Pflichten — Sachkunde, Versicherung, Weiterbildung, MaBV — und behandelt Rücknahme und Widerruf, die bei erlaubnispflichtigen Gewerben an die Stelle der Untersagung nach § 35 GewO treten.
 
-## Eingaben
+## Zuerst klären
 
-- Tätigkeitsbeschreibung und Vertragsmuster; beabsichtigter Umfang
-- Rechtsform und Person der Betriebsleiter bzw. vertretungsberechtigten Personen
-- Vorstrafen und laufende Verfahren; Auszug aus dem Gewerbezentralregister
-- Vermögenslage: Insolvenzverfahren, Eintragung nach § 26 Abs. 2 InsO oder § 882b ZPO, Vollstreckungsmaßnahmen
-- Sachkundenachweise, Berufshaftpflichtversicherung, Weiterbildungsnachweise
-- Bei Bestandserlaubnis: Erteilungsdatum, Auflagen, Prüfberichte nach der MaBV
-- Bei behördlichem Verfahren: Anhörungs-, Rücknahme- oder Widerrufsbescheid
+Das Ergebnis hängt an der einschlägigen Erlaubnisnorm und an den Versagungsgründen in der Person. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tätigkeitsbeschreibung und Vertragsmuster:** sie bestimmen, welche Erlaubnis nach § 34a oder § 34c GewO erforderlich ist.
+- **Vorstrafen und laufende Verfahren:** eine Verurteilung wegen Vermögensdelikten in den letzten fünf Jahren begründet die Regelvermutung der Unzuverlässigkeit.
+- **Vermögenslage:** Insolvenz oder Eintragung nach § 882b ZPO begründen die Regelvermutung ungeordneter Vermögensverhältnisse.
+- **Behördliches Verfahren:** Anhörung, Rücknahme oder Widerruf geben Frist und Rechtsbehelf vor.
 
-Der Researcher beschafft die Erlaubnisnormen, die zugehörigen Verordnungen (MaBV, BewachV, FinVermV, VersVermV) und die Rechtsprechung zu Zuverlässigkeit und Vermögensverhältnissen. Der Drafter ordnet die Tätigkeit zu, prüft Versagungsgründe und Nebenpflichten und entwirft Antrag oder Rechtsbehelf. Der Reviewer kontrolliert, ob die richtige Erlaubnisnorm gewählt wurde, ob Regelvermutungen zutreffend widerlegt werden und ob bei Bestandserlaubnissen § 35 Abs. 8 GewO beachtet ist.
+Hilfreich, aber nicht entscheidend: Rechtsform und vertretungsberechtigte Personen, Sachkundenachweise, Berufshaftpflicht, Weiterbildung, bei Bestandserlaubnis Erteilungsdatum, Auflagen und MaBV-Prüfberichte.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

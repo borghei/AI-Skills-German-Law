@@ -1,7 +1,11 @@
 ---
 name: vorsorgevollmacht-patientenverfuegung
-description: "Prüfung der Vorsorgeinstrumente nach der Reform 2023: Vorsorgevollmacht § 1820 BGB, Patientenverfügung § 1827 BGB (Behandlungswunsch, mutmaßlicher Wille), betreuungsgerichtliche Genehmigung gefährlicher Maßnahmen § 1829 BGB, Vorrang vor Betreuung. Use when eine Vorsorgevollmacht oder Patientenverfügung erstellt, ausgelegt oder ihre Reichweite gegenüber einer Betreuung geprüft wird."
+description: "Entwirft, legt aus oder prüft Vorsorgevollmacht (§ 1820 BGB) und Patientenverfügung (§ 1827 BGB), samt Genehmigung riskanter Maßnahmen (§ 1829 BGB). Use when jemand für den Ernstfall vorsorgen will oder eine Verfügung in einer konkreten Behandlungssituation greifen soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Vorsorgevollmacht und Patientenverfügung sind die zentralen Instrumente vorsorgender Selbstbestimmung. Eine wirksame Vorsorgevollmacht macht eine rechtliche Betreuung insoweit entbehrlich (Vorrang anderer Hilfen). Dieser Skill prüft Form und Reichweite der Vollmacht, die Bindungswirkung der Patientenverfügung und die betreuungsgerichtliche Genehmigung bei gefährlichen Maßnahmen.
+Vorsorgevollmacht und Patientenverfügung sind die zentralen Instrumente vorsorgender Selbstbestimmung. Eine wirksame Vorsorgevollmacht macht eine rechtliche Betreuung insoweit entbehrlich (Vorrang anderer Hilfen).
 
-## Eingaben
+## Zuerst klären
 
-- Vorsorgevollmacht (Wortlaut, Datum, Form, erfasste Bereiche)
-- Patientenverfügung (Wortlaut, Behandlungssituationen, Aktualität)
-- Konkrete Behandlungs-/Lebenssituation der betroffenen Person
-- Einwilligungs-/Entscheidungsfähigkeit zum Zeitpunkt der Errichtung
-- Geplante Maßnahme (medizinischer Eingriff, Unterbringung, Wohnungsauflösung)
-- Anhaltspunkte für entgegenstehenden Willen oder Missbrauch
+Am stärksten bestimmt das Ergebnis, ob schon eine Erklärung existiert oder eine neue entworfen werden soll, und bei bestehender, ob sie die konkrete Situation erfasst. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wortlaut der Vorsorgevollmacht (Form, erfasste Bereiche):** für Unterbringung und ärztliche Zwangsmaßnahmen braucht es eine ausdrückliche Spezialvollmacht, sonst bleibt eine Betreuung nötig.
+- **Wortlaut der Patientenverfügung und konkrete Behandlungssituation:** nur eine Verfügung, die die aktuelle Lage konkret trifft, bindet unmittelbar; sonst gilt der mutmaßliche Wille.
+- **Geplante Maßnahme:** gefährliche Eingriffe, Behandlungsabbruch bei Dissens und Unterbringung können eine Genehmigung nach § 1829 BGB auslösen.
 
-Der **Researcher** bestätigt §§ 1820, 1827, 1829 BGB in der seit 2023 geltenden Fassung über gesetze-im-internet.de und ordnet das Verhältnis zur Betreuung ein; ungesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** prüft Wirksamkeit und Reichweite der Vollmacht, die Anwendbarkeit der Patientenverfügung auf die konkrete Situation und das Genehmigungserfordernis. Der **Reviewer** kontrolliert, ob der Vorrang vor der Betreuung beachtet ist, ob der Behandlungswunsch/mutmaßliche Wille methodisch ermittelt wurde und ob keine Tatsachen erfunden wurden.
+Hilfreich, aber nicht entscheidend: Einwilligungs- und Entscheidungsfähigkeit bei Errichtung, Anhaltspunkte für entgegenstehenden Willen oder Missbrauch.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

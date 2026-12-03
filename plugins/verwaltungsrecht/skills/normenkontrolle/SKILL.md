@@ -1,7 +1,11 @@
 ---
 name: normenkontrolle
-description: "Prüfung des prinzipalen Normenkontrollantrags nach § 47 VwGO vor dem Oberverwaltungsgericht gegen untergesetzliche Normen (insbesondere Bebauungspläne und Satzungen): Statthaftigkeit, Antragsbefugnis und Antragsfrist von einem Jahr. Use when ein untergesetzliches Regelwerk wie ein Bebauungsplan oder eine kommunale Satzung unmittelbar angegriffen werden soll."
+description: "Prüft den Normenkontrollantrag beim OVG (§ 47 VwGO) gegen Bebauungspläne, Satzungen und Verordnungen: Statthaftigkeit, Antragsbefugnis, Jahresfrist, Abwägungsfehler (§ 1 Abs. 7 BauGB). Use when ein Bebauungsplan oder eine kommunale Satzung direkt angegriffen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Die prinzipale Normenkontrolle nach [§ 47 VwGO](https://www.gesetze-im-internet.de/vwgo/__47.html) erlaubt es, eine untergesetzliche Rechtsnorm – vor allem einen Bebauungsplan oder eine kommunale Satzung – unmittelbar und mit Wirkung für jedermann (inter omnes) vom Oberverwaltungsgericht überprüfen zu lassen. Diese Skill prüft die Zulässigkeit des Antrags, insbesondere die Statthaftigkeit gegen die richtige Normart, die Antragsbefugnis und die einjährige Antragsfrist, und ordnet die Begründetheitsfragen ein.
+Die prinzipale Normenkontrolle nach [§ 47 VwGO](https://www.gesetze-im-internet.de/vwgo/__47.html) erlaubt es, eine untergesetzliche Rechtsnorm – vor allem einen Bebauungsplan oder eine kommunale Satzung – unmittelbar und mit Wirkung für jedermann (inter omnes) vom Oberverwaltungsgericht überprüfen zu lassen.
 
-## Eingaben
+## Zuerst klären
 
-- Angegriffene Norm (Bebauungsplan, Satzung, Rechtsverordnung)
-- Bekanntmachungsdatum der Norm
-- Betroffenheit des Antragstellers (Eigentum, Nutzung, Nachbarstellung)
-- Geltend gemachter Rechtsverstoß (Verfahrens-, Abwägungs-, materieller Fehler)
-- Landesrecht zur Zuständigkeit nach § 47 Abs. 1 Nr. 2 VwGO
+Am stärksten bestimmt das Ergebnis das Bekanntmachungsdatum, denn der Antrag ist nur ein Jahr lang möglich. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Angegriffene Norm und Landesrecht:** Bebauungspläne sind nach § 47 Abs. 1 Nr. 1 VwGO stets angreifbar, andere Normen nur, wenn das Land es nach Nr. 2 vorsieht.
+- **Bekanntmachungsdatum:** ab ihm läuft die Jahresfrist des § 47 Abs. 2 Satz 1 VwGO.
+- **Betroffenheit des Antragstellers (Eigentum, Nutzung, Nachbarstellung):** nur wer eine eigene Rechtsverletzung geltend machen kann, ist antragsbefugt.
 
-Drei Prüfstränge arbeiten in Prosa. Der **Statthaftigkeits-Agent** ordnet die angegriffene Norm § 47 Abs. 1 Nr. 1 VwGO (Satzungen nach BauGB, insbesondere Bebauungsplan) oder Nr. 2 (sonstige im Rang unter dem Landesgesetz stehende Rechtsvorschriften, soweit das Landesrecht es bestimmt) zu. Der **Antragsbefugnis-Agent** prüft die Möglichkeit einer Rechtsverletzung nach § 47 Abs. 2 Satz 1 VwGO, insbesondere bei mittelbar Planbetroffenen das abwägungserhebliche private Interesse. Der **Fristen-Agent** kontrolliert die einjährige Ausschlussfrist ab Bekanntmachung. Die Stränge werden zu einer Zulässigkeitsbewertung und einer Einschätzung der Begründetheit verdichtet.
+Hilfreich, aber nicht entscheidend: geltend gemachter Rechtsverstoß (Verfahrens-, Abwägungs- oder materieller Fehler).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -78,7 +82,8 @@ Der Antrag ist begründet, wenn die Norm gegen höherrangiges Recht verstößt:
 ### Rechtsprechung
 
 - BVerwG, Urt. v. 24.09.1998 – 4 CN 2.98 (Antragsbefugnis, abwägungserheblicher Belang) `[unverifiziert – prüfen]`
-- BVerwG, Urt. v. 30.04.2004 – 4 CN 1.03 (Antragsfrist) `[unverifiziert – prüfen]`
+- BVerwG, Urt. v. 30.04.2004 – 4 CN 1.03, NVwZ 2004, 1120 (Antragsbefugnis des Eigentümers eines bisher nicht bebaubaren Grundstücks)
+- Antragsfrist: allein § 47 Abs. 2 Satz 1 VwGO (ein Jahr nach Bekanntmachung)
 
 ## Ausgabeformat
 

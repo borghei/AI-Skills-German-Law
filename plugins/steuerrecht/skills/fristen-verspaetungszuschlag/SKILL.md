@@ -1,7 +1,11 @@
 ---
 name: fristen-verspaetungszuschlag
-description: "Steuererklärungsfristen und Verspätungszuschlag – Abgabefristen § 149 Abs. 2, 3 AO (VZ 2025: 31.07.2026 / beraten 01.03.2027; VZ 2026: 02.08.2027 / beraten 29.02.2028), Ende der Corona-Verlängerungen (Art. 97 § 36 EGAO) mit VZ 2024, Vorabanforderung § 149 Abs. 4 AO, Fristverlängerung § 109 AO, Ermessens- und Muss-Zuschlag § 152 Abs. 1, 2 AO (14 Monate; 19 Monate nur bei Land- und Forstwirten mit abweichendem Wirtschaftsjahr), Ausnahmen § 152 Abs. 3, Bemessung § 152 Abs. 5, 6, 10 AO (0,25 %, mind. 25 EUR je Monat, höchstens 25.000 EUR), Zwangsgeld § 329 AO, Schätzung § 162 AO. Rechtsstand Oktober 2026, mit Hinweis auf § 152 Abs. 4 AO im Entwurf JStG 2026. Use when Erklärungsfristen bestimmt, Fristverlängerung beantragt oder ein Verspätungszuschlag angegriffen werden soll."
+description: "Bestimmt Abgabefristen für Steuererklärungen (§ 149 AO, VZ 2025/2026), Fristverlängerung (§ 109 AO) und prüft den Verspätungszuschlag (§ 152 AO) auf Ermessen, Muss-Fall und Höhe. Use when eine Steuererklärung spät dran ist, eine Vorabanforderung kam oder ein Verspätungszuschlag festgesetzt wurde."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -11,24 +15,24 @@ test: ./test.md
 
 # /steuerrecht:fristen-verspaetungszuschlag
 
-> **Rechtsstand: Oktober 2026.** Die coronabedingten Fristverlängerungen (Art. 97 § 36 EGAO) sind mit dem Veranlagungszeitraum 2024 ausgelaufen; ab VZ 2025 gelten wieder die Regelfristen des § 149 AO. Entwurf JStG 2026 (BT-Drs. 21/8283, nicht verabschiedet): Neufassung des § 152 Abs. 4 AO zur Auswahl des Zuschlagsschuldners bei mehreren Erklärungspflichtigen (Vorrang des Steuerschuldners, Zusammenveranlagung). Anhängig: BFH – IX R 35/24 (Ermessen nach § 152 Abs. 1 AO; Verhandlung 10.11.2026) `[unverifiziert – prüfen]`.
+> **Rechtsstand: Oktober 2026.** Die coronabedingten Fristverlängerungen (Art. 97 § 36 EGAO) sind mit dem Veranlagungszeitraum 2024 ausgelaufen; ab VZ 2025 gelten wieder die Regelfristen des § 149 AO. Entwurf JStG 2026 (BT-Drs. 21/8283; am 12.11.2026 vom Bundestag in der Fassung der Beschlussempfehlung BT-Drs. 21/9139 beschlossen, Zustimmung des Bundesrates und Verkündung stehen aus, Stand 03.12.2026 — nicht in Kraft): Neufassung des § 152 Abs. 4 AO zur Auswahl des Zuschlagsschuldners bei mehreren Erklärungspflichtigen (Vorrang des Steuerschuldners, Zusammenveranlagung). Anhängig: BFH – IX R 35/24 (Ermessen nach § 152 Abs. 1 AO; Verhandlung 10.11.2026) `[unverifiziert – prüfen]`.
 
 ## Zweck
 
 Der Verspätungszuschlag ist seit der Reform 2017 in weiten Teilen eine **Muss**-Folge, die automatisiert festgesetzt wird. Die Kunst liegt deshalb vor der Fristversäumnis: Fristen exakt bestimmen, Fristverlängerung rechtzeitig und begründet beantragen, Vorabanforderungen im Blick behalten. Nach der Festsetzung bleibt die Prüfung der Ausnahmen, der Bemessung und — beim Ermessenszuschlag — der Ermessensausübung.
 
-## Eingaben
+## Zuerst klären
 
-- Steuerart(en), Veranlagungszeitraum, Erklärungspflicht (§ 149 Abs. 1 AO, Einzelsteuergesetze)
-- Beratener Fall? (Steuerberater / Lohnsteuerhilfeverein, § 149 Abs. 3 AO)
-- Land- und Forstwirt mit abweichendem Wirtschaftsjahr?
-- Vorabanforderung durch das Finanzamt (§ 149 Abs. 4 AO) mit Frist?
-- Abgabedatum, festgesetzte Steuer, Vorauszahlungen, Steuerabzugsbeträge
-- Gründe der Verspätung (Krankheit, fehlende Unterlagen Dritter, Kanzleiorganisation)
+Frist und Zuschlag hängen daran, ob der Fall beraten ist und ob das Finanzamt vorab angefordert hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beratener Fall? (Steuerberater / Lohnsteuerhilfeverein, § 149 Abs. 3 AO):** verlängert die Abgabefrist erheblich.
+- **Vorabanforderung durch das Finanzamt (§ 149 Abs. 4 AO) mit Frist?** verkürzt die Beraterfrist.
+- **Abgabedatum, festgesetzte Steuer, Vorauszahlungen, Steuerabzugsbeträge:** bestimmen, ob der Muss-Zuschlag greift und wie hoch er ist.
+- **Steuerart(en), Veranlagungszeitraum, Erklärungspflicht (§ 149 Abs. 1 AO, Einzelsteuergesetze):** ohne Erklärungspflicht kein Zuschlag.
 
-Ein **Fristen-Prüfer** bestimmt die maßgebliche Frist je Erklärung und rechnet Wochenend- und Feiertagsverschiebungen nach § 108 Abs. 3 AO deterministisch. Ein **Verlängerungs-Prüfer** prüft Begründung und Erfolgsaussicht eines Antrags nach § 109 AO. Ein **Zuschlags-Prüfer** ordnet den Fall Abs. 1 (Ermessen) oder Abs. 2 (Muss) zu, prüft die Ausnahmen des Abs. 3 und rechnet die Bemessung nach. Ein **Rechtsbehelfs-Prüfer** entscheidet über Einspruch, Billigkeitsantrag und Ruhen.
+Hilfreich, aber nicht entscheidend: Land- und Forstwirt mit abweichendem Wirtschaftsjahr, Gründe der Verspätung (Krankheit, fehlende Unterlagen Dritter, Kanzleiorganisation).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -83,7 +87,7 @@ Hinweis: Die gesetzlichen Abgabefristen sind feste Kalenderdaten, keine Ereignis
 ### 5. Mehrere Erklärungspflichtige ([§ 152 Abs. 4 AO](https://www.gesetze-im-internet.de/ao_1977/__152.html))
 
 - **Geltendes Recht**: Festsetzung gegen einen, mehrere oder alle Pflichtigen nach Ermessen (§ 152 Abs. 4 S. 1 AO); bei Festsetzung gegen mehrere oder alle sind diese **Gesamtschuldner** (S. 2); bei gesonderter und einheitlicher Feststellung (§ 180 Abs. 1 S. 1 Nr. 2 a AO) vorrangig gegen die rechtsfähige Personenvereinigung bzw. bei nicht rechtsfähigen gegen die nach § 181 Abs. 2 S. 2 Nr. 4 AO Erklärungspflichtigen (S. 3).
-- **Entwurf JStG 2026** (Art. 18 Nr. 12): zusätzlich **Vorrang** gegen die Person, gegen die die Steuer oder der Steuermessbetrag festgesetzt wird bzw. die die Steuer als Steuer- oder Entrichtungsschuldner anzumelden hat (auch bei Zerlegung), und bei **Zusammenveranlagung** zwingend Festsetzung gegen alle Erklärungspflichtigen.
+- **Entwurf JStG 2026** (Art. 18 Nr. 12; Ausschussfassung unverändert als Art. 20 Nr. 14; vom Bundestag beschlossen, nicht in Kraft): zusätzlich **Vorrang** gegen die Person, gegen die die Steuer oder der Steuermessbetrag festgesetzt wird bzw. die die Steuer als Steuer- oder Entrichtungsschuldner anzumelden hat (auch bei Zerlegung), und bei **Zusammenveranlagung** zwingend Festsetzung gegen alle Erklärungspflichtigen.
 
 ### 6. Folgen über den Zuschlag hinaus
 
@@ -140,7 +144,7 @@ Die ESt-Erklärung 2025 des beratenen Mandanten wird am 15.04.2027 abgegeben; Fr
 - **Ermessen beim Abs.-1-Zuschlag nicht gerügt** — formelhafte Festsetzung ohne Abwägung ist angreifbar; beim Muss-Zuschlag nach Abs. 2 gibt es dagegen kein Ermessen.
 - **19-Monats-Frist auf beratene Fälle angewendet** — sie gilt nur für Land- und Forstwirte mit abweichendem Wirtschaftsjahr (§ 152 Abs. 2 Nr. 2 i. V. m. § 149 Abs. 2 S. 2 AO); beratene Fälle fallen unter die 14 Monate.
 - **Bemessung ohne Abzug der Vorauszahlungen** — bei Jahreserklärungen ist die Abschlusszahlung maßgeblich (§ 152 Abs. 5 S. 2 AO).
-- **Entwurf JStG 2026 als geltendes Recht behandelt** — die Neufassung des § 152 Abs. 4 AO ist nicht verabschiedet.
+- **Entwurf JStG 2026 als geltendes Recht behandelt** — die Neufassung des § 152 Abs. 4 AO ist vom Bundestag beschlossen, aber weder vom Bundesrat gebilligt noch verkündet (Stand 03.12.2026).
 - **Nichtabgabe als bloßes Fristproblem behandelt** — bei Unternehmen Strafbarkeitsrisiko (§ 370 Abs. 1 Nr. 2 AO).
 
 ## Quellen
@@ -155,6 +159,7 @@ Die ESt-Erklärung 2025 des beratenen Mandanten wird am 15.04.2027 abgegeben; Fr
 ### Gesetzgebung (nicht in Kraft)
 
 - Regierungsentwurf JStG 2026, BT-Drs. 21/8283, Art. 18 Nr. 12 (§ 152 Abs. 4 AO)
+- Beschlussempfehlung des Finanzausschusses zum JStG 2026, BT-Drs. 21/9139 vom 11.11.2026 (Ausschussfassung; vom Bundestag am 12.11.2026 angenommen): https://dserver.bundestag.de/btd/21/091/2109139.pdf
 
 ### Verwaltungsanweisungen
 

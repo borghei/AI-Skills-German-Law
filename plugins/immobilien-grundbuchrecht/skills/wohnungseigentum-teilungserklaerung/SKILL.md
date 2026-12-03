@@ -1,6 +1,6 @@
 ---
 name: wohnungseigentum-teilungserklaerung
-description: "Begründung von Wohnungseigentum und Gestaltung der Teilungserklärung – vertragliche Einräumung § 3 WEG gegenüber Teilung durch den Alleineigentümer § 8 WEG, Inhalt der Teilungserklärung und Gemeinschaftsordnung, Abgrenzung von Sondereigentum und Gemeinschaftseigentum § 5 WEG einschließlich der zwingend gemeinschaftlichen Bestandteile, Sondernutzungsrechte und ihre Verdinglichung § 10 Abs. 3 WEG, Aufteilungsplan und Abgeschlossenheitsbescheinigung § 7 WEG, Grundbuchvollzug und Änderung der Gemeinschaftsordnung. Use when eine Teilungserklärung entworfen oder geprüft, die Zuordnung eines Bauteils zu Sonder- oder Gemeinschaftseigentum geklärt oder eine Gemeinschaftsordnung geändert werden soll."
+description: "Begründet Wohnungseigentum und gestaltet Teilungserklärung und Gemeinschaftsordnung: § 3 oder § 8 WEG, Sonder- und Gemeinschaftseigentum (§ 5 WEG), Sondernutzungsrechte, Abgeschlossenheit, Änderung. Use when ein Haus in Eigentumswohnungen aufgeteilt oder eine Teilungserklärung geändert werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -18,22 +18,18 @@ Die Teilungserklärung ist die Verfassung einer Wohnungseigentümergemeinschaft:
 
 > **Abgrenzung:** Der laufende Betrieb der Gemeinschaft liegt im Plugin `wohnungseigentumsrecht`. Für Beschlussanfechtung siehe `/wohnungseigentumsrecht:beschlussanfechtung`, für die Jahresabrechnung `/wohnungseigentumsrecht:hausgeldabrechnung`, für Umbauten `/wohnungseigentumsrecht:bauliche-veraenderung`. Dieser Skill behandelt ausschließlich die **Begründungs- und Gestaltungsebene**.
 
-## Eingaben
+## Zuerst klären
 
-- **Weg der Begründung**: vertragliche Einräumung durch Miteigentümer (§ 3 WEG) oder Teilung durch den Alleineigentümer (§ 8 WEG)
-- **Grundstück** und Grundbuchstand; bestehende Belastungen in Abteilung II und III und deren Gläubiger
-- **Bauliche Situation**: Anzahl und Lage der Einheiten, Keller, Stellplätze, Dachboden, Gewerbeeinheiten
-- **Aufteilungsplan** und Stand der **Abgeschlossenheitsbescheinigung**
-- Gewünschte **Miteigentumsanteile** und deren Bezugsgröße (Wohnfläche, Verkehrswert)
-- Geplante **Sondernutzungsrechte** (Gartenflächen, Stellplätze, Terrassen, Kellerräume)
-- Regelungswünsche für die **Gemeinschaftsordnung**: Kostenverteilung, Nutzungsbeschränkungen, Verwalterbefugnisse, Öffnungsklausel
-- Bei Änderung: geltende Fassung, gewünschte Änderung, Zustimmungsbereitschaft, dinglich Berechtigte
+Das Ergebnis hängt am Begründungsweg und an der baulichen Situation. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Weg der Begründung:** Teilungsvertrag nach § 3 WEG oder Teilungserklärung nach § 8 WEG bestimmen Form und Beteiligte.
+- **Bauliche Situation und Aufteilungsplan:** sie entscheiden, was sondereigentumsfähig ist und ob Abgeschlossenheit bescheinigt werden kann.
+- **Belastungen in Abteilung II und III:** deren Gläubiger müssen gegebenenfalls zustimmen.
+- **Bei Änderung:** geltende Fassung, Zustimmungsbereitschaft und dinglich Berechtigte bestimmen den Weg.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft WEG in der Fassung des WEMoG, GBO und Kommentarstellen (Bärmann, Jennißen, Hügel/Elzer) sowie die BGH-Linien zur Sondereigentumsfähigkeit.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) formuliert Teilungserklärung, Gemeinschaftsordnung und Grundbuchanträge.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Abgeschlossenheit, Zuordnung, Verdinglichung der Sondernutzungsrechte und Zustimmungserfordernisse.
+Hilfreich, aber nicht entscheidend: gewünschte Miteigentumsanteile und Bezugsgröße, geplante Sondernutzungsrechte, Regelungswünsche zur Gemeinschaftsordnung (Kosten, Nutzung, Verwalter, Öffnungsklausel).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: mstv-medienrechtspruefung
-description: "Pflichtenprüfung für Diensteanbieter und journalistisch-redaktionelle Telemedien nach MStV (Impressum § 18, Trennungsgebot § 22, Sorgfaltspflichten § 19), Entwurf eines Gegendarstellungsantrags nach § 20 MStV/Landespressegesetz mit strenger Form-/Fristprüfung, Hilfsansprüche Berichtigung/Unterlassung iVm §§ 823 I, 1004 BGB und §§ 22, 23 KUG. Use when ein Diensteanbieter Pflichten auf Konformität prüfen lassen will oder ein Betroffener eine unrichtige Tatsachenbehauptung in einem journalistisch-redaktionellen Medium beanstanden möchte."
+description: "Prüft Pflichten redaktioneller Telemedien nach MStV (Impressum § 18, Sorgfalt § 19, Trennungsgebot § 22) und entwirft Gegendarstellung (§ 20 MStV), Berichtigung oder Unterlassung. Use when ein Online-Medium seine Pflichten prüft oder jemand gegen einen falschen Bericht vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft medienrechtliche Pflichten nach MStV und Landespressegesetzen — Impressum, Trennungsgebot, journalistisch-redaktionelle Sorgfaltspflichten — und entwirft auf Betroffenenseite Gegendarstellungsantrag, Berichtigungs- und Unterlassungsschreiben unter Abwägung mit der Presse-/Meinungsfreiheit (Art. 5 I GG). Schnittstellen: §§ 22, 23 KUG (Bildnis), DSA Art. 12 ff. (Plattformen), DSGVO-Medienprivileg Art. 85.
 
-## Eingaben
+## Zuerst klären
 
-- Medium: Tageszeitung / Zeitschrift / Online-Magazin / Rundfunk / Telemedium (journalistisch-redaktionell ja/nein)
-- Sitz / einschlägiges Landespressegesetz (Art. 30 GG-Länderzuständigkeit)
-- Konkrete Beanstandung (Tatsachenbehauptung vs. Werturteil; Bildnisveröffentlichung)
-- Datum der Erstveröffentlichung, Zeitpunkt der Kenntnisnahme (Frist!)
-- Position des Mandanten: Diensteanbieter (Pflichtenprüfung) / Betroffener (Reaktion)
-- Bei Diensteanbieter-Prüfung: Geschäftsmodell, Impressum-Status quo
+Das Ergebnis hängt vor allem von Art des Mediums, Inhalt der Beanstandung und Zeitpunkt der Veröffentlichung ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Medium (Tageszeitung / Zeitschrift / Online-Magazin / Rundfunk / Telemedium; journalistisch-redaktionell ja/nein) und Sitz mit einschlägigem Landespressegesetz:** bestimmen, ob MStV oder Landespressegesetz gilt und welche Form- und Fristregeln.
+- **Konkrete Beanstandung (Tatsachenbehauptung vs. Werturteil; Bildnisveröffentlichung):** gegen ein Werturteil gibt es keine Gegendarstellung; bei Bildnissen greifen §§ 22, 23 KUG.
+- **Datum der Erstveröffentlichung und Zeitpunkt der Kenntnisnahme:** der Gegendarstellungsanspruch muss unverzüglich und innerhalb der landesrechtlichen Ausschlussfrist geltend gemacht werden.
 
-Researcher liefert MStV-Normen (§§ 18, 19, 20, 22, 78 ff.), das einschlägige Landespressegesetz (insb. Gegendarstellungs- und Auskunftsanspruch), §§ 22, 23 KUG, BGH VI ZS-Rspr. zum allgemeinen Persönlichkeitsrecht, BVerfG-Linie zu Presse-/Meinungsfreiheit. Drafter entwirft Pflichtenkatalog für Anbieter bzw. Gegendarstellungsantrag/Unterlassungsschreiben. Reviewer prüft Tatsachen-/Meinungs-Abgrenzung, Fristen, Form, Aktualität, Verhältnis zu Pressefreiheit.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Diensteanbieter mit Pflichtenprüfung / Betroffener mit Reaktion), bei Anbieterprüfung Geschäftsmodell und Impressum-Status quo.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -225,7 +224,7 @@ Anlagen: Vollmacht, Belegexemplar
 
 ## Risiken / typische Fehler
 
-- **Gegendarstellung als Meinungsäußerung getarnt** → unbegründet, kein Anspruch.
+- **Gegendarstellung als Meinungsäußerung getarnt** (Tatsachen-/Meinungs-Abgrenzung versäumt) → unbegründet, kein Anspruch.
 - **Werblicher Inhalt** in der Gegendarstellung → unbegründet.
 - **Frist „unverzüglich, spätestens 3 Monate"** verpasst → Aktualitätsverlust → Antrag unzulässig.
 - **Form** (eigenhändige Unterschrift des Betroffenen, nicht des Anwalts) verletzt → unwirksam.

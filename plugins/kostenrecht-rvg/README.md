@@ -25,7 +25,7 @@
 ```bash
 # Über Marketplace (empfohlen)
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install kostenrecht-rvg
+/plugin install kostenrecht-rvg@ai-skills-german-law
 
 # Oder als ZIP
 # Claude Code → Customize Plugins → Install from .zip → kostenrecht-rvg.zip

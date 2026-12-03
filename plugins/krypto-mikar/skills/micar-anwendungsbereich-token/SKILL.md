@@ -1,6 +1,6 @@
 ---
 name: micar-anwendungsbereich-token
-description: "Anwendungsbereich der MiCAR und Einordnung von Kryptowerten – Gegenstand und Geltungsbereich Art. 1, 2 VO (EU) 2023/1114 mit den Bereichsausnahmen des Art. 2 Abs. 3 und 4, Legaldefinition des Kryptowerts Art. 3 Abs. 1 Nr. 5 und die drei Klassen vermögenswertreferenzierte Token, E-Geld-Token und sonstige Kryptowerte, Abgrenzung zu Finanzinstrumenten nach MiFID II und zum Erlaubnisregime von KWG, WpIG, KAGB und ZAG, Durchführung durch das KMAG § 1 mit dem Ausschluss der in Art. 2 Abs. 3, 4 genannten Kryptowerte, Aufgaben und Befugnisse der BaFin §§ 3, 4 KMAG, sofortige Vollziehbarkeit § 5 KMAG sowie das Einschreiten gegen unerlaubte Geschäfte § 9 KMAG. Use when zu klären ist, ob ein Token der MiCAR unterfällt, welcher Klasse er angehört und welches Erlaubnisregime gilt."
+description: "Ordnet einen Token nach MiCAR (VO (EU) 2023/1114) ein: Anwendungsbereich und Ausnahmen (Art. 2), Kryptowert-Begriff, ART, EMT oder sonstiger Kryptowert, Abgrenzung zum Finanzinstrument nach MiFID II. Use when wir wissen müssen, ob unser Token unter MiCAR fällt und in welche Klasse."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill beantwortet die Eingangsfrage jedes Kryptomandats: Ist der Token ein Kryptowert im Sinne der MiCAR, welcher Klasse gehört er an — und ist er womöglich gar kein MiCAR-Fall, sondern ein **Finanzinstrument** unter MiFID II und damit ein Fall für KWG und WpIG. Die Fehleinordnung an dieser Stelle zieht das gesamte weitere Regime falsch.
 
-## Eingaben
+## Zuerst klären
 
-- Tokenbeschreibung: Funktion, Rechte des Inhabers, Wertbezug, Emissionsmechanik
-- Whitepaper, Term Sheet, Smart-Contract-Dokumentation
-- Wertreferenz: an eine amtliche Währung, an einen Korb, an sonstige Werte oder keine
-- Rücktauschrecht und dessen Ausgestaltung
-- Emittent: Sitz, Rechtsform, bestehende Erlaubnisse
-- Vertriebsweg und Zielmarkt; ob ein öffentliches Angebot oder eine Handelszulassung geplant ist
-- Ob der Token in einem geschlossenen Netzwerk, als Bonuspunkt oder als NFT ausgestaltet ist
+Das Ergebnis hängt an den Rechten des Inhabers und am Wertbezug des Tokens. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rechte des Inhabers und Funktion:** sie entscheiden zuerst, ob ein Finanzinstrument vorliegt, das MiCAR verdrängt.
+- **Wertreferenz:** Bezug auf eine amtliche Währung, einen Korb oder nichts bestimmt die Tokenklasse.
+- **Rücktauschrecht:** es prägt die Einordnung als E-Geld-Token oder vermögenswertreferenzierter Token.
+- **Ausgestaltung als NFT, Bonuspunkt oder in geschlossenem Netz:** sie kann nach Art. 2 Abs. 3 und 4 zur Ausnahme führen.
 
-Der Researcher beschafft die MiCAR, das KMAG, die einschlägigen Aufsichtsgesetze und die Verlautbarungen von BaFin, EBA und ESMA. Der Drafter nimmt die Einordnung anhand der Definitionen des Art. 3 vor und begründet sie merkmalsweise. Der Reviewer prüft insbesondere die Abgrenzung zum Finanzinstrument und ob eine Bereichsausnahme des Art. 2 Abs. 3, 4 vorschnell bejaht wurde.
+Hilfreich, aber nicht entscheidend: Whitepaper, Term Sheet und Smart-Contract-Dokumentation, Emittent mit Sitz und Erlaubnissen, Vertriebsweg und geplantes Angebot oder Handelszulassung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -103,6 +103,13 @@ STATUTE_SLUGS: dict[str, str] = {
     # Arbeitsrecht
     "KSchG": "kschg",
     "BetrVG": "betrvg",
+    "MitbestG": "mitbestg",
+    "VersAusglG": "versausglg",
+    "FamGKG": "famgkg",
+    "GewSchG": "gewschg",
+    "MinUhV": "minuhv",
+    "IntErbRVG": "interbrvg",
+    "LPartG": "lpartg",
     "AGG": "agg",
     "ArbZG": "arbzg",
     "MiLoG": "milog",
@@ -144,7 +151,7 @@ STATUTE_SLUGS: dict[str, str] = {
     # statute cite as an "unmarked case-law citation", inflating the review
     # count. 49 of it-recht's 56 warnings were exactly this.
     "DDG": "ddg",
-    "TDDDG": "tdddg",
+    "TDDDG": "ttdsg",  # renamed 2024, slug kept by gesetze-im-internet.de
     "BSIG": "bsig_2009",
     "NIS2UmsuCG": "bsig_2009",
     "EnWG": "enwg_2005",
@@ -255,7 +262,7 @@ STATUTE_SLUGS: dict[str, str] = {
     "EStG": "estg",
     "UStG": "ustg_1980",
     "GewStG": "gewstg",
-    "KStG": "kstg",
+    "KStG": "kstg_1977",
     "ErbStG": "erbstg_1974",
     # Gewerblicher Rechtsschutz / Wettbewerb
     "UrhG": "urhg",
@@ -341,6 +348,7 @@ KNOWN_NON_GII: dict[str, str] = {
     "EPÜ": "Europäisches Patentübereinkommen",
     "PCT": "Patent Cooperation Treaty",
     "EuGVVO": "Brüssel-Ia-Verordnung (EU-Recht, via EUR-Lex)",
+    "EuErbVO": "Europäische Erbrechtsverordnung (EU-Recht, via EUR-Lex)",
     "FAO": "Fachanwaltsordnung (Satzungsrecht der BRAK)",
     "BORA": "Berufsordnung für Rechtsanwälte (Satzungsrecht)",
     "BORA-": "Berufsordnung für Rechtsanwälte (Satzungsrecht)",

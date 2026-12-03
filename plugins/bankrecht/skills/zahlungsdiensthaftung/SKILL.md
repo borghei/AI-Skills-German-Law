@@ -1,7 +1,11 @@
 ---
 name: zahlungsdiensthaftung
-description: "Haftungsverteilung bei nicht autorisierten Zahlungsvorgängen. Zahlungsdiensterahmen § 675c BGB, Erstattungsanspruch bei nicht autorisiertem Zahlungsvorgang § 675u BGB, Haftung des Zahlers bei grober Fahrlässigkeit § 675v BGB. Use when eine unautorisierte Abbuchung, ein Phishing- oder Kartenmissbrauchsfall bewertet und die Haftung zwischen Bank und Kunde verteilt wird."
+description: "Verteilt die Haftung bei nicht autorisierten Zahlungen: Autorisierung (§ 675j BGB), Erstattung (§ 675u BGB), Kundenhaftung bei grober Fahrlässigkeit (§ 675v BGB), starke Kundenauthentifizierung. Use when nach Phishing, Kartenmissbrauch oder Fremdabbuchung Geld vom Konto weg ist."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Bei nicht autorisierten Zahlungen (Phishing, Kartenmissbrauch, Kontomanipulation) stellt sich die Frage, wer den Schaden trägt. Das Gesetz weist das Risiko grundsätzlich dem Zahlungsdienstleister zu (§ 675u BGB) und lässt eine Kundenhaftung nur unter engen Voraussetzungen zu (§ 675v BGB). Dieser Skill prüft die Autorisierung, den Erstattungsanspruch und die Voraussetzungen einer ausnahmsweisen Kundenhaftung.
+Bei nicht autorisierten Zahlungen (Phishing, Kartenmissbrauch, Kontomanipulation) stellt sich die Frage, wer den Schaden trägt. Das Gesetz weist das Risiko grundsätzlich dem Zahlungsdienstleister zu (§ 675u BGB) und lässt eine Kundenhaftung nur unter engen Voraussetzungen zu (§ 675v BGB).
 
-## Eingaben
+## Zuerst klären
 
-- Art des Zahlungsvorgangs (Überweisung, Lastschrift, Kartenzahlung, Online-Banking)
-- Vorgang autorisiert oder bestritten (§ 675j BGB)
-- Hergang (Phishing, verlorene Karte, Drittzugriff, Social Engineering)
-- Eingesetzte Authentifizierung (starke Kundenauthentifizierung, TAN-Verfahren)
-- Verhalten des Kunden (Sorgfaltspflichten, Anzeige nach § 675l BGB)
-- Zeitpunkt der Anzeige und der Erstattungsforderung
+Am stärksten bestimmt das Ergebnis, ob der Kunde die Zahlung autorisiert hat und ob ihm grobe Fahrlässigkeit vorzuwerfen ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Hergang (Phishing, verlorene Karte, Drittzugriff, Social Engineering):** er entscheidet, ob eine Autorisierung nach § 675j BGB vorliegt und ob der Kunde grob fahrlässig handelte.
+- **Eingesetzte Authentifizierung:** hat die Bank keine starke Kundenauthentifizierung verlangt, haftet der Kunde nach § 675v BGB grundsätzlich nicht.
+- **Zeitpunkt der Anzeige:** die unverzügliche Anzeige nach § 675l BGB und die Erstattungsfrist begrenzen den Anspruch.
 
-Der **Researcher** bestätigt §§ 675c ff. BGB über gesetze-im-internet.de und ordnet die Umsetzung der Zahlungsdiensterichtlinie (PSD2) ein; ungesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** prüft zunächst die Autorisierung, dann den Erstattungsanspruch nach § 675u BGB und schließlich die Gegenrechte des Zahlungsdienstleisters nach § 675v BGB. Der **Reviewer** kontrolliert die Beweislastverteilung, die Behandlung der starken Kundenauthentifizierung und stellt sicher, dass keine Tatsachen erfunden wurden.
+Hilfreich, aber nicht entscheidend: Art des Zahlungsvorgangs (Überweisung, Lastschrift, Kartenzahlung, Online-Banking), sonstiges Verhalten des Kunden (Sorgfaltspflichten).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

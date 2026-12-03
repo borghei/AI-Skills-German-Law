@@ -1,6 +1,6 @@
 ---
 name: forderungspfaendung
-description: "Pfändung und Überweisung von Geldforderungen – Pfändungs- und Überweisungsbeschluss §§ 829, 835 ZPO, Zustellung an Drittschuldner und Schuldner, Drittschuldnererklärung § 840 ZPO, Pfändungsschutz für Arbeitseinkommen § 850c ZPO nebst der jährlichen Pfändungsfreigrenzenbekanntmachung, unpfändbare und bedingt pfändbare Bezüge §§ 850a, 850b ZPO, Zusammenrechnung mehrerer Einkommen § 850e ZPO, Pfändungsschutzkonto §§ 850k, 850l ZPO sowie Vorpfändung § 845 ZPO. Use when eine Konto-, Lohn- oder sonstige Forderungspfändung beantragt, eine Drittschuldnererklärung abgegeben oder der Pfändungsschutz eines Schuldners geprüft wird."
+description: "Forderungspfändung: Pfändungs- und Überweisungsbeschluss (§§ 829, 835 ZPO), Drittschuldnererklärung (§ 840 ZPO), Lohnpfändung (§ 850c ZPO), P-Konto (§§ 850k, 850l ZPO). Use when Lohn oder Konto des Schuldners gepfändet werden soll oder der Schuldner sich dagegen schützen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,22 +16,18 @@ test: ./test.md
 
 Die Forderungspfändung ist der wirksamste Zugriff der Zwangsvollstreckung: Sie greift nicht auf Gegenstände zu, deren Verwertung Zeit kostet, sondern unmittelbar auf Geld — Konto, Lohn, Steuererstattung, Mietforderung. Ihre Kehrseite ist ein dichtes Netz von Schutzvorschriften, das das Existenzminimum des Schuldners sichert und dessen Verletzung die Pfändung angreifbar macht. Dieser Skill formuliert den Pfändungs- und Überweisungsbeschluss, führt den Drittschuldner durch seine Erklärungspflicht und prüft den Pfändungsschutz auf Schuldnerseite.
 
-## Eingaben
+## Zuerst klären
 
-- **Titel, Klausel, Zustellung** — geprüft nach `/zwangsvollstreckung:vollstreckungsvoraussetzungen`
-- **Forderungsaufstellung**: Hauptforderung, titulierte Zinsen, Vollstreckungskosten, bereits erlangte Teilbeträge
-- **Drittschuldner**: Arbeitgeber, Kreditinstitut, Finanzamt, Mieter, Versicherer — mit vollständiger Anschrift
-- **Art der zu pfändenden Forderung**: Arbeitseinkommen, Kontoguthaben, Steuererstattung, Mietzins, Herausgabeanspruch
-- Auf Schuldnerseite: **Nettoeinkommen**, Zahl der **Unterhaltsberechtigten**, Sonderzahlungen, Naturalleistungen
-- Besteht bereits ein **Pfändungsschutzkonto (P-Konto)**? Seit wann, mit welchen Bescheinigungen?
-- Vorrangige Pfändungen, Abtretungen oder Lohnpfändungen anderer Gläubiger
-- Bei Unterhaltsvollstreckung: Titel und Rangverhältnis (§ 850d ZPO)
+Das Ergebnis hängt an Art der Forderung, Drittschuldner und Schutzlage des Schuldners. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Art der zu pfändenden Forderung:** Arbeitseinkommen, Kontoguthaben oder Steuererstattung unterliegen jeweils eigenem Pfändungsschutz.
+- **Drittschuldner mit vollständiger Anschrift:** ohne wirksame Zustellung an ihn entsteht kein Pfandrecht.
+- **Nettoeinkommen und Unterhaltsberechtigte:** sie bestimmen den pfändbaren Betrag nach § 850c ZPO.
+- **Vorrangige Pfändungen und Abtretungen:** der Rang entscheidet, ob überhaupt etwas ankommt.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) beschafft §§ 828–863 ZPO mit URL, die aktuelle Pfändungsfreigrenzenbekanntmachung und Kommentarstellen (Zöller, Musielak/Voit, Stöber Forderungspfändung).
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt den PfÜB-Antrag, die Drittschuldnererklärung oder den Schutzantrag.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Bestimmtheit der gepfändeten Forderung, Zustellungsreihenfolge, Freigrenzen und Rangfragen.
+Hilfreich, aber nicht entscheidend: Titel, Klausel und Zustellung (geprüft nach `/zwangsvollstreckung:vollstreckungsvoraussetzungen`), Forderungsaufstellung, bestehendes P-Konto mit Bescheinigungen, bei Unterhalt Titel und Rang nach § 850d ZPO.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

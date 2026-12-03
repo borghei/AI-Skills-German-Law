@@ -1,6 +1,6 @@
 ---
 name: entgelt-auskunftsanspruch
-description: "Auskunfts- und Transparenzrechte im Entgeltgefüge – Entgelttransparenz vor der Beschäftigung nach Art. 5 RL (EU) 2023/970 mit Anspruch auf Einstiegsentgelt oder Entgeltspanne, Verbot der Frage nach der bisherigen Entgeltentwicklung und geschlechtsneutralen Stellenausschreibungen, Auskunftsrecht der Beschäftigten nach Art. 7 auf individuelle und durchschnittliche Entgelthöhen aufgeschlüsselt nach Geschlecht und Vergleichsgruppe, Antwortfrist von zwei Monaten Art. 7 Abs. 4, jährliche Hinweispflicht Art. 7 Abs. 3, Unwirksamkeit von Entgeltverschwiegenheitsklauseln Art. 7 Abs. 5, Zugänglichkeit der Kriterien Art. 6 und Art. 8, Datenschutz Art. 12 sowie das geltende Auskunftsverfahren der §§ 10 bis 16 EntgTranspG mit der 200-Beschäftigten-Schwelle und der Sechs-Personen-Vergleichsgruppe. Use when ein Auskunftsverlangen zu beantworten, eine Stellenausschreibung zu prüfen oder eine Verschwiegenheitsklausel zu bewerten ist."
+description: "Auskunfts- und Transparenzrechte zum Entgelt: Information vor der Einstellung (Art. 5 RL (EU) 2023/970), Auskunftsrecht der Beschäftigten (Art. 7) und §§ 10 ff. EntgTranspG. Use when ein Beschäftigter Auskunft über Vergleichsentgelte verlangt oder wir darauf antworten müssen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill bearbeitet die Transparenzrechte im laufenden und im anzubahnenden Arbeitsverhältnis. Er trennt dabei durchgehend, was das **geltende EntgTranspG** heute schon gewährt, und was die **Richtlinie** verlangt — und legt bei der Beantwortung eines Auskunftsverlangens die für den Mandanten belastbare Linie fest.
 
-## Eingaben
+## Zuerst klären
 
-- Auskunftsverlangen im Wortlaut mit Eingangsdatum; Absender und dessen Funktion
-- Arbeitgeber: Beschäftigtenzahl, Trägerschaft, Tarifbindung
-- Entgeltsystem: Entgeltgruppen, Kriterien, variable Bestandteile, Zulagen
-- Vergleichsgruppe: Tätigkeit, Zusammensetzung, Anzahl der Personen je Geschlecht
-- Bestehende Verschwiegenheitsklauseln in Arbeitsverträgen oder Betriebsvereinbarungen
-- Stellenausschreibungen und der Ablauf des Einstellungsverfahrens
-- Ob ein Betriebsrat besteht und ob er eingebunden wurde
+Das Ergebnis hängt davon ab, ob schon die Richtlinie oder noch allein das EntgTranspG trägt, und an Größe und Struktur des Arbeitgebers. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Auskunftsverlangen im Wortlaut mit Eingangsdatum:** es setzt die Antwortfrist in Gang und bestimmt den Umfang der Auskunft.
+- **Beschäftigtenzahl, Trägerschaft und Tarifbindung:** sie entscheiden über die Anwendbarkeit der §§ 10 ff. EntgTranspG, das Verfahren und eine mögliche unmittelbare Wirkung der Richtlinie gegenüber staatlichen Arbeitgebern.
+- **Vergleichsgruppe:** Tätigkeit und Zahl der Personen je Geschlecht bestimmen, welche Werte offengelegt werden dürfen und müssen.
 
-Der Researcher beschafft die RL (EU) 2023/970, das EntgTranspG, das BetrVG und den Umsetzungsstand. Der Drafter formuliert die Antwort auf das Auskunftsverlangen oder das Verlangen selbst und prüft Ausschreibung und Klauseln. Der Reviewer kontrolliert die Zweimonatsfrist, die Vollständigkeit der Auskunft und ob geltendes Recht und Richtlinienziel sauber getrennt sind.
+Hilfreich, aber nicht entscheidend: Entgeltsystem mit Kriterien und variablen Bestandteilen, Verschwiegenheitsklauseln, Stellenausschreibungen und Einstellungsablauf, Betriebsrat und dessen Einbindung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

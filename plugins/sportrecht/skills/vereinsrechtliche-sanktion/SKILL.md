@@ -1,6 +1,6 @@
 ---
 name: vereinsrechtliche-sanktion
-description: "Anfechtung sportrechtlicher Vereins- und Verbandssanktionen – Vereinsausschluss (BGB §§ 25, 39), Verbandssperre (Disziplinargewalt aus Satzung iVm Mitgliedschaft), Stadionverbot (§ 858, § 1004 BGB Hausrecht); Inhaltskontrolle der Satzung §§ 138, 242 BGB, Art. 9 III GG vs. Art. 12 GG; Schiedsklausel-Wirksamkeit nach Pechstein-Linie, 2-Instanzen-Erfordernis; Anfechtungsfrist § 32 BGB / § 246 AktG analog. Use when ein Vereins- oder Verbandsmitglied gegen Ausschluss, Sperre oder andere disziplinarische Maßnahme vorgehen will oder ein Veranstalter ein Stadionverbot verteidigen oder anfechten muss."
+description: "Greift Vereins- und Verbandsstrafen an (Ausschluss, Sperre, Geldbuße, Stadionverbot): Satzung, Verfahren, §§ 25, 242 BGB, Schiedsklausel nach der Pechstein-Linie. Use when ein Mitglied, Spieler oder Fan gegen einen Vereinsausschluss, eine Sperre oder ein Stadionverbot vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill prüft die formelle und materielle Rechtmäßigkeit einer Vereins- oder Verbandssanktion und entwirft den passenden Rechtsbehelf — verbandsintern (Berufung), schiedsgerichtlich (CAS / DIS-Sportschiedsgericht) oder zivilrechtlich (Anfechtungsklage vor LG nach § 32 BGB / § 246 AktG analog). Er deckt zugleich die zivilrechtliche Sonderform **Stadionverbot** ab (§ 858, § 1004 BGB iVm BVerfG-Drittwirkung Art. 3 GG).
 
-## Eingaben
+## Zuerst klären
 
-- Sanktionstyp (Ausschluss, Sperre, Geldbuße, Stadionverbot, Aberkennung Titel/Punkte)
-- Sanktionierende Stelle (Verein, Landesverband, Bundesverband)
-- Satzungs- und Verfahrensordnungstext (relevanter Auszug)
-- Verfahrensgang (Anhörung? Schriftliche Begründung? Rechtsmittelbelehrung?)
-- Mitgliedschaft / Lizenz / Athletenvereinbarung mit Schiedsklausel?
-- Datum der Sanktionsentscheidung (Fristbeginn!)
-- bisherige Eskalation (Berufung verbandsintern bereits erfolgt?)
+Das Ergebnis hängt vor allem von Satzungsgrundlage, Verfahrensgang und Datum der Entscheidung ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Sanktionstyp (Ausschluss, Sperre, Geldbuße, Stadionverbot, Aberkennung Titel/Punkte) und sanktionierende Stelle (Verein, Landesverband, Bundesverband):** bestimmen Rechtsgrundlage, Prüfungsdichte und beim Stadionverbot die zivilrechtliche Sonderlage.
+- **Satzungs- und Verfahrensordnungstext (relevanter Auszug) und Verfahrensgang (Anhörung, schriftliche Begründung, Rechtsmittelbelehrung):** tragen die formelle und materielle Prüfung.
+- **Datum der Sanktionsentscheidung und bisherige Eskalation (Berufung verbandsintern bereits erfolgt?):** setzen den Fristbeginn und entscheiden, ob der Verbandsrechtsweg erschöpft ist.
+- **Mitgliedschaft / Lizenz / Athletenvereinbarung mit Schiedsklausel:** entscheidet, ob ordentliche Gerichte oder ein Schiedsgericht zuständig sind.
 
-Researcher liefert BGB-Vereinsrechtsnormen, BGH-Rechtsprechung zur Inhaltskontrolle der Vereinssatzung und zum Stadionverbot, BVerfG zur Drittwirkung der Grundrechte sowie Reichert/Sauter-Schweyer-Waldner. Drafter erstellt entweder Anfechtungsklage (LG, § 32 BGB / § 246 AktG analog) oder verbandsinterne Beschwerde / Schiedsklage je nach Verfahrensstand. Reviewer prüft Anhörungsrecht (BLOCKER), Bestimmtheit der Satzungsnorm, Schiedsklausel-Wirksamkeit (Pechstein-Linie) und Anfechtungsfrist.
+Hilfreich, aber nicht entscheidend: weitere Satzungsdokumente und Schriftverkehr.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

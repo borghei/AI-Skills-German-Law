@@ -1,6 +1,6 @@
 ---
 name: hausgeld-beitreibung-entziehung
-description: "Beitreibung rückständigen Hausgelds durch die Gemeinschaft der Wohnungseigentümer und Entziehung des Wohnungseigentums – Anspruchsgrundlage Vorschuss- und Nachschussbeschlüsse § 28 Abs. 1–3 WEG, Verzug und Verzugszinsen §§ 286, 288, 247 BGB, kein Zurückbehaltungsrecht gegenüber Vorschüssen, Mahnbescheid und Zahlungsklage vor dem Amtsgericht § 43 Abs. 2 Nr. 2 WEG, Vertretung durch den Verwalter § 9b WEG, Verjährung §§ 195, 199 BGB (Hausgeld 2023 verjährt mit Ablauf des 31.12.2026), Zwangsversteigerung mit Vorrang § 10 Abs. 1 Nr. 2 ZVG (Jahr der Beschlagnahme und zwei Vorjahre, höchstens 5 % des Verkehrswerts, Titel nach § 10 Abs. 3 ZVG), Sicherungshypothek § 866 ZPO, Insolvenz des Eigentümers, Entziehung § 17 WEG mit Abmahnung und Veräußerungsurteil, Stimmverbot § 25 Abs. 4 WEG. Rechtsstand: Oktober 2026. Use when ein Wohnungseigentümer Hausgeld, Nachschüsse oder Sonderumlagen nicht zahlt und die Gemeinschaft Beitreibung, Vollstreckung oder Entziehung prüft."
+description: "Treibt rückständiges Hausgeld für die Gemeinschaft bei (§ 28 WEG, Mahnverfahren, Klage, Vorrang in der Zwangsversteigerung) und prüft als letztes Mittel die Entziehung des Wohnungseigentums (§ 17 WEG). Use when ein Eigentümer kein Hausgeld zahlt und die Gemeinschaft vorgehen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,19 +21,17 @@ Hausgeld ist die Liquidität der Gemeinschaft. Zahlt ein Eigentümer nicht, müs
 
 **Rechtsstand: Oktober 2026.** §§ 17, 28 WEG und § 10 ZVG sind seit dem WEMoG unverändert; die frühere Mindestschwelle für die Vollstreckung im Vorrang ist entfallen. **Fristwarnung:** Hausgeldforderungen, die im Jahr **2023** fällig wurden, verjähren mit Ablauf des **31.12.2026**. Klage oder Mahnbescheid müssen vorher zugestellt bzw. „demnächst" zugestellt werden.
 
-## Eingaben
+## Zuerst klären
 
-- Beschlüsse über Wirtschaftsplan (Vorschüsse), Nachschüsse/Abrechnungsspitze, Sonderumlagen — Datum, Fälligkeitsregelung
-- Kontoauszug des Eigentümers: Soll, Zahlungen, Rückstand je Monat
-- Mahnungen, Zahlungsvereinbarungen, Einwände des Eigentümers (Aufrechnung, Zurückbehaltung, Minderung)
-- Grundbuchauszug (Belastungen, Rang), Verkehrswert, laufende Zwangsversteigerung oder Insolvenz
-- frühere Pflichtverletzungen und Abmahnungen (für § 17 WEG)
+Anspruchsgrundlage ist der Beschluss, nicht die Abrechnung; die Vollstreckung hängt an Rang und Verfahrensstand. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beschlüsse über Wirtschaftsplan (Vorschüsse), Nachschüsse/Abrechnungsspitze, Sonderumlagen — Datum, Fälligkeitsregelung:** ohne Beschluss keine Zahlungspflicht.
+- **Kontoauszug des Eigentümers: Soll, Zahlungen, Rückstand je Monat:** bestimmt Verzug, Zinsen und Verjährung.
+- **Grundbuchauszug (Belastungen, Rang), Verkehrswert, laufende Zwangsversteigerung oder Insolvenz:** entscheidet über das Vorrecht in der Zwangsversteigerung und den Vollstreckungsweg.
 
-- **Researcher** liefert §§ 9b, 17, 25, 28, 43 WEG, §§ 286, 288, 195, 199 BGB, § 10 ZVG, §§ 866, 867 ZPO und die Rechtsprechung zur Zurückbehaltung.
-- **Drafter** erstellt Forderungsaufstellung, Mahnung, Mahnantrag oder Klageschrift, Antrag auf Zwangsversteigerung, Beschlussvorlage zur Entziehungsklage.
-- **Reviewer** prüft Anspruchsgrundlage je Monat, Verjährung, Vorrangfähigkeit und Abmahnung.
+Hilfreich, aber nicht entscheidend: Mahnungen, Zahlungsvereinbarungen, Einwände des Eigentümers (Aufrechnung, Zurückbehaltung, Minderung), frühere Pflichtverletzungen und Abmahnungen (für § 17 WEG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

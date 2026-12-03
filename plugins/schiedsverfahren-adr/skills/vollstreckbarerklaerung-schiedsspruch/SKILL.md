@@ -1,6 +1,6 @@
 ---
 name: vollstreckbarerklaerung-schiedsspruch
-description: "Vollstreckbarerklärung von Schiedssprüchen – inländische Schiedssprüche § 1060 ZPO mit Ablehnung unter Aufhebung bei Gründen nach § 1059 Abs. 2 und Präklusion nach Fristablauf § 1060 Abs. 2 S. 3, ausländische Schiedssprüche § 1061 ZPO iVm dem New Yorker Übereinkommen von 1958 mit den Versagungsgründen des Art. V, Meistbegünstigung nach Art. VII, Vorlagepflichten § 1064 und vorläufige Vollstreckbarkeit Abs. 2, OLG-Zuständigkeit § 1062 einschließlich Auffangzuständigkeit des Kammergerichts, Verfahren § 1063 mit zwingender mündlicher Verhandlung bei möglichen Aufhebungsgründen und Sicherungsanordnung Abs. 3, Rechtsbeschwerde § 1065 sowie die anschließende Zwangsvollstreckung nach dem Achten Buch der ZPO. Use when aus einem Schiedsspruch vollstreckt werden soll oder die Vollstreckbarerklärung abzuwehren ist."
+description: "Vollstreckbarerklärung von Schiedssprüchen: inländisch nach § 1060 ZPO, ausländisch nach § 1061 ZPO mit New Yorker Übereinkommen (Art. V), Vorlagepflichten (§ 1064 ZPO), OLG-Zuständigkeit. Use when aus einem Schiedsspruch in Deutschland vollstreckt werden soll oder der Gegner das abwehren will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,20 @@ test: ./test.md
 
 Der Skill führt vom Schiedsspruch zum vollstreckbaren Titel. Er trennt die beiden Regime — inländische Schiedssprüche nach § 1060 ZPO, ausländische nach § 1061 ZPO iVm dem New Yorker Übereinkommen —, ordnet die Versagungsgründe zu, prüft Präklusion und Beweislast und entwirft Antrag oder Abwehr. Er schließt mit der Anschlussfrage, wie aus dem Beschluss tatsächlich vollstreckt wird.
 
-## Eingaben
-
-- Schiedsspruch im Original oder in beglaubigter Abschrift; Sprache und Übersetzungsstand
-- Schiedsort (bestimmt in- oder ausländische Herkunft) und Datum des Empfangs
-- Schiedsvereinbarung im Original oder in beglaubigter Abschrift
-- Ob ein Aufhebungsverfahren im Herkunftsstaat anhängig oder abgeschlossen ist
-- Sitz oder gewöhnlicher Aufenthalt des Antragsgegners; belegenes Vermögen im Inland
-- Vollstreckungsziel: Geldforderung, Handlung, Duldung, Unterlassung
-- Ob bereits Sicherungsmaßnahmen erforderlich sind
-
-## Sub-Agent-Architektur
-
-Der Researcher beschafft §§ 1060 bis 1065 ZPO, den Text des New Yorker Übereinkommens, etwaige bilaterale Staatsverträge und die Rechtsprechung zum ordre public international. Der Drafter erstellt Antrag oder Erwiderung samt Anlagenkatalog. Der Reviewer prüft die Vollständigkeit der vorzulegenden Urkunden, die Zuständigkeit nach § 1062 und – bei der Abwehr – ob die Versagungsgründe nicht bereits präkludiert sind.
-
 > **Hinweis zum Rechtsstand.** Das Zehnte Buch der ZPO ist Gegenstand des Gesetzes vom 20.05.2026 (BGBl. 2026 I Nr. 152); die Änderungen sind auf gesetze-im-internet.de textlich nachgewiesen, dokumentarisch aber noch nicht abschließend eingearbeitet. Der konsolidierte Stand ist gegen das Bundesgesetzblatt abzugleichen `[unverifiziert – prüfen]`.
+
+## Zuerst klären
+
+Das Ergebnis hängt an der Herkunft des Schiedsspruchs und an den vorzulegenden Urkunden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Schiedsort:** er entscheidet, ob § 1060 oder § 1061 ZPO mit dem New Yorker Übereinkommen gilt.
+- **Schiedsspruch und Schiedsvereinbarung im Original oder beglaubigt:** ohne die Vorlage nach § 1064 ZPO scheitert der Antrag formal.
+- **Aufhebungsverfahren im Herkunftsstaat:** ein anhängiges oder abgeschlossenes Verfahren kann Versagung oder Aussetzung tragen.
+- **Vermögen und Sitz des Antragsgegners im Inland:** sie bestimmen Zuständigkeit und Sinn der Vollstreckung.
+
+Hilfreich, aber nicht entscheidend: Sprache und Übersetzungsstand, Empfangsdatum, Vollstreckungsziel, Bedarf an Sicherungsmaßnahmen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

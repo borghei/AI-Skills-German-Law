@@ -1,6 +1,6 @@
 ---
 name: wpueg-uebernahmeangebot
-description: "Prüfung des Pflichtangebots nach WpÜG bei Kontrollerwerb (30 % Stimmrechte, § 29 II WpÜG) – Acting in concert (§ 30 Zurechnung), Veröffentlichungspflicht § 35, Angebotsunterlage § 11 mit BaFin-Prüfung 10 Werktage, Mindestpreis § 31 iVm WpÜG-AngVO, Annahmefrist § 16 (4–10 Wochen) plus Zaunkönig 2 Wochen, Verhaltenspflichten Zielgesellschaft § 33, Stellungnahme § 27, Befreiung § 37, Squeeze-out §§ 39a/b ab 95 %. Use when Bieter Kontrolle über eine börsennotierte Zielgesellschaft erwirbt oder Zielgesellschaft auf ein Angebot reagiert."
+description: "Prüft Übernahme- und Pflichtangebote nach WpÜG: Kontrolle ab 30 % (§ 29 II), Zurechnung (§ 30), Mindestpreis, Annahmefrist, Neutralitätspflicht (§ 33), Squeeze-out. Use when jemand die Kontrolle an einer börsennotierten AG erwirbt oder die Zielgesellschaft auf ein Angebot reagiert."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,19 +19,18 @@ test: ./test.md
 
 Der Skill prüft, ob ein Übernahmevorhaben ein **Pflichtangebot nach §§ 35, 29 WpÜG** auslöst, dimensioniert den **Mindestpreis** nach § 31 WpÜG iVm WpÜG-AngVO, unterstützt bei der **Angebotsunterlage** und ihrer **BaFin-Prüfung (§§ 11, 14)** sowie bei der **Stellungnahme der Zielgesellschaft (§ 27 WpÜG)**. Er adressiert das **Verbot von Verteidigungsmaßnahmen ohne HV-Ermächtigung (§ 33)**, mögliche **Befreiungstatbestände (§ 37 WpÜG iVm WpÜG-BefreiV)** sowie den **Squeeze-out (§§ 39a/39b)** ab 95 % Stimmrechtsanteil.
 
-## Eingaben
+## Zuerst klären
 
-- Zielgesellschaft (Sitz in Inland; börsennotiert iSv § 2 III WpÜG; Handel am regulierten Markt oder organisierten Markt iSv § 2 VII WpÜG)
-- Bieter (Person, Rechtsform, derzeitige Beteiligung, Konzernstruktur)
-- Erwerbsvorhaben (Aktienkaufvertrag, Block Trade, Stimmbindungsvereinbarung, Ankerinvestor-Vertrag)
-- Stimmrechtsanteil **vor** und **prognostiziert nach** Vollzug
-- Mitwirkende Parteien (Acting-in-concert-Kandidaten: Co-Investoren, abgestimmt handelnde Aktionäre)
-- Vorerwerbe in den letzten 6 Monaten (Mindestpreis-Berechnung § 4 WpÜG-AngVO)
-- Zielsetzung Mandat: Bieter-Beratung / Zielgesellschaft-Beratung / Befreiungsantrag / Squeeze-out
+Das Ergebnis hängt vor allem vom Stimmrechtsanteil nach Vollzug einschließlich zugerechneter Stimmrechte ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Stimmrechtsanteil vor und prognostiziert nach Vollzug, mit Acting-in-concert-Kandidaten (Co-Investoren, abgestimmt handelnde Aktionäre):** entscheidet, ob die Kontrollschwelle von 30 % überschritten und ein Pflichtangebot ausgelöst wird.
+- **Vorerwerbe in den letzten 6 Monaten:** setzen über § 4 WpÜG-AngVO den Mindestpreis.
+- **Zielgesellschaft (Sitz im Inland; börsennotiert iSv § 2 III WpÜG; organisierter Markt iSv § 2 VII WpÜG):** entscheidet über die Anwendbarkeit des WpÜG.
+- **Zielsetzung des Mandats (Bieter-Beratung / Zielgesellschaft-Beratung / Befreiungsantrag / Squeeze-out):** bestimmt, welcher Teil der Prüfung im Vordergrund steht.
 
-Researcher liefert WpÜG-Normen, WpÜG-AngVO, WpÜG-BefreiV, BGH/OLG-Frankfurt-Rspr. (WpÜG-Senat), BaFin-Verwaltungspraxis. Drafter erstellt im Bieter-Mandat einen Angebotsunterlagen-Outline und ggf. Befreiungsantrag, im Ziel-Mandat eine § 27-Stellungnahme. Reviewer prüft Pflichtangebot-Schwellen, Mindestpreis-Berechnung und Frist-Kalender.
+Hilfreich, aber nicht entscheidend: Bieter (Person, Rechtsform, derzeitige Beteiligung, Konzernstruktur), Erwerbsvorhaben (Aktienkaufvertrag, Block Trade, Stimmbindungsvereinbarung, Ankerinvestor-Vertrag).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: bimschg-genehmigungsverfahren
-description: "Vollprüfung des immissionsschutzrechtlichen Genehmigungsverfahrens – Genehmigungsbedürftigkeit nach 4. BImSchV, Wahl zwischen förmlichem (§ 10 BImSchG) und vereinfachtem Verfahren (§ 19 BImSchG), Öffentlichkeitsbeteiligung nach 9. BImSchV, materielle Voraussetzungen § 5 BImSchG sowie Auflagen und Drittschutz. Use when Vorhabenträger eine Anlagengenehmigung beantragt, ein Bescheid auf Wirksamkeit / Anfechtbarkeit geprüft werden soll oder eine nachträgliche Anordnung § 17 BImSchG droht."
+description: "Prüft die immissionsschutzrechtliche Genehmigung: Genehmigungsbedürftigkeit (4. BImSchV), förmliches oder vereinfachtes Verfahren (§§ 10, 19 BImSchG), § 5 BImSchG, Drittschutz. Use when eine Anlage genehmigt werden soll, ein Bescheid angegriffen wird oder eine nachträgliche Anordnung droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Das immissionsschutzrechtliche Genehmigungsverfahren ist die zentrale Eingriffs- und Steuerungsschnittstelle für Industrieanlagen. Wirksam ist eine Genehmigung nur, wenn formelle Voraussetzungen (richtiges Verfahren, Öffentlichkeitsbeteiligung, Behördenkonzentration § 13 BImSchG) und materielle Voraussetzungen (§ 5 BImSchG: Schutz-, Vorsorge-, Abfallvermeidungs- und Energieeffizienzpflicht) erfüllt sind. Dieser Skill prüft beides und ordnet Drittschutz, Nachbarklage und Verbandsklage ein.
 
-## Eingaben
+## Zuerst klären
 
-- Anlagentyp und Standort (Bundesland, Außen-/Innenbereich, Schutzgebiete)
-- Beabsichtigte Tätigkeit und Kapazität (Mengenangaben, Leistung, Tierzahl)
-- Vorhandener Bescheid oder Antrag (sofern vorhanden)
-- Nachbarschaft (Wohnbebauung, FFH/Vogelschutz, Wasserschutzgebiet)
-- Bauleitplanung am Standort (B-Plan, F-Plan, § 35 BauGB)
+Das Ergebnis hängt vor allem von Anlagentyp und Kapazität ab, denn sie entscheiden über Genehmigungsbedürftigkeit und Verfahrensart. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlagentyp, beabsichtigte Tätigkeit und Kapazität (Mengenangaben, Leistung, Tierzahl):** bestimmen die Nummer im Anhang der 4. BImSchV und damit Genehmigungspflicht und Verfahren.
+- **Standort und Nachbarschaft (Bundesland, Außen-/Innenbereich, Wohnbebauung, FFH/Vogelschutz, Wasserschutzgebiet):** tragen die Schutzpflicht nach § 5 BImSchG und den Drittschutz.
+- **Vorhandener Bescheid oder Antrag:** entscheidet, ob es um Antragsgestaltung, Anfechtung oder eine nachträgliche Anordnung nach § 17 BImSchG geht.
 
-Researcher liefert 4. BImSchV-Anlagennummer, einschlägige TA-Regelwerke, BVerwG- und EuGH-Rechtsprechung. Drafter erstellt das Gutachten in der Reihenfolge formell → materiell → Drittschutz und prüft Auflagen-Tenorierung. Reviewer prüft EU-Konformität (IE-RL 2010/75/EU), Schutzgebietsbetroffenheit und Klagefristen.
+Hilfreich, aber nicht entscheidend: Bauleitplanung am Standort (B-Plan, F-Plan, § 35 BauGB).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

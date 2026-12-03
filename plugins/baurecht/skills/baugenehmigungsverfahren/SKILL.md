@@ -1,6 +1,6 @@
 ---
 name: baugenehmigungsverfahren
-description: "Prüfung der Baugenehmigung: bauplanungsrechtliche Zulässigkeit (§§ 30–35 BauGB; faktisches Gebiet § 34 II BauGB iVm BauNVO; Außenbereich § 35; Befreiung § 31 II), bauordnungsrechtliche Zulässigkeit (Landes-BauO – Abstandsflächen, Brandschutz, Stellplätze), Einvernehmen der Gemeinde § 36 BauGB, Verfahrensart (volles Verfahren / vereinfachtes Verfahren / Genehmigungsfreistellung), Rechtsbehelfe (Verpflichtungs-/Anfechtungsklage § 42 VwGO, Untätigkeitsklage § 75 VwGO, Bauvoranfrage). Use when ein Bauvorhaben planungs- und ordnungsrechtlich vorgeprüft, ein Bauantrag begleitet oder ein ablehnender Bescheid / fehlendes Einvernehmen angegriffen werden soll."
+description: "Prüft die Genehmigungsfähigkeit eines Bauvorhabens: Planungsrecht (§§ 30–35 BauGB), Bauordnungsrecht der LBO, Einvernehmen nach § 36 BauGB, Verfahrensart und Klage des Bauherrn. Use when ein Bauantrag vorbereitet wird, eine Bauvoranfrage ansteht oder eine Baugenehmigung abgelehnt wurde."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,18 @@ test: ./test.md
 
 Der Skill prüft die Genehmigungsfähigkeit eines Bauvorhabens in beiden Säulen (Bauplanungs- und Bauordnungsrecht), ordnet die Verfahrensart der einschlägigen Landes-BauO zu und bereitet die Rechtsbehelfsstrategie vor (Verpflichtungsklage bei Versagung; Anfechtungsklage gegen belastende Auflagen; § 75 VwGO bei Untätigkeit der Bauaufsicht). Er adressiert ausdrücklich das Einvernehmenserfordernis der Gemeinde (§ 36 BauGB).
 
-## Eingaben
+## Zuerst klären
 
-- Bundesland (entscheidend für LBO)
-- Lage des Grundstücks (B-Plan vorhanden? Innenbereich? Außenbereich?), Auszug aus B-Plan / FNP
-- Vorhaben (Nutzungsart, Maß: GRZ/GFZ/BMZ; Höhe; Anzahl Stellplätze)
-- Bisheriger Verfahrensstand (Bauvoranfrage gestellt? Bauantrag eingereicht? Bescheid liegt vor?)
-- Position des Mandanten: Bauherr (Vorhabenträger) oder Behörde / Gemeinde
-- Fristen (Datum der Antragstellung, Datum eines etwaigen Bescheids)
+Das Ergebnis hängt vor allem vom Bundesland und davon ab, in welchem planungsrechtlichen Bereich das Grundstück liegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bundesland:** bestimmt die anwendbare LBO mit Abstandsflächen, Stellplätzen und Verfahrensarten.
+- **Lage des Grundstücks (B-Plan vorhanden, Innenbereich, Außenbereich; Auszug B-Plan / FNP):** wählt den Prüfungsmaßstab zwischen § 30, § 34 und § 35 BauGB.
+- **Vorhaben (Nutzungsart, Maß: GRZ/GFZ/BMZ, Höhe, Stellplätze):** ist der Gegenstand der Subsumtion, etwa beim Einfügen nach § 34 BauGB oder einer Befreiung nach § 31 II BauGB.
+- **Verfahrensstand und Fristen (Bauvoranfrage, Bauantrag, Bescheid mit Datum):** entscheidet zwischen Antragsbegleitung, Verpflichtungsklage und Untätigkeitsklage nach § 75 VwGO.
 
-Researcher liefert die einschlägigen §§ BauGB / BauNVO / der jeweiligen LBO, BVerwG 4.-Senat-Rechtsprechung (Einfügen, Rücksichtnahme, Außenbereich) und Kommentarstellen (Battis/Krautzberger/Löhr; Ernst/Zinkahn/Bielenberg; Jäde/Dirnberger; LBO-Kommentar). Drafter prüft im Gutachtenstil die materielle Zulässigkeit, ordnet die Verfahrensart zu und entwirft den Schriftsatz (Verpflichtungs- oder Anfechtungsklage; § 75 VwGO Untätigkeitsklage). Reviewer prüft Frist-Kalender (§§ 74, 75 VwGO), Einvernehmen, drittschützende Normen (wenn Nachbarklage droht) und ordnet Sofortvollzug § 212a BauGB ein.
+Hilfreich, aber nicht entscheidend: Position des Mandanten (Bauherr oder Behörde / Gemeinde).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

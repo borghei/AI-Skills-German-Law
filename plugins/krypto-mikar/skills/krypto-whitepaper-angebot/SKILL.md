@@ -1,6 +1,6 @@
 ---
 name: krypto-whitepaper-angebot
-description: "Öffentliches Angebot von Kryptowerten und Kryptowerte-Whitepaper – Angebot sonstiger Kryptowerte Art. 4 und Zulassung zum Handel Art. 5 VO (EU) 2023/1114, Inhalt und Form des Whitepapers Art. 6, Marketingmitteilungen Art. 7, Übermittlung an die zuständige Behörde Art. 8, Veröffentlichung Art. 9, Aktualisierung Art. 12, Widerrufsrecht der Verbraucher Art. 13, Haftung für die Whitepaper-Informationen Art. 15 nebst § 19 KMAG, Sonderregime für vermögenswertreferenzierte Token mit Zulassung Art. 16 und Whitepaper Art. 19 sowie Vermögenswertreserve Art. 36, Sonderregime für E-Geld-Token Art. 48 mit Emittentenvorbehalt und Whitepaper Art. 51, Aussetzung und Untersagung von Angeboten § 15 KMAG, Befugnisse zu Whitepaper und Marketing §§ 16, 17 KMAG. Use when ein Token öffentlich angeboten oder zum Handel zugelassen werden soll oder eine Whitepaper-Haftung im Raum steht."
+description: "Öffentliches Angebot und Handelszulassung sonstiger Kryptowerte nach Art. 4–15 MiCAR: Whitepaper (Art. 6), Marketing, Widerrufsrecht (Art. 13), Haftung (Art. 15, § 19 KMAG). Use when ein Token öffentlich angeboten oder zum Handel zugelassen werden soll und ein Whitepaper gebraucht wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill begleitet ein öffentliches Angebot oder eine Handelszulassung von Kryptowerten: Welches Whitepaper-Regime gilt, was muss darin stehen, wer haftet wofür — und welche Befugnisse hat die BaFin, das Angebot zu stoppen. Er hält die drei Regime auseinander, die je nach Tokenklasse gelten, und behandelt die Haftungsnorm, die in der Beratung regelmäßig unterschätzt wird.
 
-## Eingaben
+## Zuerst klären
 
-- Tokenklasse nach vorheriger Einordnung (`/krypto-mikar:micar-anwendungsbereich-token`)
-- Angebotsstruktur: Adressatenkreis, Volumen, Gegenleistung, Zeitraum, Vertriebsweg
-- Ob eine Zulassung zum Handel auf einer Handelsplattform angestrebt wird
-- Whitepaper-Entwurf und Marketingmaterialien
-- Emittent bzw. Anbieter: Sitz, Rechtsform, Erlaubnislage
-- Zielgruppe: Verbraucher oder ausschließlich qualifizierte Anleger
-- Ob bereits eine Übermittlung an die zuständige Behörde erfolgt ist
+Das Ergebnis hängt an Tokenklasse und Angebotsstruktur. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tokenklasse:** für vermögenswertreferenzierte und E-Geld-Token gelten andere Regime als für sonstige Kryptowerte.
+- **Angebotsstruktur:** Adressatenkreis, Volumen und Zeitraum entscheiden, ob eine Ausnahme von der Whitepaper-Pflicht greift.
+- **Zielgruppe:** nur bei Verbrauchern besteht das Widerrufsrecht nach Art. 13.
+- **Angestrebte Handelszulassung:** sie verschiebt die Pflichten auch auf den Plattformbetreiber.
 
-Der Researcher beschafft MiCAR Titel II bis IV, das KMAG und die BaFin-Verlautbarungen zu Whitepaper und Marketing. Der Drafter erstellt oder prüft das Whitepaper entlang der Anforderungen des Art. 6 und formuliert die Haftungsanalyse. Der Reviewer kontrolliert die Regimezuordnung, die Vollständigkeit der Pflichtangaben und ob das Widerrufsrecht des Art. 13 zutreffend behandelt ist.
+Hilfreich, aber nicht entscheidend: Whitepaper-Entwurf und Marketingmaterial, Sitz, Rechtsform und Erlaubnislage des Emittenten, bereits erfolgte Übermittlung an die Behörde.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

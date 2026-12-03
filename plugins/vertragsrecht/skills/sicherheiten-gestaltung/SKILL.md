@@ -1,6 +1,6 @@
 ---
 name: sicherheiten-gestaltung
-description: "Auswahl und Gestaltung von Kreditsicherheiten im Vertragsrecht – Bürgschaft §§ 765–778 BGB mit Schriftform § 766 BGB, Einrede der Vorausklage § 771 BGB und selbstschuldnerischer Bürgschaft § 773 BGB, Eigentumsvorbehalt § 449 BGB in einfacher, verlängerter und erweiterter Form, Sicherungsübereignung nach §§ 929, 930 BGB und Sicherungsabtretung nach § 398 BGB einschließlich Globalzession und Übersicherung. Use when eine Forderung besichert werden soll oder eine bestehende Sicherheit auf Wirksamkeit und Verwertbarkeit zu prüfen ist."
+description: "Wählt und gestaltet insolvenzfeste Kreditsicherheiten: Bürgschaft (§§ 765 ff. BGB), Eigentumsvorbehalt (§ 449 BGB), Sicherungsübereignung, Globalzession, Übersicherung und Freigabe. Use when eine Forderung abgesichert werden soll oder eine bestehende Sicherheit auf Wirksamkeit und Rang geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Sicherheiten entscheiden nicht im Normalverlauf, sondern in der Insolvenz des Schuldners — und dort scheitern sie an drei wiederkehrenden Fehlern: **Formmangel**, **fehlende Bestimmtheit** und **Übersicherung**. Dieser Skill wählt die passende Sicherheit für die Forderungsart aus, prüft ihre Wirksamkeit und liefert Klauselbausteine für Bürgschaft, Eigentumsvorbehalt und Sicherungsabtretung.
 
-## Eingaben
+## Zuerst klären
 
-- Zu sichernde Forderung: Rechtsgrund, Betrag, Laufzeit, künftige oder bestehende Forderung
-- Parteirollen: Kaufmann (§ 350 HGB) oder Verbraucher; Sicherungsgeber personenidentisch mit Schuldner?
-- Verfügbare Sicherungsgegenstände: Warenlager, Maschinen, Forderungen aus Lieferung und Leistung, Grundstücke, Bankguthaben
-- Bestehende Sicherheiten Dritter (Vorrangkonflikte, insbesondere verlängerter Eigentumsvorbehalt vs. Globalzession)
-- Branche und Weiterverarbeitungsketten (für verlängerten Eigentumsvorbehalt)
-- Bei Prüfung einer bestehenden Sicherheit: Wortlaut der Vereinbarung, Datum, Form
+Welche Sicherheit trägt, hängt an Forderung, verfügbaren Gegenständen und konkurrierenden Sicherheiten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zu sichernde Forderung: Rechtsgrund, Betrag, Laufzeit, künftige oder bestehende Forderung:** bestimmt Sicherheitenart und die nötige Bestimmtheit des Sicherungszwecks.
+- **Parteirollen: Kaufmann (§ 350 HGB) oder Verbraucher; Sicherungsgeber personenidentisch mit Schuldner?** entscheidet über die Schriftform der Bürgschaft und Sittenwidrigkeitsrisiken.
+- **Bestehende Sicherheiten Dritter:** Vorrangkonflikte, insbesondere verlängerter Eigentumsvorbehalt vs. Globalzession, entscheiden in der Insolvenz.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute (BGB Sachenrecht, Bürgschaftsrecht, HGB) mit URL sowie Kommentarstellen zu Bestimmtheitsgrundsatz und Übersicherung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) wählt die Sicherheit, prüft Wirksamkeit und Vorrangkonflikte und entwirft die Klauseln.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Form (§ 766 BGB, § 350 HGB), Bestimmtheit, Freigabeklausel, AGB-Kontrolle und Insolvenzfestigkeit.
+Hilfreich, aber nicht entscheidend: verfügbare Sicherungsgegenstände (Warenlager, Maschinen, Forderungen aus Lieferung und Leistung, Grundstücke, Bankguthaben), Branche und Weiterverarbeitungsketten (für verlängerten Eigentumsvorbehalt), bei Prüfung einer bestehenden Sicherheit Wortlaut der Vereinbarung, Datum, Form.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

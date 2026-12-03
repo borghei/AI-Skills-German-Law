@@ -1,6 +1,6 @@
 ---
 name: sanktionslisten-screening
-description: "Treffer-Workflow zum Sanktionslisten-Screening nach EU-Sanktions-VOen (konsolidierte EU-Liste auf Basis VO (EU) 269/2014, 2580/2001, 881/2002, 833/2014, 2017/1509 u.a.) – Bereitstellungsverbot Art. 2, False-positive-Bewertung, Frostung von Geldern und wirtschaftlichen Ressourcen, Meldung an BMWK/Bundesbank/Zoll, Schnittstelle GwG-KYC (§§ 10 ff. GwG). Use when ein Geschäftspartner-Screening oder ein laufendes Re-Screening einen möglichen Treffer auf einer EU- oder nationalen Sanktionsliste ergibt."
+description: "Bewertet einen Sanktionslisten-Treffer: False Positive oder echter Treffer, Bereitstellungsverbot, Einfrieren und Meldung nach den EU-Sanktions-VOen (u. a. VO (EU) 269/2014). Use when das Screening eines Kunden, Lieferanten oder einer Zahlung einen Namenstreffer meldet."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill strukturiert die rechtliche Bewertung eines möglichen Treffers auf einer EU-Sanktionsliste, von der False-positive-Prüfung über die Frostung bis zur Meldepflicht an die zuständigen Behörden. Er adressiert das Bereitstellungsverbot (direkt/indirekt), den Begriff der „wirtschaftlichen Ressource" und die Schnittstelle zum Geldwäscherecht (KYC nach §§ 10 ff. GwG). Strafbarkeit nach § 18 AWG ist zwingend mitzudenken.
 
-## Eingaben
+## Zuerst klären
 
-- Trefferdaten: Name, Geburtsdatum, Geburtsort, Staatsangehörigkeit, ggf. Anschrift, ggf. Funktion
-- Quelle des Treffers: Screening-Tool, Liste (konsolidierte EU-Liste, nationale Liste, ggf. UK OFSI, US SDN), Stand-Datum
-- Geschäftskontext: Onboarding / laufende Beziehung / einzelner Zahlungsvorgang / Lieferung
-- bisherige Berührung mit Geldern/wirtschaftlichen Ressourcen des potenziell Gelisteten (eingefrorene Konten, ausstehende Lieferungen, Beteiligungen)
-- konzernale Verflechtung (Mehrheitsbeteiligung / Kontrolle iSv Sanktions-VO)
+Das Ergebnis hängt vor allem davon ab, ob die Identität mit dem Gelisteten tatsächlich übereinstimmt und ob schon Gelder oder Ressourcen geflossen sind. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Trefferdaten (Name, Geburtsdatum, Geburtsort, Staatsangehörigkeit, ggf. Anschrift und Funktion):** tragen die Abgrenzung False Positive gegen echten Treffer.
+- **Quelle und Stand der Liste (konsolidierte EU-Liste, nationale Liste, ggf. UK OFSI, US SDN):** nur EU- und nationale Listen binden unmittelbar; der Listenstand entscheidet, ob die Listung im Zeitpunkt des Geschäfts galt.
+- **Berührung mit Geldern oder wirtschaftlichen Ressourcen und konzernale Verflechtung (Mehrheitsbeteiligung / Kontrolle):** löst Einfrieren, Geschäftsstopp und Meldepflicht aus und erstreckt das Bereitstellungsverbot auf kontrollierte Gesellschaften.
 
-Researcher liefert die einschlägige Sanktions-VO (mit Stand-Datum), Listeneintrag, EuGH-/EuG-Rspr. zu Listing/Bereitstellungsverbot (Kadi, Rosneft) und Kommentarstellen. Drafter führt False-positive-Bewertung, Bereitstellungsverbots-Prüfung und Meldeentwurf durch. Reviewer prüft, ob BLOCKER-Hinweis (§ 18 AWG) gesetzt ist, Frostung dokumentiert und Meldepflichten beachtet sind.
+Hilfreich, aber nicht entscheidend: Geschäftskontext (Onboarding / laufende Beziehung / einzelner Zahlungsvorgang / Lieferung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

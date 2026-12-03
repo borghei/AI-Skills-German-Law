@@ -1,7 +1,11 @@
 ---
 name: eu-taxonomie
-description: "Einordnung von Wirtschaftstätigkeiten nach der Taxonomie-VO (EU) 2020/852 – Taxonomiefähigkeit und Taxonomiekonformität (Art. 3, sechs Umweltziele Art. 9, „Do no significant harm“) sowie Offenlegung der KPI Umsatz/CapEx/OpEx nach Art. 8. Use when ein Unternehmen seine taxonomiefähigen und -konformen Anteile bestimmen oder die Art.-8-Offenlegung vorbereiten muss."
+description: "Ordnet Wirtschaftstätigkeiten nach Taxonomie-VO (EU) 2020/852 ein (Art. 3, Umweltziele nach Art. 9, DNSH) und berechnet die Umsatz-, CapEx- und OpEx-KPI nach Art. 8. Use when wir unsere taxonomiefähigen und -konformen Anteile bestimmen oder die Taxonomie-Offenlegung vorbereiten müssen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -20,17 +24,17 @@ Die **Taxonomie-VO (EU) 2020/852** ist das Klassifikationssystem der EU für ök
 > - **Wertschöpfungsketten-Cap:** Datenanfragen an kleinere Geschäftspartner — etwa zur Ermittlung von CapEx-/OpEx-Anteilen — sind auf die gesetzliche Obergrenze begrenzt; diese dürfen weitergehende Anfragen zurückweisen.
 > - Der **Mindestschutz nach Art. 18** verweist weiterhin auf OECD-Leitsätze und UN-Leitprinzipien. Die LkSG-Nachweise bleiben dafür verwertbar: **§ 5 (Risikoanalyse), §§ 6, 7, § 8 LkSG gelten fort**; nur die BAFA-Berichtseinreichung nach §§ 12, 13 LkSG ist seit **03.09.2025** eingestellt.
 
-## Eingaben
+## Zuerst klären
 
-- Tätigkeitsportfolio (NACE-Codes, Produkte/Dienstleistungen)
-- Finanzdaten: Umsatzerlöse, CapEx, OpEx (mit Kontenzuordnung)
-- Bestehende Umwelt-/Klimadaten (Emissionen, Energie, Wasser)
-- Ergebnis der doppelten Wesentlichkeitsanalyse (Schnittstelle ESRS E1–E5)
-- Vorjahres-Taxonomie-Offenlegung (Kontinuität)
+Vor jeder Erhebung entscheidet die Offenlegungspflicht selbst, danach das Tätigkeitsportfolio. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Beschäftigte und Nettoumsatz:** nur wer nach RL (EU) 2026/470 noch CSRD-pflichtig ist, muss nach Art. 8 offenlegen.
+- **Tätigkeitsportfolio mit NACE-Codes:** nur in delegierten Rechtsakten beschriebene Tätigkeiten sind taxonomiefähig.
+- **Finanzdaten mit Kontenzuordnung:** ohne saubere Zuordnung von Umsatz, CapEx und OpEx lassen sich Zähler und Nenner nicht abgrenzen.
 
-Ein **Eligibility-Agent** ordnet jede Tätigkeit den delegierten Rechtsakten zu und bestimmt die **Taxonomiefähigkeit** (eligibility) je Umweltziel. Ein **Alignment-Agent** prüft die **Taxonomiekonformität** in drei Stufen: wesentlicher Beitrag zu mindestens einem Umweltziel, **„Do no significant harm“** gegenüber den übrigen Zielen und Einhaltung des **Mindestschutzes** (minimum safeguards, Art. 18). Ein **KPI-Agent** rechnet die Anteile für **Umsatz**, **CapEx** und **OpEx** und mappt sie in die Offenlegungs-Templates. Ein **Verifikations-Agent** gleicht jede Schwelle und jedes Template gegen EUR-Lex ab und kennzeichnet Unsicheres mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: Umwelt- und Klimadaten (Emissionen, Energie, Wasser), Ergebnis der doppelten Wesentlichkeitsanalyse (ESRS E1–E5), Vorjahres-Offenlegung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

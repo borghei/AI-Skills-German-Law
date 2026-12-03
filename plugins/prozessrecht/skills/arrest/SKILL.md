@@ -1,7 +1,11 @@
 ---
 name: arrest
-description: "Antrag auf Arrest zur Sicherung von Geldforderungen – dinglicher Arrest § 916 ZPO, Arrestgrund § 917 ZPO, persönlicher Arrest § 918 ZPO, Arrestgesuch und Glaubhaftmachung § 920 ZPO, Vollziehung § 929 ZPO. Use when eine Geldforderung gegen einen Schuldner vorläufig gesichert werden soll, bei dem die spätere Zwangsvollstreckung vereitelt oder erschwert zu werden droht."
+description: "Beantragt einen Arrest zur Sicherung einer Geldforderung: dinglicher Arrest mit Arrestgrund (§§ 916, 917 ZPO), persönlicher Arrest, Glaubhaftmachung (§ 920 ZPO), Vollziehungsfrist (§ 929 ZPO). Use when ein Schuldner Vermögen beiseiteschafft und das Geld vor dem Urteil gesichert werden muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Der Arrest ist das Gegenstück zur einstweiligen Verfügung für **Geldforderungen**: Er sichert die künftige Zwangsvollstreckung, indem er das Vermögen des Schuldners vorläufig blockiert (Pfändung, Sicherungshypothek) oder – als persönlicher Arrest – seine Person in Haft nimmt. Voraussetzung sind ein **Arrestanspruch** (die Geldforderung) und ein **Arrestgrund** (die Gefährdung der Vollstreckung). Beide sind nur **glaubhaft zu machen**. Dieser Skill prüft Anspruch und Grund, wählt dinglichen oder persönlichen Arrest und stellt das Arrestgesuch zusammen.
+Der Arrest ist das Gegenstück zur einstweiligen Verfügung für **Geldforderungen**: Er sichert die künftige Zwangsvollstreckung, indem er das Vermögen des Schuldners vorläufig blockiert (Pfändung, Sicherungshypothek) oder – als persönlicher Arrest – seine Person in Haft nimmt. Voraussetzung sind ein **Arrestanspruch** (die Geldforderung) und ein **Arrestgrund** (die Gefährdung der Vollstreckung). Beide sind nur **glaubhaft zu machen**.
 
-## Eingaben
+## Zuerst klären
 
-- **Geldforderung** (Grund, Höhe, Fälligkeit, auch künftige/bedingte Forderung)
-- **Gefährdungslage** (Vermögensverschiebung, Auslandsflucht, Beiseiteschaffen von Vermögen)
-- **Schuldnerverhalten** (Insolvenzanzeichen, Verkauf von Vermögenswerten, Wohnsitzverlegung)
-- **Glaubhaftmachungsmittel** (eidesstattliche Versicherung, Urkunden, Auskünfte)
-- **Vollstreckungsobjekte** (bekannte Konten, Grundstücke, bewegliche Sachen)
-- **Eilbedürftigkeit** (Zeit bis zur drohenden Vereitelung)
+Am stärksten bestimmt das Ergebnis, ob sich eine konkrete Vereitelungsgefahr glaubhaft machen lässt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gefährdungslage und Schuldnerverhalten (Vermögensverschiebung, Verkauf, Wohnsitzverlegung, Auslandsbezug):** ohne Arrestgrund nach § 917 ZPO scheitert der Antrag, auch wenn die Forderung feststeht.
+- **Glaubhaftmachungsmittel:** Anspruch und Arrestgrund müssen nach § 920 ZPO glaubhaft gemacht werden; fehlen Belege, ist das Gesuch chancenlos.
+- **Vollstreckungsobjekte:** nur bekannte Konten, Grundstücke oder Sachen machen die Vollziehung innerhalb der Monatsfrist des § 929 ZPO möglich.
 
-Die Bearbeitung wird in drei gedankliche Prüfstränge zerlegt, die zusammengeführt werden. Ein erster Strang prüft den **Arrestanspruch** – ob eine sicherbare Geldforderung oder ein in eine solche übergehender Anspruch besteht (§ 916 ZPO). Ein zweiter Strang prüft den **Arrestgrund** – die konkrete Gefährdung der Vollstreckung beim dinglichen Arrest (§ 917 ZPO) bzw. die strengeren Voraussetzungen des persönlichen Arrests (§ 918 ZPO). Ein dritter Strang stellt das **Arrestgesuch** mit Glaubhaftmachung zusammen (§ 920 ZPO), bestimmt die Höhe der Lösungssumme und plant die **Vollziehung** binnen Monatsfrist (§ 929 ZPO). Die Synthese wägt dinglichen gegen persönlichen Arrest ab und benennt das Schadensersatzrisiko.
+Hilfreich, aber nicht entscheidend: Geldforderung (Grund, Höhe, Fälligkeit, auch künftige oder bedingte), Eilbedürftigkeit (Zeit bis zur drohenden Vereitelung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: meldestelle-einrichten
-description: "Einrichtung einer HinSchG-konformen internen Meldestelle nach § 12 HinSchG – Auswahl Meldekanäle (mündlich, schriftlich, persönlich), Vertraulichkeitsschutz § 8, Anonymität § 16, Pflichten der Meldestelle § 13, Fristen § 17. Use when ein Unternehmen mit ≥ 50 EE die interne Meldestelle erstmals aufsetzt oder eine bestehende auf HinSchG-Konformität prüft."
+description: "Richtet eine HinSchG-konforme interne Meldestelle ein: Pflichtprüfung (§ 12 HinSchG), Meldekanäle und Anonymität (§ 16 HinSchG), Vertraulichkeit (§ 8 HinSchG), Personalauswahl. Use when ein Unternehmen ab 50 Beschäftigten eine Meldestelle aufbauen oder eine bestehende auf Konformität prüfen will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -14,13 +18,17 @@ Die interne Meldestelle ist gesetzliche Pflicht für jedes Unternehmen mit minde
 
 > **Stand:** HinSchG zuletzt geändert durch Artikel 14 G. v. 02.12.2025 (BGBl. 2025 I Nr. 301). Zuständigkeitsverordnung HinSchGOWiZustV v. 09.04.2025 (BGBl. 2025 I Nr. 111) — Bundesamt für Justiz ist zuständige Verfolgungsbehörde.
 
-## Eingaben
+## Zuerst klären
 
-- Beschäftigtenzahl (für Schwellenprüfung)
-- Konzernstruktur (gemeinsame Meldestelle möglich nach § 14 HinSchG für Unternehmen bis 249 EE)
-- Branchenspezifika (Finanzdienstleister: § 12 Abs. 3 HinSchG mit eigenen Regeln)
-- Bestehende Compliance-Strukturen (Compliance-Officer, Ombudsperson, Audit)
-- Sprachen / Standorte (mehrsprachige Meldungen, Auslandsbetriebe)
+Am stärksten bestimmt das Ergebnis die Beschäftigtenzahl, weil sie über Pflicht und Gestaltungsspielraum entscheidet. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Beschäftigtenzahl:** ab 50 Beschäftigten besteht die Pflicht; bis 249 ist eine gemeinsame Meldestelle nach § 14 HinSchG möglich.
+- **Branche:** Finanzdienstleister unterliegen nach § 12 Abs. 3 HinSchG eigenen Regeln, unabhängig von der Größe.
+- **Konzernstruktur:** entscheidet, ob eine konzernweite oder gemeinsame Meldestelle tragfähig ist.
+
+Hilfreich, aber nicht entscheidend: bestehende Compliance-Strukturen (Compliance-Officer, Ombudsperson, Audit), Sprachen und Standorte (mehrsprachige Meldungen, Auslandsbetriebe).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

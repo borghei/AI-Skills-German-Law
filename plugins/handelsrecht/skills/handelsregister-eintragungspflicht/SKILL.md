@@ -1,6 +1,6 @@
 ---
 name: handelsregister-eintragungspflicht
-description: "Prüfung der Kaufmannseigenschaft nach §§ 1–6 HGB, daraus folgender Eintragungspflicht im Handelsregister sowie der Publizitätswirkung § 15 HGB. Use when ein Mandant prüfen muss, ob er Ist-/Kann-/Formkaufmann ist, ob eine Anmeldung beim Registergericht ansteht oder welche Folgen aus einer (un)richtigen Eintragung gegenüber Dritten resultieren."
+description: "Prüft die Kaufmannseigenschaft nach §§ 1–6 HGB, die Pflicht zur Eintragung im Handelsregister und die Publizität nach § 15 HGB. Use when unklar ist, ob ein Unternehmen Kaufmann ist und sich eintragen lassen muss, oder eine falsche Eintragung Dritten entgegengehalten wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob der Mandant **Kaufmann** im Sinne des HGB ist und welche Eintragungs- und Firmenpflichten daraus folgen. Er adressiert zugleich die Publizitätswirkung des Handelsregisters nach § 15 HGB (negative und positive Publizität) und die kaufmannsspezifischen Folgewirkungen (Anwendbarkeit §§ 343 ff. HGB, Schweigen auf kaufmännisches Bestätigungsschreiben, Untersuchungs- und Rügepflicht §§ 377/378 HGB).
 
-## Eingaben
+## Zuerst klären
 
-- Rechtsform und Tätigkeit des Mandanten (Einzelunternehmen, GbR, OHG, KG, GmbH, AG, …)
-- Umsatz und Beschäftigtenzahl der letzten Geschäftsjahre
-- Art der Tätigkeit (Handel, Dienstleistung, Land-/Forstwirtschaft, freier Beruf)
-- Vorhandensein einer kaufmännischen Organisation (Buchhaltung, Lager, Filialen)
-- Aktueller Stand im Handelsregister (bereits eingetragen? Welche Abteilung A/B? Letzte Änderung?)
-- Konkrete Frage (Pflicht zur Anmeldung? Folgen einer falschen Eintragung? Schutz Dritter?)
+Das Ergebnis hängt vor allem davon ab, ob das Unternehmen einen kaufmännisch eingerichteten Geschäftsbetrieb erfordert. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rechtsform und Art der Tätigkeit (Handel, Dienstleistung, Land-/Forstwirtschaft, freier Beruf):** Formkaufleute sind immer Kaufleute, freie Berufe nie, Land- und Forstwirte nur nach Wahl.
+- **Umsatz, Beschäftigtenzahl und kaufmännische Organisation (Buchhaltung, Lager, Filialen):** tragen die Gesamtschau, ob § 1 II HGB einen kaufmännischen Geschäftsbetrieb verlangt.
+- **Aktueller Stand im Handelsregister (eingetragen? Abteilung A/B? letzte Änderung?):** entscheidet, ob eine Anmeldung ansteht oder § 15 HGB die Folgen einer (un)richtigen Eintragung regelt.
 
-Researcher liefert HGB-Statute §§ 1–17, BGH-Rechtsprechung zu § 1 Abs. 2 HGB (kaufmännische Einrichtung) und § 15 HGB (Verkehrsschutz) sowie Standardkommentare. Drafter prüft im Gutachtenstil Kaufmannseigenschaft, Eintragungspflicht und Folgenseite. Reviewer prüft, ob alle Kaufmanns-Tatbestände (Ist/Kann/Form) durchgeprüft, Publizitätszeitpunkte sauber unterschieden und § 377 HGB-Folgewirkung adressiert sind.
+Hilfreich, aber nicht entscheidend: die konkrete Frage (Anmeldepflicht, Folgen einer falschen Eintragung, Schutz Dritter).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

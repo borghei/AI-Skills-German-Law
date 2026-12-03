@@ -1,7 +1,11 @@
 ---
 name: fortbestehensprognose
-description: "Positive Fortbestehensprognose nach § 19 Abs. 2 S. 1 InsO. Überwiegende Wahrscheinlichkeit der Fortführungsfähigkeit (>50%) über 12 Monate (vorher 4 Monate in Krisenmodus). IDW-S-11-konforme Methodik, integriert mit Liquiditätsplanung. Use when ein Mandant überschuldet erscheint und geprüft werden muss, ob die rechnerische Überschuldung durch eine positive Fortbestehensprognose entfällt."
+description: "Erstellt oder prüft die Fortbestehensprognose nach § 19 Abs. 2 InsO und IDW S 11: überwiegende Wahrscheinlichkeit der Durchfinanzierung über 12 Monate, integrierte Planung, Szenarien. Use when ein Unternehmen bilanziell überschuldet ist und zu klären ist, ob trotzdem keine Antragspflicht besteht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,13 +16,17 @@ test: ./test.md
 
 Die positive Fortbestehensprognose (PFP) ist die einzige Möglichkeit, die **rechnerische Überschuldung** im Sinne § 19 Abs. 2 InsO **nicht** als Insolvenzgrund wirken zu lassen. Eine fehlerhafte oder ungeprüfte PFP führt direkt in die Antragspflicht und ist haftungstechnisch das größte Einfallstor.
 
-## Eingaben
+## Zuerst klären
 
-- Aktueller Status: Überschuldung rechnerisch (Aktiv-Passiv-Vergleich)
-- Mehrjährige Finanzplanung (Plan-GuV, Plan-Bilanz, Plan-Cashflow über mindestens 24 Monate)
-- 13-Wochen-Liquiditätsplanung (siehe `liquiditaetsplanung-13-wochen`)
-- Vorhandene Sanierungskonzepte (intern, externe Beratung, IDW S 6)
-- Anlässe und Auslöser der Krise
+Am stärksten bestimmt das Ergebnis, ob eine belastbare integrierte Planung die Zahlungsfähigkeit über den Prognosezeitraum trägt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Integrierte Finanzplanung (Plan-GuV, Plan-Bilanz, Plan-Cashflow):** ohne sie ist eine Prognose nach IDW S 11 nicht prüfbar und wird im Haftungsprozess verworfen.
+- **13-Wochen-Liquiditätsplanung (siehe `liquiditaetsplanung-13-wochen`):** sie trägt den kurzfristigen Teil der Prognose und zeigt, ob schon Zahlungsunfähigkeit vorliegt, die keine Prognose heilt.
+- **Sanierungskonzept und Stakeholder-Zusagen:** die überwiegende Wahrscheinlichkeit hängt meist an Finanzierungszusagen von Banken oder Gesellschaftern.
+
+Hilfreich, aber nicht entscheidend: rechnerischer Überschuldungsstatus (Aktiv-Passiv-Vergleich), Anlässe und Auslöser der Krise, vorhandene Konzepte nach IDW S 6.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

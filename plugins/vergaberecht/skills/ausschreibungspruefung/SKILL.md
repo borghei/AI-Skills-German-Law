@@ -1,6 +1,6 @@
 ---
 name: ausschreibungspruefung
-description: "Prüfung der Vergabeunterlagen einer EU-weiten Ausschreibung auf Vergaberechtskonformität (Bieterperspektive) – Eignungsanforderungen §§ 122–124 GWB, Mindestanforderungen, Zuschlagskriterien § 127 GWB und deren Gewichtung, Diskriminierungsverbot § 97 Abs. 2 GWB, Leistungsbeschreibung § 31 VgV, Losaufteilung § 97 Abs. 4 GWB. Use when ein Bieter vor Angebotsabgabe (oder ein Auftraggeber vor Bekanntmachung) klären muss, ob die Vergabeunterlagen rügefest sind."
+description: "Prüft Vergabeunterlagen einer EU-weiten Ausschreibung auf Fehler: Eignung (§§ 122–124 GWB), Zuschlagskriterien (§ 127 GWB), Leistungsbeschreibung (§ 31 VgV), Lose. Use when ein Bieter vor Angebotsabgabe Rügepunkte sucht oder ein Auftraggeber die Unterlagen vor Bekanntmachung rügefest machen will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -29,17 +29,17 @@ Vergabeunterlagen müssen den Grundsätzen Wettbewerb, Transparenz und Gleichbeh
 >
 > Die konkreten Paragrafenzuordnungen beider Gesetze sind vor mandantengerichteter Verwendung am verkündeten Text zu verifizieren. `[unverifiziert - prüfen]`
 
-## Eingaben
+## Zuerst klären
 
-- Bekanntmachung (TED-Nummer, Auftraggeber, Verfahrensart, Auftragsgegenstand)
-- Vergabeunterlagen (Auftragsbeschreibung / Leistungsbeschreibung, Eignungskriterien, Zuschlagskriterien, Wichtungsmatrix, Vertragsentwurf)
-- Position des Mandanten (Bieter / Auftraggeber, der prüft)
-- Angebotsfrist / Teilnahmefrist
-- Etwaige bereits bestehende Auffälligkeiten oder Bieterfragen
+Das Ergebnis hängt vor allem von den Vergabeunterlagen selbst und von der laufenden Angebotsfrist ab, denn Fehler müssen vor deren Ablauf gerügt werden. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vergabeunterlagen (Leistungsbeschreibung, Eignungskriterien, Zuschlagskriterien, Wichtungsmatrix, Vertragsentwurf):** sind der Prüfungsgegenstand.
+- **Angebotsfrist / Teilnahmefrist:** erkennbare Verstöße müssen spätestens bis dahin gerügt werden, sonst ist der Bieter präkludiert.
+- **Position des Mandanten (Bieter / prüfender Auftraggeber):** wählt zwischen Rügeentwurf und Korrekturempfehlung vor Bekanntmachung.
 
-Researcher liefert Statute (§§ 97, 122–124, 127 GWB; §§ 29, 31, 58 VgV), EuGH-Rspr. zu Eignungs- und Zuschlagskriterien sowie OLG-Vergabesenate-Rspr. zur Konkretisierung. Drafter führt die Prüfung in den unten dargestellten Schritten (1–7 nebst 5a Tariftreue/BTTG und 5b Vergabebeschleunigungsgesetz) durch und liefert eine priorisierte Rügeliste. Reviewer prüft, ob die Rügefrist (Ablauf Angebotsfrist § 160 Abs. 3 S. 1 Nr. 3 GWB) im Frist-Kalender abgebildet ist und ob die einzelnen Beanstandungen substanziell genug für eine wirksame Rüge sind.
+Hilfreich, aber nicht entscheidend: Bekanntmachung (TED-Nummer, Auftraggeber, Verfahrensart, Auftragsgegenstand), bereits bestehende Auffälligkeiten oder Bieterfragen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

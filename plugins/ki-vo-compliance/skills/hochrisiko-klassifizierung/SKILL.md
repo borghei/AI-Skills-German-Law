@@ -1,7 +1,11 @@
 ---
 name: hochrisiko-klassifizierung
-description: "Klassifizierung eines KI-Systems als Hochrisiko-System nach Art. 6 i.V.m. Anhang III KI-VO – Anwendungsbereiche, Ausnahmen Art. 6 Abs. 3, Kennzeichnung als Sicherheitsbauteil Anhang I, Folgepflichten. Use when ein Unternehmen prüft, ob sein KI-System unter die Hochrisiko-Regelungen der KI-VO fällt."
+description: "Prüft, ob ein KI-System Hochrisiko ist: Anhang-III-Bereiche und Sicherheitsbauteil nach Anhang I (Art. 6 KI-VO), Ausnahme Art. 6 Abs. 3, Folgepflichten für Anbieter und Betreiber. Use when ein Unternehmen wissen will, ob sein KI-Tool etwa für Bewerberauswahl oder Kreditprüfung als Hochrisiko gilt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -27,13 +31,17 @@ Die Hochrisiko-Klassifizierung entscheidet über die anwendbaren Pflichten der K
 >
 > **Keine pauschale Verschiebung:** Die Klassifizierung ist weiterhin einzelfallbezogen vorzunehmen — verschoben sind die *Pflichtenfolgen*, nicht die Einordnung. Art. 50 greift unabhängig von der Hochrisiko-Einstufung. Amtsblatt-Fundstelle der Änderungsverordnung `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Funktion des KI-Systems (Use Case)
-- Einsatzbereich (Anhang III prüfen: Biometrie, kritische Infrastruktur, Bildung, Beschäftigung, Zugang zu Diensten, Strafverfolgung, Migration, Justiz, Demokratie)
-- Rolle des Mandanten (Anbieter, Betreiber, Importeur, Händler — Art. 3)
-- Ist das KI-System Sicherheitsbauteil eines unter Anhang I fallenden Produkts?
-- Greift eine Ausnahme nach Art. 6 Abs. 3 (vorbereitende Aufgabe, keine wesentliche Beeinflussung)?
+Am stärksten bestimmt das Ergebnis der konkrete Use Case und ob er unter einen Anhang-III-Bereich fällt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Funktion und Einsatzbereich (Anhang III):** nur ein Treffer in einem der acht Bereiche oder als Sicherheitsbauteil nach Anhang I macht das System zum Hochrisiko-System.
+- **Ausnahme nach Art. 6 Abs. 3:** eine bloß vorbereitende Aufgabe ohne wesentliche Beeinflussung der Entscheidung kann die Einstufung entfallen lassen, nicht aber bei Profiling.
+- **Rolle des Mandanten (Art. 3):** Anbieter und Betreiber treffen unterschiedliche Folgepflichten.
+
+Hilfreich, aber nicht entscheidend: Importeur- oder Händlerrolle, Produktunterlagen bei Anhang-I-Produkten.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

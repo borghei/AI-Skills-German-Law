@@ -1,6 +1,6 @@
 ---
 name: anfechtung-willenserklaerung
-description: "Prüfung und Erklärung der Anfechtung einer Willenserklärung – Inhalts- und Erklärungsirrtum sowie Eigenschaftsirrtum § 119 BGB, unrichtige Übermittlung § 120 BGB, arglistige Täuschung und widerrechtliche Drohung § 123 BGB, Anfechtungsfristen § 121 BGB (unverzüglich) und § 124 BGB (ein Jahr), Anfechtungserklärung § 143 BGB, Nichtigkeit ex tunc § 142 BGB und Vertrauensschadensersatz § 122 BGB. Use when eine Vertragspartei sich beim Vertragsschluss geirrt hat, getäuscht oder bedroht wurde und die Lösung vom Vertrag geprüft wird."
+description: "Prüft und erklärt die Anfechtung wegen Irrtum (§ 119 BGB), Täuschung oder Drohung (§ 123 BGB) mit Fristen (§§ 121, 124 BGB) und Vertrauensschaden (§ 122 BGB). Use when sich jemand bei Vertragsschluss geirrt hat, getäuscht oder unter Druck gesetzt wurde und aus dem Vertrag will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,17 @@ test: ./test.md
 
 Die Anfechtung ist der schnellste Weg aus einem Vertrag — und der am schnellsten verlorene: Beim Irrtum läuft die Frist **unverzüglich** ab Kenntnis. Dieser Skill ordnet den Sachverhalt dem richtigen Anfechtungsgrund zu, prüft die Frist **vor** allem anderen, entwirft die Anfechtungserklärung und beziffert die Gegenposition aus [§ 122 BGB](https://www.gesetze-im-internet.de/bgb/__122.html).
 
-## Eingaben
+## Zuerst klären
 
-- Angefochtene Willenserklärung: Inhalt, Datum, Empfänger, Form
-- Fehlerbeschreibung: Was wollte der Erklärende, was hat er erklärt, worüber irrte er?
-- Bei Täuschung: wer täuschte (Vertragspartner oder Dritter), worüber, wann entdeckt
-- Bei Drohung: Drohungsinhalt, Drohender, Ende der Zwangslage
-- **Zeitpunkt der Kenntnis vom Anfechtungsgrund** — der wichtigste Wert für die Fristprüfung
-- Bereits erbrachte Leistungen; Vertrauensdispositionen der Gegenseite
-- Alternativ verfügbare Rechtsbehelfe (Mängelrecht, c.i.c., Rücktritt) und deren Fristenstand
+Die Frist entscheidet vor allem anderen; danach der Anfechtungsgrund. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Zeitpunkt der Kenntnis vom Anfechtungsgrund:** der wichtigste Wert für die Fristprüfung: beim Irrtum unverzüglich, bei Täuschung ein Jahr ab Entdeckung, bei Drohung ab Ende der Zwangslage.
+- **Fehlerbeschreibung: Was wollte der Erklärende, was hat er erklärt, worüber irrte er?** trennt beachtlichen Inhalts-, Erklärungs- oder Eigenschaftsirrtum vom unbeachtlichen Motivirrtum.
+- **Bei Täuschung: wer täuschte (Vertragspartner oder Dritter), worüber, wann entdeckt:** die Täuschung durch Dritte berechtigt nur unter den Voraussetzungen des § 123 Abs. 2 BGB.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 119–124, 142, 143 BGB mit URL, Kommentarstellen zum Eigenschaftsbegriff und zur Kausalität der Täuschung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Anfechtungsgrund → Kausalität → Frist → Ausschluss → Rechtsfolge und entwirft die Anfechtungserklärung.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft insbesondere die Fristwahrung, den Zugangsnachweis und ob die Anfechtung gegenüber dem richtigen Anfechtungsgegner erklärt wurde.
+Hilfreich, aber nicht entscheidend: angefochtene Willenserklärung (Inhalt, Datum, Empfänger, Form), bei Drohung Drohungsinhalt, Drohender, Ende der Zwangslage, bereits erbrachte Leistungen, Vertrauensdispositionen der Gegenseite, alternativ verfügbare Rechtsbehelfe (Mängelrecht, c.i.c., Rücktritt) und deren Fristenstand.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

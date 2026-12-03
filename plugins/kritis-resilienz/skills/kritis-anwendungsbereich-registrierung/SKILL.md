@@ -1,6 +1,6 @@
 ---
 name: kritis-anwendungsbereich-registrierung
-description: "Anwendungsbereich und Registrierung nach dem KRITIS-Dachgesetz – zehn Sektoren § 4 Abs. 1 (Energie, Transport und Verkehr, Finanzwesen, Sozialversicherung, Gesundheit, Wasser, Ernährung, IT und Telekommunikation, Weltraum, Siedlungsabfallentsorgung), Bereichsausnahmen § 4 Abs. 2 insbesondere für DORA-Finanzunternehmen nach Art. 2 Abs. 2 VO (EU) 2022/2554 sowie für IT/TK und Siedlungsabfallentsorgung, Erheblichkeitsschwellen § 5 mit Verordnungsermächtigung, Registrierungspflicht § 8 binnen drei Monaten ab dem Zeitpunkt, zu dem eine Anlage als kritische Anlage gilt, über die gemeinsame Registrierungsmöglichkeit von BSI und BBK, zentrale Anlaufstelle und sektorspezifisch zuständige Behörden § 3, kritische Einrichtungen von besonderer europäischer Bedeutung § 9 und Ausnahmebescheid § 22. Use when zu klären ist, ob ein Betreiber unter das KRITIS-Dachgesetz fällt und bis wann er sich registrieren muss."
+description: "Prüft, ob ein Betreiber unter das KRITIS-Dachgesetz fällt: Sektoren (§ 4 Abs. 1), Bereichsausnahmen etwa für DORA-Finanzunternehmen (§ 4 Abs. 2), Schwellen (§ 5), Registrierung (§ 8). Use when wir klären müssen, ob unsere Anlage kritisch ist und ob und bis wann wir uns beim BBK registrieren müssen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill beantwortet die Eingangsfrage jedes KRITIS-Mandats: Ist der Betreiber erfasst, für welche Anlage, ab wann — und wer ist die zuständige Behörde. Er trennt dabei sauber, was in der Praxis dauernd vermengt wird: das **KRITIS-Dachgesetz** schützt die **physische Resilienz** kritischer Anlagen, während NIS2 und das BSIG die **Cybersicherheit** regeln. Beide Registrierungen bestehen nebeneinander.
 
-## Eingaben
+## Zuerst klären
 
-- Betreiber, Rechtsform, Konzernstruktur
-- Anlage(n): Art, Standort, erbrachte kritische Dienstleistung, Versorgungsgrad
-- Sektor und ggf. Branche nach § 4 Abs. 1
-- Ob der Betreiber Finanzunternehmen iSd Art. 2 Abs. 2 VO (EU) 2022/2554 ist oder DORA über § 1a Abs. 2a KWG bzw. § 293 Abs. 5 VAG anwendbar ist
-- Zeitpunkt, ab dem die Schwellenwerte erstmals überschritten wurden
-- Bestehende Registrierungen beim BSI (NIS2/BSIG) und beim BBK
-- Ob eine Einrichtung von besonderer Bedeutung für Europa nach § 9 in Betracht kommt
+Das Ergebnis hängt an Sektor, Bereichsausnahme und Schwellenwert der Anlage. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlage mit kritischer Dienstleistung und Versorgungsgrad:** nur Anlagen über den Schwellen nach § 5 sind erfasst.
+- **Sektor und Branche nach § 4 Abs. 1:** sie bestimmen die einschlägige Schwellenwertregelung.
+- **DORA-Status:** Finanzunternehmen nach Art. 2 Abs. 2 VO (EU) 2022/2554 fallen aus wesentlichen Pflichten heraus.
+- **Zeitpunkt der erstmaligen Schwellenüberschreitung:** er setzt die Registrierungsfrist.
 
-Der Researcher beschafft KRITIS-DachG, die Rechtsverordnung nach § 5 Abs. 1, die RL (EU) 2022/2557, das BSIG und die Verlautbarungen von BBK und BSI. Der Drafter ordnet Anlage und Sektor zu, rechnet die Registrierungsfrist und entwirft die Registrierung. Der Reviewer prüft die Bereichsausnahmen des § 4 Abs. 2, die Zuständigkeit nach § 3 Abs. 2 und ob die NIS2-Registrierung nicht mit der KRITIS-Registrierung verwechselt wurde.
+Hilfreich, aber nicht entscheidend: Betreiber, Rechtsform und Konzernstruktur, bestehende Registrierungen bei BSI und BBK, mögliche Einrichtung von besonderer Bedeutung für Europa nach § 9.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

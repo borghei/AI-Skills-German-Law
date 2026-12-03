@@ -1,7 +1,11 @@
 ---
 name: softwareerstellung-werkvertrag
-description: "Prüfung von Verträgen über die Erstellung von Individualsoftware als Werkvertrag (§ 631 BGB): Beschaffenheit (§ 633 BGB), Abnahme (§ 640 BGB), Mängelrechte (§ 634 BGB), Lasten-/Pflichtenheft und agile Entwicklung (Scrum). Use when ein Vertrag über die Programmierung individueller Software gestaltet oder gestritten wird."
+description: "Prüft Verträge über Individualsoftware als Werkvertrag: Leistungssoll und Pflichtenheft (§§ 631, 633 BGB), Abnahme (§ 640 BGB), Mängelrechte (§ 634 BGB), agile Entwicklung mit Scrum. Use when Software programmiert werden soll oder ein Entwicklungsprojekt über Mängel oder Abnahme streitet."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,19 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Die Erstellung von Individualsoftware ist regelmäßig Werkvertrag: Geschuldet ist ein Erfolg — die funktionsfähige, vereinbarte Software —, nicht bloßes Tätigwerden. Dieser Skill bestimmt das Pflichtenprogramm, prüft Abnahme und Mängelrechte und ordnet agile Vorgehensmodelle (Scrum) rechtlich ein. Ziel ist es, Vergütungs-, Abnahme- und Gewährleistungsrisiken früh sichtbar zu machen.
+Die Erstellung von Individualsoftware ist regelmäßig Werkvertrag: Geschuldet ist ein Erfolg — die funktionsfähige, vereinbarte Software —, nicht bloßes Tätigwerden. Ziel ist es, Vergütungs-, Abnahme- und Gewährleistungsrisiken früh sichtbar zu machen.
 
-## Eingaben
+## Zuerst klären
 
-- Vertragsrolle (Auftraggeber / Auftragnehmer)
-- Vorgehensmodell (klassisch nach Pflichtenheft / agil nach Scrum)
-- Lasten- und Pflichtenheft oder Product Backlog
-- Abnahme- und Vergütungsregelung (Festpreis / Time & Material / Sprints)
-- Streitstand (Verzug, Mängel, Abnahmeverweigerung, Kündigung)
+Am stärksten bestimmt das Ergebnis, ob das Leistungssoll fest beschrieben ist oder agil entsteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vorgehensmodell (Pflichtenheft oder Scrum):** bei agiler Entwicklung kann die Einordnung als Werkvertrag kippen und die Abnahme muss je Sprint geregelt sein.
+- **Lasten- und Pflichtenheft oder Product Backlog:** es definiert die Beschaffenheit nach § 633 BGB, an der jeder Mangel gemessen wird.
+- **Streitstand (Verzug, Mängel, Abnahmeverweigerung, Kündigung):** ab der Abnahme kehrt sich die Beweislast für Mängel um und beginnt die Verjährung.
 
-Die Bearbeitung folgt drei nacheinander tätigen Rollen. Ein **Leistungssoll-Agent** rekonstruiert aus Lastenheft, Pflichtenheft und Backlog die geschuldete Beschaffenheit nach § 633 BGB — der wichtigste Schritt, weil ohne klares Soll kein Mangel feststellbar ist. Ein **Abnahme-Agent** prüft, ob, wann und in welcher Form abgenommen wurde, da die Abnahme nach § 640 BGB Verjährung, Beweislast und Vergütungsfälligkeit auslöst. Ein **Gewährleistungs-Agent** ordnet schließlich die Mängelrechte des § 634 BGB zu und bewertet die Erfolgsaussichten. Bei agilen Projekten ergänzt ein Querschnittsblick, wie sich iterative Anforderungsänderungen auf das Leistungssoll auswirken. Übergeben werden nur strukturierte Befunde; Grundlage bleibt die Vertragsdokumentation.
+Hilfreich, aber nicht entscheidend: Vertragsrolle (Auftraggeber oder Auftragnehmer), Abnahme- und Vergütungsregelung (Festpreis, Time & Material, Sprints).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: klageschrift-zivilprozess
-description: "Entwurf einer prozessual sauberen Klageschrift im Zivilprozess nach §§ 253 ff. ZPO. Streitgegenstand (zweigliedriger Begriff), Sachvortrag mit Substantiierung, Beweisantritt, sachliche und örtliche Zuständigkeit, Klagearten (Leistungs-, Feststellungs-, Gestaltungsklage), Streitwert. Use when eine Zivilklage entworfen wird oder eine Klageschrift auf prozessuale Mängel geprüft wird."
+description: "Entwirft oder prüft eine Zivilklage nach § 253 ZPO: bestimmter Antrag, Streitgegenstand, substantiierter Vortrag, Beweisantritt, Zuständigkeit, Klageart, Streitwert. Use when eine Klage vor dem Amts- oder Landgericht geschrieben oder ein Entwurf auf prozessuale Mängel durchgesehen werden soll."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,16 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Eine Klageschrift entscheidet den Prozess vor der ersten mündlichen Verhandlung. Fehler bei Streitgegenstand, Bestimmtheit des Antrags oder unzureichendem Sachvortrag führen zu Klageabweisung als unzulässig oder unbegründet (Schlussurteil ohne Beweisaufnahme). Dieser Skill stellt die Sollbruchstellen ab.
+Eine Klageschrift entscheidet den Prozess vor der ersten mündlichen Verhandlung. Fehler bei Streitgegenstand, Bestimmtheit des Antrags oder unzureichendem Sachvortrag führen zu Klageabweisung als unzulässig oder unbegründet (Schlussurteil ohne Beweisaufnahme).
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Zuständigkeitsstreitwert der Amtsgerichte seit 01.01.2026 bis 10.000 EUR (§ 23 Nr. 1 GVG; vorher 5.000 EUR; Übergang § 44 EGGVG). Änderungsgesetz: BGBl. 2025 I Nr. 318 `[unverifiziert – prüfen]`.
 
-- Sachverhalt (anonymisiert) mit Vertrag, Verletzungshandlung, Schadensbild
-- Parteien (Name, Anschrift, Rechtsform, gesetzliche Vertretung)
-- Anspruchsgrundlage (vertraglich / deliktisch / Bereicherung — Reihenfolge siehe `references/methodik.md`)
-- Streitwert
-- Beweismittel (Urkunden, Zeugen, Sachverständige)
-- Gerichtsstand-Ueberlegungen (Wahlrecht?)
+## Zuerst klären
+
+Am stärksten bestimmt das Ergebnis die Anspruchsgrundlage, weil sie Antrag, Vortrag und Beweisangebot vorgibt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Sachverhalt mit Vertrag, Verletzungshandlung und Schaden:** die Substantiierung entscheidet, ob die Klage schlüssig ist.
+- **Anspruchsgrundlage (vertraglich, deliktisch, Bereicherung):** bestimmt die Tatbestandsmerkmale, die vorgetragen und bewiesen werden müssen; Reihenfolge siehe `references/methodik.md`.
+- **Streitwert und Gerichtsstand-Überlegungen:** sie entscheiden über AG oder LG, Anwaltszwang und ein mögliches Wahlrecht beim Gerichtsstand.
+
+Hilfreich, aber nicht entscheidend: Parteien (Name, Anschrift, Rechtsform, gesetzliche Vertretung), Beweismittel (Urkunden, Zeugen, Sachverständige).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -47,8 +56,8 @@ Eine Klageschrift entscheidet den Prozess vor der ersten mündlichen Verhandlung
 
 #### Sachlich (GVG)
 
-- Amtsgericht: bis 5.000 EUR Streitwert; Mietsachen Wohnraum; Familien- und Betreuungssachen (vor FG bzw. Familiengericht).
-- Landgericht: über 5.000 EUR; ausschließlich u. a. § 71 GVG (Pressezivilsachen).
+- Amtsgericht: bis 10.000 EUR Streitwert (§ 23 Nr. 1 GVG, seit 01.01.2026; für vor dem 01.01.2026 anhängige Verfahren 5.000 EUR, § 44 EGGVG); Mietsachen Wohnraum; Familien- und Betreuungssachen (vor FG bzw. Familiengericht).
+- Landgericht: über 10.000 EUR; ausschließlich u. a. § 71 GVG (Pressezivilsachen).
 
 #### Örtlich (§§ 12 ff. ZPO)
 

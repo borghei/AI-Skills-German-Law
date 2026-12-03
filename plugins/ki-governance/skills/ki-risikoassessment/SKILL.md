@@ -1,6 +1,6 @@
 ---
 name: ki-risikoassessment
-description: "Strukturierte KI-Risikobewertung pro KI-System – Identifikation, Risikoklassifizierung (KI-VO-Trigger + interner Risk-Score), Schadensanalyse (CIA, Fairness/Bias, Sicherheit, Rechtskonformität), Risk-Treatment und Wiedervorlage nach ISO/IEC 23894 und NIST AI RMF. Use when ein KI-System neu eingeführt, wesentlich geändert oder periodisch reassessiert werden soll."
+description: "Bewertet das Risiko eines einzelnen KI-Systems: KI-VO-Risikoklasse und interner Risk-Score, Schadens- und Bias-Szenarien, Maßnahmen und Wiedervorlage nach ISO/IEC 23894 und NIST AI RMF. Use when ein KI-System eingeführt, wesentlich geändert oder turnusmäßig neu bewertet werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,16 +19,17 @@ test: ./test.md
 
 Der Skill liefert eine **strukturierte, auditierbare Risikobewertung** für ein konkretes KI-System – als Eingang in das interne KI-Asset-Register und als Entscheidungsgrundlage für Freigabe, Auflagen oder Ablehnung. Methodisch lehnt er sich an **ISO/IEC 23894:2023** (KI-Risikomanagement) und **NIST AI RMF 1.0** (Funktionen GOVERN / MAP / MEASURE / MANAGE) an; die **KI-VO-Risikoklassifizierung** wird als Pflicht-Trigger eingespeist, ohne den dortigen Pflichtenkatalog hier auszubuchstabieren (Querverweis auf `ki-vo-compliance`).
 
-## Eingaben
+## Zuerst klären
 
-- KI-System-Beschreibung: Zweck, Nutzergruppen, Datenkategorien, Modelltyp (Regel-/ML-/LLM-basiert), Lieferkette (Eigenentwicklung / Closed-Source-SaaS / Open-Source)
-- Einsatzkontext: Rolle der Organisation (Anbieter / Betreiber / Einführer / Händler), Branche, Bezug zu besonders sensiblen Bereichen (Beschäftigung, Kreditwürdigkeit, Strafverfolgung, Gesundheit, Bildung)
-- Datenfluss: Trainingsdaten, Input, Output, Speicherorte, Drittlandtransfer
-- Bisherige Bewertungen (Vorabprüfungen, DSFA, Sicherheitsanalysen)
+Das Ergebnis hängt vor allem vom Zweck des Systems und der Rolle der Organisation ab, denn daran knüpft die KI-VO-Einstufung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **KI-System-Beschreibung (Zweck, Nutzergruppen, Datenkategorien, Modelltyp Regel-/ML-/LLM-basiert, Lieferkette Eigenentwicklung / Closed-Source-SaaS / Open-Source):** trägt Identifikation und Schadensszenarien.
+- **Rolle der Organisation (Anbieter / Betreiber / Einführer / Händler), Branche und Bezug zu sensiblen Bereichen (Beschäftigung, Kreditwürdigkeit, Strafverfolgung, Gesundheit, Bildung):** entscheiden über Hochrisiko-Einstufung und Pflichtenadressat.
+- **Datenfluss (Trainingsdaten, Input, Output, Speicherorte, Drittlandtransfer):** löst die Datenschutz-Trigger bis hin zur DSFA aus.
 
-Researcher liefert KI-VO-Anker (Art. 5, 6, Anhang III; Art. 26 als Bezugspunkt), DSGVO-Anker (Art. 22, 25, 35), berufsrechtliche Belege und Standards (ISO/IEC 23894, NIST AI RMF, BSI AIC4). Drafter erstellt das Risk-Assessment-Dokument mit Risk-Register, Heatmap-Tabelle und Risk-Treatment-Plan. Reviewer prüft Vollständigkeit der KI-VO-Triggerprüfung, AVV-Abdeckung, DSFA-Auslöser und Wiedervorlage.
+Hilfreich, aber nicht entscheidend: bisherige Bewertungen (Vorabprüfungen, DSFA, Sicherheitsanalysen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

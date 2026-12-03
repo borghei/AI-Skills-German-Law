@@ -1,7 +1,11 @@
 ---
 name: it-sicherheit-meldepflichten
-description: "Prüfung der IT-Sicherheits- und Meldepflichten von KRITIS-Betreibern und NIS2-Einrichtungen nach dem BSIG (Stand der Technik, Risikomanagement, Vorfallmeldung, Registrierung, Bußgeld). Use when geklärt werden soll, ob eine Einrichtung dem BSIG unterfällt und welche Sicherheits- und Meldepflichten sie treffen."
+description: "Ordnet eine Einrichtung ins neue BSIG ein und leitet ihre Pflichten ab: Anwendungsbereich (§ 28 BSIG), Stand der Technik (§ 30 BSIG, früher § 8a), Meldepflicht (§ 32 BSIG, früher § 8b), Bußgeld (§ 65 BSIG). Use when ein KRITIS-Betreiber oder IT-Dienstleister seine BSIG-Pflichten braucht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -14,18 +18,17 @@ Das BSIG verpflichtet Betreiber Kritischer Infrastrukturen sowie — seit Umsetz
 
 **Rechtslage-Hinweis:** Das NIS2-Umsetzungsgesetz (NIS2UmsuCG) ist am **6.12.2025** in Kraft getreten und hat das BSIG neu gefasst. Die früher in **§ 8a BSIG** (Sicherheit/Stand der Technik) und **§ 8b BSIG** (Meldepflicht zentrale Stelle) geregelten KRITIS-Pflichten finden sich in der Neufassung in **§ 30 BSIG** (Risikomanagement), § 31 BSIG (besondere KRITIS-Anforderungen) und **§ 32 BSIG** (Meldepflichten). Der Skill weist beide Fundstellen aus, weil Altverträge, Audit-Nachweise und ältere Branchenstandards noch auf §§ 8a, 8b BSIG verweisen.
 
-## Eingaben
+## Zuerst klären
 
-- Sektor (Energie, Wasser, Gesundheit, Transport, Finanzwesen, digitale Infrastruktur, IKT-Dienstleister, …)
-- Unternehmensgröße (Beschäftigte, Jahresumsatz / Bilanzsumme)
-- KRITIS-Schwellenwerte erreicht? (KRITIS-Verordnung)
-- Bestehende Maßnahmen (ISMS, Zertifizierung, B3S-Branchenstandard)
-- Letzter Audit-/Prüfnachweis (Datum)
-- Vorliegender oder eingetretener Sicherheitsvorfall (Zeitpunkt, Auswirkung)
+Am stärksten bestimmt das Ergebnis, ob die Einrichtung überhaupt unter das BSIG fällt und in welcher Kategorie. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Sektor:** ohne Zuordnung zu einem erfassten Sektor bestehen keine BSIG-Pflichten.
+- **Unternehmensgröße und KRITIS-Schwellenwerte:** sie entscheiden zwischen KRITIS-Betreiber, besonders wichtiger und wichtiger Einrichtung und damit über Nachweis- und Bußgeldrahmen.
+- **Eingetretener Sicherheitsvorfall (Zeitpunkt, Auswirkung):** liegt einer vor, laufen die Meldefristen nach § 32 BSIG bereits.
 
-Die Bearbeitung folgt drei gedanklichen Rollen. Ein **Scoping-Agent** prüft anhand von Sektor, Größe und KRITIS-Schwellen, ob die Einrichtung als KRITIS-Betreiber, als besonders wichtige oder als wichtige Einrichtung gilt (§ 28 BSIG) — diese Einordnung steuert Pflichtenumfang und Bußgeldrahmen. Ein **Pflichten-Agent** mappt die Maßnahmenpflichten (§ 30 BSIG / früher § 8a BSIG), KRITIS-Sonderpflichten (§ 31 BSIG), Melde- (§ 32 BSIG / früher § 8b BSIG), Registrierungs- und Nachweispflichten und gleicht sie mit dem Ist-Stand ab. Ein **Risiko-Agent** bewertet Fristverstöße, fehlende Nachweise und die persönliche Geschäftsleiterhaftung und beziffert das Bußgeldrisiko. Die Rollen arbeiten sequenziell; das Scoping ist Voraussetzung jeder weiteren Bewertung. Bei Aktenzeichen oder Einzelheiten der KRITIS-Verordnung gilt Zero-Fabrication: nicht verifizierte Angaben werden mit `[unverifiziert – prüfen]` markiert.
+Hilfreich, aber nicht entscheidend: bestehende Maßnahmen (ISMS, Zertifizierung, B3S-Branchenstandard), letzter Audit- oder Prüfnachweis (Datum).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

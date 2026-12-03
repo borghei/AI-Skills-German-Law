@@ -1,7 +1,7 @@
 {
   "name": "datenschutzrecht",
-  "version": "0.5.0",
-  "description": "Datenschutzrecht – DSGVO / BDSG / TTDSG. AVV-Review (Art. 28), Auskunftsersuchen Art. 15, Datenpannenmeldung Art. 33/34, DPIA Art. 35, Drittlandtransfer Kap. V + Schrems II, Beschäftigtendatenschutz § 26 BDSG.",
+  "version": "1.0.0",
+  "description": "Datenschutzrecht nach DSGVO, BDSG und TDDDG: Auskunft, Schadensersatz Art. 82, Datenpanne, DSFA, Verarbeitungsverzeichnis, AVV, Drittlandtransfer, Beschäftigtendaten, Cookies, Aufsichts- und Bußgeldverfahren.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

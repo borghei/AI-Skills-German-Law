@@ -1,6 +1,6 @@
 ---
 name: kaufrecht-maengelhaftung
-description: "Prüfung kaufrechtlicher Mängelrechte – Sachmangel § 434 BGB (subjektive, objektive und Montageanforderungen), Rechtekatalog § 437 BGB, Nacherfüllung § 439 BGB einschließlich Aus- und Einbaukosten § 439 Abs. 3 BGB, Fristsetzung und Rücktritt § 323 BGB, Entbehrlichkeit § 440 BGB, Minderung § 441 BGB, Schadensersatz §§ 280, 281 BGB, Verjährung § 438 BGB und Beweislastumkehr § 477 BGB. Use when eine gelieferte Sache mangelhaft ist und geklärt werden soll, welches Mängelrecht in welcher Reihenfolge und bis wann geltend zu machen ist."
+description: "Prüft Mängelrechte beim Kauf: Sachmangel (§ 434 BGB), Nacherfüllung mit Ein- und Ausbaukosten (§ 439 BGB), Rücktritt, Minderung, Schadensersatz, Rüge (§ 377 HGB), Verjährung (§ 438 BGB). Use when eine gekaufte Sache defekt ist und Käufer oder Verkäufer wissen wollen, welche Rechte bestehen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Kaufrechtliche Mängelfälle scheitern in der Praxis selten am Mangel, sondern am **Verfahren**: keine oder zu unbestimmte Nacherfüllungsaufforderung, fehlende Fristsetzung vor dem Rücktritt, versäumte Rüge nach § 377 HGB, abgelaufene Verjährung nach § 438 BGB. Dieser Skill arbeitet den Rechtekatalog des [§ 437 BGB](https://www.gesetze-im-internet.de/bgb/__437.html) in der zwingenden Reihenfolge ab und liefert die Formulierungshilfen für Nacherfüllungsverlangen, Fristsetzung und Rücktrittserklärung.
 
-## Eingaben
+## Zuerst klären
 
-- Kaufgegenstand, Kaufpreis, Lieferdatum (Ablieferung — maßgeblich für § 438 Abs. 2 BGB)
-- Parteirollen: B2C (Verbrauchsgüterkauf §§ 474 ff. BGB), B2B (beiderseitiges Handelsgeschäft → § 377 HGB), C2C
-- Mangelbeschreibung, Zeitpunkt des Auftretens, Zeitpunkt der Entdeckung
-- Vertragliche Beschaffenheitsvereinbarung, Prospekt-/Werbeangaben, Garantie (§ 443 BGB)
-- Bereits erfolgte Erklärungen (Rüge, Nacherfüllungsverlangen, Fristsetzung — jeweils Datum und Zugang)
-- Neu- oder Gebrauchtware; Einbau der Sache in eine andere Sache erfolgt?
+Mängelfälle scheitern am Verfahren; deshalb zählen Parteirollen, Daten und bereits abgegebene Erklärungen am meisten. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Parteirollen:** B2C (Verbrauchsgüterkauf §§ 474 ff. BGB), B2B (beiderseitiges Handelsgeschäft → § 377 HGB), C2C; entscheidet über Beweislastumkehr und Rügeobliegenheit.
+- **Kaufgegenstand, Kaufpreis, Lieferdatum (Ablieferung — maßgeblich für § 438 Abs. 2 BGB):** startet die Verjährung.
+- **Bereits erfolgte Erklärungen (Rüge, Nacherfüllungsverlangen, Fristsetzung — jeweils Datum und Zugang):** ohne Nacherfüllungsverlangen und Frist kein Rücktritt, keine Minderung.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert Statute mit URL, Kommentarstellen (Grüneberg, MüKoBGB, BeckOK) und — nur soweit sicher belegbar — BGH-Rechtsprechung mit Verifikationsmarker.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft in der Reihenfolge Mangel → Rechtekatalog → Nacherfüllung → Fristsetzung → Sekundärrechte → Verjährung und entwirft die Erklärungen.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Fristen (§ 438 BGB, § 377 HGB), Zugangsnachweis, Bestimmtheit der Fristsetzung und Quellenmarker.
+Hilfreich, aber nicht entscheidend: Mangelbeschreibung, Zeitpunkt des Auftretens und der Entdeckung, vertragliche Beschaffenheitsvereinbarung, Prospekt-/Werbeangaben, Garantie (§ 443 BGB), Neu- oder Gebrauchtware, Einbau der Sache in eine andere Sache erfolgt.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

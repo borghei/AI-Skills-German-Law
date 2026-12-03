@@ -1,7 +1,7 @@
 {
   "name": "bankrecht",
-  "version": "0.5.0",
-  "description": "Bank- und Kapitalmarktrecht (Fachanwaltschaft). Kreditvertragsprüfung, Verbraucherdarlehen §§ 491 ff. BGB, Anlageberatung WpHG, MiFID II, Bauspar-/Hypothekenrecht.",
+  "version": "1.0.0",
+  "description": "Bankrecht: Verbraucherdarlehen und Widerruf §§ 491 ff., 495 BGB, Bürgschaft § 765 BGB, Zahlungsdiensthaftung §§ 675u ff. BGB, Prüfung von Kreditverträgen.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

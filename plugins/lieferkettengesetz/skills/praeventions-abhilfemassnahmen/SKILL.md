@@ -1,7 +1,11 @@
 ---
 name: praeventions-abhilfemassnahmen
-description: "Ableitung und Priorisierung angemessener Präventionsmaßnahmen (§ 6 LkSG) und Abhilfemaßnahmen (§ 7 LkSG) im eigenen Geschäftsbereich und bei unmittelbaren Zulieferern, ausgehend von der Risikoanalyse (§ 5 LkSG) und dem Angemessenheitsmaßstab (§ 3 LkSG). Use when nach einer Risikoanalyse konkrete Präventions- oder Abhilfemaßnahmen festzulegen oder ein eingetretener Verstoß abzustellen ist."
+description: "Leitet aus der LkSG-Risikoanalyse angemessene Präventions- und Abhilfemaßnahmen ab (§§ 6, 7 LkSG, Angemessenheit nach § 3 LkSG), im eigenen Geschäftsbereich und beim unmittelbaren Zulieferer. Use when Risiken identifiziert sind oder ein Verstoß in der Lieferkette abgestellt werden muss."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,7 +14,7 @@ test: ./test.md
 
 ## Zweck
 
-Nach der Risikoanalyse verlangt das LkSG **Handeln**: angemessene **Präventionsmaßnahmen** (**§ 6 LkSG**) zur Verhinderung von Risiken und **Abhilfemaßnahmen** (**§ 7 LkSG**) bei bereits eingetretenen oder unmittelbar bevorstehenden Verletzungen. Maßstab ist stets die **Angemessenheit** (**§ 3 LkSG**). Diese Skill leitet aus den priorisierten Risiken die richtigen Maßnahmen ab, ordnet sie der zutreffenden Stufe (eigener Geschäftsbereich / unmittelbarer Zulieferer) zu und dokumentiert ihre Wirksamkeit.
+Nach der Risikoanalyse verlangt das LkSG **Handeln**: angemessene **Präventionsmaßnahmen** (**§ 6 LkSG**) zur Verhinderung von Risiken und **Abhilfemaßnahmen** (**§ 7 LkSG**) bei bereits eingetretenen oder unmittelbar bevorstehenden Verletzungen. Maßstab ist stets die **Angemessenheit** (**§ 3 LkSG**).
 
 > **⚠️ Aktualität (Stand 2026-07) — §§ 6, 7 LkSG gelten unverändert fort:** Das **BAFA** hat die Prüfung von Unternehmensberichten nach **§§ 12, 13 LkSG mit Wirkung zum 03.09.2025 vollständig eingestellt**; der Einreichungszugang **ist geschlossen**. Grundlage ist ein **Kabinettsbeschluss vom 03.09.2025 nebst Weisung an das BAFA**, mit der die Bundesregierung nach eigener Formulierung „der Gesetzesnovelle vorgreift".
 >
@@ -20,17 +24,17 @@ Nach der Risikoanalyse verlangt das LkSG **Handeln**: angemessene **Präventions
 >
 > **CSDDD-Ausblick:** Nach **Omnibus I** (Änderungs-RL (EU) 2026/470, in Kraft 18.03.2026) liegt die CSDDD-Schwelle bei **> 5.000 Beschäftigten UND > 1,5 Mrd. EUR Nettoumsatz**; Umsetzungsfrist **26.07.2028**, materielle Pflichten ab **26.07.2029**. Die alte Phasierung (6.000 / 900 Mio. EUR, 2027/2028) ist überholt. Für die meisten LkSG-pflichtigen Mandanten bedeutet das: **keine** CSDDD-Betroffenheit — die Maßnahmenarchitektur ist auf das LkSG auszurichten, nicht vorsorglich auf die CSDDD hochzuskalieren. Ein Mapping auf **Art. 8–11 CSDDD** lohnt nur bei positiver Schwellenprüfung `[unverifiziert - prüfen]`.
 
-## Eingaben
+## Zuerst klären
 
-- Ergebnis der Risikoanalyse nach § 5 LkSG (priorisierte Risiken)
-- Grundsatzerklärung zur Menschenrechtsstrategie (falls vorhanden)
-- Betroffene Standorte / unmittelbare Zulieferer
-- Bestehende Verträge, Einkaufspraktiken, Audit-Ergebnisse
-- Eingegangene Beschwerden / Hinweise (Schnittstelle § 8 LkSG)
+Am stärksten bestimmt das Ergebnis, ob eine Verletzung schon eingetreten ist oder nur ein Risiko besteht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Eingetretene Verletzung oder nur Risiko:** bei eingetretener oder unmittelbar bevorstehender Verletzung greift § 7 LkSG mit sofortiger Abhilfe statt bloßer Prävention.
+- **Priorisierte Risiken aus der Risikoanalyse (§ 5 LkSG):** sie legen fest, wo Maßnahmen zuerst ansetzen müssen.
+- **Eigener Geschäftsbereich oder unmittelbarer Zulieferer:** die Maßnahmenkataloge des § 6 Abs. 3 und Abs. 4 LkSG unterscheiden sich, und die Einflussmöglichkeit bestimmt die Angemessenheit.
 
-Ein **Strategie-Agent** überführt die priorisierten Risiken in die **Grundsatzerklärung** und leitet die menschenrechts- und umweltbezogenen Erwartungen an Beschäftigte und Zulieferer ab. Ein **Präventions-Agent** entwirft Maßnahmen je Stufe (eigener Geschäftsbereich, unmittelbarer Zulieferer): Beschaffungsstrategie, vertragliche Zusicherungen, Schulungen, risikobasierte Kontrollen. Ein **Abhilfe-Agent** prüft bei eingetretenen Verletzungen den Maßnahmenpfad nach § 7 LkSG und unterscheidet inländischen eigenen Geschäftsbereich (zwingende Beendigung) von Zulieferer-Konstellationen (Minimierungs-/Beendigungskonzept). Ein **Angemessenheits-Agent** wägt jede Maßnahme gegen die Kriterien des § 3 LkSG ab und markiert offene Punkte mit `[unverifiziert - prüfen]`.
+Hilfreich, aber nicht entscheidend: Grundsatzerklärung zur Menschenrechtsstrategie, betroffene Standorte, bestehende Verträge, Einkaufspraktiken und Audit-Ergebnisse, eingegangene Beschwerden oder Hinweise (Schnittstelle § 8 LkSG).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -96,7 +100,7 @@ Beim **unmittelbaren Zulieferer**:
 
 ### BAFA / Sekundärliteratur
 
-- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/ueberblick_node.html) — Handreichungen zu Präventions- und Abhilfemaßnahmen; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
+- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html) · [BAFA – Handreichungen](https://www.bafa.de/DE/Lieferketten/Handreichungen/handreichungen_node.html) — Handreichungen zu Präventions- und Abhilfemaßnahmen; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
 - Grabosch, LkSG, 1. Aufl. 2023; Hembach, BeckOK LkSG (aktualisiert)
 
 ## Ausgabeformat

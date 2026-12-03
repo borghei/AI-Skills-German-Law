@@ -1,6 +1,6 @@
 ---
 name: vertragsverletzungsverfahren
-description: "Reaktionsstrategie auf ein Vertragsverletzungsverfahren der EU-Kommission gegen die Bundesrepublik Deutschland nach Art. 258–260 AEUV – Mahnschreiben, Begründete Stellungnahme, Klage vor EuGH, Zwangsgeld/Pauschalbetrag Art. 260 II AEUV. Use when ein Bundesland oder eine Bundesbehörde ein Mahnschreiben oder eine Begründete Stellungnahme der Kommission erhalten hat oder das Risiko eines Verfahrens vorab eingeschätzt werden soll."
+description: "Entwickelt die Reaktion auf ein Vertragsverletzungsverfahren der EU-Kommission gegen Deutschland (Art. 258–260 AEUV): Mahnschreiben, begründete Stellungnahme, Klage, Zwangsgeld. Use when ein Ministerium oder Land ein Mahnschreiben aus Brüssel erhalten hat oder ein Verfahren droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill begleitet deutsche Behörden und ihre Berater durch die Stufen des Vertragsverletzungsverfahrens nach Art. 258–260 AEUV: Vorverfahren (Mahnschreiben → Begründete Stellungnahme) und gerichtliches Verfahren vor dem EuGH, einschließlich der Sanktionsstufe nach Art. 260 II AEUV (Pauschalbetrag und Zwangsgeld). Er liefert Fristen, Reaktionsbausteine, eine Risiko-Einschätzung und eine Skizze der internen Bund-Länder-Koordination.
 
-## Eingaben
+## Zuerst klären
 
-- Stufe des Verfahrens (informeller EU Pilot, Mahnschreiben Art. 258 AEUV, Begründete Stellungnahme, Klageerhebung, Art. 260-Folgeverfahren)
-- vorgeworfener Verstoß (welche Richtlinie/Verordnung/Vertragsbestimmung, welcher konkrete Sachverhalt)
-- betroffene Ebene (Bund / Bundesland / Kommune; nach Art. 23 Abs. 6 GG ggf. Innenvertretung durch Bundesrat)
-- bisherige Korrespondenz mit der KOM
-- politisch-rechtliche Zielsetzung (Verfahren abwenden / Klage akzeptieren / Sanktion minimieren)
+Das Ergebnis hängt vor allem von der Verfahrensstufe und vom Gewicht des vorgeworfenen Verstoßes ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Stufe des Verfahrens (informeller EU Pilot, Mahnschreiben Art. 258 AEUV, begründete Stellungnahme, Klageerhebung, Art. 260-Folgeverfahren):** bestimmt Frist, Handlungsspielraum und Sanktionsrisiko.
+- **Vorgeworfener Verstoß (welche Richtlinie, Verordnung oder Vertragsbestimmung, welcher Sachverhalt):** entscheidet, ob er bestritten, abgestellt oder nur begrenzt werden kann; bei Nichtmitteilung von Umsetzungsmaßnahmen greift Art. 260 III AEUV schon im ersten Urteil.
+- **Betroffene Ebene (Bund / Bundesland / Kommune):** steuert die innerstaatliche Koordination und die Innenvertretung nach Art. 23 Abs. 6 GG.
 
-Researcher liefert AEUV-Normen, einschlägige EuGH-Vertragsverletzungs-Rspr., KOM-Mitteilungen zur Sanktionsbemessung und Kommentarstellen. Drafter entwirft die Antwort an die KOM bzw. die interne Vorlage an BMJ/BMWK + Bundeskanzleramt und bewertet das Sanktionsrisiko. Reviewer prüft Fristen, Zuständigkeiten und Risikoeinstufung.
+Hilfreich, aber nicht entscheidend: bisherige Korrespondenz mit der KOM, politisch-rechtliche Zielsetzung (Verfahren abwenden / Klage akzeptieren / Sanktion minimieren).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

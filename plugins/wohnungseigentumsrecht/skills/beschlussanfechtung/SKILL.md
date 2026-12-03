@@ -1,6 +1,6 @@
 ---
 name: beschlussanfechtung
-description: "Prüfung der Erfolgsaussicht einer WEG-Beschlussanfechtung nach der WEMoG-Reform – Anfechtungs- und Nichtigkeitsklage § 44 Abs. 1 WEG gegen die Gemeinschaft der Wohnungseigentümer § 44 Abs. 2 WEG, Klage- und Begründungsfrist § 45 S. 1 WEG mit Wiedereinsetzung § 45 S. 2 WEG, Zustellung demnächst, Nichtigkeit und Anfechtbarkeit § 23 Abs. 4 WEG, Einberufung und Ankündigung §§ 23 Abs. 2, 24 Abs. 4 WEG, ordnungsmäßige Verwaltung §§ 18 Abs. 2, 19 WEG, Teilanfechtung, Zuständigkeit § 43 Abs. 2 WEG, Streitwert § 49 GKG, Kostenlast des obsiegenden Klägers. Rechtsstand: Oktober 2026. Use when ein Wohnungseigentümer einen Beschluss der Eigentümerversammlung anfechten will oder die Erfolgsaussicht einer Anfechtungsklage geprüft werden soll."
+description: "Prüft die Erfolgsaussicht einer Anfechtungs- oder Nichtigkeitsklage gegen einen WEG-Beschluss (§§ 44, 45 WEG): Fristen, formelle und materielle Fehler, Kostenrisiko. Use when ein Eigentümer einen Beschluss der Eigentümerversammlung angreifen will oder eine Anfechtungsklage abgewehrt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -21,20 +21,17 @@ Dieser Skill prüft die **Erfolgsaussicht** einer Beschlussanfechtung nach dem W
 
 **Rechtsstand: Oktober 2026.** §§ 43–45 WEG sind seit dem WEMoG unverändert. Neu seit 17.10.2024 ist die **virtuelle Eigentümerversammlung** ([§ 23 Abs. 1a WEG](https://www.gesetze-im-internet.de/woeigg/__23.html)), deren Einberufung und Durchführung eigene Anfechtungsgründe erzeugen kann. Die Rechtsprechung des V. Zivilsenats hat 2024–2026 Zustellung, Kostenlast und Teilanfechtung geklärt.
 
-## Eingaben
+## Zuerst klären
 
-- der angefochtene **Beschluss** (Wortlaut, Beschlussart, Verkündung)
-- das **Versammlungsprotokoll** (Beschlussfassung, Stimmverhältnis, Teilnehmer, Vollmachten)
-- die **Einladung** (Datum, Form, Tagesordnung, Versammlungsart: Präsenz / hybrid / virtuell)
-- das **Beschlussdatum** (für die Fristberechnung)
-- Gemeinschaftsordnung (Öffnungsklauseln, Stimmrecht), frühere Beschlüsse
-- Interesse des Klägers und Verkehrswert seiner Einheit (Streitwert)
+Die Frist entscheidet vor allem anderen; danach, ob der Fehler Nichtigkeit oder nur Anfechtbarkeit begründet. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Das Beschlussdatum (für die Fristberechnung):** die Klage ist binnen eines Monats zu erheben und binnen zwei Monaten zu begründen (§ 45 S. 1 WEG); danach bleibt nur die Nichtigkeit.
+- **Der angefochtene Beschluss (Wortlaut, Beschlussart, Verkündung):** ohne verkündeten Beschluss gibt es nichts anzufechten, der Inhalt bestimmt den materiellen Maßstab.
+- **Die Einladung (Datum, Form, Tagesordnung, Versammlungsart: Präsenz / hybrid / virtuell) und das Versammlungsprotokoll (Beschlussfassung, Stimmverhältnis, Teilnehmer, Vollmachten):** dort stecken die formellen Anfechtungsgründe.
 
-- **Researcher** (`../../agents/researcher.md`) liefert die WEG-Normen in der **post-WEMoG-Fassung** und die verifizierte Rechtsprechung des V. Zivilsenats.
-- **Drafter** (`../../agents/drafter.md`) erstellt das Prüfungsergebnis und — bei Erfolgsaussicht — den Entwurf der Anfechtungsklage gegen die GdWE.
-- **Reviewer** (`../../agents/reviewer.md`) kontrolliert Fristwahrung, richtigen Beklagten, Trennung von Nichtigkeit und Anfechtbarkeit sowie das Kostenrisiko.
+Hilfreich, aber nicht entscheidend: Gemeinschaftsordnung (Öffnungsklauseln, Stimmrecht), frühere Beschlüsse, Interesse des Klägers und Verkehrswert seiner Einheit (Streitwert).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: gpsr-sicherheitspruefung
-description: "Pflichtenkatalog für Hersteller, Importeur, Fulfillment-Dienstleister und Online-Marktplätze nach GPSR (VO (EU) 2023/988, anwendbar ab 13.12.2024) mit Risikobewertung, technischer Dokumentation, Vorfallsmeldung über Safety Business Gateway und Rückrufpflicht – einschließlich Abgrenzung zu sektoraler Harmonisierung und ProdSG-Übergang. Use when ein Verbraucherprodukt neu in den EU-Markt gebracht wird oder ein Sicherheitsproblem die GPSR-Pflichten auslöst."
+description: "Stellt die Pflichten nach der Produktsicherheits-VO GPSR (VO (EU) 2023/988) je Rolle zusammen: Risikobewertung, technische Dokumentation, Vorfallsmeldung, Marktplätze. Use when ein Verbraucherprodukt neu auf den EU-Markt kommt oder ein Händler, Importeur oder Marktplatz seine Pflichten klären will."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft die Pflichtenlage nach der **General Product Safety Regulation** (VO (EU) 2023/988, **GPSR**, anwendbar ab **13.12.2024**) für Hersteller, Importeure, Fulfillment-Dienstleister und Online-Marktplätze. Er klärt den Anwendungsbereich gegenüber sektoraler Harmonisierung, strukturiert die Risikobewertung und technische Dokumentation und adressiert Vorfallsmeldungen über das Safety Business Gateway sowie die Rückrufpflicht.
 
-## Eingaben
+## Zuerst klären
 
-- Produkt (Bezeichnung, Funktion, Zielnutzer — insbesondere Verbraucher iSv Art. 3 Nr. 1 GPSR)
-- Rolle des Mandanten (Hersteller Art. 9, Importeur Art. 11, Fulfillment Art. 12, Online-Marktplatz Art. 22, Händler Art. 13)
-- Sitz des Herstellers (innerhalb / außerhalb der EU — Pflicht zur verantwortlichen Wirtschaftsakteur-Bestellung nach Art. 16 MarktüberwachungsVO 2019/1020)
-- einschlägige sektorale Harmonisierungsregeln (MaschinenVO 2023/1230, SpielzeugRL 2009/48/EG, NSpRG 2014/35/EU, EMV-RL 2014/30/EU, RED 2014/53/EU, Bauprodukten-VO 305/2011)
-- Anlass: Erstinverkehrbringen / Bestandsprodukt / konkretes Sicherheitsproblem / Marktaufsichtsanfrage
+Das Ergebnis hängt vor allem von der Rolle des Mandanten und davon ab, ob sektorale Harmonisierungsregeln vorgehen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Rolle des Mandanten (Hersteller Art. 9, Importeur Art. 11, Fulfillment Art. 12, Online-Marktplatz Art. 22, Händler Art. 13):** bestimmt den Pflichtenkatalog.
+- **Produkt (Bezeichnung, Funktion, Zielnutzer, insbesondere Verbraucher iSv Art. 3 Nr. 1 GPSR) und einschlägige sektorale Harmonisierungsregeln (MaschinenVO 2023/1230, SpielzeugRL 2009/48/EG, NSpRG 2014/35/EU, EMV-RL 2014/30/EU, RED 2014/53/EU, Bauprodukten-VO 305/2011):** entscheiden, ob die GPSR voll oder nur ergänzend gilt.
+- **Sitz des Herstellers (innerhalb / außerhalb der EU):** außerhalb der EU muss ein verantwortlicher Wirtschaftsakteur nach Art. 16 MarktüberwachungsVO 2019/1020 bestellt sein.
 
-Researcher liefert GPSR-Statute, EUR-Lex-Links, sektorale Harmonisierungsregeln, ProdSG-Übergang, Klindt-Kommentar (jetzt GPSR-Kommentar). Drafter erstellt strukturierten Pflichtenkatalog je Rolle mit Risikobewertungsraster. Reviewer prüft Vollständigkeit der technischen Dokumentation, Vorfallsmeldepflicht „unverzüglich" und Abgrenzung zur sektoralen lex specialis.
+Hilfreich, aber nicht entscheidend: Anlass (Erstinverkehrbringen / Bestandsprodukt / konkretes Sicherheitsproblem / Marktaufsichtsanfrage).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

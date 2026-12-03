@@ -1,6 +1,6 @@
 ---
 name: bitv-oeffentliche-stellen
-description: "Digitale Barrierefreiheit öffentlicher Stellen – Gestaltungspflicht § 12a BGG für Websites, mobile Anwendungen, Intranet und elektronisch unterstützte Verwaltungsabläufe, Ausnahme bei unverhältnismäßiger Belastung § 12a Abs. 6, Erklärung zur Barrierefreiheit § 12b BGG mit Benennung nicht barrierefreier Inhalte, Feedback-Mechanismus und Hinweis auf die Schlichtung nebst Monatsfrist für Antworten, anzuwendende Standards § 3 BITV 2.0 mit Anlage 2, Erläuterungen in Deutscher Gebärdensprache und Leichter Sprache § 4 BITV 2.0, Erklärung § 7 und Überwachungsverfahren § 8 BITV 2.0, Durchsetzung über § 16 BGG und die Verbandsklage § 15 BGG sowie die Abgrenzung zum BFSG. Use when eine Behörde, ein Sozialversicherungsträger oder ein öffentlicher Auftragnehmer Websites, Apps oder Fachverfahren barrierefrei gestalten muss."
+description: "Digitale Barrierefreiheit öffentlicher Stellen: Gestaltungspflicht § 12a BGG, Erklärung zur Barrierefreiheit § 12b BGG, Standards nach § 3 BITV 2.0, Durchsetzung. Use when eine Behörde oder ein öffentlicher Auftragnehmer Website, App oder Fachverfahren barrierefrei machen muss."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,17 @@ test: ./test.md
 
 Der Skill deckt das zweite, vom BFSG getrennte Barrierefreiheitsregime ab: die Pflichten öffentlicher Stellen nach dem BGG und der BITV 2.0 in Umsetzung der Richtlinie (EU) 2016/2102. Er bestimmt zuerst, ob Bundes- oder Landesrecht gilt, prüft die Gestaltungspflicht und ihre Ausnahmen, kontrolliert die Erklärung zur Barrierefreiheit auf ihre drei Pflichtbestandteile und benennt Überwachungs- und Durchsetzungswege.
 
-## Eingaben
+## Zuerst klären
 
-- Träger: Bund, Land, Kommune, Körperschaft, Beliehener, öffentlicher Auftragnehmer
-- Betroffenes Angebot: Website, mobile Anwendung, Intranet, elektronisch unterstützter Verwaltungsablauf, Fachverfahren, grafische Programmoberfläche
-- Veröffentlichungsdatum des Angebots
-- Vorhandene Erklärung zur Barrierefreiheit und ihr Fundort
-- Prüfbericht oder Selbstbewertung nach BITV 2.0
-- Eingegangene Mitteilungen über Barrieren und deren Eingangsdatum
-- Bei Beschaffung: Vergabeunterlagen und Leistungsbeschreibung
+Das Ergebnis hängt davon ab, wessen Recht gilt und welches Angebot betroffen ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Träger:** Bund oder Land entscheidet, ob BGG und BITV 2.0 oder Landesrecht gilt; Beliehene und Auftragnehmer sind gesondert zu prüfen.
+- **Betroffenes Angebot:** Website, App, Intranet und Verwaltungsabläufe unterliegen unterschiedlich ausgestalteten Pflichten.
+- **Eingegangene Mitteilungen über Barrieren mit Datum:** sie setzen die Monatsfrist für die Antwort in Gang.
 
-Der Researcher beschafft BGG, BITV 2.0 samt Anlage 2, die Richtlinie (EU) 2016/2102, die Landesbehindertengleichstellungsgesetze und Landes-BITV sowie die Veröffentlichungen der Überwachungsstelle des Bundes für Barrierefreiheit von Informationstechnik. Der Drafter erstellt die Befundmatrix und entwirft die Erklärung zur Barrierefreiheit oder die Reaktion auf eine Mitteilung. Der Reviewer prüft die Bund-Länder-Zuordnung, die Vollständigkeit der Erklärung und die Einhaltung der Monatsfrist des § 12b Abs. 4 BGG.
+Hilfreich, aber nicht entscheidend: Veröffentlichungsdatum, vorhandene Erklärung zur Barrierefreiheit und ihr Fundort, Prüfbericht oder Selbstbewertung nach BITV 2.0, bei Beschaffung die Vergabeunterlagen.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

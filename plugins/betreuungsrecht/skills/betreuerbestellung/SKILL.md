@@ -1,7 +1,11 @@
 ---
 name: betreuerbestellung
-description: "Prüfung der Voraussetzungen einer rechtlichen Betreuung nach der Reform 2023. Erforderlichkeit und Vorrang anderer Hilfen § 1814 BGB, Bestimmung der Aufgabenbereiche § 1815 BGB, Betreuerauswahl § 1816 BGB. Use when geprüft wird, ob eine Betreuung erforderlich ist, welche Aufgabenbereiche zu bestimmen sind und wer als Betreuer auszuwählen ist."
+description: "Prüft, ob eine rechtliche Betreuung nötig ist: Voraussetzungen und Vorrang anderer Hilfen (§ 1814 BGB), Aufgabenbereiche (§ 1815 BGB), Betreuerauswahl (§ 1816 BGB). Use when Angehörige oder Behörden eine Betreuung anregen wollen oder sich jemand gegen eine Betreuung wehrt."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,19 @@ test: ./test.md
 
 ## Zweck
 
-Die Betreuungsrechtsreform 2023 stellt den Erforderlichkeitsgrundsatz und die Selbstbestimmung der betroffenen Person in den Mittelpunkt. Eine Betreuung darf nur angeordnet werden, soweit sie wirklich erforderlich ist und keine vorrangigen Hilfen genügen. Dieser Skill prüft die Voraussetzungen der Bestellung, die Bestimmung der Aufgabenbereiche und die Auswahl des Betreuers.
+Die Betreuungsrechtsreform 2023 stellt den Erforderlichkeitsgrundsatz und die Selbstbestimmung der betroffenen Person in den Mittelpunkt. Eine Betreuung darf nur angeordnet werden, soweit sie wirklich erforderlich ist und keine vorrangigen Hilfen genügen.
 
-## Eingaben
+## Zuerst klären
 
-- Krankheit oder Behinderung der betroffenen Person (ärztliches Zeugnis/Gutachten)
-- Konkrete Angelegenheiten, die nicht selbst besorgt werden können
-- Bestehende Vorsorgevollmacht oder andere Hilfen (sozialrechtlich, familiär)
-- Geäußerter Wille der betroffenen Person (auch entgegenstehender)
-- Vorschläge zur Person des Betreuers, Eignung und Bindungen
-- Dringlichkeit (ggf. einstweilige Anordnung)
+Am stärksten bestimmt das Ergebnis, ob andere Hilfen, vor allem eine Vorsorgevollmacht, die Betreuung entbehrlich machen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Bestehende Vorsorgevollmacht oder andere Hilfen:** soweit sie reichen, ist eine Betreuung nicht erforderlich.
+- **Konkrete Angelegenheiten, die nicht selbst besorgt werden können:** nur für sie dürfen Aufgabenbereiche nach § 1815 BGB bestimmt werden.
+- **Geäußerter Wille der betroffenen Person:** gegen den freien Willen darf kein Betreuer bestellt werden; Wünsche zur Person des Betreuers binden das Gericht weitgehend.
 
-Der **Researcher** bestätigt §§ 1814–1816 BGB in der seit 2023 geltenden Fassung über gesetze-im-internet.de und ordnet flankierende Normen (Verfahrensrecht FamFG) ein; ungesicherte Aktenzeichen werden als `[unverifiziert – prüfen]` markiert. Der **Drafter** prüft stufenweise Erforderlichkeit, Vorrang anderer Hilfen, Zuschnitt der Aufgabenbereiche und Betreuerauswahl. Der **Reviewer** kontrolliert, ob der Erforderlichkeitsgrundsatz konsequent durchgehalten wurde, ob der Wille der Person beachtet ist und ob keine Tatsachen oder Gutachten erfunden wurden.
+Hilfreich, aber nicht entscheidend: Krankheit oder Behinderung (ärztliches Zeugnis oder Gutachten), Vorschläge zur Person des Betreuers, Eignung und Bindungen, Dringlichkeit (ggf. einstweilige Anordnung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

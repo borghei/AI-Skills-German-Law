@@ -1,7 +1,11 @@
 ---
 name: notwendige-verteidigung
-description: "Prüfung der notwendigen Verteidigung – Fälle des § 140 StPO, Zeitpunkt der Pflichtverteidigerbestellung § 141 StPO, Zuständigkeit und Auswahlrecht § 142 StPO, Dauer und Aufhebung der Bestellung § 143 StPO. Use when zu klären ist, ob ein Fall notwendiger Verteidigung vorliegt und ein Pflichtverteidiger zu bestellen ist."
+description: "Prüft, ob ein Pflichtverteidiger zu bestellen ist: Fälle notwendiger Verteidigung (§ 140 StPO), Zeitpunkt (§ 141 StPO), Auswahlrecht (§ 142 StPO), Aufhebung und Wechsel (§§ 143, 143a StPO). Use when ein Beschuldigter sich keinen Anwalt leisten kann oder einen bestimmten Pflichtverteidiger will."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,19 +19,18 @@ test: ./test.md
 
 In bestimmten Konstellationen darf das Strafverfahren nicht ohne Verteidiger geführt werden — die **notwendige Verteidigung**. Liegt ein Fall des [§ 140 StPO](https://www.gesetze-im-internet.de/stpo/__140.html) vor, ist dem Beschuldigten ein Pflichtverteidiger zu bestellen, notfalls gegen seinen Willen. Dieser Skill prüft, **ob** ein Fall notwendiger Verteidigung vorliegt, **wann** die Bestellung zu erfolgen hat und **wer** ausgewählt wird. Fehler hier führen zu revisiblen Verfahrensfehlern.
 
-## Eingaben
+## Zuerst klären
 
-- Tatvorwurf und einschlägige Norm (Verbrechen / Vergehen)
-- Verfahrensstand (Ermittlungsverfahren, Anklage, Hauptverhandlung)
-- Zuständiges Gericht (AG, LG, OLG)
-- Bestehende Untersuchungshaft / Unterbringung?
-- Persönliche Umstände (Sprache, Behinderung, Verständnisfähigkeit)
-- Hat der Beschuldigte bereits einen Wahlverteidiger?
-- Wunschverteidiger benannt?
+Am stärksten bestimmt das Ergebnis, ob einer der Katalogfälle des § 140 StPO vorliegt. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Tatvorwurf (Verbrechen oder Vergehen):** bei einem Verbrechen ist die Verteidigung stets notwendig.
+- **Untersuchungshaft oder Unterbringung:** sie macht die Verteidigung ebenfalls notwendig und die Bestellung unverzüglich.
+- **Zuständiges Gericht und Verfahrensstand:** eine erstinstanzliche Hauptverhandlung am LG oder OLG begründet notwendige Verteidigung; der Stand bestimmt den Zeitpunkt nach § 141 StPO.
+- **Wunschverteidiger:** wird er rechtzeitig benannt, ist er nach § 142 StPO grundsätzlich zu bestellen.
 
-Der **Researcher** ordnet den Sachverhalt den Tatbeständen des § 140 Abs. 1 und Abs. 2 StPO zu und verifiziert jede zitierte Norm gegen gesetze-im-internet.de; er erfindet keine Aktenzeichen. Der **Drafter** formuliert den Beiordnungsantrag bzw. die Stellungnahme, benennt den konkreten Fall der notwendigen Verteidigung und den richtigen Zeitpunkt. Der **Reviewer** prüft gegenläufig, ob ein Fall übersehen wurde, ob das Auswahlrecht des Beschuldigten gewahrt ist und ob die Frist zur Benennung eingehalten wird; unbestätigte Rechtsprechung markiert er mit `[unverifiziert – prüfen]`.
+Hilfreich, aber nicht entscheidend: persönliche Umstände (Sprache, Behinderung, Verständnisfähigkeit), bestehender Wahlverteidiger.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

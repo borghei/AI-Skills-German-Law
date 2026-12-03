@@ -1,7 +1,11 @@
 ---
 name: mietpreisbremse
-description: "Mietpreisbremse bei Wiedervermietung von Wohnraum – zulässige Miethöhe § 556d BGB (ortsübliche Vergleichsmiete zzgl. 10 %) und Landesverordnung, Ausnahmen für Neubau und umfassende Modernisierung § 556f BGB, Vormiete und modernisierte Wohnung § 556e BGB, vorvertragliche Auskunftspflicht § 556g Abs. 1a BGB, Rüge in Textform und Rückforderung § 556g Abs. 2, 4 BGB (30-Monats-Rückwirkung für Verträge ab 01.04.2020), Unwirksamkeit abweichender Vereinbarungen § 556g Abs. 1 BGB, Verordnungsermächtigung bis 31.12.2029, Rspr. des BGH 2025/2026 und anhängiger Möblierungszuschlag (BT-Drs. 21/6807). Rechtsstand: Oktober 2026. Use when eine Neuvertragsmiete auf Zulässigkeit geprüft, eine Rüge erhoben oder überzahlte Miete zurückgefordert wird."
+description: "Prüft die zulässige Miete bei Wiedervermietung (§§ 556d–556g BGB) mit Vormiete, Neubau- und Modernisierungsausnahme, Rüge und Rückforderung. Use when ein Mieter in einem Gebiet mit Mietpreisbremse eine zu hohe Anfangsmiete vermutet oder ein Vermieter die zulässige Neuvertragsmiete sucht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -14,19 +18,18 @@ Die Mietpreisbremse begrenzt die Miete bei **Wiedervermietung** — nicht die la
 
 **Rechtsstand: Oktober 2026.** Geltend: Verordnungsermächtigung bis **31.12.2029** (§ 556d Abs. 2 BGB i.d.F. des Gesetzes v. 17.07.2025, BGBl. 2025 I Nr. 163). Anhängig, **nicht** geltend: Regierungsentwurf eines Gesetzes zur Änderung des Rechts der Wohn- und Geschäftsraummiete (BT-Drs. 21/6807 v. 01.07.2026; Anhörung im Rechtsausschuss 14.10.2026, nicht verabschiedet) mit Regeln zum Möblierungszuschlag (§ 556d Abs. 1a, § 556g Abs. 1b BGB-E).
 
-## Eingaben
+## Zuerst klären
 
-- **Mietvertrag**: Datum des Vertragsschlusses, vereinbarte Nettokaltmiete, Wohnfläche, Mietbeginn
-- **Belegenheit**: Gilt für den Ort eine **Landesverordnung** nach § 556d Abs. 2 BGB? Seit wann, bis wann?
-- **Ortsübliche Vergleichsmiete**: Mietspiegelwert, Feld, Spanne, Fassung
-- **Vormiete**: Höhe der zuletzt vor Vertragsschluss geschuldeten Miete und Zeitpunkt
-- **Bauzustand**: Erstnutzung nach dem 01.10.2014? Umfassende Modernisierung? Modernisierung in den letzten drei Jahren?
-- **Auskunft** des Vermieters nach § 556g Abs. 1a BGB: erteilt, wann, in welcher Form
-- Bisher gezahlte Mieten (für die Rückforderung)
+Ob die Bremse greift, hängt an Landesverordnung, Vormiete und Bauzustand; was zurückkommt, an der Rüge. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Belegenheit: Gilt für den Ort eine Landesverordnung nach § 556d Abs. 2 BGB? Seit wann, bis wann?** ohne wirksame Verordnung am Tag des Vertragsschlusses keine Bremse.
+- **Vormiete: Höhe der zuletzt vor Vertragsschluss geschuldeten Miete und Zeitpunkt:** eine höhere Vormiete darf weiter verlangt werden.
+- **Bauzustand: Erstnutzung nach dem 01.10.2014? Umfassende Modernisierung? Modernisierung in den letzten drei Jahren?** begründen Ausnahmen nach §§ 556e, 556f BGB.
+- **Mietvertrag: Datum des Vertragsschlusses, vereinbarte Nettokaltmiete, Wohnfläche, Mietbeginn:** der Vertragsschluss nach dem 31.03.2020 entscheidet über die 30-Monats-Rückwirkung der Rüge.
 
-Die Prüfung wird in Prosa von spezialisierten Schritten getragen; einen `agents`-Block trägt diese Skill bewusst nicht (mietrecht-Konvention). Ein **Anwendungsbereichs-Prüfer** klärt zuerst, ob überhaupt eine wirksame Landesverordnung für den Ort und den Vertragszeitraum gilt — daran scheitern in der Praxis die meisten Fälle. Ein **Ausnahme-Prüfer** arbeitet die Tatbestände der §§ 556e, 556f BGB ab, weil sie die zulässige Miete vollständig verschieben. Ein **Rechen-Prüfer** ermittelt die zulässige Miete und den Überzahlungsbetrag. Ein **Rüge-Prüfer** ordnet den Vertrag zeitlich ein (Vertragsschluss bis/nach 31.03.2020), formuliert die Rüge und bestimmt den Beginn des Rückforderungszeitraums.
+Hilfreich, aber nicht entscheidend: **Ortsübliche Vergleichsmiete** (Mietspiegelwert, Feld, Spanne, Fassung), **Auskunft** des Vermieters nach § 556g Abs. 1a BGB (erteilt, wann, in welcher Form), bisher gezahlte Mieten (für die Rückforderung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: gwg-risikoanalyse
-description: "Aufbau und Aktualisierung der institutsspezifischen Risikoanalyse nach § 5 GwG – Risikokategorien (Kunde / Produkt / Vertriebsweg / Geografie), Berücksichtigung Supranationale und Nationale Risk Assessment, Risikoklassen und Ableitung des Pflichtenniveaus §§ 10–17 GwG. Use when ein Verpflichteter iSv § 2 GwG die Risikoanalyse erstmals erstellen, jährlich fortschreiben oder anlassbezogen anpassen muss."
+description: "Erstellt oder aktualisiert die Risikoanalyse nach § 5 GwG: Risikofaktoren Kunde, Produkt, Vertriebsweg, Geografie, Risikoklassen und Pflichtenniveau. Use when ein GwG-Verpflichteter seine Risikoanalyse erstmals schreibt, jährlich fortschreibt oder nach einem Vorfall anpasst."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -29,17 +29,17 @@ Der Skill erzeugt das Grundgerüst einer **dokumentierten** Risikoanalyse nach �
 >
 > **Konsequenz für diesen Skill:** Der bevorstehende AMLR-Wechsel ist ein **anlassbezogener Aktualisierungsgrund** iSd § 5 II GwG. Die Analyse ist so zu strukturieren, dass sie zum 10.07.2027 auf die AMLR umgehängt werden kann (siehe Schritt 7a).
 
-## Eingaben
+## Zuerst klären
 
-- Verpflichteten-Typ nach § 2 GwG (Kreditinstitut, Finanzdienstleister, Versicherer, Vermögensverwalter, RA / StB / Notar, Güterhändler ab Schwelle, Immobilienmakler, Edelmetall- / Kunsthändler, Glücksspielanbieter, Krypto-Verwahrer)
-- Geschäftsmodell (Produktportfolio, Kundengruppen, Vertriebskanäle, geografische Reichweite)
-- bestehende Risikoanalyse (falls vorhanden, mit Datum und letzter Aktualisierung)
-- aufsichtsrechtlicher Rahmen (BaFin / Zoll / Landesaufsicht)
-- besondere Vorfälle seit letzter Analyse (Verdachtsmeldungen, Prüfungsfeststellungen, Sanktionsverfahren)
+Das Ergebnis hängt vor allem vom Verpflichteten-Typ und vom tatsächlichen Geschäftsmodell ab. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Verpflichteten-Typ nach § 2 GwG (Kreditinstitut, Finanzdienstleister, Versicherer, Vermögensverwalter, RA / StB / Notar, Güterhändler ab Schwelle, Immobilienmakler, Edelmetall- / Kunsthändler, Glücksspielanbieter, Krypto-Verwahrer) und Aufsicht (BaFin / Zoll / Landesaufsicht):** bestimmen Pflichtenumfang, Aufsichtserwartung und Bußgeldrahmen.
+- **Geschäftsmodell (Produktportfolio, Kundengruppen, Vertriebskanäle, geografische Reichweite):** liefert die Risikofaktoren der vier Kategorien.
+- **Besondere Vorfälle seit der letzten Analyse (Verdachtsmeldungen, Prüfungsfeststellungen, Sanktionsverfahren):** erzwingen eine anlassbezogene Aktualisierung und können die Risikoklasse heben.
 
-Researcher liefert § 5 GwG mit Bezug zu § 4 (risikobasierter Ansatz) und § 6 (interne Sicherungsmaßnahmen), Supranationale + Nationale Risikoanalyse, BaFin- und FIU-Auslegungshinweise sowie Kommentarstellen. Drafter erstellt das Risikoanalyse-Dokument mit Methodik, Risikofaktoren-Matrix, Risikoklassen und Ableitung des Pflichtenniveaus. Reviewer prüft Vollständigkeit der vier Kategorien, Dokumentationsdichte, Aktualisierungsturnus und Anbindung an § 6 GwG-Sicherungsmaßnahmen.
+Hilfreich, aber nicht entscheidend: bestehende Risikoanalyse mit Datum und letzter Aktualisierung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

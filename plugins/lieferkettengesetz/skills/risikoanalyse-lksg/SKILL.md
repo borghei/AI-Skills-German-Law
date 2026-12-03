@@ -1,7 +1,11 @@
 ---
 name: risikoanalyse-lksg
-description: "Risikoanalyse nach § 5 LkSG – Identifikation menschenrechtlicher und umweltbezogener Risiken im eigenen Geschäftsbereich und bei unmittelbaren Zulieferern; anlassbezogene Erweiterung auf mittelbare Zulieferer (§ 9 LkSG). Use when ein Unternehmen die jährliche Risikoanalyse aufsetzt oder ein anlassbezogenes Risiko bei einem mittelbaren Zulieferer eingegangen ist."
+description: "Führt die Risikoanalyse nach § 5 LkSG durch: menschenrechts- und umweltbezogene Risiken im eigenen Geschäftsbereich und bei unmittelbaren Zulieferern, anlassbezogen bei mittelbaren (§ 9 LkSG). Use when die jährliche Risikoanalyse ansteht oder Missstände bei einem Vorlieferanten bekannt werden."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -20,13 +24,17 @@ Die Risikoanalyse ist der Anker des LkSG. Eine unzureichende Risikoanalyse macht
 >
 > **CSDDD-Ausblick:** Nach **Omnibus I** (Änderungs-RL (EU) 2026/470, in Kraft 18.03.2026) liegt die CSDDD-Schwelle bei **> 5.000 Beschäftigten UND > 1,5 Mrd. EUR Nettoumsatz**; Umsetzungsfrist **26.07.2028**, materielle Pflichten ab **26.07.2029**. Die alte Phasierung (6.000 / 900 Mio. EUR, 2027/2028) ist überholt.
 
-## Eingaben
+## Zuerst klären
 
-- Geschäftsbereich (Branchen, Geographie, Produkte/Dienstleistungen)
-- Direkte Zulieferer (Liste, Länder, Risikoprofile)
-- Bekannte Vorfälle / Beschwerden / NGO-Berichte
-- Ergebnis der vorherigen Risikoanalyse
-- CSDDD-Anwendungszeitraum (für Vorbereitung)
+Am stärksten bestimmt das Ergebnis, ob es um die regelmäßige Analyse oder um eine anlassbezogene geht. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Anlass (jährlich oder substantiierte Kenntnis):** substantiierte Kenntnis über einen mittelbaren Zulieferer erzwingt nach § 9 LkSG eine anlassbezogene Analyse jenseits der ersten Stufe.
+- **Geschäftsbereich (Branchen, Geographie, Produkte):** Branchen- und Länderrisiken prägen die abstrakte Risikobewertung am stärksten.
+- **Unmittelbare Zulieferer (Liste, Länder, Risikoprofile):** sie bilden die zweite Stufe der Analyse und den Ausgangspunkt der Priorisierung.
+
+Hilfreich, aber nicht entscheidend: bekannte Vorfälle, Beschwerden oder NGO-Berichte, Ergebnis der vorherigen Risikoanalyse, CSDDD-Anwendungszeitraum (für die Vorbereitung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -119,7 +127,7 @@ Risiken werden nach Angemessenheits-Kriterien priorisiert:
 
 ### BAFA
 
-- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/ueberblick_node.html) — Kontrolle, Anordnungen, Bußgeldverfahren; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
+- [BAFA – Lieferkettengesetz](https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html) — Kontrolle, Anordnungen, Bußgeldverfahren; **Berichtsprüfung nach §§ 12, 13 LkSG zum 03.09.2025 eingestellt, Einreichungsportal geschlossen**
 - BAFA-Handreichungen zur Risikoanalyse (aktuelle Fassung)
 
 ### Sekundärliteratur

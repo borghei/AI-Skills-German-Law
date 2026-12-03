@@ -1,6 +1,6 @@
 ---
 name: musterfeststellungsklage-vdug
-description: "Musterfeststellungsklage nach § 41 VDuG – Feststellung des Vorliegens oder Nichtvorliegens tatsächlicher und rechtlicher Voraussetzungen für das Bestehen oder Nichtbestehen von Ansprüchen oder Rechtsverhältnissen (Feststellungsziele), Wahlfreiheit gegenüber der Abhilfeklage § 41 Abs. 2, Verbraucherquorum § 4 Abs. 1 Nr. 2, Bindungswirkung rechtskräftiger Urteile für den Folgeprozess des angemeldeten Verbrauchers § 11 Abs. 3 mit der Ausnahme für Abhilfeendurteile, Aussetzung anhängiger Individualklagen § 11 Abs. 1, Klageverbot für angemeldete Verbraucher § 11 Abs. 2, Sperrwirkung § 8, Revision § 42 sowie die Abgrenzung zum KapMuG-Musterverfahren § 1 Abs. 3. Use when Feststellungsziele zu formulieren, eine Musterfeststellungsklage abzuwehren oder die Wirkung eines Musterurteils auf Individualprozesse zu bestimmen ist."
+description: "Musterfeststellungsklage nach § 41 VDuG: Feststellungsziele, Wahl gegenüber der Abhilfeklage, Quorum, Bindungswirkung für angemeldete Verbraucher (§ 11 VDuG), Rechtsmittel. Use when eine streitige Vorfrage für viele Verbraucher verbindlich geklärt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,17 @@ test: ./test.md
 
 Der Skill formuliert und prüft Feststellungsziele und bestimmt, was ein rechtskräftiges Musterurteil im nachfolgenden Individualprozess tatsächlich bindet. Er trennt dabei die drei Wirkungsebenen des § 11 VDuG, die in der Praxis regelmäßig vermengt werden: Aussetzung, Klageverbot und Bindungswirkung.
 
-## Eingaben
+## Zuerst klären
 
-- Lebenssachverhalt und die streitige Vorfrage (Klauselwirksamkeit, Aufklärungspflicht, Mangelhaftigkeit, Verstoßqualität)
-- Entwurf der Feststellungsziele
-- Ob die klageberechtigte Stelle auch Abhilfeklage erheben könnte
-- Anhängige Individualklagen betroffener Verbraucher und deren Verfahrensstand
-- Ob und wann die Verbandsklage im Verbandsklageregister bekannt gemacht wurde
-- Ob Verbraucher bereits angemeldet sind
+Das Ergebnis hängt an den Feststellungszielen und an der Wahl zwischen Musterfeststellung und Abhilfe. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Streitige Vorfrage:** sie muss sich als Feststellungsziel fassen lassen, das für alle gleich zu beantworten ist.
+- **Mögliche Abhilfeklage:** ist Leistung möglich, ist zu begründen, warum nur Feststellung verfolgt wird.
+- **Anhängige Individualklagen und Anmeldungen:** sie bestimmen Aussetzung und Bindungswirkung nach § 11 VDuG.
 
-Der Researcher beschafft VDuG, ZPO, KapMuG und die Registerpraxis des Bundesamts für Justiz. Der Drafter formuliert die Feststellungsziele so, dass sie im Folgeprozess tragen, oder greift sie auf Beklagtenseite als zu unbestimmt an. Der Reviewer prüft die Reichweite der Bindungswirkung und insbesondere, ob die Ausnahme des § 11 Abs. 3 S. 2 beachtet ist.
+Hilfreich, aber nicht entscheidend: Lebenssachverhalt, Entwurf der Feststellungsziele, Datum der Bekanntmachung im Verbandsklageregister.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

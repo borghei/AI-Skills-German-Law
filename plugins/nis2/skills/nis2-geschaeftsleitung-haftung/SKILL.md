@@ -1,7 +1,11 @@
 ---
 name: nis2-geschaeftsleitung-haftung
-description: "Leitungsverantwortung und Haftung nach NIS2 / neuem BSIG – Billigung, Überwachung und Schulungspflicht der Geschäftsleitung Art. 20 NIS2-RL / § 38 BSIG, Verzahnung mit den Risikomaßnahmen § 30 BSIG und das Bußgeld § 65 BSIG. Use when die Geschäftsleitung ihre persönlichen Pflichten und ihr Haftungsrisiko unter dem neuen BSIG bewerten muss."
+description: "Bewertet die persönlichen NIS2-Pflichten der Geschäftsleitung: Billigung, Überwachung und Schulung (§ 38 BSIG, Art. 20 NIS2-RL), Innenhaftung und Bußgeld (§ 65 BSIG). Use when Geschäftsführer oder Vorstand fragen, ob sie persönlich haften und welche Nachweise sie für NIS2 brauchen."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -12,18 +16,18 @@ test: ./test.md
 
 NIS2 macht Cybersicherheit zur **Chefsache**: Die Geschäftsleitung muss die Risikomaßnahmen **billigen, überwachen** und sich **schulen** lassen — und haftet bei Pflichtverletzung **persönlich**. Das deutsche Recht setzt dies in **§ 38 BSIG** (n.F.) um, flankiert vom Bußgeldtatbestand **§ 65 BSIG**. Dieser Skill bewertet die Leitungsverantwortung, prüft die Nachweislage und schätzt das Haftungs- und Bußgeldrisiko ab.
 
-## Eingaben
+## Zuerst klären
 
-- Einordnung der Einrichtung (besonders wichtig / wichtig — § 28 BSIG)
-- Organstruktur (Geschäftsführer, Vorstand, ggf. Aufsichtsrat)
-- Stand der Billigung der § 30-Maßnahmen (Beschluss vorhanden?)
-- Überwachungsroutine (Reporting-Linien, Berichtsfrequenz)
-- Absolvierte Schulungen der Leitungsorgane (Nachweise)
-- Konzernumsatz (für Bußgeldobergrenze)
+Am stärksten bestimmt das Ergebnis, ob die Geschäftsleitung Billigung, Überwachung und Schulung nachweisen kann. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Einordnung der Einrichtung (besonders wichtig / wichtig, § 28 BSIG):** legt fest, ob § 38 BSIG überhaupt greift, und bestimmt den Bußgeldrahmen.
+- **Stand der Billigung der § 30-Maßnahmen:** fehlt ein Beschluss, liegt die Pflichtverletzung schon vor, unabhängig vom Sicherheitsniveau.
+- **Schulungsnachweise der Leitungsorgane:** die Schulungspflicht ist persönlich; fehlende Nachweise sind das häufigste Haftungsrisiko.
+- **Konzernumsatz:** bestimmt die Bußgeldobergrenze nach § 65 BSIG.
 
-Drei gedankliche Rollen. Ein **Pflichten-Agent** zerlegt § 38 BSIG / Art. 20 NIS2-RL in die drei Kernpflichten (Billigung, Überwachung, Schulung) und prüft je Pflicht den Erfüllungsstand. Ein **Nachweis-Agent** sammelt die Dokumentation (Beschlüsse, Reportings, Schulungsnachweise), die im Streitfall die Pflichterfüllung belegt. Ein **Haftungs-Agent** bewertet das Bußgeldrisiko nach § 65 BSIG und das organschaftliche Innenhaftungsrisiko. Entscheidungen über organisatorische Konsequenzen trifft die Einrichtung selbst.
+Hilfreich, aber nicht entscheidend: Organstruktur (Geschäftsführer, Vorstand, ggf. Aufsichtsrat), Überwachungsroutine (Reporting-Linien, Berichtsfrequenz).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

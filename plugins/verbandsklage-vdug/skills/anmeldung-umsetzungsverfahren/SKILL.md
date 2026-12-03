@@ -1,6 +1,6 @@
 ---
 name: anmeldung-umsetzungsverfahren
-description: "Anmeldung zum Verbandsklageregister und Umsetzungsverfahren nach dem VDuG – Anmeldung § 46 binnen drei Wochen nach Schluss der mündlichen Verhandlung mit ausdrücklicher Nichtanwendung des § 193 BGB, Pflichtangaben und Richtigkeitsversicherung § 46 Abs. 2, Eintragung ohne inhaltliche Prüfung § 46 Abs. 3, Rücknahme § 46 Abs. 4, Register und Bekanntmachung §§ 43–45, 48, Eröffnungsbeschluss nach Zahlung § 24, Bestellung des Sachwalters § 23, Umsetzungsfonds § 25 mit Trennungspflicht und Pfändungsschutz, Teilnahme § 26, Aufgaben des Sachwalters § 27, Widerspruchsverfahren § 28 mit vier Wochen Widerspruch und zwei Wochen für den Antrag auf gerichtliche Entscheidung, Zwangsmittel §§ 29, 30, Schlussrechnung und Schlussbericht §§ 33–36 sowie nicht abgerufene Beträge § 37. Use when ein Verbraucher seinen Anspruch anmelden will oder ein Abhilfeendurteil umzusetzen ist."
+description: "Anmeldung zum Verbandsklageregister (§ 46 VDuG, drei Wochen nach Schluss der mündlichen Verhandlung) und Umsetzungsverfahren mit Sachwalter (§§ 22 ff. VDuG). Use when ein Verbraucher sich einer Verbandsklage anschließen will oder nach einem Abhilfeurteil die Auszahlung ansteht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,18 @@ test: ./test.md
 
 Der Skill deckt die beiden Verfahrensteile ab, in denen der einzelne Verbraucher tatsächlich zu seinem Geld kommt: die **Anmeldung** zum Verbandsklageregister und das **Umsetzungsverfahren** unter einem Sachwalter. Er behandelt die Frist, deren Versäumung den Anspruch praktisch entwertet — drei Wochen nach Schluss der mündlichen Verhandlung, **ohne** die Wohltat des § 193 BGB.
 
-## Eingaben
+## Zuerst klären
 
-- Aktenzeichen der Verbandsklage, zuständiges OLG, Datum der Registerbekanntgabe
-- Datum des **Schlusses der mündlichen Verhandlung**
-- Anspruch des Verbrauchers: Gegenstand, Grund, Höhe; ob als kleines Unternehmen nach § 1 Abs. 2 angemeldet wird
-- Ob eine Individualklage anhängig ist und wann sie erhoben wurde
-- Bei Umsetzung: Abhilfeendurteil, vorläufig festgesetzte Kosten, kollektiver Gesamtbetrag, Sachwalter
-- Mitteilung des Sachwalters nach § 28 Abs. 1 mit Zugangsdatum
+Das Ergebnis hängt zuerst an der Anmeldefrist, später an Urteil und Sachwalter. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Datum des Schlusses der mündlichen Verhandlung:** die Dreiwochenfrist des § 46 VDuG ist eine Ausschlussfrist, § 193 BGB gilt nicht.
+- **Anhängige Individualklage:** sie kann mit der Anmeldung kollidieren.
+- **Anspruch des Verbrauchers:** Gegenstand, Grund und Höhe sind Pflichtangaben; kleine Unternehmen nach § 1 Abs. 2 sind gesondert zu prüfen.
+- **Mitteilung des Sachwalters mit Zugangsdatum:** sie setzt im Umsetzungsverfahren die Fristen.
 
-Der Researcher beschafft VDuG, die Registerpraxis des Bundesamts für Justiz und die Verordnung nach § 49. Der Drafter erstellt die Anmeldung oder den Widerspruch und prüft die Nachweislage gegen die Urteilsformel nach § 16 Abs. 2. Der Reviewer rechnet jede Frist nach und kontrolliert insbesondere, dass § 193 BGB nicht angewandt wurde.
+Hilfreich, aber nicht entscheidend: Aktenzeichen, OLG und Datum der Registerbekanntgabe, Abhilfeendurteil, vorläufig festgesetzte Kosten, kollektiver Gesamtbetrag.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

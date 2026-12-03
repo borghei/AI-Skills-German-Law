@@ -1,6 +1,6 @@
 ---
 name: abhilfeklage-vdug
-description: "Abhilfeklage nach §§ 14 ff. VDuG – Leistung an die betroffenen Verbraucher oder Zahlung eines kollektiven Gesamtbetrags § 14, Gleichartigkeitserfordernis § 15 Abs. 1 (derselbe oder im Wesentlichen vergleichbarer Sachverhalt und im Wesentlichen gleiche Tatsachen- und Rechtsfragen) nebst Angaben zur Anspruchshöhe oder Berechnungsmethode § 15 Abs. 2, Abhilfegrundurteil § 16 mit Anspruchsvoraussetzungen und Berechtigungsnachweisen in der Urteilsformel, Vergleichsvorschlag § 17, Abhilfeendurteil § 18 mit Anordnung des Umsetzungsverfahrens, vorläufiger Kostenfestsetzung und zulassungsfreier Revision, Schätzung des kollektiven Gesamtbetrags § 19 iVm § 287 ZPO, Kosten § 20 und Erhöhung § 21. Use when eine Abhilfeklage zu erheben, zu verteidigen oder ein Abhilfegrundurteil umzusetzen ist."
+description: "Abhilfeklage nach §§ 14 ff. VDuG: Leistung oder kollektiver Gesamtbetrag (§ 14), Gleichartigkeit (§ 15), Abhilfegrundurteil (§ 16), Vergleich, Abhilfeendurteil. Use when ein Verband Leistung für viele Verbraucher einklagen will oder ein Unternehmen sich gegen eine Abhilfeklage verteidigt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,18 +16,18 @@ test: ./test.md
 
 Der Skill führt die Abhilfeklage durch ihre drei Stufen: Zulässigkeit der Gleichartigkeit, Abhilfegrundurteil dem Grunde nach, Abhilfeendurteil mit Anordnung des Umsetzungsverfahrens. Er behandelt die Frage, an der die Klage in der Praxis am häufigsten scheitert — die **Gleichartigkeit** nach § 15 Abs. 1 — und die Frage, die den wirtschaftlichen Ausgang bestimmt: die Bemessung des **kollektiven Gesamtbetrags**.
 
-## Eingaben
+## Zuerst klären
 
-- Lebenssachverhalt und beanstandetes Verhalten (Klausel, Preisanpassung, Produktmangel, Datenschutzverstoß)
-- Anspruchsgrundlage je Verbraucher und die tatsächlichen Unterschiede zwischen den Betroffenen
-- Angestrebte Leistung: Zahlung an namentlich benannte Verbraucher, kollektiver Gesamtbetrag oder andere Leistung
-- Berechnungsmethode für den Einzelanspruch; verfügbare Datenbasis beim Unternehmer
-- Verfahrensstand: Klageschrift, mündliche Verhandlung, Grundurteil, Endurteil
-- Wirtschaftliche Eckdaten des Unternehmers für Kosten- und Vergleichsplanung
+Das Ergebnis hängt an der Gleichartigkeit der Ansprüche und am Klageziel. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anspruchsgrundlage und Unterschiede zwischen den Betroffenen:** die Gleichartigkeit nach § 15 Abs. 1 VDuG ist die zentrale Hürde.
+- **Angestrebte Leistung:** Zahlung an benannte Verbraucher oder kollektiver Gesamtbetrag verändern Antrag und Umsetzung.
+- **Berechnungsmethode und Datenbasis:** ohne sie fehlen die Angaben nach § 15 Abs. 2 VDuG.
+- **Verfahrensstand:** er bestimmt, ob Antrag, Grundurteil oder Vergleich ansteht.
 
-Der Researcher beschafft VDuG, ZPO (insbesondere § 287), die Anspruchsgrundlagen des materiellen Rechts und die junge obergerichtliche Rechtsprechung. Der Drafter formuliert Klageantrag, Gleichartigkeitsdarlegung und Berechnungsmethode oder — auf Beklagtenseite — die Individualisierungsrüge. Der Reviewer prüft, ob die Urteilsformel nach § 16 Abs. 2 vollstreckungs- und umsetzungstauglich ist und ob die Revisionsfrist gewahrt wird.
+Hilfreich, aber nicht entscheidend: Lebenssachverhalt und beanstandetes Verhalten, wirtschaftliche Eckdaten des Unternehmers für Kosten- und Vergleichsplanung.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,7 +1,11 @@
 ---
 name: berufung-zpo
-description: "Berufung im Zivilprozess nach §§ 511 ff. ZPO. Statthaftigkeit und Berufungssumme — Beschwer über 600 EUR oder Zulassung (§ 511 ZPO), Berufungsgründe Rechtsverletzung oder fehlerhafte Tatsachen (§ 513 ZPO), einmonatige Berufungsfrist (§ 517 ZPO), Berufungsbegründung binnen zwei Monaten (§ 520 ZPO). Use when ein erstinstanzliches Zivilurteil mit der Berufung angegriffen oder die Erfolgsaussicht einer Berufung geprüft wird."
+description: "Prüft die Berufung gegen ein Zivilurteil: Beschwer über 1.000 EUR oder Zulassung (§ 511 ZPO), Berufungsgründe (§ 513 ZPO), Monatsfrist (§ 517 ZPO), Begründung binnen zwei Monaten (§ 520 ZPO). Use when ein Zivilprozess in erster Instanz verloren wurde und die nächste Instanz erwogen wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Die Berufung ist das ordentliche Rechtsmittel gegen erstinstanzliche Endurteile. Sie prüft das Urteil auf Rechtsfehler und auf neue oder zu Unrecht gewürdigte Tatsachen, ist aber an enge Zulässigkeitsschranken gebunden: Beschwer, Frist, Begründung. Der Skill prüft die Statthaftigkeit, berechnet die Fristen und strukturiert die Berufungsbegründung. Eine versäumte Frist oder eine unzureichende Begründung führt zur Verwerfung der Berufung als unzulässig — ohne jede Sachprüfung.
+Die Berufung ist das ordentliche Rechtsmittel gegen erstinstanzliche Endurteile. Sie prüft das Urteil auf Rechtsfehler und auf neue oder zu Unrecht gewürdigte Tatsachen, ist aber an enge Zulässigkeitsschranken gebunden: Beschwer, Frist, Begründung. Eine versäumte Frist oder eine unzureichende Begründung führt zur Verwerfung der Berufung als unzulässig — ohne jede Sachprüfung.
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Seit 01.01.2026 liegt die Berufungssumme bei **über 1.000 EUR** (vorher 600 EUR), geändert durch das Gesetz zur Änderung des Zuständigkeitsstreitwerts der Amtsgerichte, zum Ausbau der Spezialisierung der Justiz in Zivilsachen sowie zur Änderung weiterer prozessualer Regelungen (BGBl. 2025 I Nr. 318 `[unverifiziert – prüfen]`). Übergang nach § 47 EGZPO: § 511 ZPO a.F. gilt weiter, wenn die angefochtene Entscheidung bis 31.12.2025 verkündet bzw. der Geschäftsstelle übergeben oder die mündliche Verhandlung bis dahin geschlossen wurde.
 
-- Erstinstanzliches Urteil (Gericht, Datum, Tenor, Beschwer der Partei)
-- Höhe der Beschwer (Wert des Unterliegens) oder Zulassung der Berufung im Urteil
-- Zeitpunkt der Zustellung des vollständigen Urteils (für die Fristen)
-- Gerügte Fehler: Rechtsverletzung und/oder fehlerhafte Tatsachenfeststellung
-- Neue Angriffs- und Verteidigungsmittel (Zulassung nach § 531 ZPO?)
-- Berufungsantrag (Umfang der Anfechtung)
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Am stärksten bestimmt das Ergebnis der Zeitpunkt der Zustellung des vollständigen Urteils, weil daran beide Fristen hängen. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Der Skill arbeitet mit drei gedanklichen Einheiten. Eine **Statthaftigkeits-Einheit** prüft, ob die Berufung nach § 511 ZPO eröffnet ist — Beschwer über 600 EUR oder ausdrückliche Zulassung durch das Erstgericht. Eine **Frist-Einheit** berechnet die einmonatige Berufungsfrist und die zweimonatige Begründungsfrist jeweils ab Zustellung des vollständigen Urteils und prüft die Wahrung der Notfristen. Eine **Begründungs-Einheit** ordnet die Rügen den Berufungsgründen des § 513 ZPO zu (Rechtsverletzung oder nach § 529 ZPO zugrunde zu legende Tatsachen) und formuliert die nach § 520 Abs. 3 ZPO erforderlichen bestimmten Berufungsanträge und Gründe. Die Einheiten arbeiten nacheinander.
+- **Zustellung des vollständigen Urteils:** ab ihr laufen ein Monat für die Einlegung und zwei Monate für die Begründung.
+- **Höhe der Beschwer oder Zulassung:** bis 1.000 EUR ohne Zulassung ist die Berufung nicht statthaft (für Entscheidungen bis 31.12.2025: 600 EUR).
+- **Gerügte Fehler und neuer Vortrag:** neue Tatsachen sind nur unter § 531 ZPO zuzulassen; die Begründung muss konkrete Fehler benennen.
+
+Hilfreich, aber nicht entscheidend: erstinstanzliches Urteil (Gericht, Datum, Tenor), Berufungsantrag (Umfang der Anfechtung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -31,7 +36,7 @@ Der Skill arbeitet mit drei gedanklichen Einheiten. Eine **Statthaftigkeits-Einh
 
 - Die Berufung ist statthaft gegen die im ersten Rechtszug erlassenen Endurteile (§ 511 Abs. 1 ZPO).
 - Zusätzlich erforderlich (§ 511 Abs. 2 ZPO):
-  - Wert des Beschwerdegegenstands **über 600 EUR** (§ 511 Abs. 2 Nr. 1 ZPO), **oder**
+  - Wert des Beschwerdegegenstands **über 1.000 EUR** (§ 511 Abs. 2 Nr. 1 ZPO; bis 31.12.2025: über 600 EUR, Übergangsrecht § 47 EGZPO), **oder**
   - **Zulassung** der Berufung durch das Gericht des ersten Rechtszugs (§ 511 Abs. 2 Nr. 2, Abs. 4 ZPO).
 - Maßgeblich ist die **Beschwer** der Partei, also der Wert ihres Unterliegens.
 
@@ -52,7 +57,7 @@ Der Skill arbeitet mit drei gedanklichen Einheiten. Eine **Statthaftigkeits-Einh
 
 ## Risiken
 
-- **Berufungssumme nicht erreicht** — bei Beschwer bis 600 EUR ist die Berufung ohne Zulassung nach § 511 ZPO unstatthaft.
+- **Berufungssumme nicht erreicht** — bei Beschwer bis 1.000 EUR ist die Berufung ohne Zulassung nach § 511 ZPO unstatthaft.
 - **Berufungsfrist versäumt** — die einmonatige Notfrist (§ 517 ZPO) läuft ab Zustellung; danach wird das Urteil rechtskräftig.
 - **Begründung unzureichend** — fehlt der bestimmte Berufungsantrag oder die konkrete Auseinandersetzung mit dem Urteil (§ 520 Abs. 3 ZPO), wird die Berufung verworfen.
 - **Neuer Vortrag präkludiert** — neue Angriffs- und Verteidigungsmittel sind nur unter den engen Voraussetzungen des § 531 ZPO zuzulassen.
@@ -69,7 +74,7 @@ Zustellung des vollständigen Urteils am: <Datum>
 Beschwer der Partei: <EUR>
 
 I.   Statthaftigkeit (§ 511 ZPO)
-     [ ] Beschwer über 600 EUR   [ ] Zulassung durch Erstgericht
+     [ ] Beschwer über 1.000 EUR   [ ] Zulassung durch Erstgericht
 
 II.  Fristen
      Berufungsfrist (ein Monat, Notfrist, § 517 ZPO): bis <Datum>

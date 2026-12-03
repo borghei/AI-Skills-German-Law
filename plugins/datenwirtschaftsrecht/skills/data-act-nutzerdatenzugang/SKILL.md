@@ -1,6 +1,6 @@
 ---
 name: data-act-nutzerdatenzugang
-description: "Zugangsanspruch des Nutzers nach der EU-Datenverordnung – Konzeptionspflicht Art. 3 Abs. 1 und vorvertragliche Informationspflichten Art. 3 Abs. 2, 3, Bereitstellung an den Nutzer Art. 4 Abs. 1, Weitergabe an Dritte auf Verlangen des Nutzers Art. 5 mit Torwächtersperre Art. 5 Abs. 3, Pflichten des Dritten Art. 6, Schutz von Geschäftsgeheimnissen Art. 4 Abs. 6–8 und Art. 5 Abs. 9–11, technische Schutzmaßnahmen Art. 11, Beschwerde bei der Bundesnetzagentur Art. 38 iVm §§ 2, 6 DADG. Use when ein Nutzer Zugang zu Produktdaten verlangt oder ein Dateninhaber ein Zugangsverlangen beantworten, beschränken oder ablehnen will."
+description: "Bearbeitet Datenzugangsverlangen nach Art. 4 und 5 Data Act: Informationspflicht (Art. 3), Weitergabe an Dritte, Torwächtersperre, Geschäftsgeheimnisschutz, Beschwerde bei der BNetzA. Use when ein Nutzer Zugang zu Produktdaten verlangt oder wir ein solches Verlangen beantworten müssen."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,19 +16,18 @@ test: ./test.md
 
 Der Skill bearbeitet das Zugangsverlangen selbst: er prüft, welche Daten „ohne Weiteres verfügbar" sind, in welcher Qualität und Frist sie bereitzustellen sind, wie Geschäftsgeheimnisse geschützt werden, ohne den Anspruch leerlaufen zu lassen, und wann eine Verweigerung tragfähig ist. Er entwirft die Antwort des Dateninhabers oder das Verlangen des Nutzers und benennt den Rechtsweg.
 
-## Eingaben
+## Zuerst klären
 
-- Wortlaut und Datum des Zugangsverlangens, Absender und dessen Rolle
-- Datenkatalog: welche Daten das Produkt erzeugt, welche der Dateninhaber tatsächlich vorhält
-- Ob ein Dritter benannt ist, und ob dieser Torwächter nach VO (EU) 2022/1925 ist
-- Vorhandene Schnittstellen: API, Portal, Direktzugriff am Gerät
-- Als Geschäftsgeheimnis gekennzeichnete Datenfelder samt Schutzmaßnahmen
-- Sicherheitsrelevanz der Daten iSd Art. 4 Abs. 2
-- Ob personenbezogene Daten Dritter enthalten sind
+Das Ergebnis hängt am Verlangen selbst und daran, welche Daten ohne Weiteres verfügbar sind. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Wortlaut, Datum und Absender des Verlangens:** sie bestimmen, ob Art. 4 oder Art. 5 greift und ab wann die Bereitstellung geschuldet ist.
+- **Datenkatalog:** geschuldet sind nur ohne Weiteres verfügbare Produkt- und Dienstdaten.
+- **Benannter Dritter:** ist er Torwächter nach VO (EU) 2022/1925, ist die Weitergabe nach Art. 5 Abs. 3 ausgeschlossen.
+- **Geschäftsgeheimnisse mit Schutzmaßnahmen:** sie erlauben nur das Verfahren nach Art. 4 Abs. 6–8, keine pauschale Verweigerung.
 
-Der Researcher liefert Normtext, Erwägungsgründe und Behördenverlautbarungen. Der Drafter trennt den Datenbestand in „ohne Weiteres verfügbar", „abgeleitet" und „gesperrt" und entwirft Antwortschreiben oder Verlangen. Der Reviewer kontrolliert, dass keine Verweigerung ohne Rechtsgrundlage ausgesprochen, keine Mitteilungspflicht an die Bundesnetzagentur übergangen und kein Geschäftsgeheimnisschutz behauptet wird, für den die Kennzeichnung nach Art. 4 Abs. 6 fehlt.
+Hilfreich, aber nicht entscheidend: vorhandene Schnittstellen (API, Portal, Gerät), Sicherheitsrelevanz nach Art. 4 Abs. 2, personenbezogene Daten Dritter.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

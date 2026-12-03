@@ -1,7 +1,11 @@
 ---
 name: selbststaendiges-beweisverfahren
-description: "Selbständiges Beweisverfahren zur Beweissicherung vor oder außerhalb des Prozesses nach §§ 485 ff. ZPO. Zulässigkeit (§ 485 ZPO), Inhalt des Antrags (§ 487 ZPO), gerichtliches Verfahren (§ 490 ZPO), Verwertung im Hauptprozess (§ 493 ZPO). Häufig in Bausachen zur Sicherung von Mängelfeststellungen. Use when Beweise (Zeuge, Augenschein, Sachverständigengutachten) vor Verlust oder vor Klageerhebung gesichert werden sollen."
+description: "Sichert Beweise im selbständigen Beweisverfahren: Zulässigkeit (§ 485 ZPO), Antragsinhalt (§ 487 ZPO), Verfahren und Verwertung (§§ 490, 493 ZPO), oft in Bausachen. Use when ein Baumangel oder Schaden per Gutachten festgehalten werden soll, bevor er beseitigt wird oder verloren geht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,20 +14,20 @@ test: ./test.md
 
 ## Zweck
 
-Das selbständige Beweisverfahren sichert Beweise, bevor sie verloren gehen, oder klärt vor einem Prozess Tatsachen (etwa Bauschäden), um einen Rechtsstreit zu vermeiden oder vorzubereiten. Der Skill prüft Zulässigkeit, Antragsinhalt und die spätere Verwertbarkeit des Ergebnisses im Hauptprozess. Fehler beim Antrag — etwa eine unzureichende Bezeichnung der Tatsachen oder des Gegners — machen das gesicherte Gutachten im späteren Prozess wertlos.
+Das selbständige Beweisverfahren sichert Beweise, bevor sie verloren gehen, oder klärt vor einem Prozess Tatsachen (etwa Bauschäden), um einen Rechtsstreit zu vermeiden oder vorzubereiten. Fehler beim Antrag — etwa eine unzureichende Bezeichnung der Tatsachen oder des Gegners — machen das gesicherte Gutachten im späteren Prozess wertlos.
 
-## Eingaben
+## Zuerst klären
 
-- Streitgegenstand und Zweck der Beweissicherung (Mangel, Schadensbild, Zustand)
-- Beweismittel: Augenschein, Zeugenvernehmung, Sachverständigengutachten
-- Gegner (Bezeichnung, Anschrift) oder Begründung, warum noch unbekannt (§ 494 ZPO)
-- Anhängigkeit eines Hauptprozesses (ja/nein) — entscheidet über die Zuständigkeit
-- Sicherungsgrund: Verlustgefahr oder rechtliches Interesse
-- Konkrete Beweisfragen / Begutachtungsthemen
+Am stärksten bestimmt das Ergebnis, auf welchen Zulässigkeitsgrund sich der Antrag stützt und wie genau die Beweisfragen formuliert sind. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Sicherungsgrund (Verlustgefahr oder rechtliches Interesse):** ohne einen der Gründe des § 485 ZPO ist der Antrag unzulässig.
+- **Konkrete Beweisfragen:** unbestimmte Tatsachen nach § 487 ZPO führen zur Zurückweisung oder zu einem unbrauchbaren Gutachten.
+- **Gegner:** nur gegenüber dem richtigen Gegner wirkt das Ergebnis im Hauptprozess nach § 493 ZPO.
+- **Anhängigkeit eines Hauptprozesses:** entscheidet über die Zuständigkeit nach § 486 ZPO.
 
-Der Skill gliedert die Prüfung in drei Einheiten. Eine **Zulässigkeits-Einheit** prüft, ob ein Zulässigkeitsgrund nach § 485 ZPO vorliegt (Einverständnis des Gegners, Verlustgefahr oder rechtliches Interesse an der schriftlichen Begutachtung). Eine **Antrags-Einheit** formuliert den Antrag mit den Pflichtangaben des § 487 ZPO — Gegner, zu beweisende Tatsachen, Beweismittel und Glaubhaftmachung — und achtet auf die Bestimmtheit der Beweisfragen. Eine **Verwertungs-Einheit** stellt sicher, dass das Ergebnis nach § 493 ZPO im Hauptprozess wie eine dortige Beweisaufnahme genutzt werden kann (Parteiidentität, Tatsachenidentität). Die Einheiten arbeiten nacheinander und übergeben ihre Ergebnisse an das Ausgabeformat.
+Hilfreich, aber nicht entscheidend: Streitgegenstand und Zweck der Beweissicherung (Mangel, Schadensbild, Zustand), Beweismittel (Augenschein, Zeugen, Sachverständigengutachten), bei unbekanntem Gegner die Begründung nach § 494 ZPO.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

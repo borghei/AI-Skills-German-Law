@@ -1,6 +1,6 @@
 ---
 name: stoerung-geschaeftsgrundlage
-description: "Prüfung der Störung der Geschäftsgrundlage nach § 313 BGB – reales und hypothetisches Element, Zumutbarkeitsprüfung, Subsidiarität gegenüber vertraglicher Risikoverteilung und Gewährleistungsrecht, Anpassungsverlangen und Rücktritt oder Kündigung nach § 313 Abs. 3 BGB sowie die vertragliche Alternative durch Force-Majeure-, Preisanpassungs- und Kostenelementeklauseln. Use when sich nach Vertragsschluss die Umstände erheblich verändert haben (Kostenexplosion, Lieferkettenstörung, Sanktionen, behördliche Anordnung) und eine Vertragsanpassung oder Lösung geprüft wird."
+description: "Prüft Anpassung oder Lösung wegen Störung der Geschäftsgrundlage (§ 313 BGB) und gestaltet Force-Majeure- und Preisanpassungsklauseln. Use when Kosten, Lieferketten oder Rahmenbedingungen sich nach Vertragsschluss drastisch geändert haben und der Vertrag so nicht mehr passt."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 § 313 BGB ist die Norm, auf die sich Mandanten am schnellsten berufen und die am seltensten trägt: Sie ist **subsidiär**, verlangt eine **schwerwiegende** Veränderung und führt in erster Linie nur zur **Anpassung**, nicht zur Lösung vom Vertrag. Dieser Skill prüft die Voraussetzungen streng in der richtigen Reihenfolge, formuliert das Anpassungsverlangen und zeigt die vertragsgestalterische Alternative: Force-Majeure- und Preisanpassungsklauseln, die den Fall vorweg regeln.
 
-## Eingaben
+## Zuerst klären
 
-- Vertrag: Typ, Datum, Laufzeit, Leistungsinhalt, Preisregelung (Festpreis, Gleitpreis, Indexbindung)
-- Veränderter Umstand: Art, Eintrittszeitpunkt, Ausmaß (bezifferte Kostensteigerung, Lieferausfall, Hoheitsakt)
-- Vorhersehbarkeit bei Vertragsschluss; Erkenntnisse aus der Vertragsverhandlung
-- Vertragliche Risikoverteilung: Force-Majeure-Klausel, Preisanpassungs-, Material- oder Energiepreisklausel, Beschaffungsgarantie, Fixgeschäft
-- Bereits erbrachte Leistungen, Investitionen, Restlaufzeit
-- Angestrebtes Ziel: Preisanpassung, Fristverlängerung, Leistungsänderung, Beendigung
+§ 313 BGB scheitert meist an der vertraglichen Risikoverteilung; die kommt deshalb zuerst. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Vertragliche Risikoverteilung:** Force-Majeure-Klausel, Preisanpassungs-, Material- oder Energiepreisklausel, Beschaffungsgarantie, Fixgeschäft gehen § 313 BGB vor.
+- **Veränderter Umstand: Art, Eintrittszeitpunkt, Ausmaß (bezifferte Kostensteigerung, Lieferausfall, Hoheitsakt):** nur eine schwerwiegende Veränderung genügt.
+- **Vorhersehbarkeit bei Vertragsschluss; Erkenntnisse aus der Vertragsverhandlung:** vorhersehbare Risiken hat die Partei regelmäßig übernommen.
+- **Angestrebtes Ziel: Preisanpassung, Fristverlängerung, Leistungsänderung, Beendigung:** Beendigung kommt erst in Betracht, wenn eine Anpassung unmöglich oder unzumutbar ist.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert § 313 BGB und die vorrangigen Normen, Kommentarstellen zur Risikoverteilung und — nur soweit belegbar — Rechtsprechung mit Verifikationsmarker.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Subsidiarität → reales Element → hypothetisches Element → Zumutbarkeit → Rechtsfolge und entwirft Anpassungsverlangen oder Klauseln.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft insbesondere, ob vorrangige Rechtsbehelfe übergangen wurden und ob die Anpassung vor der Beendigung geprüft wurde.
+Hilfreich, aber nicht entscheidend: Vertrag (Typ, Datum, Laufzeit, Leistungsinhalt, Preisregelung (Festpreis, Gleitpreis, Indexbindung)), bereits erbrachte Leistungen, Investitionen, Restlaufzeit.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

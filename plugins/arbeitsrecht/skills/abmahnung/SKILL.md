@@ -1,6 +1,6 @@
 ---
 name: abmahnung
-description: "Entwurf einer BAG-konformen Abmahnung im Arbeitsrecht – konkrete Schilderung der Pflichtverletzung, klare Verhaltenserwartung, ausdrückliche Sanktionsandrohung. Use when AG eine verhaltensbedingte Sanktion vor einer Kündigung dokumentieren muss oder AN die Wirksamkeit einer empfangenen Abmahnung prüft."
+description: "Entwirft oder prüft eine Abmahnung mit Rüge-, Hinweis- und Warnfunktion als Vorstufe der verhaltensbedingten Kündigung (§ 1 KSchG, § 314 Abs. 2 BGB, § 83 BetrVG). Use when ein Arbeitnehmer abgemahnt werden soll oder eine erhaltene Abmahnung angegriffen oder aus der Personalakte entfernt werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -17,20 +17,21 @@ test: ./test.md
 
 ## Zweck
 
-Die Abmahnung ist Voraussetzung jeder verhaltensbedingten Kündigung (außer bei schwerwiegenden Pflichtverletzungen). Wirksam ist sie nur, wenn sie **drei Funktionen** erfüllt: konkrete Schilderung (Rügefunktion), eindeutige Verhaltenserwartung (Hinweisfunktion), Sanktionsandrohung (Warnfunktion). Dieser Skill stellt das sicher.
+Die Abmahnung ist Voraussetzung jeder verhaltensbedingten Kündigung (außer bei schwerwiegenden Pflichtverletzungen). Wirksam ist sie nur, wenn sie **drei Funktionen** erfüllt: konkrete Schilderung (Rügefunktion), eindeutige Verhaltenserwartung (Hinweisfunktion), Sanktionsandrohung (Warnfunktion).
 
 > **Rechtsstand: Oktober 2026.** Keine Gesetzesänderung und keine neue Leitentscheidung des BAG seit 2024 festgestellt.
-## Eingaben
 
-- konkretes Verhalten (Datum, Ort, Zeugen)
-- Art der Pflichtverletzung (Haupt- oder Nebenpflicht)
-- frühere Abmahnungen (Anzahl, Datum, Anlass)
-- Position des AN
-- Bezug auf Personalhandbuch / Betriebsvereinbarung?
+## Zuerst klären
 
-## Sub-Agent-Architektur
+Ob die Abmahnung trägt, entscheidet sich an der konkreten Tatsachenschilderung und an der Verhältnismäßigkeit zur Pflichtverletzung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-Researcher liefert Statute und BAG-Rechtsprechung zu Abmahnungsbestandteilen. Drafter erstellt den Abmahnungstext + interne Notiz für die Personalakte. Reviewer prüft Bestimmtheit, Verhältnismäßigkeit, Aufbewahrungsfristen.
+- **Konkretes Verhalten mit Datum, Ort und Zeugen:** ohne Tatsachen statt Wertungen verfehlt die Abmahnung die Rügefunktion und ist unwirksam.
+- **Art und Schwere der Pflichtverletzung (Haupt- oder Nebenpflicht):** bestimmt, ob eine Ermahnung genügt, eine Abmahnung angemessen ist oder sogar ohne Abmahnung gekündigt werden kann.
+- **Frühere Abmahnungen (Anzahl, Datum, Anlass):** gleichartige Vorabmahnungen tragen die spätere Kündigung, getilgte oder ungleichartige nicht.
+
+Hilfreich, aber nicht entscheidend: Position des AN, Bezug auf Personalhandbuch oder Betriebsvereinbarung (nur verwertbar, wenn ausgehändigt).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

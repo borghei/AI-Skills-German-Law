@@ -1,6 +1,6 @@
 ---
 name: kyc-identifikationspflicht
-description: "Identifizierung des Vertragspartners (§§ 10, 11 GwG) und des wirtschaftlich Berechtigten (§§ 3 ff. GwG) mit Transparenzregister-Abgleich (§§ 18–26 GwG); Trigger-Schwellen, vereinfachte (§ 14) und verstärkte Sorgfaltspflichten (§ 15), Aufzeichnung § 8 GwG. Use when ein Verpflichteter eine Geschäftsbeziehung aufnimmt, eine Schwellen-Transaktion durchführt oder bei Verdacht KYC nachholt."
+description: "Identifiziert Vertragspartner und wirtschaftlich Berechtigten (§§ 10, 11, 3 GwG) mit Transparenzregister-Abgleich und vereinfachten oder verstärkten Sorgfaltspflichten (§§ 14, 15 GwG). Use when ein neuer Kunde aufgenommen, eine Schwellentransaktion abgewickelt oder KYC nachgeholt wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -29,19 +29,17 @@ Der Skill strukturiert die KYC-Prüfung („Know your customer") nach §§ 10 ff
 >
 > **Laufende Aufgabe:** Die Angaben im **Transparenzregister** sind an der **25-%-Schwelle** auszurichten und mit den selbst erhobenen Daten abzugleichen; die bestehenden GwG-Verfahren sind auf das **AMLR-Single-Rulebook zum 10.07.2027 zu mappen** (siehe Schritt 9).
 
-## Eingaben
+## Zuerst klären
 
-- Verpflichteten-Typ nach § 2 GwG
-- Geschäftsvorgang (Begründung Geschäftsbeziehung / Einzeltransaktion / Verdachtsfall)
-- Vertragspartner (natürliche Person / juristische Person / Personengesellschaft / Trust / Stiftung)
-- Beteiligungs- und Kontrollstruktur, soweit bekannt
-- bei Bargeld / Kunst / Edelmetallen: Transaktionsvolumen (Schwellenwerte)
-- Risikoklasse aus der Risikoanalyse (§ 5 GwG, siehe Skill `gwg-risikoanalyse`)
-- besondere Indikatoren: PEP-Status, Hochrisikoland-Bezug, ungewöhnliches Konstrukt
+Das Ergebnis hängt vor allem davon ab, was die Pflicht auslöst und wie verschachtelt der Vertragspartner ist. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Geschäftsvorgang (Begründung der Geschäftsbeziehung / Einzeltransaktion mit Volumen bei Bargeld, Kunst, Edelmetallen / Verdachtsfall):** entscheidet, ob § 10 III GwG überhaupt auslöst.
+- **Vertragspartner (natürliche Person / juristische Person / Personengesellschaft / Trust / Stiftung) mit Beteiligungs- und Kontrollstruktur:** bestimmt Identifizierungsweg und Ermittlung des wirtschaftlich Berechtigten.
+- **Risikoindikatoren (PEP-Status, Hochrisikoland-Bezug, ungewöhnliches Konstrukt) und Risikoklasse aus der Risikoanalyse (§ 5 GwG):** entscheiden zwischen vereinfachten, allgemeinen und verstärkten Sorgfaltspflichten.
 
-Researcher liefert §§ 10–17 GwG, §§ 3 ff. GwG, Transparenzregister-Normen §§ 18–26 GwG, BaFin- und FIU-AuA sowie Kommentarstellen (Herzog, Bülte). Drafter erstellt das KYC-Memo mit Identifizierungs-Checkliste, WB-Analyse und Empfehlung zum Pflichtenniveau. Reviewer prüft Vollständigkeit der Identifizierungsdaten, korrekte Anwendung von § 14 / § 15, Transparenzregister-Abgleich, Aufzeichnungspflicht und Hinweis auf Folgepflichten (insb. § 43 GwG).
+Hilfreich, aber nicht entscheidend: Verpflichteten-Typ nach § 2 GwG.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

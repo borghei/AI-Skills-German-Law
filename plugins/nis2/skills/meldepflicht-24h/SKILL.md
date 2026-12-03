@@ -1,7 +1,11 @@
 ---
 name: meldepflicht-24h
-description: "NIS2-Meldepflichten bei erheblichen Sicherheitsvorfällen – 24-Stunden-Frühwarnung, 72-Stunden-Erstmeldung, Zwischen- und Endbericht (Art. 23 NIS2 / NIS2UmsuCG). Use when ein erheblicher Sicherheitsvorfall vorliegt oder ein Notfallplan für Meldungen an das BSI erstellt wird."
+description: "Steuert die NIS2-Meldekette an das BSI bei einem erheblichen Sicherheitsvorfall: 24h-Frühwarnung, 72h-Erstmeldung, Endbericht (Art. 23 NIS2, BSIG), Abgleich mit Art. 33 DSGVO. Use when gerade ein Cyberangriff, Systemausfall oder Datenleck läuft und klar sein muss, was bis wann ans BSI geht."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
@@ -10,15 +14,21 @@ test: ./test.md
 
 ## Zweck
 
-Die NIS2-Meldepflicht hat **drei kaskadierende Fristen** (24h / 72h / 1 Monat). Eine versäumte Frist ist persönlich haftungsrelevant für die Geschäftsleitung (Art. 20 NIS2). Dieser Skill orchestriert die Meldungen und liefert die Vorlagen.
+Die NIS2-Meldepflicht hat **drei kaskadierende Fristen** (24h / 72h / 1 Monat). Eine versäumte Frist ist persönlich haftungsrelevant für die Geschäftsleitung (Art. 20 NIS2).
 
-## Eingaben
+> **Rechtsstand: Dezember 2026.** Das NIS2UmsuCG (G v. 02.12.2025, BGBl. 2025 I Nr. 301) ist am 06.12.2025 in Kraft getreten; die Meldepflichten stehen in **§ 32 BSIG** (n.F., früher § 8b BSIG): Frühwarnung binnen 24 Stunden (Abs. 1 Nr. 1), Meldung binnen 72 Stunden (Abs. 1 Nr. 2), Abschlussmeldung spätestens einen Monat nach der Meldung (Abs. 1 Nr. 4), bei andauerndem Vorfall stattdessen Fortschrittsmeldung (Abs. 2). Die Pflicht gilt frühestens ab Einrichtung des Meldewegs (Abs. 1 S. 2). BSIG zuletzt geändert durch Art. 1 G v. 20.11.2026 (BGBl. 2026 I Nr. 355); Auswirkungen auf § 32 `[unverifiziert – prüfen]`.
 
-- Klassifizierung der Einrichtung (wesentlich / wichtig — Anhang I/II)
-- Art des Vorfalls (Cyberangriff / Systemausfall / Datenleck / Lieferkettenvorfall)
-- Zeitpunkt der Kenntniserlangung
-- Betroffene Dienste und potenzielle grenzüberschreitende Auswirkungen
-- Vorab informierte Stellen (BSI, andere Aufsicht, Strafverfolgung)
+## Zuerst klären
+
+Am stärksten bestimmt das Ergebnis, ob der Vorfall die Erheblichkeitsschwelle des Art. 23 Abs. 3 NIS2 erreicht und wann die Einrichtung Kenntnis erlangt hat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
+
+- **Zeitpunkt der Kenntniserlangung:** ab ihm laufen die 24-Stunden- und 72-Stunden-Frist; eine Stunde Unschärfe kann die Frühwarnung verspäten.
+- **Art des Vorfalls und betroffene Dienste:** entscheiden über die Erheblichkeit und darüber, ob personenbezogene Daten betroffen sind und parallel Art. 33 DSGVO greift.
+- **Einordnung der Einrichtung (wesentlich / wichtig, Anhang I/II):** nur betroffene Einrichtungen sind meldepflichtig; die Einordnung bestimmt auch den Bußgeldrahmen.
+
+Hilfreich, aber nicht entscheidend: mögliche grenzüberschreitende Auswirkungen, vorab informierte Stellen (BSI, andere Aufsicht, Strafverfolgung).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
@@ -69,7 +79,7 @@ Bei Verdacht auf Cyberstraftat (z. B. §§ 202a, 202c, 303a, 303b StGB): Anzeige
 ### Statute
 
 - [Richtlinie (EU) 2022/2555 (NIS2)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) — Art. 20, 21, 23, Anhang I/II
-- NIS2UmsuCG (deutsches Umsetzungsgesetz, im Gesetzgebungsverfahren befindlich Stand 2026-05)
+- NIS2UmsuCG (G v. 02.12.2025, BGBl. 2025 I Nr. 301, in Kraft seit 06.12.2025) — [§ 32 BSIG](https://www.gesetze-im-internet.de/bsig_2025/__32.html) (Meldepflichten)
 - [BSI – NIS2-Hinweise](https://www.bsi.bund.de/) — Anlaufstelle für die Meldungen
 - [Art. 33 DSGVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679) für die DSGVO-Verzahnung
 

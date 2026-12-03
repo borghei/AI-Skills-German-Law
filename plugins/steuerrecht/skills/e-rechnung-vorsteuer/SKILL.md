@@ -1,7 +1,11 @@
 ---
 name: e-rechnung-vorsteuer
-description: "E-Rechnungspflicht im inländischen B2B-Verkehr und Vorsteuerabzug – Begriffe E-Rechnung und sonstige Rechnung § 14 Abs. 1 S. 3–6 UStG (EN 16931: XRechnung, ZUGFeRD), Pflicht nach § 14 Abs. 2 S. 2 Nr. 1 UStG, Übergangsfristen § 27 Abs. 38 UStG (Ausstellungspflicht ab 01.01.2027 bei Vorjahresumsatz über 800.000 EUR, ab 01.01.2028 für alle), Empfangspflicht seit 2025, Ausnahmen (Kleinbetrag, Fahrausweis, Kleinunternehmer, steuerfreie Umsätze), Rechnungsangaben § 14 Abs. 4 UStG, Vorsteuerabzug § 15 Abs. 1 S. 1 Nr. 1 UStG und Rechnungsberichtigung, Gutschrift, Aufbewahrung acht Jahre § 14b UStG / § 147 AO und GoBD, unberechtigter Steuerausweis § 14c UStG, Gastronomie 7 % seit 2026 § 12 Abs. 2 Nr. 15 UStG. BMF-Schreiben vom 15.10.2024, 15.10.2025 und 15.10.2026. Rechtsstand Oktober 2026. Use when ein Unternehmen seine Rechnungsstellung auf 2027 umstellt, eine Eingangsrechnung auf Vorsteuerabzugsfähigkeit prüft oder in der Prüfung Vorsteuer wegen Rechnungsmängeln versagt wird."
+description: "Bestimmt, ab wann ein Unternehmen E-Rechnungen ausstellen und empfangen muss (§ 14 UStG, § 27 Abs. 38 UStG), und sichert den Vorsteuerabzug bei Format- und Angabenfehlern. Use when die E-Rechnungspflicht vorbereitet wird, eine Eingangsrechnung als PDF kam oder die Vorsteuer versagt wird."
 language: de
+agents:
+  researcher: ../../agents/researcher.md
+  drafter: ../../agents/drafter.md
+  reviewer: ../../agents/reviewer.md
 provider_variants:
   - claude
   - gemini
@@ -15,19 +19,20 @@ test: ./test.md
 
 ## Zweck
 
-Ab 2027 ist eine Papier- oder PDF-Rechnung zwischen inländischen Unternehmern für viele Leistende **keine ordnungsgemäße Rechnung** mehr. Für den Leistungsempfänger steht damit der Vorsteuerabzug auf dem Spiel, für den Leistenden die Ordnungsmäßigkeit seiner Buchführung. Dieser Skill bestimmt, ob und ab wann ein Unternehmen E-Rechnungen ausstellen muss, prüft Eingangsrechnungen auf Format und Pflichtangaben und verteidigt den Vorsteuerabzug bei formellen Mängeln.
+Ab 2027 ist eine Papier- oder PDF-Rechnung zwischen inländischen Unternehmern für viele Leistende **keine ordnungsgemäße Rechnung** mehr. Für den Leistungsempfänger steht damit der Vorsteuerabzug auf dem Spiel, für den Leistenden die Ordnungsmäßigkeit seiner Buchführung.
 
-## Eingaben
+## Zuerst klären
 
-- Unternehmen: Sitz (Inland?), Gesamtumsatz 2026 (§ 19 Abs. 2 UStG), Kleinunternehmer?, Branche, steuerfreie Umsätze
-- Leistungsbeziehungen: B2B inländisch / B2C / grenzüberschreitend / öffentliche Auftraggeber
-- Rechnungsformat und -kanal (XRechnung, ZUGFeRD-Profil, PDF, EDI, Portal), ERP-/Buchhaltungssystem
-- Streitige Eingangsrechnung: Format, Angaben, Zeitpunkt, ggf. Berichtigung
-- Prüfungssituation: Versagung der Vorsteuer? Für welche Zeiträume?
+Ob und ab wann die Pflicht greift, hängt an Vorjahresumsatz, Leistungsbeziehung und Rechnungsformat. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Unternehmen: Sitz (Inland?), Gesamtumsatz 2026 (§ 19 Abs. 2 UStG), Kleinunternehmer?** über 800.000 EUR Vorjahresumsatz gilt die Ausstellungspflicht schon ab 01.01.2027.
+- **Leistungsbeziehungen: B2B inländisch / B2C / grenzüberschreitend / öffentliche Auftraggeber:** die Pflicht betrifft nur inländische B2B-Umsätze.
+- **Rechnungsformat und -kanal (XRechnung, ZUGFeRD-Profil, PDF, EDI, Portal):** eine PDF-Rechnung ist keine E-Rechnung; maßgeblich ist das strukturierte Format nach EN 16931 oder ein vereinbartes, extrahierbares Format.
+- **Streitige Eingangsrechnung: Format, Angaben, Zeitpunkt, ggf. Berichtigung:** entscheidet, ob und wann der Vorsteuerabzug gesichert ist.
 
-Ein **Pflicht-Prüfer** bestimmt für jeden Leistungstyp, ob E-Rechnungspflicht besteht und ab wann. Ein **Format-Prüfer** klassifiziert die Rechnung (E-Rechnung / sonstige Rechnung) und prüft die Pflichtangaben. Ein **Vorsteuer-Prüfer** bewertet Abzugsfähigkeit, Berichtigungsmöglichkeit und Rückwirkung. Ein **Archiv-Prüfer** prüft Aufbewahrung, GoBD und Datenzugriff.
+Hilfreich, aber nicht entscheidend: Branche, steuerfreie Umsätze, ERP-/Buchhaltungssystem, Prüfungssituation (Versagung der Vorsteuer, für welche Zeiträume).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

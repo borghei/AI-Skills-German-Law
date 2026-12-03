@@ -1,6 +1,6 @@
 ---
 name: vergleich-abfindung
-description: "Gestaltung und Prüfung von Vergleichen und Abfindungsvereinbarungen – Vergleich § 779 BGB mit gegenseitigem Nachgeben und Unwirksamkeit bei Sachverhaltsirrtum, Erledigungs- und Abgeltungsklausel, Erlassvertrag § 397 BGB, Widerrufsvorbehalt, Prozessvergleich als Vollstreckungstitel § 794 Abs. 1 Nr. 1 ZPO und Anwaltsvergleich § 796a ZPO. Use when ein Rechtsstreit oder eine streitige Forderung durch Vergleich beendet werden soll und der Umfang der Abgeltung, die Vollstreckbarkeit und die Widerrufsmöglichkeit zu regeln sind."
+description: "Gestaltet und prüft Vergleiche und Abfindungsvereinbarungen (§ 779 BGB) mit Abgeltungsklausel, Erlass (§ 397 BGB), Widerrufsvorbehalt und Titel (§§ 794, 796a ZPO). Use when ein Streit durch Vergleich erledigt werden soll oder ein vorgelegter Vergleichsentwurf geprüft wird."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,17 @@ test: ./test.md
 
 Ein Vergleich ist nur so gut wie seine **Abgeltungsklausel** und seine **Vollstreckbarkeit**. Zu eng formuliert, lässt er Nachforderungen zu; zu weit formuliert, erledigt er unbeabsichtigt Ansprüche, an die niemand gedacht hat. Dieser Skill prüft die Vergleichsvoraussetzungen des [§ 779 BGB](https://www.gesetze-im-internet.de/bgb/__779.html), gestaltet die Erledigungsklausel im gewollten Umfang und wählt die richtige Titelform.
 
-## Eingaben
+## Zuerst klären
 
-- Streitgegenstand: Ansprüche, Beträge, Rechtsgründe, Streitstand (außergerichtlich, rechtshängig, Instanz)
-- Verhandlungsergebnis: Zahlungsbetrag, Fälligkeit, Ratenzahlung, Gegenleistungen (Rückgabe, Unterlassung, Zeugnis)
-- Gewollter Abgeltungsumfang: nur der Streitgegenstand, alle Ansprüche aus dem Rechtsverhältnis, alle wechselseitigen Ansprüche überhaupt
-- Bekannte, aber ausdrücklich auszunehmende Ansprüche (Betriebsrente, gewerbliche Schutzrechte, Ansprüche Dritter)
-- Bedürfnis nach Vollstreckungstitel und Widerrufsmöglichkeit (Gremienvorbehalt, Aufsichtsrat, Versicherer)
-- Kostenregelung; steuerliche Behandlung und Umsatzsteuer
+Ein Vergleich ist so gut wie seine Abgeltungsklausel und seine Vollstreckbarkeit. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Gewollter Abgeltungsumfang:** nur der Streitgegenstand, alle Ansprüche aus dem Rechtsverhältnis oder alle wechselseitigen Ansprüche überhaupt; zu weit erledigt unbeabsichtigt Ansprüche.
+- **Bekannte, aber ausdrücklich auszunehmende Ansprüche (Betriebsrente, gewerbliche Schutzrechte, Ansprüche Dritter):** müssen ausdrücklich vorbehalten werden.
+- **Bedürfnis nach Vollstreckungstitel und Widerrufsmöglichkeit (Gremienvorbehalt, Aufsichtsrat, Versicherer):** bestimmt Form (Prozess-, Anwaltsvergleich) und Widerrufsklausel.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 779, 397 BGB, §§ 794, 796a, 98 ZPO mit URL und Kommentarstellen zur Auslegung von Abgeltungsklauseln.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) prüft Vergleichsvoraussetzungen → Abgeltungsumfang → Titelform → Widerruf und entwirft den Vergleichstext.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft Bestimmtheit des Vollstreckungsinhalts, Reichweite der Abgeltungsklausel gegen die Mandanteninteressen, Widerrufsfrist und Kostenregelung.
+Hilfreich, aber nicht entscheidend: Streitgegenstand (Ansprüche, Beträge, Rechtsgründe, Streitstand: außergerichtlich, rechtshängig, Instanz), Verhandlungsergebnis (Zahlungsbetrag, Fälligkeit, Ratenzahlung, Gegenleistungen wie Rückgabe, Unterlassung, Zeugnis), Kostenregelung, steuerliche Behandlung und Umsatzsteuer.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

@@ -1,6 +1,6 @@
 ---
 name: gemeinnuetzigkeit-ao
-description: "Prüfung und Sicherung der Steuerbegünstigung nach §§ 51–68 AO – steuerbegünstigte Zwecke § 52 AO, Selbstlosigkeit § 55 AO mit zeitnaher Mittelverwendung § 55 Abs. 1 Nr. 5 AO und Rücklagen § 62 AO, Ausschließlichkeit § 56 AO, Unmittelbarkeit § 57 AO einschließlich planmäßigem Zusammenwirken, formstrenge Mustersatzung nach Anlage 1 zu § 60 AO, gesonderte Feststellung der Satzungsmäßigkeit § 60a AO, Vier-Sphären-Systematik mit Zweckbetrieb §§ 65–68 AO und Besteuerungsgrenze § 64 Abs. 3 AO, Mittelweitergabe § 58 Nr. 1 AO sowie Vermögensbindung und rückwirkende Nachversteuerung § 61 Abs. 3 AO. Use when eine Satzung auf Gemeinnützigkeit geprüft, eine Feststellung nach § 60a AO beantragt, eine Sphärenzuordnung vorgenommen oder der drohende Entzug der Gemeinnützigkeit abgewehrt werden soll."
+description: "Sichert die Steuerbegünstigung nach §§ 51–68 AO: Zwecke (§ 52), Selbstlosigkeit und Mittelverwendung (§ 55), Rücklagen (§ 62), Mustersatzung (§ 60), Sphären und Zweckbetrieb. Use when ein Verein, eine Stiftung oder gGmbH gemeinnützig werden oder bleiben will oder der Entzug droht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,21 +16,18 @@ test: ./test.md
 
 Die Steuerbegünstigung ist kein Status, sondern ein **fortlaufender Zustand**: Sie hängt an der Satzung **und** an der tatsächlichen Geschäftsführung. Dieser Skill prüft beides — er stellt die Satzung formstreng gegen die **Mustersatzung Anlage 1 zu § 60 AO**, ordnet jede Einnahme einer der **vier Sphären** zu und sichert die zeitnahe Mittelverwendung.
 
-## Eingaben
+## Zuerst klären
 
-- Körperschaft: Verein, Stiftung, gGmbH; Gründungsjahr; bisheriger Status (Feststellung § 60a AO, Freistellungsbescheid, Anlage zum Körperschaftsteuerbescheid)
-- Satzung im geltenden Wortlaut, insbesondere Zweck-, Selbstlosigkeits- und Vermögensbindungsklausel
-- Tatsächliche Tätigkeiten mit Einnahmen und Ausgaben, gegliedert nach Tätigkeitsart
-- Jährliche Gesamteinnahmen und Einnahmen aus wirtschaftlichen Geschäftsbetrieben (jeweils einschließlich Umsatzsteuer)
-- Mittelbestand, Zufluss- und Verwendungsjahre; gebildete Rücklagen mit Zweck und Bildungsjahr
-- Geplante Kooperationen und Mittelweitergaben an andere Körperschaften
-- Anlass: Neugründung, Satzungsänderung, Betriebsprüfung, angekündigter Entzug
+Das Ergebnis hängt an Satzung, tatsächlicher Geschäftsführung und Mittelverwendung. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Satzung im geltenden Wortlaut:** Zweck-, Selbstlosigkeits- und Vermögensbindungsklausel müssen der Mustersatzung nach § 60 AO entsprechen.
+- **Tätigkeiten mit Einnahmen und Ausgaben:** sie bestimmen die Zuordnung zu den Sphären und die Besteuerung.
+- **Mittelbestand, Verwendungsjahre und Rücklagen:** sie entscheiden über die zeitnahe Mittelverwendung nach § 55 Abs. 1 Nr. 5 AO.
+- **Anlass:** Neugründung, Satzungsänderung, Betriebsprüfung oder angekündigter Entzug verlangen unterschiedliche Schritte.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) liefert §§ 51–68 AO, die Anlage 1 zu § 60 AO im Wortlaut und den AEAO als Verwaltungsauffassung.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) erstellt Satzungsentwurf, Sphärenzuordnung, Mittelverwendungsrechnung und Antrag nach § 60a AO.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft die Satzung Wort für Wort gegen die Mustersatzung, die Rücklagenbildung gegen § 62 AO und die Fristen der Mittelverwendung.
+Hilfreich, aber nicht entscheidend: Rechtsform, Gründungsjahr und bisheriger Status (§ 60a AO, Freistellungsbescheid), Gesamteinnahmen und Einnahmen aus wirtschaftlichen Geschäftsbetrieben, geplante Kooperationen und Mittelweitergaben.
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

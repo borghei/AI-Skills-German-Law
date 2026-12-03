@@ -1,7 +1,7 @@
 {
   "name": "patentrecht",
-  "version": "0.5.0",
-  "description": "Deutsches und europäisches Patentrecht aus Praxisperspektive – Patentanmeldung und Vorprüfung nach PatG/EPÜ (technischer Charakter, Neuheit § 3 PatG / Art. 54 EPÜ, erfinderische Tätigkeit § 4 PatG / Art. 56 EPÜ, Aufgabe-Lösungs-Ansatz), Patentverletzungsklage §§ 9, 14, 139 ff. PatG (Düsseldorfer Modell, dreifache Schadensberechnung, Äquivalenz), Freedom-to-Operate-Analyse. Mit Hinweisen zu Gebrauchsmuster (GebrMG), ArbnErfG, Einheitspatent / UPC. Researcher/Drafter/Reviewer-Subagenten.",
+  "version": "1.0.0",
+  "description": "Patentrecht: Anmeldung und Patentfähigkeit nach PatG und EPÜ (Neuheit, erfinderische Tätigkeit), Verletzungsklage §§ 139 ff. PatG, Freedom-to-Operate-Analyse, Einheitspatent und UPC.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Borghei",

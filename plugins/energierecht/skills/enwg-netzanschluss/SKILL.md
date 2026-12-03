@@ -1,6 +1,6 @@
 ---
 name: enwg-netzanschluss
-description: "Prüfung des Anschluss- und Versorgungsanspruchs nach §§ 17, 18 EnWG und des vorrangigen EEG-Anschlussregimes nach §§ 8, 10, 12 EEG inkl. Konfliktfälle (Kapazitätsmangel, Netzausbaupflicht), Anschlusszusage, Realisierungsplan und BNetzA-Beschlussverfahren nach §§ 31 ff. EnWG. Use when ein Anschlussbegehren (insb. EEG-Anlage) durch den Netzbetreiber verzögert, verweigert oder mit unzulässigen Auflagen versehen wird."
+description: "Prüft den Netzanschlussanspruch nach §§ 17, 18 EnWG und den vorrangigen EEG-Anschluss (§§ 8, 12 EEG) bei Kapazitätsmangel bis zum BNetzA-Verfahren (§ 31 EnWG). Use when ein Netzbetreiber den Anschluss einer Anlage verzögert, verweigert oder mit Auflagen versieht."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,18 +19,17 @@ test: ./test.md
 
 Der Skill prüft, ob ein Anschlussbegehren – insbesondere für EEG-Anlagen – durchsetzbar ist, identifiziert das einschlägige Anschlussregime (allgemeiner Anspruch nach §§ 17, 18 EnWG vs. vorrangiger EEG-Anschluss nach §§ 8 ff. EEG), und bereitet die Argumentation gegenüber dem Netzbetreiber sowie ein etwaiges BNetzA-Beschlussverfahren (§§ 31 ff. EnWG) vor. Er adressiert die typischen Streitpunkte: Netzverknüpfungspunkt, Kapazitätsmangel, Kostentragung, Realisierungsfristen.
 
-## Eingaben
+## Zuerst klären
 
-- Anlagentyp und Leistung (PV, Wind, Biomasse, Speicher; kW/MW)
-- Netzebene (Niederspannung, Mittelspannung, Hochspannung, Höchstspannung)
-- Netzbetreiber (VNB / ÜNB) und bisheriger Schriftwechsel (Antrag, Anschlusszusage, Verweigerung)
-- behaupteter Grund einer Verzögerung oder Verweigerung (insb. Kapazitätsmangel, technische Anforderungen)
-- BImSchG-Genehmigungsstatus (bei Wind und Großanlagen)
-- Position des Mandanten: Anlagenbetreiber, Letztverbraucher, Lieferant
+Das Ergebnis hängt vor allem davon ab, welches Anschlussregime gilt und womit der Netzbetreiber die Verweigerung begründet. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anlagentyp und Leistung (PV, Wind, Biomasse, Speicher; kW/MW) sowie Position des Mandanten (Anlagenbetreiber, Letztverbraucher, Lieferant):** entscheiden zwischen dem EEG-Vorrangregime und §§ 17, 18 EnWG.
+- **Behaupteter Grund der Verzögerung oder Verweigerung (Kapazitätsmangel, technische Anforderungen):** trägt die Prüfung der Netzausbaupflicht und der Zumutbarkeit.
+- **Netzbetreiber (VNB / ÜNB) und bisheriger Schriftwechsel (Antrag, Anschlusszusage, Verweigerung):** zeigt, welche Fristen laufen und was im Beschlussverfahren belegbar ist.
 
-Researcher liefert §§ 17, 18 EnWG, §§ 8, 10, 12 EEG, NAV/NDAV-Stellen, BNetzA-Festlegungen sowie BGH-KZR- und OLG-Düsseldorf-Rechtsprechung. Drafter erstellt im Gutachtenstil die Anspruchsprüfung, formuliert das Anschluss-/Auskunftsersuchen an den Netzbetreiber und bereitet den BNetzA-Antrag nach § 31 EnWG vor. Reviewer prüft, ob das Anschlussregime korrekt abgegrenzt ist, BImSchG-Genehmigung adressiert ist und Beschwerde-/Anhörungspflichten (§ 67 EnWG, § 75 EnWG) berücksichtigt sind.
+Hilfreich, aber nicht entscheidend: Netzebene (Nieder-, Mittel-, Hoch-, Höchstspannung), BImSchG-Genehmigungsstatus (bei Wind und Großanlagen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

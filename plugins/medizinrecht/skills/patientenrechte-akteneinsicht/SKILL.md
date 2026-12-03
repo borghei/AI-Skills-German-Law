@@ -1,6 +1,6 @@
 ---
 name: patientenrechte-akteneinsicht
-description: "Anspruch des Patienten (und seiner Erben/Angehörigen) auf Einsicht in die Behandlungsakte nach § 630g BGB und parallel Art. 15 DSGVO – Verweigerungsgründe (therapeutischer Vorbehalt, Rechte Dritter), Form, Kostenfolge, Erbenanspruch, Verhältnis zur ärztlichen Schweigepflicht § 203 StGB. Use when ein Patient oder Erbe Einsicht verlangt und die Behandlerseite verweigert oder die Form streitig ist."
+description: "Setzt das Recht auf Einsicht in die Patientenakte durch: § 630g BGB und Art. 15 DSGVO, enge Verweigerungsgründe, Kopien und Kosten, Einsichtsrecht der Erben (§ 630g III BGB). Use when ein Patient oder Angehöriger seine Behandlungsunterlagen sehen will und Praxis oder Klinik mauert."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -19,17 +19,17 @@ test: ./test.md
 
 Der Skill prüft den Anspruch auf Einsicht in die Behandlungsdokumentation nach § 630g BGB und das parallele Auskunftsrecht aus Art. 15 DSGVO. Beide Ansprüche stehen nebeneinander (Anspruchskonkurrenz). Der Skill prüft Verweigerungsgründe (therapeutischer Vorbehalt, Rechte Dritter), Form (Original, Kopie, elektronisch), Kostenfolgen und den Erbenanspruch nach § 630g Abs. 3 BGB. Schnittstellen zu § 203 StGB (Schweigepflicht; Verstorbenenschutz) und zur Patientenverfügung §§ 1827 ff. BGB werden mitgeprüft.
 
-## Eingaben
+## Zuerst klären
 
-- Behandlungsverhältnis (Behandler, Zeitraum, Inhalt der Akte, ggf. fremdärztliche Befunde, Aufnahmen)
-- Antragsteller (Patient persönlich / gesetzlicher Vertreter / Erbe / sonstiger Angehöriger)
-- Bei Erbenanspruch: Sterbedatum, Erbenstellung, behauptete vermögensrechtliche oder immaterielle Interessen
-- konkrete Verweigerungsgründe der Behandlerseite
-- Form-Wunsch (Einsicht vor Ort, Kopien, elektronische Übermittlung)
+Das Ergebnis hängt vor allem davon ab, wer Einsicht verlangt und womit die Behandlerseite die Verweigerung begründet. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Antragsteller (Patient persönlich / gesetzlicher Vertreter / Erbe / sonstiger Angehöriger), bei Erben mit Sterbedatum, Erbenstellung und behaupteten vermögensrechtlichen oder immateriellen Interessen:** entscheidet über die Anspruchsgrundlage und den mutmaßlichen Willen des Verstorbenen.
+- **Konkrete Verweigerungsgründe der Behandlerseite:** sind am therapeutischen Vorbehalt und an Rechten Dritter eng zu messen.
+- **Form-Wunsch (Einsicht vor Ort, Kopien, elektronische Übermittlung):** bestimmt, ob nach Art. 15 DSGVO eine kostenlose erste Kopie verlangt werden kann.
 
-Researcher liefert § 630g BGB, Art. 15 DSGVO, § 22 BDSG, § 203 StGB, BGH-Rspr. zur restriktiven Anwendung des therapeutischen Vorbehalts, Erben-Linie, Kommentarstellen (Spickhoff, Laufs/Katzenmeier/Lipp, Wagner in MüKoBGB). Drafter erstellt Anspruchsschreiben oder Stellungnahme gegen Verweigerung im Gutachtenstil. Reviewer prüft restriktive Anwendung der Ausnahmen und das Verhältnis BGB/DSGVO (insb. Kosten, Form, Frist).
+Hilfreich, aber nicht entscheidend: Behandlungsverhältnis (Behandler, Zeitraum, Inhalt der Akte, fremdärztliche Befunde, Aufnahmen).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 

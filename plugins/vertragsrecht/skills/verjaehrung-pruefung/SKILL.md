@@ -1,6 +1,6 @@
 ---
 name: verjaehrung-pruefung
-description: "Vollständige Verjährungsprüfung im Zivilrecht – Regelverjährung § 195 BGB, kenntnisabhängiger Beginn und Höchstfristen § 199 BGB, Hemmung durch Verhandlungen § 203 BGB und durch Rechtsverfolgung § 204 BGB, Neubeginn durch Anerkenntnis § 212 BGB, Wirkung der Verjährungseinrede § 214 BGB sowie Hemmungsvereinbarung und Einredeverzicht nach § 202 BGB. Use when zu klären ist, ob ein Anspruch verjährt ist, bis wann verjährungshemmend gehandelt werden muss oder ob eine Verjährungsverzichtserklärung eingeholt werden sollte."
+description: "Prüft, ob ein zivilrechtlicher Anspruch verjährt ist: Frist (§ 195 BGB, Sonderfristen), Beginn nach Ultimo-Regel (§ 199 BGB), Hemmung (§§ 203, 204 BGB), Neubeginn (§ 212 BGB). Use when vor Klage oder Mahnbescheid geklärt werden muss, ob eine Forderung noch durchsetzbar ist."
 language: de
 agents:
   researcher: ../../agents/researcher.md
@@ -16,20 +16,18 @@ test: ./test.md
 
 Die Verjährung ist der häufigste Grund, aus dem ein materiell bestehender Anspruch nicht mehr durchsetzbar ist — und der häufigste Haftungsfall in der anwaltlichen Berufspraxis. Dieser Skill bestimmt die einschlägige Frist, ihren Beginn nach der **Ultimo-Regel** des [§ 199 Abs. 1 BGB](https://www.gesetze-im-internet.de/bgb/__199.html), rechnet das Fristende **deterministisch** und benennt die Handlungsoptionen: Hemmung, Neubeginn, Hemmungsvereinbarung, Verjährungsverzicht.
 
-## Eingaben
+## Zuerst klären
 
-- Anspruch: Rechtsgrund, Gläubiger, Schuldner, Betrag
-- **Entstehung** des Anspruchs (Fälligkeit — § 199 Abs. 1 Nr. 1 BGB)
-- **Kenntnis** oder grob fahrlässige Unkenntnis des Gläubigers von den anspruchsbegründenden Umständen und der Person des Schuldners (§ 199 Abs. 1 Nr. 2 BGB) — mit Datum und Beleg
-- Anspruchsart (für Sonderfristen: Kauf § 438 BGB, Werkvertrag § 634a BGB, Herausgabeanspruch § 197 BGB, Miete § 548 BGB, Schadensersatz wegen Verletzung von Leben, Körper, Gesundheit, Freiheit § 199 Abs. 2 BGB)
-- Hemmungs- und Neubeginntatbestände: Verhandlungen (Beginn/Abbruch), Klageerhebung, Mahnbescheid, Anerkenntnis, Ratenzahlung, Sicherheitsleistung — jeweils mit Datum
-- Vertragliche Verjährungsregelungen (Verkürzung, Verlängerung, AGB)
+Das Ergebnis hängt an Anspruchsart, Entstehung, Kenntnis und an jedem Hemmungstatbestand mit Datum. Fehlt eine dieser Angaben und würde sie das Ergebnis ändern, frag gezielt nach. Sonst nimm einen vertretbaren Standard an und nenne ihn.
 
-## Sub-Agent-Architektur
+- **Anspruchsart:** für Sonderfristen: Kauf § 438 BGB, Werkvertrag § 634a BGB, Herausgabeanspruch § 197 BGB, Miete § 548 BGB, Schadensersatz wegen Verletzung von Leben, Körper, Gesundheit, Freiheit § 199 Abs. 2 BGB.
+- **Entstehung des Anspruchs (Fälligkeit — § 199 Abs. 1 Nr. 1 BGB):** zusammen mit der Kenntnis bestimmt sie das Jahresende, an dem die Frist beginnt.
+- **Kenntnis oder grob fahrlässige Unkenntnis des Gläubigers:** von den anspruchsbegründenden Umständen und der Person des Schuldners (§ 199 Abs. 1 Nr. 2 BGB) — mit Datum und Beleg.
+- **Hemmungs- und Neubeginntatbestände:** Verhandlungen (Beginn/Abbruch), Klageerhebung, Mahnbescheid, Anerkenntnis, Ratenzahlung, Sicherheitsleistung — jeweils mit Datum; sie verschieben das Fristende.
 
-1. **Researcher** ([`../../agents/researcher.md`](../../agents/researcher.md)) ordnet dem Anspruch die zutreffende Frist zu, liefert die Statute mit URL und Kommentarstellen zu Kenntnisbegriff und Hemmungstatbeständen.
-2. **Drafter** ([`../../agents/drafter.md`](../../agents/drafter.md)) rechnet mit dem deterministischen Rechner, stellt die Zeitachse auf und entwirft Hemmungsvereinbarung, Verjährungsverzicht oder Verjährungseinrede.
-3. **Reviewer** ([`../../agents/reviewer.md`](../../agents/reviewer.md)) prüft jede Datumsangabe gegen die Eingaben, verifiziert das Rechenergebnis und markiert jeden nicht belegten Kenntniszeitpunkt als offene Tatsache.
+Hilfreich, aber nicht entscheidend: Anspruch (Rechtsgrund, Gläubiger, Schuldner, Betrag), vertragliche Verjährungsregelungen (Verkürzung, Verlängerung, AGB).
+
+Wer sofort ein Ergebnis will, bekommt es, mit den Annahmen vorweg.
 
 ## Ablauf
 
