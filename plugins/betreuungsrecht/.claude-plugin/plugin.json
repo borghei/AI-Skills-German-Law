@@ -1,0 +1,11 @@
+{
+  "name": "betreuungsrecht",
+  "version": "1.0.0",
+  "description": "Betreuungsrecht nach der Reform 2023 (§§ 1814 ff. BGB): Betreuerbestellung, Einwilligungsvorbehalt § 1825, Vorsorgevollmacht und Patientenverfügung, Jahresbericht § 1863, Vermögenssorge und Genehmigungspflichten.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

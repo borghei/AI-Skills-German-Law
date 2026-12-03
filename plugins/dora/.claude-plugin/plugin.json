@@ -1,0 +1,11 @@
+{
+  "name": "dora",
+  "version": "1.0.0",
+  "description": "DORA (VO (EU) 2022/2554) für Finanzunternehmen: IKT-Risikomanagement Art. 5 ff., Meldung schwerwiegender IKT-Vorfälle Art. 19, Resilienztests und TLPT Art. 24 ff., IKT-Drittparteienrisiko Art. 28 ff.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

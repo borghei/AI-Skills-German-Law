@@ -1,0 +1,11 @@
+{
+  "name": "wettbewerbsrecht",
+  "version": "1.0.0",
+  "description": "Lauterkeitsrecht (UWG): Abmahnung § 13 UWG mit Rechtsmissbrauch § 8c, irreführende und vergleichende Werbung §§ 5–6 UWG, einstweilige Verfügung §§ 12 ff. UWG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

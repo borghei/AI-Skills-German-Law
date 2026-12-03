@@ -1,0 +1,11 @@
+{
+  "name": "umweltrecht",
+  "version": "1.0.0",
+  "description": "Umweltrecht: Anlagengenehmigung nach BImSchG §§ 4 ff., Kreislaufwirtschaft (KrWG), Wasserrecht (WHG), Naturschutz (BNatSchG), UVP nach UVPG und Umwelt-Verbandsklage nach UmwRG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

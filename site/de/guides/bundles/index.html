@@ -355,19 +355,15 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
     <h1 class="page-title">Bundles</h1>
     <p class="page-subtitle">Zusammengehörige Skills zu Arbeitsabläufen über mehrere Rechtsgebiete hinweg bündeln.</p>
   </div>
-  <p>Bundles fassen Skills zusammen, die regelmäßig gemeinsam eingesetzt werden. Sie sind kein eigenes Konzept im Dateibaum — jedes Plugin (Rechtsgebiet) ist selbst ein Bundle.</p>
-<h3>Bundles je Rechtsgebiet</h3>
-<p>Jeder Ordner eines Rechtsgebiets (z. B. <code>arbeitsrecht/</code>, <code>kartellrecht/</code>, <code>datenschutzrecht/</code>) ist ein in sich geschlossenes Bundle aus Skills, gemeinsam genutzten Agenten und Tests. Mit dem Rechtsgebiet installieren Sie sämtliche darin enthaltenen Skills.</p>
-<h3>Bundles über Rechtsgebiete hinweg</h3>
-<p>Manche Sachverhalte betreffen mehrere Rechtsgebiete. Häufige Kombinationen:</p>
-<ul><li><strong>M&amp;A-Due-Diligence</strong>: <code>gesellschaftsrecht</code>, <code>kartellrecht</code>, <code>aussenwirtschaft-zoll-sanktionen</code>, <code>arbeitsrecht</code> (Sozialauswahl).</li><li><strong>Launch eines KI-Produkts</strong>: <code>ki-vo-compliance</code>, <code>datenschutzrecht</code>, <code>dsa-dma</code>, <code>produktrecht</code>.</li><li><strong>Compliance-Grundausstattung</strong>: <code>geldwaesche-aml-kyc</code>, <code>hinweisgeberschutz</code>, <code>lieferkettengesetz</code>, <code>csrd</code>.</li><li><strong>Prüfung von IT-Verträgen</strong>: <code>it-recht</code>, <code>datenschutzrecht</code>, <code>urheber-medienrecht</code>, <code>vertragsrecht</code>.</li><li><strong>Vorfall im Betrieb</strong>: <code>arbeitsrecht</code>, <code>datenschutzrecht</code>, <code>strafrecht</code>.</li></ul>
-<h3>Bundles in Claude Code zusammenstellen</h3>
-<p>Mehrere Plugins auf einmal installieren:</p>
-<pre><code>/plugin install gesellschaftsrecht
-/plugin install kartellrecht
-/plugin install aussenwirtschaft-zoll-sanktionen
-/plugin install arbeitsrecht</code></pre>
-<p>Die Skills wirken dann über die gemeinsamen Researcher-, Drafter- und Reviewer-Agenten zusammen.</p>
+  <p>Jedes Rechtsgebiet ist ein Plugin und installiert alle seine Skills und seine drei Subagenten. Manche Mandate betreffen mehrere Rechtsgebiete; installieren Sie die passende Kombination.</p>
+<h3>Häufige Kombinationen</h3>
+<ul><li><strong>M&amp;A-Due-Diligence</strong>: <code>m-a-transaktionsrecht</code>, <code>gesellschaftsrecht</code>, <code>kartellrecht</code>, <code>arbeitsrecht</code>.</li><li><strong>Launch eines KI-Produkts</strong>: <code>ki-vo-compliance</code>, <code>datenschutzrecht</code>, <code>dsa-dma</code>, <code>produktrecht</code>.</li><li><strong>Compliance-Grundausstattung</strong>: <code>geldwaesche-aml-kyc</code>, <code>hinweisgeberschutz</code>, <code>lieferkettengesetz</code>, <code>csrd</code>.</li><li><strong>Prüfung von IT-Verträgen</strong>: <code>it-recht</code>, <code>datenschutzrecht</code>, <code>urheber-medienrecht</code>, <code>vertragsrecht</code>.</li><li><strong>Vorfall im Betrieb</strong>: <code>arbeitsrecht</code>, <code>datenschutzrecht</code>, <code>strafrecht</code>.</li></ul>
+<h3>Kombination in Claude Code installieren</h3>
+<pre><code>/plugin install m-a-transaktionsrecht@ai-skills-german-law
+/plugin install gesellschaftsrecht@ai-skills-german-law
+/plugin install kartellrecht@ai-skills-german-law
+/plugin install arbeitsrecht@ai-skills-german-law</code></pre>
+<p>Für feste Abfolgen mehrerer Skills (etwa einen vollständigen Kündigungs-Workflow) siehe <code>python3 scripts/orchestrate.py --list-chains</code>.</p>
 </article>
 </main>
 <footer class="footer">

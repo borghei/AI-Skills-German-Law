@@ -355,19 +355,15 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
     <h1 class="page-title">Bundles</h1>
     <p class="page-subtitle">Group related skills into workflows that span multiple areas.</p>
   </div>
-  <p>Bundles group skills that are routinely used together. They are not a separate concept in the file tree — each plugin (area) is itself a bundle.</p>
-<h3>Per-area bundles</h3>
-<p>Each area folder (e.g. <code>arbeitsrecht/</code>, <code>kartellrecht/</code>, <code>datenschutzrecht/</code>) is a self-contained bundle of skills, shared agents, and tests. Installing the area installs every skill in it.</p>
-<h3>Cross-area bundles</h3>
-<p>Some scenarios cross areas. Common combinations:</p>
-<ul><li><strong>M&amp;A diligence</strong>: <code>gesellschaftsrecht</code>, <code>kartellrecht</code>, <code>aussenwirtschaft-zoll-sanktionen</code>, <code>arbeitsrecht</code> (Sozialauswahl).</li><li><strong>AI product launch</strong>: <code>ki-vo-compliance</code>, <code>datenschutzrecht</code>, <code>dsa-dma</code>, <code>produktrecht</code>.</li><li><strong>Compliance baseline</strong>: <code>geldwaesche-aml-kyc</code>, <code>hinweisgeberschutz</code>, <code>lieferkettengesetz</code>, <code>csrd</code>.</li><li><strong>Tech contract review</strong>: <code>it-recht</code>, <code>datenschutzrecht</code>, <code>urheber-medienrecht</code>, <code>vertragsrecht</code>.</li><li><strong>Workplace incident</strong>: <code>arbeitsrecht</code>, <code>datenschutzrecht</code>, <code>strafrecht</code>.</li></ul>
-<h3>Compose bundles in Claude Code</h3>
-<p>Install multiple plugins at once:</p>
-<pre><code>/plugin install gesellschaftsrecht
-/plugin install kartellrecht
-/plugin install aussenwirtschaft-zoll-sanktionen
-/plugin install arbeitsrecht</code></pre>
-<p>The skills then orchestrate together through the shared researcher/drafter/reviewer agents.</p>
+  <p>Each area is one plugin and installs all its skills and its three subagents. Some matters cross areas; install the combination you need.</p>
+<h3>Common combinations</h3>
+<ul><li><strong>M&amp;A diligence</strong>: <code>m-a-transaktionsrecht</code>, <code>gesellschaftsrecht</code>, <code>kartellrecht</code>, <code>arbeitsrecht</code>.</li><li><strong>AI product launch</strong>: <code>ki-vo-compliance</code>, <code>datenschutzrecht</code>, <code>dsa-dma</code>, <code>produktrecht</code>.</li><li><strong>Compliance baseline</strong>: <code>geldwaesche-aml-kyc</code>, <code>hinweisgeberschutz</code>, <code>lieferkettengesetz</code>, <code>csrd</code>.</li><li><strong>Tech contract review</strong>: <code>it-recht</code>, <code>datenschutzrecht</code>, <code>urheber-medienrecht</code>, <code>vertragsrecht</code>.</li><li><strong>Workplace incident</strong>: <code>arbeitsrecht</code>, <code>datenschutzrecht</code>, <code>strafrecht</code>.</li></ul>
+<h3>Install a combination in Claude Code</h3>
+<pre><code>/plugin install m-a-transaktionsrecht@ai-skills-german-law
+/plugin install gesellschaftsrecht@ai-skills-german-law
+/plugin install kartellrecht@ai-skills-german-law
+/plugin install arbeitsrecht@ai-skills-german-law</code></pre>
+<p>For fixed multi-skill sequences (e.g. a full Kündigung workflow), see <code>python3 scripts/orchestrate.py --list-chains</code>.</p>
 </article>
 </main>
 <footer class="footer">

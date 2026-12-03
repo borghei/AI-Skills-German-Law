@@ -1,0 +1,11 @@
+{
+  "name": "kostenrecht-rvg",
+  "version": "1.0.0",
+  "description": "Kostenrecht: Gegenstandswert §§ 22, 23 RVG, Gebühren nach VV RVG (2300, 3100, 3104, 1000) mit Anrechnung, Kostenfestsetzung §§ 103 ff. ZPO, Vergütungsvereinbarung § 3a RVG, PKH §§ 114 ff. ZPO.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

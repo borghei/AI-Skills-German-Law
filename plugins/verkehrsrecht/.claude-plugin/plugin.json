@@ -1,0 +1,11 @@
+{
+  "name": "verkehrsrecht",
+  "version": "1.0.0",
+  "description": "Verkehrsrecht: Unfallhaftung §§ 7, 17, 18 StVG mit Quoten und Schadensposten, Fahrerlaubnis und MPU nach FeV §§ 11, 13, 14, Bußgeldverfahren nach StVO, BKatV und OWiG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

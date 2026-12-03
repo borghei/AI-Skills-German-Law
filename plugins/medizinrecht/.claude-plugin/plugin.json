@@ -1,0 +1,11 @@
+{
+  "name": "medizinrecht",
+  "version": "1.0.0",
+  "description": "Medizinrecht: Arzthaftung und Aufklärung §§ 630a–630h BGB, Akteneinsicht § 630g BGB mit Art. 15 DSGVO, ärztliches Berufsrecht nach MBO-Ä (Werbung, Fernbehandlung, Schweigepflicht § 203 StGB).",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

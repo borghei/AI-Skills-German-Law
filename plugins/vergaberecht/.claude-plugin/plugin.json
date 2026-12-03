@@ -1,0 +1,11 @@
+{
+  "name": "vergaberecht",
+  "version": "1.0.0",
+  "description": "Vergaberecht: Schwellenwerte und Verfahrenswahl (GWB Teil 4, VgV, UVgO, VOB/A), Prüfung der Vergabeunterlagen, Rüge § 160 Abs. 3 GWB und Nachprüfungsverfahren vor der Vergabekammer §§ 155 ff. GWB.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

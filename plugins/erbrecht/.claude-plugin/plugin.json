@@ -1,0 +1,11 @@
+{
+  "name": "erbrecht",
+  "version": "1.0.0",
+  "description": "Erbrecht (Fachanwaltschaft): gesetzliche Erbfolge, Testament prüfen und gestalten (Berliner Testament, Erbvertrag), Pflichtteil, Ausschlagung, Erbschein und ENZ, Erbengemeinschaft, Testamentsvollstreckung, Erbschaftsteuer.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

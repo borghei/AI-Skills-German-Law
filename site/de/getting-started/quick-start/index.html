@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schnelleinstieg - AI Skills German Law</title>
-  <meta name="description" content="Den ersten Skill zum deutschen Recht in 60 Sekunden ausführen.">
+  <meta name="description" content="Mit einem Skill von der Frage zum belegten Entwurf.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/quick-start/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/quick-start/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <meta property="og:title" content="Schnelleinstieg - AI Skills German Law">
-  <meta property="og:description" content="Den ersten Skill zum deutschen Recht in 60 Sekunden ausführen.">
+  <meta property="og:description" content="Mit einem Skill von der Frage zum belegten Entwurf.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/quick-start/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -353,24 +353,20 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Schnelleinstieg</h1>
-    <p class="page-subtitle">Den ersten Skill zum deutschen Recht in 60 Sekunden ausführen.</p>
+    <p class="page-subtitle">Mit einem Skill von der Frage zum belegten Entwurf.</p>
   </div>
-  <p>Führen Sie Ihren ersten Skill in unter 60 Sekunden aus.</p>
-<h3>1. Skill auswählen</h3>
-<p>Durchsuchen Sie den <a href="../../SKILLS/">Skill-Katalog</a> und wählen Sie einen Skill. Für diese Anleitung verwenden wir <code>arbeitsrecht:abmahnung</code>.</p>
-<h3>2. Marketplace installieren</h3>
+  <h3>1. Installieren</h3>
 <pre><code>/plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht</code></pre>
-<h3>3. Skill ausführen</h3>
-<pre><code>/arbeitsrecht:abmahnung</code></pre>
-<p>Der Skill fragt ab:</p>
-<ul><li>konkretes Verhalten (Datum, Ort, Zeugen)</li><li>Art der Pflichtverletzung</li><li>frühere Abmahnungen</li><li>Position des AN</li></ul>
-<h3>4. Ausgabe prüfen</h3>
-<p>Jede Skill-Ausgabe ist ein Entwurf. Prüfen Sie den deutschen Text, verifizieren Sie alle mit <code>[unverifiziert – prüfen]</code> gekennzeichneten Fundstellen in Beck-Online oder juris und passen Sie das Ergebnis an Ihr Mandat an.</p>
-<h3>5. Nachschärfen</h3>
-<p>Wenn der Entwurf noch nicht passt, geben Sie dem Skill im nächsten Schritt mehr Kontext. Skills arbeiten dialogisch — sie behalten den Stand der Datei und frühere Entscheidungen im Blick.</p>
-<h3>Nächste Schritte</h3>
-<ul><li>Siehe <a href="../platforms/">Plattformen</a> für die Einrichtung außerhalb von Claude Code.</li><li>Siehe <a href="../../guides/authoring/">Skills schreiben</a>, um einen eigenen Skill zu erstellen.</li><li>Siehe <a href="../../reference/">Referenz</a> für die Konventionen, denen jeder Skill folgt.</li></ul>
+/plugin install arbeitsrecht@ai-skills-german-law</code></pre>
+<h3>2. Fragen</h3>
+<p>Schildern Sie den Fall in eigenen Worten, etwa <em>"Ein Mitarbeiter kam dreimal zu spät. Ich will abmahnen."</em> Claude lädt <code>abmahnung</code> selbst; <code>/arbeitsrecht:abmahnung</code> ruft den Skill direkt auf.</p>
+<h3>3. Klären, was das Ergebnis bestimmt</h3>
+<p>Der Skill fragt zuerst nur nach dem, was das Ergebnis ändert:</p>
+<ul><li>das konkrete Verhalten mit Datum, Ort und Zeugen</li><li>Art und Gewicht der Pflichtverletzung</li><li>frühere Abmahnungen wegen gleichartigen Verhaltens</li></ul>
+<p>Wer sofort ein Ergebnis will, sagt das: Es kommt, mit den Annahmen vorweg.</p>
+<h3>4. Entwurf prüfen</h3>
+<p>Die Ausgabe ist ein Entwurf. Prüfen Sie jede mit <code>[unverifiziert – prüfen]</code> gekennzeichnete Fundstelle in Beck-Online oder juris und passen Sie das Ergebnis an Ihr Mandat an. Änderungswünsche gehen im selben Gespräch.</p>
+<p>Weiter: <a href="../platforms/">Plattformen</a> für andere Assistenten, <a href="../../guides/authoring/">Skills schreiben</a> für eigene Skills.</p>
 </article>
 </main>
 <footer class="footer">

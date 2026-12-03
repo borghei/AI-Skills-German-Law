@@ -1,0 +1,11 @@
+{
+  "name": "beamten-disziplinarrecht",
+  "version": "1.0.0",
+  "description": "Beamten- und Disziplinarrecht: Dienstvergehen § 47 BeamtStG, Disziplinarverfahren und Maßnahmebemessung §§ 5, 13 BDG, Konkurrentenstreit Art. 33 Abs. 2 GG mit § 123 VwGO, dienstliche Beurteilung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

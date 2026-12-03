@@ -1,0 +1,11 @@
+{
+  "name": "berufsrecht-anwaltschaft",
+  "version": "1.0.0",
+  "description": "Anwaltliches Berufsrecht: Grundpflichten § 43a BRAO und § 203 StGB, Interessenkollision, Werbung, Auslagerung und KI § 43e BRAO, Fortbildung § 15 FAO, Abgrenzung erlaubter Rechtsdienstleistung nach RDG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

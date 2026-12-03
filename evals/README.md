@@ -9,7 +9,7 @@ rubric criteria.
 The harness is [promptfoo](https://www.promptfoo.dev). The Python generator
 (`scripts/build_eval_config.py`) emits a promptfoo config from the `test.md`
 files; promptfoo does the model calls. No Python script in this repo ever calls
-an LLM - that boundary is intentional (see `CONVENTIONS.md`).
+an LLM - that boundary is intentional (see `docs/CONVENTIONS.md`).
 
 ## What gets generated
 
@@ -22,7 +22,7 @@ For every skill with a `fact_pattern` in its `test.md`:
   scored by a **judge** model against a strict German rubric prompt.
 
 Add `expected_behavior:` lines to a skill's `test.md` to grow the behavioural
-coverage (see `arbeitsrecht/skills/kuendigungs-pruefung/test.md` for an example).
+coverage (see `plugins/arbeitsrecht/skills/kuendigungs-pruefung/test.md` for an example).
 
 ## Running
 
@@ -51,7 +51,7 @@ source. Regenerate it whenever `test.md` files change.
 2. **Route through your § 203-compliant gateway.** The bundled fact patterns are
    synthetic (no Mandatsdaten), so the shipped evals are safe to run against any
    endpoint. But if you adapt them to real matters, set the provider `apiBaseUrl`
-   to your gateway (see `references/gateway-setup.md`) - never send Mandatsdaten
+   to your gateway (see `docs/references/gateway-setup.md`) - never send Mandatsdaten
    to a raw provider endpoint.
 
 ## Roadmap

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Installation - AI Skills German Law</title>
-  <meta name="description" content="Add AI Skills German Law to Claude Code, clone the repo, or copy individual skills.">
+  <meta name="description" content="Claude Code marketplace, a clone of the repo, or one area copied into your project.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/installation/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <meta property="og:title" content="Installation - AI Skills German Law">
-  <meta property="og:description" content="Add AI Skills German Law to Claude Code, clone the repo, or copy individual skills.">
+  <meta property="og:description" content="Claude Code marketplace, a clone of the repo, or one area copied into your project.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/getting-started/installation/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -353,34 +353,23 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Installation</h1>
-    <p class="page-subtitle">Add AI Skills German Law to Claude Code, clone the repo, or copy individual skills.</p>
+    <p class="page-subtitle">Claude Code marketplace, a clone of the repo, or one area copied into your project.</p>
   </div>
-  <p>There are three ways to use AI Skills German Law: add it as a Claude Code plugin marketplace, clone the repo, or copy individual skills.</p>
-<h3>Option 1 — Claude Code (recommended)</h3>
-<pre><code># Add the marketplace
-/plugin marketplace add borghei/AI-Skills-German-Law
-
-# Install an area
-/plugin install arbeitsrecht
-/plugin install datenschutzrecht
-/plugin install kartellrecht
-
-# Use a skill
-/arbeitsrecht:kuendigungs-pruefung</code></pre>
-<h3>Option 2 — Clone the repository</h3>
+  <h3>Claude Code (recommended)</h3>
+<pre><code>/plugin marketplace add borghei/AI-Skills-German-Law
+/plugin install arbeitsrecht@ai-skills-german-law
+/plugin install mietrecht@ai-skills-german-law</code></pre>
+<p>Install the areas you work in, not all of them: Claude keeps every installed skill's description in context. Area names are the folder names under <a href="https://github.com/borghei/AI-Skills-German-Law/tree/main/plugins"><code>plugins/</code></a>. Then ask in plain language, or call a skill directly: <code>/arbeitsrecht:kuendigungs-pruefung</code>.</p>
+<h3>Clone the repository</h3>
 <pre><code>git clone https://github.com/borghei/AI-Skills-German-Law.git
 cd AI-Skills-German-Law
-
-# Browse a skill
-cat arbeitsrecht/skills/abmahnung/SKILL.md</code></pre>
-<h3>Option 3 — Copy a single skill</h3>
-<p>Pick the area folder you need and copy it into your project.</p>
-<pre><code># Example: drop the datenschutzrecht skills into your project
-git clone https://github.com/borghei/AI-Skills-German-Law.git
-cp -r AI-Skills-German-Law/datenschutzrecht your-project/</code></pre>
-<h3>Verify</h3>
-<p>After install, check <code>VERIFICATION_STATUS.md</code> to see which plugins have completed an external case-law verification pass.</p>
-<pre><code>cat VERIFICATION_STATUS.md</code></pre>
+cat plugins/arbeitsrecht/skills/abmahnung/SKILL.md</code></pre>
+<h3>Copy one area into a project</h3>
+<pre><code>mkdir -p your-project/.claude/skills your-project/.claude/agents
+cp -r AI-Skills-German-Law/plugins/datenschutzrecht/skills/* your-project/.claude/skills/
+cp AI-Skills-German-Law/plugins/datenschutzrecht/agents/*.md your-project/.claude/agents/</code></pre>
+<h3>Before real Mandate</h3>
+<p>Check the area in <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/VERIFICATION_STATUS.md"><code>docs/VERIFICATION_STATUS.md</code></a>: most areas have not had an external case-law pass yet.</p>
 </article>
 </main>
 <footer class="footer">

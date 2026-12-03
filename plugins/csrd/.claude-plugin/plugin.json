@@ -1,0 +1,11 @@
+{
+  "name": "csrd",
+  "version": "1.0.0",
+  "description": "CSRD und ESRS (RL (EU) 2022/2464) nach Omnibus I: Berichtspflicht und Anwendungsbereich, doppelte Wesentlichkeitsanalyse, EU-Taxonomie (VO (EU) 2020/852), Prüfung des Nachhaltigkeitsberichts.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

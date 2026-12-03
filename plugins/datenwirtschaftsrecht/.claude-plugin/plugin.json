@@ -1,0 +1,11 @@
+{
+  "name": "datenwirtschaftsrecht",
+  "version": "1.0.0",
+  "description": "Data Act (VO (EU) 2023/2854) und DADG: Datenzugang Art. 4, 5 mit Geschäftsgeheimnisschutz, Gegenleistung Art. 9, Klauselkontrolle Art. 13, B2G Art. 14 ff., Cloud-Wechsel Art. 23–31.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

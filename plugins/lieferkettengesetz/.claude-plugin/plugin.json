@@ -1,0 +1,11 @@
+{
+  "name": "lieferkettengesetz",
+  "version": "1.0.0",
+  "description": "Lieferkettengesetz (LkSG): Risikomanagement und Risikoanalyse §§ 4, 5, Prävention und Abhilfe §§ 6, 7, Beschwerdeverfahren § 8, BAFA-Durchsetzung; Ausblick auf die CSDDD.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

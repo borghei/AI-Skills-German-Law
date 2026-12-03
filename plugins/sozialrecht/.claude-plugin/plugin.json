@@ -1,0 +1,11 @@
+{
+  "name": "sozialrecht",
+  "version": "1.0.0",
+  "description": "Sozialrecht: Bürgergeld §§ 7 ff. SGB II, Renten wegen Alters und Erwerbsminderung §§ 35, 43 SGB VI, Widerspruch und Klage nach SGG, Verwaltungsverfahren nach SGB X.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

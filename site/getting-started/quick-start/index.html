@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quick Start - AI Skills German Law</title>
-  <meta name="description" content="Run your first German-law skill in 60 seconds.">
+  <meta name="description" content="From question to cited draft with one skill.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/getting-started/quick-start/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <meta property="og:title" content="Quick Start - AI Skills German Law">
-  <meta property="og:description" content="Run your first German-law skill in 60 seconds.">
+  <meta property="og:description" content="From question to cited draft with one skill.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/getting-started/quick-start/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -353,24 +353,20 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Quick Start</h1>
-    <p class="page-subtitle">Run your first German-law skill in 60 seconds.</p>
+    <p class="page-subtitle">From question to cited draft with one skill.</p>
   </div>
-  <p>Run your first skill in under 60 seconds.</p>
-<h3>1. Pick a skill</h3>
-<p>Browse the <a href="../../SKILLS/">skill catalog</a> and pick one. For this walk-through we use <code>arbeitsrecht:abmahnung</code>.</p>
-<h3>2. Install the marketplace</h3>
+  <h3>1. Install</h3>
 <pre><code>/plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht</code></pre>
-<h3>3. Run the skill</h3>
-<pre><code>/arbeitsrecht:abmahnung</code></pre>
-<p>The skill will ask for:</p>
-<ul><li>konkretes Verhalten (Datum, Ort, Zeugen)</li><li>Art der Pflichtverletzung</li><li>frühere Abmahnungen</li><li>Position des AN</li></ul>
-<h3>4. Review the output</h3>
-<p>Every skill output is a draft. Review the German text, verify any case-law citations marked <code>[unverifiziert – prüfen]</code> in Beck-Online or juris, then adapt to your Mandat.</p>
-<h3>5. Iterate</h3>
-<p>If the draft is not quite right, give the skill more context in a follow-up turn. Skills are conversational — they keep memory of the file state and earlier decisions.</p>
-<h3>Next steps</h3>
-<ul><li>See <a href="../platforms/">Platforms</a> for setup outside Claude Code.</li><li>See <a href="../../guides/authoring/">Authoring</a> to write your own skill.</li><li>See <a href="../../reference/">Reference</a> for the conventions every skill follows.</li></ul>
+/plugin install arbeitsrecht@ai-skills-german-law</code></pre>
+<h3>2. Ask</h3>
+<p>Describe the case in plain language, e.g. <em>"Ein Mitarbeiter kam dreimal zu spät. Ich will abmahnen."</em> Claude loads <code>abmahnung</code> on its own; <code>/arbeitsrecht:abmahnung</code> calls it directly.</p>
+<h3>3. Answer what decides the result</h3>
+<p>The skill first asks only for what changes the outcome:</p>
+<ul><li>the concrete conduct, with date, place and witnesses</li><li>the kind and weight of the breach</li><li>earlier Abmahnungen for the same conduct</li></ul>
+<p>If you want a result straight away, say so: you get it, with its assumptions stated up front.</p>
+<h3>4. Check the draft</h3>
+<p>The output is a draft. Verify every citation marked <code>[unverifiziert – prüfen]</code> in Beck-Online or juris, then adapt it to your Mandat. Ask for changes in the same conversation.</p>
+<p>Next: <a href="../platforms/">Platforms</a> for other assistants, <a href="../../guides/authoring/">Authoring</a> to write a skill.</p>
 </article>
 </main>
 <footer class="footer">

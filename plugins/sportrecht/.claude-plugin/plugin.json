@@ -1,0 +1,11 @@
+{
+  "name": "sportrecht",
+  "version": "1.0.0",
+  "description": "Sportrecht: Verbands- und Vereinsrecht (§§ 21 ff. BGB) mit Sanktionen, Sportschiedsgerichtsbarkeit (CAS, DIS), Anti-Doping (WADC, AntiDopG), Athletenverträge und Stadionverbot.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

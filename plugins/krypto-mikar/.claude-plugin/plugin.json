@@ -1,0 +1,11 @@
+{
+  "name": "krypto-mikar",
+  "version": "1.0.0",
+  "description": "Kryptowerteaufsicht nach MiCAR (VO (EU) 2023/1114) und KMAG: Tokenklassen, Whitepaper und Haftung, CASP-Zulassung Art. 59 ff., Marktmissbrauch Art. 86–92, Übergangsfrist § 50 KMAG bis 31.12.2025.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

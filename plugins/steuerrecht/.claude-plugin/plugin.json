@@ -1,0 +1,11 @@
+{
+  "name": "steuerrecht",
+  "version": "1.0.0",
+  "description": "Steuerverfahrensrecht: Einspruch §§ 347 ff. AO, Aussetzung der Vollziehung § 361 AO, Klage vor dem Finanzgericht, Korrektur §§ 172 ff. AO, Stundung und Erlass, Haftungsbescheid, Außenprüfung, Selbstanzeige, Grundsteuer.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

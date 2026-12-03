@@ -1,0 +1,11 @@
+{
+  "name": "vertragsrecht",
+  "version": "1.0.0",
+  "description": "Vertragsrecht: AGB-Kontrolle §§ 305–310 BGB, Kauf- und Werkmängel, Rücktritt und Schadensersatz §§ 280 ff., 323 BGB, Anfechtung §§ 119 ff., Widerruf, Verjährung, Vertragsstrafe, § 313 BGB, c.i.c.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

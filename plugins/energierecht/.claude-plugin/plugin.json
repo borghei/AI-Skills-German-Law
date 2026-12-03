@@ -1,0 +1,11 @@
+{
+  "name": "energierecht",
+  "version": "1.0.0",
+  "description": "Energierecht: Netzanschluss §§ 17, 18 EnWG und § 8 EEG, EEG-Förderung (Marktprämie, Inbetriebnahme, Marktstammdatenregister), Energieeffizienzpflichten nach EnEfG und EDL-G.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

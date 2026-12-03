@@ -1,0 +1,11 @@
+{
+  "name": "nis2",
+  "version": "1.0.0",
+  "description": "NIS2 (RL (EU) 2022/2555) und NIS2UmsuCG: Betroffenheitsprüfung, Risikomanagement nach § 30 BSIG, Meldepflichten 24 h / 72 h / 1 Monat, Registrierung beim BSI, Haftung der Geschäftsleitung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

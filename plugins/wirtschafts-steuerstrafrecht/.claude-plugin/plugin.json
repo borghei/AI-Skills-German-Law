@@ -1,0 +1,11 @@
+{
+  "name": "wirtschafts-steuerstrafrecht",
+  "version": "1.0.0",
+  "description": "Wirtschafts- und Steuerstrafrecht: Steuerhinterziehung § 370 AO und Selbstanzeige, Untreue und Betrug §§ 266, 263 StGB, § 266a StGB, Verbandsgeldbuße §§ 30, 130 OWiG, Einziehung §§ 73 ff. StGB.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

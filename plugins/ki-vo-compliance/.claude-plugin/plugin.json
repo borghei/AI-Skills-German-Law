@@ -1,0 +1,11 @@
+{
+  "name": "ki-vo-compliance",
+  "version": "1.0.0",
+  "description": "EU KI-VO (VO (EU) 2024/1689): verbotene Praktiken Art. 5, Hochrisiko-Einstufung Art. 6 mit Anhang III, Betreiberpflichten Art. 26, Transparenz Art. 50, GPAI-Pflichten Art. 51 ff., Konformitätsbewertung und Sanktionen.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

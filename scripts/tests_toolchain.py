@@ -29,6 +29,7 @@ from scripts import eval as eval_mod
 from scripts import verify_citations as vc
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 
 
 class TestFrontmatterQuoting(unittest.TestCase):
@@ -68,7 +69,7 @@ class TestTestFileAssertionsParse(unittest.TestCase):
 
     def test_every_test_md_declares_parseable_assertions(self):
         empty: list[str] = []
-        for test_md in sorted(REPO_ROOT.glob("*/skills/*/test.md")):
+        for test_md in sorted(PLUGINS_DIR.glob("*/skills/*/test.md")):
             meta = eval_mod.parse_test(test_md)
             if not (meta.get("must_cite") or meta.get("must_appear") or meta.get("must_flag")):
                 empty.append(str(test_md.relative_to(REPO_ROOT)))
@@ -76,7 +77,7 @@ class TestTestFileAssertionsParse(unittest.TestCase):
 
     def test_every_assertion_is_stripped_of_its_quotes(self):
         leftover: list[str] = []
-        for test_md in sorted(REPO_ROOT.glob("*/skills/*/test.md")):
+        for test_md in sorted(PLUGINS_DIR.glob("*/skills/*/test.md")):
             meta = eval_mod.parse_test(test_md)
             for key in ("must_cite", "must_appear", "must_flag"):
                 for value in meta.get(key, []) or []:
@@ -161,7 +162,7 @@ class TestCatalogConsistency(unittest.TestCase):
 
         on_disk = {
             p.name
-            for p in REPO_ROOT.iterdir()
+            for p in PLUGINS_DIR.iterdir()
             if p.is_dir() and (p / ".claude-plugin" / "plugin.json").exists()
         }
         self.assertEqual(set(validate_mod.AREAS), on_disk, "validate.py AREAS drifted from disk")
@@ -178,15 +179,15 @@ class TestCatalogConsistency(unittest.TestCase):
         for domain in build_mod.DOMAINS_ORDER:
             with self.subTest(domain=domain):
                 declared = json.loads(
-                    (REPO_ROOT / domain / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+                    (PLUGINS_DIR / domain / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
                 )["version"]
                 self.assertEqual(build_mod.plugin_version(domain), declared)
 
     def test_all_plugin_versions_agree_with_the_catalog(self):
         catalog = json.loads((REPO_ROOT / "skills.json").read_text(encoding="utf-8"))
         versions = {
-            json.loads((REPO_ROOT / d / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
-            for d in (p.name for p in REPO_ROOT.iterdir()
+            json.loads((PLUGINS_DIR / d / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+            for d in (p.name for p in PLUGINS_DIR.iterdir()
                       if p.is_dir() and (p / ".claude-plugin" / "plugin.json").exists())
         }
         self.assertEqual(len(versions), 1, f"plugin.json versions disagree: {sorted(versions)}")

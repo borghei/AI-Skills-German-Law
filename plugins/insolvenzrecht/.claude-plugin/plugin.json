@@ -1,0 +1,11 @@
+{
+  "name": "insolvenzrecht",
+  "version": "1.0.0",
+  "description": "Insolvenzrecht: Antragspflicht § 15a InsO, Zahlungsunfähigkeit und Überschuldung §§ 17, 19 InsO, Fortbestehensprognose, 13-Wochen-Liquiditätsplan, StaRUG-Restrukturierungsplan.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

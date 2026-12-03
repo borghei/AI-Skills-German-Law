@@ -1,0 +1,11 @@
+{
+  "name": "m-a-transaktionsrecht",
+  "version": "1.0.0",
+  "description": "M&A: Share Deal mit Beurkundung § 15 Abs. 3, 4 GmbHG und Gesellschafterliste § 40 GmbHG, Garantiekatalog § 311 Abs. 1 BGB, Due Diligence, Asset Deal mit § 613a BGB und § 25 HGB.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

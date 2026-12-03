@@ -1,0 +1,11 @@
+{
+  "name": "urheber-medienrecht",
+  "version": "1.0.0",
+  "description": "Urheber- und Medienrecht: Abmahnung § 97a UrhG und dreifache Schadensberechnung, Lizenzverträge und angemessene Vergütung §§ 32, 32a UrhG, Pflichten nach MStV (Impressum § 18, Gegendarstellung).",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

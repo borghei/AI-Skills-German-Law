@@ -1,0 +1,11 @@
+{
+  "name": "mietrecht",
+  "version": "1.0.0",
+  "description": "Mietrecht: Mieterhöhung § 558 BGB, Index- und Staffelmiete, Modernisierung und Heizungstausch §§ 559 ff. BGB, Mietpreisbremse, Kündigung §§ 543, 573 BGB, Betriebs- und Heizkosten, Mietmangel § 536 BGB.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

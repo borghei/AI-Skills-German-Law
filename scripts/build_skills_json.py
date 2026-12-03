@@ -13,9 +13,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 OUT = REPO_ROOT / "skills.json"
 
-# 48 plugin slugs in display order: 23 original + 25 new (grouped per README sections).
+# Plugin slugs in display order (grouped per README sections).
 DOMAINS_ORDER = [
     # German legal practice (general)
     "arbeitsrecht", "datenschutzrecht", "vertragsrecht", "mietrecht", "wohnungseigentumsrecht",
@@ -196,7 +197,7 @@ def plugin_version(domain: str) -> str:
     on. A skill is installed as part of its plugin, so the plugin's version is
     the one that means anything to a user.
     """
-    manifest = REPO_ROOT / domain / ".claude-plugin" / "plugin.json"
+    manifest = PLUGINS_DIR / domain / ".claude-plugin" / "plugin.json"
     try:
         return str(json.loads(manifest.read_text(encoding="utf-8"))["version"])
     except (OSError, ValueError, KeyError):
@@ -206,7 +207,7 @@ def plugin_version(domain: str) -> str:
 def main() -> None:
     plugin_files = []  # collected (plugin, skill_dir)
     for domain in DOMAINS_ORDER:
-        plug = REPO_ROOT / domain
+        plug = PLUGINS_DIR / domain
         if not (plug / "skills").is_dir():
             continue
         for skill_dir in sorted((plug / "skills").iterdir()):
@@ -223,9 +224,9 @@ def main() -> None:
         # Strip stray quotes / newlines
         desc = re.sub(r"\s+", " ", desc).strip()
         path = skill_md.relative_to(REPO_ROOT).as_posix()
-        tools = count_tools(REPO_ROOT / domain)
-        has_references = (REPO_ROOT / domain / "references").is_dir()
-        has_assets = (REPO_ROOT / domain / "assets").is_dir()
+        tools = count_tools(PLUGINS_DIR / domain)
+        has_references = (PLUGINS_DIR / domain / "references").is_dir()
+        has_assets = (PLUGINS_DIR / domain / "assets").is_dir()
         tags = derive_tags(name, desc, domain)
         skills_out.append({
             "name": name,
@@ -254,7 +255,7 @@ def main() -> None:
             f"{len(skills_out)} skills, multi-provider (Claude, Gemini, GPT), "
             "primary-source citations to gesetze-im-internet.de and EUR-Lex."
         ),
-        "version": "0.5.0",
+        "version": "1.0.0",
         "repository": "https://github.com/borghei/AI-Skills-German-Law",
         "website": "https://borghei.github.io/AI-Skills-German-Law",
         "author": "borghei",

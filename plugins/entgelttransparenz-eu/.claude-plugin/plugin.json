@@ -1,0 +1,11 @@
+{
+  "name": "entgelttransparenz-eu",
+  "version": "1.0.0",
+  "description": "Entgelttransparenz nach RL (EU) 2023/970 und EntgTranspG: versäumte Umsetzung zum 07.06.2026, Auskunft Art. 7, Berichtspflicht Art. 9, gemeinsame Entgeltbewertung Art. 10, Beweislast Art. 18.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -5,7 +5,7 @@ This script is the *deterministic* citation check ("Layer A"): it scans
 SKILL.md files (or an arbitrary text file) for legal citations and validates
 them by **format/structure** offline, and — only with ``--online`` — by
 resolving German statute URLs over HTTP. It turns the repo's manual
-``[unverifiziert – prüfen]`` discipline (see references/zitierweise.md) into an
+``[unverifiziert – prüfen]`` discipline (see docs/references/zitierweise.md) into an
 automated check.
 
 It does NOT call any LLM and has NO third-party dependencies — vanilla
@@ -17,7 +17,7 @@ It detects and validates four citation kinds:
     ``§ 626 BGB``, ``Art. 6 DSGVO``, ``Art. 12 GG``. The paragraph/article
     number plus the Gesetz abbreviation are parsed; the abbreviation is looked
     up in a map of common German law abbreviations -> gesetze-im-internet.de
-    URL slug (seeded from references/primary-sources.md). Offline: an unknown
+    URL slug (seeded from docs/references/primary-sources.md). Offline: an unknown
     abbreviation is flagged ("cannot verify"). Online: the consolidated
     ``__<num>.html`` page is resolved and reported as exists (200) / missing
     (404) / network-error.
@@ -65,6 +65,7 @@ from enum import IntEnum
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 
 # Areas are discovered from disk, not hardcoded. This file previously kept its
 # own copy of the list, which had silently drifted 9 areas behind - meaning the
@@ -72,7 +73,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # manifest is an area, so the list cannot go stale again.
 AREAS = sorted(
     p.name
-    for p in REPO_ROOT.iterdir()
+    for p in PLUGINS_DIR.iterdir()
     if p.is_dir() and (p / ".claude-plugin" / "plugin.json").exists()
 )
 
@@ -82,7 +83,7 @@ ECLI_RESOLVER = "https://e-justice.europa.eu/ecli/{ecli}"
 
 # ---------------------------------------------------------------------------
 # Abbreviation -> gesetze-im-internet.de slug.
-# Seeded from references/primary-sources.md and references/zitierweise.md,
+# Seeded from docs/references/primary-sources.md and docs/references/zitierweise.md,
 # extended with the most common German statute abbreviations.
 # ---------------------------------------------------------------------------
 STATUTE_SLUGS: dict[str, str] = {
@@ -102,6 +103,13 @@ STATUTE_SLUGS: dict[str, str] = {
     # Arbeitsrecht
     "KSchG": "kschg",
     "BetrVG": "betrvg",
+    "MitbestG": "mitbestg",
+    "VersAusglG": "versausglg",
+    "FamGKG": "famgkg",
+    "GewSchG": "gewschg",
+    "MinUhV": "minuhv",
+    "IntErbRVG": "interbrvg",
+    "LPartG": "lpartg",
     "AGG": "agg",
     "ArbZG": "arbzg",
     "MiLoG": "milog",
@@ -143,7 +151,7 @@ STATUTE_SLUGS: dict[str, str] = {
     # statute cite as an "unmarked case-law citation", inflating the review
     # count. 49 of it-recht's 56 warnings were exactly this.
     "DDG": "ddg",
-    "TDDDG": "tdddg",
+    "TDDDG": "ttdsg",  # renamed 2024, slug kept by gesetze-im-internet.de
     "BSIG": "bsig_2009",
     "NIS2UmsuCG": "bsig_2009",
     "EnWG": "enwg_2005",
@@ -254,7 +262,7 @@ STATUTE_SLUGS: dict[str, str] = {
     "EStG": "estg",
     "UStG": "ustg_1980",
     "GewStG": "gewstg",
-    "KStG": "kstg",
+    "KStG": "kstg_1977",
     "ErbStG": "erbstg_1974",
     # Gewerblicher Rechtsschutz / Wettbewerb
     "UrhG": "urhg",
@@ -340,6 +348,7 @@ KNOWN_NON_GII: dict[str, str] = {
     "EPÜ": "Europäisches Patentübereinkommen",
     "PCT": "Patent Cooperation Treaty",
     "EuGVVO": "Brüssel-Ia-Verordnung (EU-Recht, via EUR-Lex)",
+    "EuErbVO": "Europäische Erbrechtsverordnung (EU-Recht, via EUR-Lex)",
     "FAO": "Fachanwaltsordnung (Satzungsrecht der BRAK)",
     "BORA": "Berufsordnung für Rechtsanwälte (Satzungsrecht)",
     "BORA-": "Berufsordnung für Rechtsanwälte (Satzungsrecht)",
@@ -866,10 +875,10 @@ def find_skill_dirs(area: str | None, skill: str | None) -> list[Path]:
     if skill:
         # Accept both "arbeitsrecht/skills/<name>" and the shorthand
         # "arbeitsrecht/<name>" (with the implicit "skills/" segment).
-        candidates = [REPO_ROOT / skill]
+        candidates = [PLUGINS_DIR / skill]
         parts = skill.split("/")
         if len(parts) == 2 and parts[1] != "skills":
-            candidates.append(REPO_ROOT / parts[0] / "skills" / parts[1])
+            candidates.append(PLUGINS_DIR / parts[0] / "skills" / parts[1])
         for cand in candidates:
             if cand.is_dir() and (cand / "SKILL.md").exists():
                 return [cand]
@@ -878,7 +887,7 @@ def find_skill_dirs(area: str | None, skill: str | None) -> list[Path]:
     areas = [area] if area else AREAS
     found: list[Path] = []
     for a in areas:
-        skills_dir = REPO_ROOT / a / "skills"
+        skills_dir = PLUGINS_DIR / a / "skills"
         if not skills_dir.is_dir():
             continue
         for p in sorted(skills_dir.iterdir()):

@@ -1,0 +1,11 @@
+{
+  "name": "zwangsvollstreckung",
+  "version": "1.0.0",
+  "description": "Zwangsvollstreckung: Titel, Klausel und Zustellung §§ 704 ff., 750 ZPO, Forderungspfändung §§ 829, 835 ZPO mit P-Konto § 850k, Vermögensauskunft § 802c, Zwangsversteigerung nach ZVG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

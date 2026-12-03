@@ -1,0 +1,11 @@
+{
+  "name": "kritis-resilienz",
+  "version": "1.0.0",
+  "description": "KRITIS-Dachgesetz (RL (EU) 2022/2557): Sektoren und Schwellen §§ 4, 5, Registrierung beim BBK § 8, Risikoanalyse und Resilienzplan §§ 12, 13, Vorfallmeldung binnen 24 h § 18, Leitungspflichten § 20.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "datenschutzrecht",
+  "version": "1.0.0",
+  "description": "Datenschutzrecht nach DSGVO, BDSG und TDDDG: Auskunft, Schadensersatz Art. 82, Datenpanne, DSFA, Verarbeitungsverzeichnis, AVV, Drittlandtransfer, Beschäftigtendaten, Cookies, Aufsichts- und Bußgeldverfahren.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

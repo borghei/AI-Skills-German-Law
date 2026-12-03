@@ -1,0 +1,11 @@
+{
+  "name": "migrationsrecht",
+  "version": "1.0.0",
+  "description": "Migrationsrecht: Aufenthaltstitel nach AufenthG (§ 5, Erwerb, Familiennachzug), Asylverfahren nach AsylG (§§ 3, 4, Abschiebungsverbote § 60 Abs. 5, 7 AufenthG), Dublin-III-VO, Eilrechtsschutz.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

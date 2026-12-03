@@ -1,0 +1,11 @@
+{
+  "name": "verbandsklage-vdug",
+  "version": "1.0.0",
+  "description": "Verbandsklagerecht (VDuG): Abhilfeklage §§ 14–21, Musterfeststellungsklage § 41, Klagebefugnis und Quorum §§ 2, 4, Drittfinanzierung, Anmeldung zum Verbandsklageregister § 46, Umsetzungsverfahren.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

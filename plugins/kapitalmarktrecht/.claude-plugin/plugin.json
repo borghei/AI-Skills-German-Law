@@ -1,0 +1,11 @@
+{
+  "name": "kapitalmarktrecht",
+  "version": "1.0.0",
+  "description": "Kapitalmarktrecht: Marktmissbrauch und Ad-hoc-Publizität (MAR, WpHG), Prospektpflicht und Prospekthaftung (VO (EU) 2017/1129, WpPG), Übernahmerecht mit Pflichtangebot nach WpÜG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

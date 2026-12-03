@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Authoring Skills - AI Skills German Law</title>
-  <meta name="description" content="How to write a new skill that fits the repository conventions.">
+  <meta name="description" content="Frontmatter, sections and citation rules for a new skill.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/authoring/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <meta property="og:title" content="Authoring Skills - AI Skills German Law">
-  <meta property="og:description" content="How to write a new skill that fits the repository conventions.">
+  <meta property="og:description" content="Frontmatter, sections and citation rules for a new skill.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -353,60 +353,37 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Authoring Skills</h1>
-    <p class="page-subtitle">How to write a new skill that fits the repository conventions.</p>
+    <p class="page-subtitle">Frontmatter, sections and citation rules for a new skill.</p>
   </div>
-  <p>This guide explains how to write a new skill that fits the repository conventions.</p>
-<h3>Skill anatomy</h3>
-<p>Each skill lives in <code>&lt;area&gt;/skills/&lt;skill-name&gt;/SKILL.md</code> and follows this structure:</p>
+  <p>The full standard is <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md"><code>docs/AUTHORING.md</code></a>; <code>scripts/validate.py</code> enforces it. This page is the short version.</p>
+<h3>Layout</h3>
+<pre><code>plugins/&lt;area&gt;/
+├── .claude-plugin/plugin.json
+├── agents/        researcher.md, drafter.md, reviewer.md
+└── skills/&lt;skill&gt;/
+    ├── SKILL.md
+    └── test.md    fact pattern + assertions for scripts/eval.py</code></pre>
+<h3>Frontmatter</h3>
 <pre><code>---
-name: skill-name
-description: &quot;Eine prägnante Beschreibung...&quot;
+name: kuendigungs-pruefung
+description: &quot;Prüft eine ordentliche oder fristlose Kündigung auf Wirksamkeit: KSchG, § 102 BetrVG, §§ 622, 626 BGB. Use when eine Kündigung geplant ist oder eine erhaltene Kündigung geprüft werden soll.&quot;
 language: de
 agents:
   researcher: ../../agents/researcher.md
   drafter: ../../agents/drafter.md
   reviewer: ../../agents/reviewer.md
-provider_variants:
-  - claude
-  - gemini
-  - openai
+provider_variants: [claude, gemini, openai]
 test: ./test.md
----
-
-# /area:skill-name
-
-## Zweck
-...
-
-## Eingaben
-...
-
-## Sub-Agent-Architektur
-...
-
-## Ablauf
-...
-
-## Quellen und Zitierweise
-...
-
-## Ausgabeformat
-...
-
-## Risiken / typische Fehler
-...</code></pre>
-<h3>Required sections</h3>
-<ol><li><strong>Zweck</strong> — what the skill does and when to use it.</li><li><strong>Eingaben</strong> — what data the user must provide.</li><li><strong>Sub-Agent-Architektur</strong> — how researcher / drafter / reviewer collaborate.</li><li><strong>Ablauf</strong> — the step-by-step process.</li><li><strong>Quellen und Zitierweise</strong> — statutes, commentary, case-law (citations linked).</li><li><strong>Ausgabeformat</strong> — the deliverable shape (letter, memo, table, etc.).</li><li><strong>Risiken / typische Fehler</strong> — known pitfalls.</li></ol>
-<h3>Citation discipline</h3>
-<ul><li>Statutes: link to <code>gesetze-im-internet.de</code>.</li><li>EU law: link to <code>EUR-Lex</code>.</li><li>Case-law citations are one of three states:</li></ul>
-<p>  - <strong>(no marker, with URL)</strong> — verified against an official source.   - <strong><code>[unverifiziert – prüfen]</code></strong> — model knowledge, not externally checked. The user must verify.   - <strong><code>[generiert]</code></strong> — forbidden in client-facing output.</p>
-<p>See <a href="../../reference/"><code>references/zitierweise.md</code></a> for the binding citation conventions.</p>
-<h3>Methodology</h3>
-<ul><li>Default to <strong>Gutachtenstil</strong> for memos and reasoned client letters.</li><li><strong>Urteilsstil</strong> for briefs (Schriftsätze) and short internal notes.</li><li><strong>Anspruchsgrundlagenprüfung</strong> in canonical order: Vertrag → c.i.c. → GoA → dinglich → Delikt → Bereicherung.</li></ul>
-<h3>Test file</h3>
-<p>Every skill ships with a <code>test.md</code> that captures at least one full input/output trace. The test file is referenced from the frontmatter (<code>test: ./test.md</code>).</p>
+---</code></pre>
+<p><code>name</code> equals the folder name. <code>description</code> has at most 300 characters: what the skill delivers with the norms that identify it, then "Use when" and the trigger in the user's words. Claude decides from this line alone whether to load the skill.</p>
+<h3>Sections, in order</h3>
+<ol><li><code>## Zweck</code>: two to four sentences on what the skill catches.</li><li><code>## Zuerst klären</code>: the two to four facts that change the result, each with its reason. Missing and decisive: ask. Otherwise assume a reasonable default and say so.</li><li><code>## Ablauf</code>: the substantive check.</li><li><code>## Ausgabeformat</code>: the exact shape of the deliverable.</li><li><code>## Risiken / typische Fehler</code></li><li><code>## Quellen</code></li></ol>
+<p>There is no sub-agent section. The agents describe themselves.</p>
+<h3>Citations</h3>
+<ul><li>Statutes link to <code>gesetze-im-internet.de</code>, EU law to <code>EUR-Lex</code>.</li><li>Case law without a checked source carries <code>[unverifiziert – prüfen]</code>.</li><li><code>[generiert]</code> (invented) citations never appear in client-facing output.</li></ul>
+<p>Binding rules: <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/CONVENTIONS.md"><code>docs/CONVENTIONS.md</code></a> and <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/references/zitierweise.md"><code>docs/references/zitierweise.md</code></a>.</p>
 <h3>Submit</h3>
-<p>Open a PR against <code>main</code>. The CI pipeline will run the smoke tests and check the frontmatter schema.</p>
+<p>Run <code>python3 scripts/validate.py</code> and <code>python3 scripts/eval.py --skill &lt;area&gt;/skills/&lt;skill&gt;</code>, then open a PR against <code>main</code>.</p>
 </article>
 </main>
 <footer class="footer">

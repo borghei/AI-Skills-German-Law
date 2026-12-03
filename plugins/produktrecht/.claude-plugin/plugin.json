@@ -1,0 +1,11 @@
+{
+  "name": "produktrecht",
+  "version": "1.0.0",
+  "description": "Produktrecht: Haftung nach ProdHaftG und § 823 BGB (Produzentenhaftung), Produktsicherheit nach GPSR (VO (EU) 2023/988) mit sektoralem Recht, Rückruf und Marktüberwachung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

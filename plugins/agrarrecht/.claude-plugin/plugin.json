@@ -1,0 +1,11 @@
+{
+  "name": "agrarrecht",
+  "version": "1.0.0",
+  "description": "Agrarrecht: GAP-Förderantrag 2023–2027 (VO (EU) 2021/2115, GAP-DZG, Konditionalität), Grundstücksverkehr (GrdstVG-Genehmigung, RSG-Vorkaufsrecht, LPachtVG) und LwAnpG-Vermögensauseinandersetzung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

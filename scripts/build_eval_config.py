@@ -43,6 +43,7 @@ from pathlib import Path
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PLUGINS_DIR = REPO_ROOT / "plugins"
 
 # Reuse skill discovery from eval.py (avoid drift). We parse the test.md
 # frontmatter here with PyYAML rather than eval.py's parse_test, because the
@@ -114,7 +115,7 @@ def _rel_from_evals(skill_dir: Path, out_path: Path) -> str:
 def build_config(skills: list[Path], provider: str, judge: str, out_path: Path) -> dict:
     tests = []
     for skill_dir in skills:
-        rel = skill_dir.relative_to(REPO_ROOT).as_posix()
+        rel = skill_dir.relative_to(PLUGINS_DIR).as_posix()
         test = parse_test(skill_dir / "test.md")
         fact = (test.get("fact_pattern") or "").strip()
         if not fact:

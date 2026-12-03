@@ -1,0 +1,11 @@
+{
+  "name": "schiedsverfahren-adr",
+  "version": "1.0.0",
+  "description": "Schiedsverfahren und ADR: Schiedsvereinbarung § 1031 ZPO, Bildung des Schiedsgerichts und Verfahren §§ 1034–1058 ZPO, Aufhebung § 1059 ZPO, Vollstreckbarerklärung §§ 1060, 1061 ZPO mit New Yorker Übereinkommen.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

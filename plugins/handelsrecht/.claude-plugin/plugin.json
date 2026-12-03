@@ -1,0 +1,11 @@
+{
+  "name": "handelsrecht",
+  "version": "1.0.0",
+  "description": "Handelsrecht: Kaufmannseigenschaft und Handelsregister §§ 1–15 HGB, Handelsvertreter §§ 84 ff. HGB mit Ausgleichsanspruch § 89b, Handelskauf mit Untersuchungs- und Rügepflicht §§ 377, 378 HGB.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

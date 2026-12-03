@@ -1,0 +1,11 @@
+{
+  "name": "dsa-dma",
+  "version": "1.0.0",
+  "description": "DSA (VO (EU) 2022/2065) und DMA (VO (EU) 2022/1925): Notice and Action Art. 16, Begründung Art. 17, Beschwerde und Streitbeilegung Art. 20, 21 DSA, Gatekeeper-Pflichten Art. 5–7 DMA.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

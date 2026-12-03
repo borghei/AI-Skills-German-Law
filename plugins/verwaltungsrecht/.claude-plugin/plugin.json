@@ -1,0 +1,11 @@
+{
+  "name": "verwaltungsrecht",
+  "version": "1.0.0",
+  "description": "Verwaltungsrecht: Widerspruch §§ 68 ff. VwGO, Anfechtungs-, Verpflichtungs- und Fortsetzungsfeststellungsklage, Eilrechtsschutz §§ 80, 123 VwGO, Normenkontrolle § 47 VwGO, Rücknahme und Widerruf §§ 48, 49 VwVfG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

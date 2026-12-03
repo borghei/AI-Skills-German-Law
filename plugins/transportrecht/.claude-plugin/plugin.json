@@ -1,0 +1,11 @@
+{
+  "name": "transportrecht",
+  "version": "1.0.0",
+  "description": "Transportrecht: Frachtführerhaftung §§ 407 ff. HGB (§§ 425, 431, 435 HGB), CMR im grenzüberschreitenden Straßenverkehr, Speditionsvertrag §§ 453 ff. HGB, ADSp 2017.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

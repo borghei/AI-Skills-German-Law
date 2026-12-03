@@ -1,0 +1,11 @@
+{
+  "name": "gewerberecht",
+  "version": "1.0.0",
+  "description": "Gewerbe- und Handwerksrecht: Gewerbeuntersagung § 35 GewO, erlaubnispflichtige Gewerbe §§ 34a–34i GewO mit MaBV, Gewerbeanzeige § 14, Reisegewerbe §§ 55 ff., Handwerksrolle und Meisterpflicht nach HwO.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

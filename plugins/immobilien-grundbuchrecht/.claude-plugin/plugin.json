@@ -1,0 +1,11 @@
+{
+  "name": "immobilien-grundbuchrecht",
+  "version": "1.0.0",
+  "description": "Immobilien- und Grundbuchrecht: Grundstückskauf § 311b BGB, Auflassung und Vormerkung §§ 925, 883 BGB, Grundbuchverfahren nach GBO (§§ 13, 19, 29, 47 Abs. 2 GBO), Grundschuld §§ 1191 ff. BGB, Teilungserklärung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

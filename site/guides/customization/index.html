@@ -355,15 +355,15 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
     <h1 class="page-title">Customization</h1>
     <p class="page-subtitle">Fork, override, and extend skills for your Kanzlei or compliance team.</p>
   </div>
-  <p>Every skill in this repo is a starting point. Customise it for your Kanzlei, your in-house style, or your Mandat.</p>
-<h3>What to customise</h3>
-<ul><li><strong>Style</strong>: replace the default <code>Sie</code>-form with <code>Du</code>-form if your culture allows it.</li><li><strong>Templates</strong>: every <code>Ausgabeformat</code> block (output template) can be swapped for your firm's letterhead and structure.</li><li><strong>Citation density</strong>: increase or decrease the number of Kommentar references depending on whether the output is for a partner, client, or court.</li><li><strong>Risikoschwellen</strong>: tighten or loosen the risk-flagging language in <code>Risiken / typische Fehler</code>.</li></ul>
-<h3>How to customise without losing updates</h3>
-<p>Fork the repo. Keep a <code>local/</code> overlay folder that mirrors the upstream area path but contains only your overrides. Your <code>SKILL.md</code> at <code>local/arbeitsrecht/skills/abmahnung/SKILL.md</code> shadows the upstream one when you load via <code>local/</code>-first.</p>
-<h3>Add your own statutes / Kommentare</h3>
-<p>Append to <code>references/kommentare.md</code> and <code>references/zitierweise.md</code> in your fork. Cite normally from your SKILL.md.</p>
-<h3>Provider variants</h3>
-<p>The frontmatter <code>provider_variants:</code> controls which providers a skill is exposed to. If you only use Gemini, drop <code>claude</code> and <code>openai</code>. This does not change the SKILL body; it only changes which adapter layers generate provider-specific manifests.</p>
+  <p>Every skill is a starting point. Adapt it to your Kanzlei, your house style or your Mandat.</p>
+<h3>What to change</h3>
+<ul><li><strong>Form of address</strong>: <code>Sie</code> by default; switch to <code>Du</code> if your culture allows it.</li><li><strong>Templates</strong>: replace any <code>Ausgabeformat</code> block with your letterhead and structure.</li><li><strong>Citation density</strong>: more Kommentar references for a court, fewer for a client letter.</li><li><strong>Risk thresholds</strong>: tighten or loosen <code>Risiken / typische Fehler</code>.</li></ul>
+<h3>Keep your changes when upstream updates</h3>
+<p>Fork the repo and keep your edits on a branch you rebase on <code>main</code>. In Claude Code, a skill in your project's <code>.claude/skills/&lt;name&gt;/</code> is loaded alongside the plugin, so a local copy with a different <code>name</code> can carry your house version.</p>
+<h3>Your own sources</h3>
+<p>Add Kommentare and citation rules to <code>docs/references/zitierweise.md</code> in your fork (<a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/references/zitierweise.md">current version</a>).</p>
+<h3>Providers</h3>
+<p><code>provider_variants:</code> in the frontmatter controls which adapters <code>scripts/route_provider.py</code> renders. It does not change the skill text.</p>
 </article>
 </main>
 <footer class="footer">

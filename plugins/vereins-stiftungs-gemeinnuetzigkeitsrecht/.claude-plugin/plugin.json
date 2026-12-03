@@ -1,0 +1,11 @@
+{
+  "name": "vereins-stiftungs-gemeinnuetzigkeitsrecht",
+  "version": "1.0.0",
+  "description": "Vereins-, Stiftungs- und Gemeinnützigkeitsrecht: Verein §§ 21 ff. BGB, Stiftungsrecht §§ 80–88 BGB nach der Reform 2023, Gemeinnützigkeit §§ 51–68 AO, Spendenrecht und Haftung § 10b EStG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "arbeitsrecht",
+  "version": "1.0.0",
+  "description": "Arbeitsrecht: Kündigung und Kündigungsschutzklage (KSchG, § 102 BetrVG, §§ 622, 626 BGB), Aufhebungsvertrag, Abmahnung, Befristung, Betriebsübergang § 613a BGB, Arbeitszeit, Urlaub, Mutterschutz, Mindestlohn, Statusfeststellung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

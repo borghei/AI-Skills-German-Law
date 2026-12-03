@@ -1,0 +1,11 @@
+{
+  "name": "hinweisgeberschutz",
+  "version": "1.0.0",
+  "description": "Hinweisgeberschutz (HinSchG): interne Meldestelle §§ 12–18 und Bearbeitung von Meldungen, Vertraulichkeit § 8, externe Meldung und Offenlegung §§ 7, 32, Repressalienschutz § 36 mit Beweislastumkehr.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

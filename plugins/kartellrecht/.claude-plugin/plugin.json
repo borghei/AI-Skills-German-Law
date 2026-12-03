@@ -1,0 +1,11 @@
+{
+  "name": "kartellrecht",
+  "version": "1.0.0",
+  "description": "Kartellrecht: Kartellverbot § 1 GWB / Art. 101 AEUV, Marktbeherrschung §§ 18 ff. und § 19a GWB, Fusionskontrolle §§ 35 ff. GWB mit Vollzugsverbot und FKVO 139/2004.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "wohnungseigentumsrecht",
+  "version": "1.0.0",
+  "description": "Wohnungseigentumsrecht (WEG): Beschlussanfechtung und Beschlussersetzung §§ 44, 45 WEG, Eigentümerversammlung §§ 23–25, Verwalter §§ 26, 26a, Jahresabrechnung § 28, Hausgeld, bauliche Veränderung § 20 WEG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "barrierefreiheit-bfsg",
+  "version": "1.0.0",
+  "description": "Barrierefreiheit: BFSG und BFSGV (RL (EU) 2019/882, anwendbar seit 28.06.2025) für Produkte und Dienstleistungen, Kleinstunternehmensausnahme, Konformität und CE, Marktüberwachung; BGG und BITV 2.0 für öffentliche Stellen.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

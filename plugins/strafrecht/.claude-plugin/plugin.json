@@ -1,0 +1,11 @@
+{
+  "name": "strafrecht",
+  "version": "1.0.0",
+  "description": "Strafverteidigung: Strafbefehl §§ 407 ff. StPO, Akteneinsicht § 147 StPO, Vernehmung und Beweisverwertungsverbote, Durchsuchung, Untersuchungshaft, Einstellung §§ 153 ff. StPO, Berufung, Revision, Wiederaufnahme.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

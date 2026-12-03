@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skills schreiben - AI Skills German Law</title>
-  <meta name="description" content="Wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.">
+  <meta name="description" content="Frontmatter, Abschnitte und Zitierregeln für einen neuen Skill.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/authoring/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/authoring/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/guides/authoring/">
   <meta property="og:title" content="Skills schreiben - AI Skills German Law">
-  <meta property="og:description" content="Wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.">
+  <meta property="og:description" content="Frontmatter, Abschnitte und Zitierregeln für einen neuen Skill.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/de/guides/authoring/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -353,60 +353,37 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Skills schreiben</h1>
-    <p class="page-subtitle">Wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.</p>
+    <p class="page-subtitle">Frontmatter, Abschnitte und Zitierregeln für einen neuen Skill.</p>
   </div>
-  <p>Diese Anleitung erklärt, wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.</p>
-<h3>Aufbau eines Skills</h3>
-<p>Jeder Skill liegt unter <code>&lt;rechtsgebiet&gt;/skills/&lt;skill-name&gt;/SKILL.md</code> und folgt diesem Aufbau:</p>
+  <p>Der vollständige Standard steht in <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md"><code>docs/AUTHORING.md</code></a>; <code>scripts/validate.py</code> setzt ihn durch. Diese Seite ist die Kurzfassung.</p>
+<h3>Aufbau</h3>
+<pre><code>plugins/&lt;rechtsgebiet&gt;/
+├── .claude-plugin/plugin.json
+├── agents/        researcher.md, drafter.md, reviewer.md
+└── skills/&lt;skill&gt;/
+    ├── SKILL.md
+    └── test.md    Sachverhalt + Prüfpunkte für scripts/eval.py</code></pre>
+<h3>Frontmatter</h3>
 <pre><code>---
-name: skill-name
-description: &quot;Eine prägnante Beschreibung...&quot;
+name: kuendigungs-pruefung
+description: &quot;Prüft eine ordentliche oder fristlose Kündigung auf Wirksamkeit: KSchG, § 102 BetrVG, §§ 622, 626 BGB. Use when eine Kündigung geplant ist oder eine erhaltene Kündigung geprüft werden soll.&quot;
 language: de
 agents:
   researcher: ../../agents/researcher.md
   drafter: ../../agents/drafter.md
   reviewer: ../../agents/reviewer.md
-provider_variants:
-  - claude
-  - gemini
-  - openai
+provider_variants: [claude, gemini, openai]
 test: ./test.md
----
-
-# /rechtsgebiet:skill-name
-
-## Zweck
-...
-
-## Eingaben
-...
-
-## Sub-Agent-Architektur
-...
-
-## Ablauf
-...
-
-## Quellen und Zitierweise
-...
-
-## Ausgabeformat
-...
-
-## Risiken / typische Fehler
-...</code></pre>
-<h3>Pflichtabschnitte</h3>
-<ol><li><strong>Zweck</strong> — was der Skill leistet und wann er einzusetzen ist.</li><li><strong>Eingaben</strong> — welche Angaben die Nutzerin bzw. der Nutzer liefern muss.</li><li><strong>Sub-Agent-Architektur</strong> — wie Researcher, Drafter und Reviewer zusammenwirken.</li><li><strong>Ablauf</strong> — das schrittweise Vorgehen.</li><li><strong>Quellen und Zitierweise</strong> — Normen, Kommentarliteratur, Rechtsprechung (Fundstellen verlinkt).</li><li><strong>Ausgabeformat</strong> — die Form des Arbeitsergebnisses (Schreiben, Vermerk, Tabelle usw.).</li><li><strong>Risiken / typische Fehler</strong> — bekannte Fallstricke.</li></ol>
-<h3>Zitierdisziplin</h3>
-<ul><li>Normen: Verlinkung auf <code>gesetze-im-internet.de</code>.</li><li>Unionsrecht: Verlinkung auf <code>EUR-Lex</code>.</li><li>Rechtsprechungsnachweise haben genau einen von drei Zuständen:</li></ul>
-<p>  - <strong>(ohne Kennzeichnung, mit URL)</strong> — gegen eine amtliche Quelle geprüft.   - <strong><code>[unverifiziert – prüfen]</code></strong> — Modellwissen, nicht extern geprüft. Die Prüfung obliegt Ihnen.   - <strong><code>[generiert]</code></strong> — in mandatsbezogenen Ausgaben unzulässig.</p>
-<p>Die verbindlichen Zitierkonventionen finden Sie in <a href="../../reference/"><code>references/zitierweise.md</code></a>.</p>
-<h3>Methodik</h3>
-<ul><li>Für Vermerke und begründete Mandantenschreiben grundsätzlich <strong>Gutachtenstil</strong>.</li><li><strong>Urteilsstil</strong> für Schriftsätze und kurze interne Notizen.</li><li><strong>Anspruchsgrundlagenprüfung</strong> in der klassischen Reihenfolge: Vertrag → c.i.c. → GoA → dinglich → Delikt → Bereicherung.</li></ul>
-<h3>Testdatei</h3>
-<p>Zu jedem Skill gehört eine <code>test.md</code> mit mindestens einem vollständigen Durchlauf aus Eingabe und Ausgabe. Die Testdatei wird im Frontmatter referenziert (<code>test: ./test.md</code>).</p>
+---</code></pre>
+<p><code>name</code> entspricht dem Ordnernamen. <code>description</code> hat höchstens 300 Zeichen: was der Skill liefert, mit den Normen, die ihn kennzeichnen, dann "Use when" und der Auslöser in den Worten der Nutzerin oder des Nutzers. Claude entscheidet allein anhand dieser Zeile, ob der Skill geladen wird.</p>
+<h3>Abschnitte, in dieser Reihenfolge</h3>
+<ol><li><code>## Zweck</code>: zwei bis vier Sätze dazu, was der Skill abfängt.</li><li><code>## Zuerst klären</code>: die zwei bis vier Angaben, die das Ergebnis ändern, jeweils mit Grund. Fehlt eine und ist sie entscheidend: nachfragen. Sonst einen vertretbaren Standard annehmen und nennen.</li><li><code>## Ablauf</code>: die inhaltliche Prüfung.</li><li><code>## Ausgabeformat</code>: die genaue Form des Arbeitsergebnisses.</li><li><code>## Risiken / typische Fehler</code></li><li><code>## Quellen</code></li></ol>
+<p>Einen Abschnitt zur Sub-Agent-Architektur gibt es nicht mehr. Die Agenten beschreiben sich selbst.</p>
+<h3>Zitate</h3>
+<ul><li>Normen verlinkt auf <code>gesetze-im-internet.de</code>, Unionsrecht auf <code>EUR-Lex</code>.</li><li>Rechtsprechung ohne geprüfte Quelle trägt <code>[unverifiziert – prüfen]</code>.</li><li><code>[generiert]</code> (erfundene) Fundstellen erscheinen nie in mandatsbezogenen Ausgaben.</li></ul>
+<p>Verbindlich: <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/CONVENTIONS.md"><code>docs/CONVENTIONS.md</code></a> und <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/references/zitierweise.md"><code>docs/references/zitierweise.md</code></a>.</p>
 <h3>Einreichen</h3>
-<p>Öffnen Sie einen Pull Request gegen <code>main</code>. Die CI-Pipeline führt die Smoke-Tests aus und prüft das Frontmatter-Schema.</p>
+<p><code>python3 scripts/validate.py</code> und <code>python3 scripts/eval.py --skill &lt;rechtsgebiet&gt;/skills/&lt;skill&gt;</code> ausführen, dann einen Pull Request gegen <code>main</code> öffnen.</p>
 </article>
 </main>
 <footer class="footer">

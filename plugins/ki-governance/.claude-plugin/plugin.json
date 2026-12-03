@@ -1,0 +1,11 @@
+{
+  "name": "ki-governance",
+  "version": "1.0.0",
+  "description": "KI-Governance: Organisation des KI-Einsatzes, Risikoassessment, Monitoring und KI-Richtlinie nach ISO/IEC 42001 und 23894 sowie NIST AI RMF; Lieferanten mit AVV Art. 28 DSGVO und § 43e BRAO.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

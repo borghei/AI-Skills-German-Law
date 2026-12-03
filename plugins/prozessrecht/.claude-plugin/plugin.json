@@ -1,0 +1,11 @@
+{
+  "name": "prozessrecht",
+  "version": "1.0.0",
+  "description": "Zivilprozessrecht: Klageschrift §§ 253 ff. ZPO, Beweislast, Mahnverfahren, Versäumnisurteil, Berufung §§ 511 ff. ZPO, Arrest und einstweilige Verfügung, selbständiges Beweisverfahren, PKH, Vollstreckungsabwehrklage § 767 ZPO.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

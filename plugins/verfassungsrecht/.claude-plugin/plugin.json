@@ -1,0 +1,11 @@
+{
+  "name": "verfassungsrecht",
+  "version": "1.0.0",
+  "description": "Verfassungsrecht: Verfassungsbeschwerde §§ 90 ff. BVerfGG, Grundrechtsprüfung mit Verhältnismäßigkeit, Organstreit, Bund-Länder-Streit und Normenkontrolle nach Art. 93 GG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

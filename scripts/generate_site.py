@@ -119,38 +119,32 @@ STRINGS = {
         "search_placeholder_all": "Search {n} skills...",
         "search_placeholder_area": "Search {area} skills...",
         "german_content_note": (
-            "Skill texts are written in German. That is intentional: these are drafting "
-            "instructions for German legal practice, and the deliverables (Abmahnung, "
-            "Schriftsatz, Memo) must be in German. The site around them is available in "
-            "English and German."
+            "Skill texts are in German on purpose: the deliverables (Abmahnung, Schriftsatz, "
+            "Vermerk) have to be."
         ),
         # -- landing ---------------------------------------------------------
         "landing_title": "{brand}: AI skills for German legal practice and EU compliance",
         "landing_description": (
-            "{areas} areas, {total} skills, multi-provider (Claude, Gemini, GPT). "
-            "Primary-source citations linked to gesetze-im-internet.de and EUR-Lex. "
-            "Built for Kanzleien, in-house counsel, and EU compliance teams."
+            "{areas} areas, {total} skills for Kanzleien, in-house counsel and compliance teams. "
+            "Statutes linked to gesetze-im-internet.de and EUR-Lex, unchecked case law marked. "
+            "Claude Code plugins; also usable in Claude.ai, ChatGPT and Gemini."
         ),
         "hero_title": "AI skills for German legal practice and EU compliance.",
         "hero_subtitle": (
-            "Draft a BAG-konforme Abmahnung. Object to a tax assessment and request "
-            "Aussetzung der Vollziehung. Check a Mietpreisbremse claim. Build a KI-VO "
-            "compliance plan. Tested, sourced, multi-provider. Paste into any AI chat or "
-            "install via Claude Code, Gemini, or GPT."
+            "Kündigung, Mieterhöhung, Einspruch, AVV, KI-VO. Each skill asks what decides "
+            "the case, cites the statute, and marks every case citation it could not check. "
+            "Install in Claude Code or paste into any AI chat."
         ),
         "stat_areas": "Areas",
         "stat_skills": "Skills",
-        "stat_providers": "Providers",
-        "stat_frameworks": "Compliance Frameworks",
+        "stat_agents": "Subagents",
         "btn_browse_skills": "Browse skills",
         "btn_getting_started": "Getting started",
         "disclaimer": (
-            "<strong>This project is built with the assistance of AI tools.</strong> "
-            "AI-generated content may contain errors. <strong>This is not legal advice.</strong> "
-            "Any output is a draft for review by a licensed Rechtsanwalt or Syndikusrechtsanwalt "
-            "under &sect; 43a BRAO and &sect; 2 BORA. Verify case-law citations in Beck-Online, "
-            "juris, or openjur.net before client- or court-facing use. The author accepts no "
-            "liability. <strong>Use at your own risk.</strong>"
+            "<strong>Not legal advice.</strong> Every output is a draft for review by a licensed "
+            "Rechtsanwalt (&sect; 43a BRAO). Send Mandatsdaten only through a &sect; 203 "
+            "StGB-compliant gateway, and verify case citations in Beck-Online, juris or openjur "
+            "before use. Skill content may contain errors; the author accepts no liability."
         ),
         "featured_areas": "Featured Areas",
         "featured_areas_note": (
@@ -178,25 +172,25 @@ STRINGS = {
         "p404_other_tree": "Deutsche Fassung",
         # -- getting started -------------------------------------------------
         "gs_title": "Getting Started",
-        "gs_subtitle": "Install AI Skills German Law and run your first skill in under a minute.",
+        "gs_subtitle": "Install an area and run your first skill.",
         # -- installation ----------------------------------------------------
         "install_title": "Installation",
-        "install_subtitle": "Add AI Skills German Law to Claude Code, clone the repo, or copy individual skills.",
+        "install_subtitle": "Claude Code marketplace, a clone of the repo, or one area copied into your project.",
         # -- platforms -------------------------------------------------------
         "platforms_title": "Platforms",
-        "platforms_subtitle": "Provider-specific setup for Claude Code, Claude.ai, Gemini, ChatGPT, Cursor, and other AI assistants.",
+        "platforms_subtitle": "Claude Code, Claude.ai, Gemini, ChatGPT and other assistants.",
         # -- quick start -----------------------------------------------------
         "qs_title": "Quick Start",
-        "qs_subtitle": "Run your first German-law skill in 60 seconds.",
+        "qs_subtitle": "From question to cited draft with one skill.",
         # -- guides ----------------------------------------------------------
         "authoring_title": "Authoring Skills",
-        "authoring_subtitle": "How to write a new skill that fits the repository conventions.",
+        "authoring_subtitle": "Frontmatter, sections and citation rules for a new skill.",
         "bundles_title": "Bundles",
         "bundles_subtitle": "Group related skills into workflows that span multiple areas.",
         "custom_title": "Customization",
         "custom_subtitle": "Fork, override, and extend skills for your Kanzlei or compliance team.",
         "orch_title": "Orchestration",
-        "orch_subtitle": "How researcher, drafter, and reviewer agents work together inside every skill.",
+        "orch_subtitle": "The researcher, drafter and reviewer subagents each area ships, and when Claude uses them.",
         # -- reference -------------------------------------------------------
         "ref_title": "Reference",
         "ref_subtitle": "Binding documentation that every skill in the repository follows.",
@@ -212,10 +206,11 @@ STRINGS = {
         "llms_author": "Author",
         "llms_h_what": "## What This Is",
         "llms_what": (
-            "A library of provider-neutral skills (Claude, Gemini, OpenAI) for German legal practice. "
-            "Each skill ships with a researcher / drafter / reviewer sub-agent architecture, linked "
-            "statute citations, and case-law marked verified or [unverifiziert -- prüfen]. Outputs are "
-            "drafts for review by a licensed Rechtsanwalt under § 43a BRAO and § 2 BORA."
+            "Skills for German legal practice, one Claude Code plugin per area of law; also usable "
+            "in Gemini and ChatGPT. Each skill asks first for the facts that change the result. Each "
+            "area ships researcher, drafter and reviewer subagents. Statutes are linked; case law "
+            "not checked against a source is marked [unverifiziert -- prüfen]. Outputs are drafts "
+            "for review by a licensed Rechtsanwalt under § 43a BRAO."
         ),
         "llms_h_how": "## How to Use",
         "llms_h_areas": "## Areas",
@@ -255,39 +250,33 @@ STRINGS = {
         "search_placeholder_all": "{n} Skills durchsuchen ...",
         "search_placeholder_area": "Skills in {area} durchsuchen ...",
         "german_content_note": (
-            "Die Skill-Texte sind durchgehend deutsch. Das ist beabsichtigt: Es handelt sich um "
-            "Arbeitsanweisungen für die deutsche Rechtspraxis, und die Arbeitsergebnisse "
-            "(Abmahnung, Schriftsatz, Vermerk) müssen deutsch sein. Die Benutzeroberfläche steht "
-            "auf Deutsch und Englisch zur Verfügung."
+            "Die Skill-Texte sind bewusst deutsch: Die Arbeitsergebnisse (Abmahnung, Schriftsatz, "
+            "Vermerk) müssen es auch sein."
         ),
         # -- landing ---------------------------------------------------------
         "landing_title": "{brand}: KI-Skills für die deutsche Rechtspraxis und EU-Compliance",
         "landing_description": (
-            "{areas} Rechtsgebiete, {total} Skills, anbieterübergreifend (Claude, Gemini, GPT). "
-            "Normzitate verlinkt auf gesetze-im-internet.de und EUR-Lex. "
-            "Für Kanzleien, Rechtsabteilungen und EU-Compliance-Teams."
+            "{areas} Rechtsgebiete, {total} Skills für Kanzleien, Rechtsabteilungen und Compliance-Teams. "
+            "Normen verlinkt auf gesetze-im-internet.de und EUR-Lex, ungeprüfte Rechtsprechung gekennzeichnet. "
+            "Claude-Code-Plugins; auch in Claude.ai, ChatGPT und Gemini nutzbar."
         ),
         "hero_title": "KI-Skills für die deutsche Rechtspraxis und EU-Compliance.",
         "hero_subtitle": (
-            "BAG-konforme Abmahnung entwerfen. Einspruch gegen den Steuerbescheid mit Antrag auf "
-            "Aussetzung der Vollziehung einlegen. Mietpreisbremse prüfen. KI-VO-Compliance-Plan aufsetzen. Getestet, mit Quellen belegt, anbieterübergreifend. "
-            "In jeden KI-Chat einfügen oder über Claude Code, Gemini oder GPT installieren."
+            "Kündigung, Mieterhöhung, Einspruch, AVV, KI-VO. Jeder Skill fragt, was den Fall "
+            "entscheidet, belegt die Norm und kennzeichnet jede Fundstelle, die er nicht prüfen "
+            "konnte. In Claude Code installieren oder in jeden KI-Chat einfügen."
         ),
         "stat_areas": "Rechtsgebiete",
         "stat_skills": "Skills",
-        "stat_providers": "Anbieter",
-        "stat_frameworks": "Compliance-Rahmenwerke",
+        "stat_agents": "Subagenten",
         "btn_browse_skills": "Skills durchsuchen",
         "btn_getting_started": "Erste Schritte",
         "disclaimer": (
-            "<strong>Dieses Projekt wurde unter Einsatz von KI-Werkzeugen erstellt.</strong> "
-            "KI-generierte Inhalte können Fehler enthalten. "
-            "<strong>Dies ist keine Rechtsberatung.</strong> "
-            "Jede Ausgabe ist ein Entwurf zur Prüfung durch eine zugelassene Rechtsanwältin oder "
-            "einen zugelassenen Rechtsanwalt bzw. Syndikusrechtsanwalt nach &sect; 43a BRAO und "
-            "&sect; 2 BORA. Prüfen Sie Rechtsprechungsnachweise vor jeder mandats- oder "
-            "gerichtsbezogenen Verwendung in Beck-Online, juris oder openjur.net. Der Autor "
-            "übernimmt keine Haftung. <strong>Nutzung auf eigenes Risiko.</strong>"
+            "<strong>Keine Rechtsberatung.</strong> Jede Ausgabe ist ein Entwurf zur Prüfung durch "
+            "eine zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt (&sect; 43a BRAO). "
+            "Mandatsdaten nur über ein &sect; 203 StGB-konformes Gateway verarbeiten und "
+            "Rechtsprechungsnachweise vor der Verwendung in Beck-Online, juris oder openjur prüfen. "
+            "Die Skills können Fehler enthalten; der Autor übernimmt keine Haftung."
         ),
         "featured_areas": "Ausgewählte Rechtsgebiete",
         "featured_areas_note": (
@@ -315,25 +304,25 @@ STRINGS = {
         "p404_other_tree": "English version",
         # -- getting started -------------------------------------------------
         "gs_title": "Erste Schritte",
-        "gs_subtitle": "AI Skills German Law installieren und den ersten Skill in unter einer Minute ausführen.",
+        "gs_subtitle": "Ein Rechtsgebiet installieren und den ersten Skill ausführen.",
         # -- installation ----------------------------------------------------
         "install_title": "Installation",
-        "install_subtitle": "AI Skills German Law in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.",
+        "install_subtitle": "Claude-Code-Marketplace, ein Klon des Repositorys oder ein Rechtsgebiet als Kopie im eigenen Projekt.",
         # -- platforms -------------------------------------------------------
         "platforms_title": "Plattformen",
-        "platforms_subtitle": "Einrichtung je Anbieter: Claude Code, Claude.ai, Gemini, ChatGPT, Cursor und weitere KI-Assistenten.",
+        "platforms_subtitle": "Claude Code, Claude.ai, Gemini, ChatGPT und weitere Assistenten.",
         # -- quick start -----------------------------------------------------
         "qs_title": "Schnelleinstieg",
-        "qs_subtitle": "Den ersten Skill zum deutschen Recht in 60 Sekunden ausführen.",
+        "qs_subtitle": "Mit einem Skill von der Frage zum belegten Entwurf.",
         # -- guides ----------------------------------------------------------
         "authoring_title": "Skills schreiben",
-        "authoring_subtitle": "Wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.",
+        "authoring_subtitle": "Frontmatter, Abschnitte und Zitierregeln für einen neuen Skill.",
         "bundles_title": "Bundles",
         "bundles_subtitle": "Zusammengehörige Skills zu Arbeitsabläufen über mehrere Rechtsgebiete hinweg bündeln.",
         "custom_title": "Anpassung",
         "custom_subtitle": "Skills forken, überschreiben und an Ihre Kanzlei oder Ihr Compliance-Team anpassen.",
         "orch_title": "Orchestrierung",
-        "orch_subtitle": "Wie Researcher-, Drafter- und Reviewer-Agenten in jedem Skill zusammenwirken.",
+        "orch_subtitle": "Die Subagenten Researcher, Drafter und Reviewer jedes Rechtsgebiets und wann Claude sie einsetzt.",
         # -- reference -------------------------------------------------------
         "ref_title": "Referenz",
         "ref_subtitle": "Verbindliche Dokumentation, der jeder Skill des Repositorys folgt.",
@@ -349,12 +338,12 @@ STRINGS = {
         "llms_author": "Autor",
         "llms_h_what": "## Worum es geht",
         "llms_what": (
-            "Eine Bibliothek anbieterneutraler Skills (Claude, Gemini, OpenAI) für die deutsche "
-            "Rechtspraxis. Jeder Skill bringt eine Sub-Agent-Architektur aus Researcher, Drafter und "
-            "Reviewer mit, verlinkte Normzitate sowie Rechtsprechungsnachweise, die als geprüft oder "
-            "als [unverifiziert -- prüfen] gekennzeichnet sind. Ausgaben sind Entwürfe zur Prüfung "
-            "durch eine zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt nach "
-            "§ 43a BRAO und § 2 BORA."
+            "Skills für die deutsche Rechtspraxis, ein Claude-Code-Plugin je Rechtsgebiet; auch in "
+            "Gemini und ChatGPT nutzbar. Jeder Skill fragt zuerst nach den Angaben, die das Ergebnis "
+            "ändern. Jedes Rechtsgebiet bringt die Subagenten Researcher, Drafter und Reviewer mit. "
+            "Normen sind verlinkt; nicht an der Quelle geprüfte Rechtsprechung ist als "
+            "[unverifiziert -- prüfen] gekennzeichnet. Ausgaben sind Entwürfe zur Prüfung durch eine "
+            "zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt nach § 43a BRAO."
         ),
         "llms_h_how": "## Verwendung",
         "llms_h_areas": "## Rechtsgebiete",
@@ -419,6 +408,11 @@ SVG_ICONS = {
 # Data loading
 # ---------------------------------------------------------------------------
 
+def count_agents():
+    """Number of subagent files shipped under plugins/*/agents/ (live, never hardcoded)."""
+    return len(list((REPO_ROOT / "plugins").glob("*/agents/*.md")))
+
+
 def load_catalog():
     """Load skills.json catalog."""
     with open(SKILLS_JSON, "r", encoding="utf-8") as f:
@@ -462,6 +456,7 @@ DOMAIN_META = {}
 GERMAN_TO_ENGLISH_HEADING = {
     # H2-level section names in SKILL.md
     "zweck": "Purpose",
+    "zuerst klären": "Clarify first",
     "eingaben": "Inputs",
     "sub-agent-architektur": "Sub-Agent Architecture",
     "ablauf": "Process",
@@ -1556,8 +1551,7 @@ def gen_landing(catalog, all_skills_by_domain, lang="en"):
   <div class="stat-row">
     <span class="stat"><strong>{domain_count}</strong> {escape(T(lang, "stat_areas"))}</span>
     <span class="stat"><strong>{total}</strong> {escape(T(lang, "stat_skills"))}</span>
-    <span class="stat"><strong>3</strong> {escape(T(lang, "stat_providers"))}</span>
-    <span class="stat"><strong>8</strong> {escape(T(lang, "stat_frameworks"))}</span>
+    <span class="stat"><strong>{count_agents()}</strong> {escape(T(lang, "stat_agents"))}</span>
   </div>
   <div class="hero-actions">
     <a href="{b}/SKILLS/" class="btn btn-primary">{escape(T(lang, "btn_browse_skills"))}</a>
@@ -1593,355 +1587,261 @@ def gen_landing(catalog, all_skills_by_domain, lang="en"):
 
 STRINGS["en"].update({
     "gs_body": """
-This guide walks you through installing AI Skills German Law and running your first skill.
+Pick how you work:
 
-The skills work with three providers: **Claude** (Claude Code, claude.ai), **Gemini** (Gems, Gemini CLI), and **OpenAI** (Custom GPTs, ChatGPT). Skill outputs are in German; this site is available in English and German.
-
-## Choose your path
-
-- **[Installation](installation/)** — Add the marketplace to Claude Code, copy skills into your project, or use them directly from GitHub.
-- **[Quick Start](quick-start/)** — Run your first skill in under 60 seconds.
-- **[Platforms](platforms/)** — Provider-specific setup for Claude Code, Gemini CLI, ChatGPT Custom GPTs, Cursor, and other AI assistants.
+- **[Installation](installation/)**: add the Claude Code marketplace, or clone the repo.
+- **[Quick Start](quick-start/)**: one skill, from question to cited draft.
+- **[Platforms](platforms/)**: Claude.ai, ChatGPT, Gemini and other assistants.
 
 ## What you get
 
-- {total} skills across {areas} areas of German law and EU compliance.
-- Statute citations linked to `gesetze-im-internet.de` and `EUR-Lex`.
-- Case-law citations labelled `[unverifiziert – prüfen]` until externally checked. `[generiert]` (hallucinated) citations are forbidden.
-- Provider-neutral skill format — a single `SKILL.md` runs in Claude, Gemini, and GPT with adapters.
-- Verification log (`VERIFICATION_STATUS.md`) tracking which case-law citations have been confirmed.
+- {total} skills in {areas} areas. Each area is a Claude Code plugin with its own researcher, drafter and reviewer subagents.
+- Every skill first asks for the two or three facts that change the result (`Zuerst klären`), then works.
+- Statutes linked to `gesetze-im-internet.de` and `EUR-Lex`.
+- Case law the model could not confirm is marked `[unverifiziert – prüfen]`; invented citations are forbidden.
 
-## Important — read first
+## Read first
 
-This is not legal advice. Every skill output is a draft for review by a licensed Rechtsanwalt or Syndikusrechtsanwalt under § 43a BRAO and § 2 BORA. Always verify case-law citations in Beck-Online, juris, or openjur.net before client-facing or court-facing use.
+Not legal advice. Every output is a draft for review by a licensed Rechtsanwalt (§ 43a BRAO). Send Mandatsdaten only through a § 203 StGB-compliant gateway, and verify case citations in Beck-Online, juris or openjur before you use them.
 """,
     "install_body": f"""
-There are three ways to use AI Skills German Law: add it as a Claude Code plugin marketplace, clone the repo, or copy individual skills.
-
-## Option 1 — Claude Code (recommended)
+## Claude Code (recommended)
 
 ```bash
-# Add the marketplace
 /plugin marketplace add borghei/AI-Skills-German-Law
-
-# Install an area
-/plugin install arbeitsrecht
-/plugin install datenschutzrecht
-/plugin install kartellrecht
-
-# Use a skill
-/arbeitsrecht:kuendigungs-pruefung
+/plugin install arbeitsrecht@ai-skills-german-law
+/plugin install mietrecht@ai-skills-german-law
 ```
 
-## Option 2 — Clone the repository
+Install the areas you work in, not all of them: Claude keeps every installed skill's description in context. Area names are the folder names under [`plugins/`]({GITHUB_URL}/tree/main/plugins). Then ask in plain language, or call a skill directly: `/arbeitsrecht:kuendigungs-pruefung`.
+
+## Clone the repository
 
 ```bash
 git clone {GITHUB_URL}.git
 cd AI-Skills-German-Law
-
-# Browse a skill
-cat arbeitsrecht/skills/abmahnung/SKILL.md
+cat plugins/arbeitsrecht/skills/abmahnung/SKILL.md
 ```
 
-## Option 3 — Copy a single skill
-
-Pick the area folder you need and copy it into your project.
+## Copy one area into a project
 
 ```bash
-# Example: drop the datenschutzrecht skills into your project
-git clone {GITHUB_URL}.git
-cp -r AI-Skills-German-Law/datenschutzrecht your-project/
+mkdir -p your-project/.claude/skills your-project/.claude/agents
+cp -r AI-Skills-German-Law/plugins/datenschutzrecht/skills/* your-project/.claude/skills/
+cp AI-Skills-German-Law/plugins/datenschutzrecht/agents/*.md your-project/.claude/agents/
 ```
 
-## Verify
+## Before real Mandate
 
-After install, check `VERIFICATION_STATUS.md` to see which plugins have completed an external case-law verification pass.
-
-```bash
-cat VERIFICATION_STATUS.md
-```
+Check the area in [`docs/VERIFICATION_STATUS.md`]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md): most areas have not had an external case-law pass yet.
 """,
     "platforms_body": """
-Every skill is provider-neutral. The same `SKILL.md` runs on Claude, Gemini, and GPT — the only difference is how you load it.
+The same `SKILL.md` runs everywhere. Only the way you load it differs.
 
 ## Claude Code
 
-The fastest setup. Install once, run with a slash command.
-
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht
-/arbeitsrecht:abmahnung
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
+
+Skills load on their own when a question fits. The area's subagents (`arbeitsrecht-researcher`, `-drafter`, `-reviewer`) are installed with it.
 
 ## Claude.ai (Projects)
 
-Create a Project, paste the `SKILL.md` body into Project Knowledge, then prompt as normal.
+1. Projects → New project, named after the skill (e.g. `Abmahnung`).
+2. Paste everything below the `SKILL.md` frontmatter into the project instructions.
+3. Describe the case in a new chat.
 
-1. Open `claude.ai` → Projects → New project.
-2. Name it after the skill (e.g. `Abmahnung`).
-3. In Project Knowledge, add the `SKILL.md` content as text.
-4. Set Custom Instructions to: *"You are an expert in the {Domain} domain. Use the project knowledge as your expertise. Output in German."*
+## Gemini (Gems) and ChatGPT (Custom GPTs)
 
-## Gemini (Gems)
-
-Create a Gem in `gemini.google.com`, paste the `SKILL.md` body into the system prompt.
-
-## Gemini CLI
+Render a ready instruction block from a clone of the repo:
 
 ```bash
-# Reference the SKILL.md in your Gemini settings:
-.gemini/skills/abmahnung/SKILL.md
+python3 scripts/route_provider.py --provider gemini --skill arbeitsrecht/skills/abmahnung
+python3 scripts/route_provider.py --provider openai --skill arbeitsrecht/skills/abmahnung
 ```
 
-## ChatGPT (Custom GPTs)
+This writes `plugins/arbeitsrecht/skills/abmahnung/providers/gemini.md` (or `openai.md`). Paste the block between the `BEGIN` and `END` markers into a new Gem or into the Instructions field of a GPT.
 
-1. `chatgpt.com` → Explore GPTs → Create.
-2. Name the GPT after the skill.
-3. Paste the `SKILL.md` body into the Instructions field.
-4. Test with the sample prompt at the bottom of the `SKILL.md`.
+## Cursor, Cline, Aider and others
 
-## Cursor / Cline / Aider
+Reference the `SKILL.md` from your rules file, or paste its body into the system prompt.
 
-Reference the `SKILL.md` from your `.cursorrules` (or equivalent) or paste its content into the system prompt.
-
-## Notes
-
-- Skill outputs are in German regardless of provider — that is intentional.
-- Each `SKILL.md` carries provider variants in the frontmatter under `provider_variants:`.
+Outputs are in German on every platform. That is intentional.
 """,
     "qs_body": """
-Run your first skill in under 60 seconds.
-
-## 1. Pick a skill
-
-Browse the [skill catalog](../../SKILLS/) and pick one. For this walk-through we use `arbeitsrecht:abmahnung`.
-
-## 2. Install the marketplace
+## 1. Install
 
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
 
-## 3. Run the skill
+## 2. Ask
 
-```
-/arbeitsrecht:abmahnung
-```
+Describe the case in plain language, e.g. *"Ein Mitarbeiter kam dreimal zu spät. Ich will abmahnen."* Claude loads `abmahnung` on its own; `/arbeitsrecht:abmahnung` calls it directly.
 
-The skill will ask for:
+## 3. Answer what decides the result
 
-- konkretes Verhalten (Datum, Ort, Zeugen)
-- Art der Pflichtverletzung
-- frühere Abmahnungen
-- Position des AN
+The skill first asks only for what changes the outcome:
 
-## 4. Review the output
+- the concrete conduct, with date, place and witnesses
+- the kind and weight of the breach
+- earlier Abmahnungen for the same conduct
 
-Every skill output is a draft. Review the German text, verify any case-law citations marked `[unverifiziert – prüfen]` in Beck-Online or juris, then adapt to your Mandat.
+If you want a result straight away, say so: you get it, with its assumptions stated up front.
 
-## 5. Iterate
+## 4. Check the draft
 
-If the draft is not quite right, give the skill more context in a follow-up turn. Skills are conversational — they keep memory of the file state and earlier decisions.
+The output is a draft. Verify every citation marked `[unverifiziert – prüfen]` in Beck-Online or juris, then adapt it to your Mandat. Ask for changes in the same conversation.
 
-## Next steps
-
-- See [Platforms](../platforms/) for setup outside Claude Code.
-- See [Authoring](../../guides/authoring/) to write your own skill.
-- See [Reference](../../reference/) for the conventions every skill follows.
+Next: [Platforms](../platforms/) for other assistants, [Authoring](../../guides/authoring/) to write a skill.
 """,
-    "authoring_body": """
-This guide explains how to write a new skill that fits the repository conventions.
+    "authoring_body": f"""
+The full standard is [`docs/AUTHORING.md`]({GITHUB_URL}/blob/main/docs/AUTHORING.md); `scripts/validate.py` enforces it. This page is the short version.
 
-## Skill anatomy
-
-Each skill lives in `<area>/skills/<skill-name>/SKILL.md` and follows this structure:
+## Layout
 
 ```
+plugins/<area>/
+├── .claude-plugin/plugin.json
+├── agents/        researcher.md, drafter.md, reviewer.md
+└── skills/<skill>/
+    ├── SKILL.md
+    └── test.md    fact pattern + assertions for scripts/eval.py
+```
+
+## Frontmatter
+
+```yaml
 ---
-name: skill-name
-description: "Eine prägnante Beschreibung..."
+name: kuendigungs-pruefung
+description: "Prüft eine ordentliche oder fristlose Kündigung auf Wirksamkeit: KSchG, § 102 BetrVG, §§ 622, 626 BGB. Use when eine Kündigung geplant ist oder eine erhaltene Kündigung geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
   drafter: ../../agents/drafter.md
   reviewer: ../../agents/reviewer.md
-provider_variants:
-  - claude
-  - gemini
-  - openai
+provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
-
-# /area:skill-name
-
-## Zweck
-...
-
-## Eingaben
-...
-
-## Sub-Agent-Architektur
-...
-
-## Ablauf
-...
-
-## Quellen und Zitierweise
-...
-
-## Ausgabeformat
-...
-
-## Risiken / typische Fehler
-...
 ```
 
-## Required sections
+`name` equals the folder name. `description` has at most 300 characters: what the skill delivers with the norms that identify it, then "Use when" and the trigger in the user's words. Claude decides from this line alone whether to load the skill.
 
-1. **Zweck** — what the skill does and when to use it.
-2. **Eingaben** — what data the user must provide.
-3. **Sub-Agent-Architektur** — how researcher / drafter / reviewer collaborate.
-4. **Ablauf** — the step-by-step process.
-5. **Quellen und Zitierweise** — statutes, commentary, case-law (citations linked).
-6. **Ausgabeformat** — the deliverable shape (letter, memo, table, etc.).
-7. **Risiken / typische Fehler** — known pitfalls.
+## Sections, in order
 
-## Citation discipline
+1. `## Zweck`: two to four sentences on what the skill catches.
+2. `## Zuerst klären`: the two to four facts that change the result, each with its reason. Missing and decisive: ask. Otherwise assume a reasonable default and say so.
+3. `## Ablauf`: the substantive check.
+4. `## Ausgabeformat`: the exact shape of the deliverable.
+5. `## Risiken / typische Fehler`
+6. `## Quellen`
 
-- Statutes: link to `gesetze-im-internet.de`.
-- EU law: link to `EUR-Lex`.
-- Case-law citations are one of three states:
-  - **(no marker, with URL)** — verified against an official source.
-  - **`[unverifiziert – prüfen]`** — model knowledge, not externally checked. The user must verify.
-  - **`[generiert]`** — forbidden in client-facing output.
+There is no sub-agent section. The agents describe themselves.
 
-See [`references/zitierweise.md`](../../reference/) for the binding citation conventions.
+## Citations
 
-## Methodology
+- Statutes link to `gesetze-im-internet.de`, EU law to `EUR-Lex`.
+- Case law without a checked source carries `[unverifiziert – prüfen]`.
+- `[generiert]` (invented) citations never appear in client-facing output.
 
-- Default to **Gutachtenstil** for memos and reasoned client letters.
-- **Urteilsstil** for briefs (Schriftsätze) and short internal notes.
-- **Anspruchsgrundlagenprüfung** in canonical order: Vertrag → c.i.c. → GoA → dinglich → Delikt → Bereicherung.
-
-## Test file
-
-Every skill ships with a `test.md` that captures at least one full input/output trace. The test file is referenced from the frontmatter (`test: ./test.md`).
+Binding rules: [`docs/CONVENTIONS.md`]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md) and [`docs/references/zitierweise.md`]({GITHUB_URL}/blob/main/docs/references/zitierweise.md).
 
 ## Submit
 
-Open a PR against `main`. The CI pipeline will run the smoke tests and check the frontmatter schema.
+Run `python3 scripts/validate.py` and `python3 scripts/eval.py --skill <area>/skills/<skill>`, then open a PR against `main`.
 """,
     "bundles_body": """
-Bundles group skills that are routinely used together. They are not a separate concept in the file tree — each plugin (area) is itself a bundle.
+Each area is one plugin and installs all its skills and its three subagents. Some matters cross areas; install the combination you need.
 
-## Per-area bundles
+## Common combinations
 
-Each area folder (e.g. `arbeitsrecht/`, `kartellrecht/`, `datenschutzrecht/`) is a self-contained bundle of skills, shared agents, and tests. Installing the area installs every skill in it.
-
-## Cross-area bundles
-
-Some scenarios cross areas. Common combinations:
-
-- **M&A diligence**: `gesellschaftsrecht`, `kartellrecht`, `aussenwirtschaft-zoll-sanktionen`, `arbeitsrecht` (Sozialauswahl).
+- **M&A diligence**: `m-a-transaktionsrecht`, `gesellschaftsrecht`, `kartellrecht`, `arbeitsrecht`.
 - **AI product launch**: `ki-vo-compliance`, `datenschutzrecht`, `dsa-dma`, `produktrecht`.
 - **Compliance baseline**: `geldwaesche-aml-kyc`, `hinweisgeberschutz`, `lieferkettengesetz`, `csrd`.
 - **Tech contract review**: `it-recht`, `datenschutzrecht`, `urheber-medienrecht`, `vertragsrecht`.
 - **Workplace incident**: `arbeitsrecht`, `datenschutzrecht`, `strafrecht`.
 
-## Compose bundles in Claude Code
-
-Install multiple plugins at once:
+## Install a combination in Claude Code
 
 ```bash
-/plugin install gesellschaftsrecht
-/plugin install kartellrecht
-/plugin install aussenwirtschaft-zoll-sanktionen
-/plugin install arbeitsrecht
+/plugin install m-a-transaktionsrecht@ai-skills-german-law
+/plugin install gesellschaftsrecht@ai-skills-german-law
+/plugin install kartellrecht@ai-skills-german-law
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
 
-The skills then orchestrate together through the shared researcher/drafter/reviewer agents.
+For fixed multi-skill sequences (e.g. a full Kündigung workflow), see `python3 scripts/orchestrate.py --list-chains`.
 """,
-    "custom_body": """
-Every skill in this repo is a starting point. Customise it for your Kanzlei, your in-house style, or your Mandat.
+    "custom_body": f"""
+Every skill is a starting point. Adapt it to your Kanzlei, your house style or your Mandat.
 
-## What to customise
+## What to change
 
-- **Style**: replace the default `Sie`-form with `Du`-form if your culture allows it.
-- **Templates**: every `Ausgabeformat` block (output template) can be swapped for your firm's letterhead and structure.
-- **Citation density**: increase or decrease the number of Kommentar references depending on whether the output is for a partner, client, or court.
-- **Risikoschwellen**: tighten or loosen the risk-flagging language in `Risiken / typische Fehler`.
+- **Form of address**: `Sie` by default; switch to `Du` if your culture allows it.
+- **Templates**: replace any `Ausgabeformat` block with your letterhead and structure.
+- **Citation density**: more Kommentar references for a court, fewer for a client letter.
+- **Risk thresholds**: tighten or loosen `Risiken / typische Fehler`.
 
-## How to customise without losing updates
+## Keep your changes when upstream updates
 
-Fork the repo. Keep a `local/` overlay folder that mirrors the upstream area path but contains only your overrides. Your `SKILL.md` at `local/arbeitsrecht/skills/abmahnung/SKILL.md` shadows the upstream one when you load via `local/`-first.
+Fork the repo and keep your edits on a branch you rebase on `main`. In Claude Code, a skill in your project's `.claude/skills/<name>/` is loaded alongside the plugin, so a local copy with a different `name` can carry your house version.
 
-## Add your own statutes / Kommentare
+## Your own sources
 
-Append to `references/kommentare.md` and `references/zitierweise.md` in your fork. Cite normally from your SKILL.md.
+Add Kommentare and citation rules to `docs/references/zitierweise.md` in your fork ([current version]({GITHUB_URL}/blob/main/docs/references/zitierweise.md)).
 
-## Provider variants
+## Providers
 
-The frontmatter `provider_variants:` controls which providers a skill is exposed to. If you only use Gemini, drop `claude` and `openai`. This does not change the SKILL body; it only changes which adapter layers generate provider-specific manifests.
+`provider_variants:` in the frontmatter controls which adapters `scripts/route_provider.py` renders. It does not change the skill text.
 """,
     "orch_body": """
-Skills in this repository follow a three-role sub-agent architecture: **researcher**, **drafter**, **reviewer**.
+Each area ships three Claude Code subagents in `plugins/<area>/agents/`: a **researcher**, a **drafter** and a **reviewer**. They are ordinary subagent files with `name`, `description` and `tools` in the frontmatter, e.g. `arbeitsrecht-researcher`.
 
-## The three agents
+## Who does what
 
-- **Researcher** (`agents/researcher.md`) — finds statutes, Kommentar passages, and case-law. Output is a citation pack with links.
-- **Drafter** (`agents/drafter.md`) — writes the client deliverable (letter, memo, motion, output template).
-- **Reviewer** (`agents/reviewer.md`) — checks for Bestimmtheit, Verhältnismäßigkeit, missing citations, and risk flags.
+- **The skill drafts in the main conversation.** For most questions that is all that runs: the skill asks what decides the result, checks, and answers.
+- **Researcher** (`Read, Grep, Glob, WebFetch, WebSearch`): finds and checks statutes, case law and Kommentar passages in a clean context, so source hunting does not flood the conversation. It returns a citation pack with every source classified.
+- **Drafter** (`Read, Grep, Glob, Write`): writes a long deliverable (Schriftsatz, Gutachten, contract) from the facts and the citation pack.
+- **Reviewer** (`Read, Grep, Glob, WebFetch`): checks a draft it did not write: deadlines, Formerfordernisse, citation markers, Berufsrecht. Because it is not anchored on the draft's reasoning, it catches what the author misses.
 
-## How orchestration works
+## How Claude picks an agent
 
-Each `SKILL.md` declares the three agents in its frontmatter:
+Claude reads each agent's `description` and starts one when the task fits, for example *"Use proactively before drafting a Kündigung … when sources must be checked."* You can also ask for one by name: *"Lass den arbeitsrecht-reviewer über den Entwurf gehen."*
 
-```yaml
-agents:
-  researcher: ../../agents/researcher.md
-  drafter: ../../agents/drafter.md
-  reviewer: ../../agents/reviewer.md
-```
+Agents never start other agents, and they run on your model.
 
-The skill body then describes which agent does what under `## Sub-Agent-Architektur`. At runtime:
+## Other providers
 
-1. The skill is loaded.
-2. The provider runs `researcher` first against the user input.
-3. The `drafter` consumes the research pack and produces the deliverable.
-4. The `reviewer` evaluates the deliverable, surfaces flags, and the final output is the deliverable + reviewer notes.
+Gemini and ChatGPT have no subagents. There the skill runs on its own; you can paste the reviewer's text into a second chat for an independent check.
 
-## Why this matters
+## Customise
 
-- **Citations are produced before the deliverable**, so the drafter cannot hallucinate Fundstellen.
-- **The reviewer is the last word** — it sees both the input and the deliverable and can refuse to ship.
-- **Errors are localized** — if a citation is wrong, you fix it in the researcher; if tone is wrong, you fix the drafter.
-
-## Customising the agents
-
-Edit `agents/researcher.md`, `agents/drafter.md`, `agents/reviewer.md` in your fork. The change applies to every skill that imports them.
+Edit `plugins/<area>/agents/*.md` in your fork. The format is in [`docs/AUTHORING.md`](https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md).
 """,
     "ref_body": f"""
 The reference section points to the binding documentation that every skill in this repository follows.
 
 ## Source documents
 
-- **[README.md]({GITHUB_URL}/blob/main/README.md)** — project overview, install, and architecture.
-- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/CONVENTIONS.md)** — provider-neutral conventions every skill must follow (language, methodology, citation discipline).
-- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/VERIFICATION_STATUS.md)** — current snapshot of which plugins have completed an external case-law verification pass.
+- **[README.md]({GITHUB_URL}/blob/main/README.md)** — project overview and install.
+- **[AUTHORING.md]({GITHUB_URL}/blob/main/docs/AUTHORING.md)** — the authoring standard for skills and agents, enforced by `scripts/validate.py`.
+- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md)** — provider-neutral conventions every skill must follow (language, methodology, citation discipline).
+- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md)** — current snapshot of which plugins have completed an external case-law verification pass.
 - **[CHANGELOG.md]({GITHUB_URL}/blob/main/CHANGELOG.md)** — notable changes per release.
-- **[QUICKSTART.md]({GITHUB_URL}/blob/main/QUICKSTART.md)** — 60-second walkthrough.
+- **[QUICKSTART.md]({GITHUB_URL}/blob/main/docs/QUICKSTART.md)** — install and first run.
 - **[CONTRIBUTING.md]({GITHUB_URL}/blob/main/CONTRIBUTING.md)** — how to add or fix a skill.
 
 ## Tooling and automation
 
 Deterministic helpers that run without a model, plus the eval and verification harness:
 
-- **[references/rechner.md]({GITHUB_URL}/blob/main/references/rechner.md)** — deterministic legal calculators: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG and GKG fees, and Feiertage for all 16 Bundesländer.
+- **[references/rechner.md]({GITHUB_URL}/blob/main/docs/references/rechner.md)** — deterministic legal calculators: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG and GKG fees, and Feiertage for all 16 Bundesländer.
 - **[scripts/verify_citations.py]({GITHUB_URL}/blob/main/scripts/verify_citations.py)** — resolves `§`-anchors, ECLI and CELEX citations against gesetze-im-internet.de; offline-informational, `--strict` to gate.
 - **[evals/]({GITHUB_URL}/blob/main/evals/README.md)** — behavioural, LLM-graded eval harness (promptfoo) generated from the per-skill `test.md` files.
-- **[references/mcp-template.json]({GITHUB_URL}/blob/main/references/mcp-template.json)** — live legal-data wiring via the NeuRIS (rechtsinformationen.bund.de) MCP server.
+- **[references/mcp-template.json]({GITHUB_URL}/blob/main/docs/references/mcp-template.json)** — live legal-data wiring via the NeuRIS (rechtsinformationen.bund.de) MCP server.
 
 ## Repository conventions (summary)
 
@@ -1968,355 +1868,261 @@ This is not legal advice. Skill output is a draft for review by a licensed Recht
 
 STRINGS["de"].update({
     "gs_body": """
-Diese Anleitung führt Sie durch die Installation von AI Skills German Law und die Ausführung Ihres ersten Skills.
+Wählen Sie Ihren Einstieg:
 
-Die Skills laufen bei drei Anbietern: **Claude** (Claude Code, claude.ai), **Gemini** (Gems, Gemini CLI) und **OpenAI** (Custom GPTs, ChatGPT). Die Skill-Ausgaben sind deutsch; diese Website steht auf Deutsch und Englisch zur Verfügung.
-
-## Wählen Sie Ihren Einstieg
-
-- **[Installation](installation/)** — Marketplace in Claude Code einbinden, Skills in Ihr Projekt kopieren oder direkt von GitHub nutzen.
-- **[Schnelleinstieg](quick-start/)** — Den ersten Skill in unter 60 Sekunden ausführen.
-- **[Plattformen](platforms/)** — Einrichtung je Anbieter: Claude Code, Gemini CLI, ChatGPT Custom GPTs, Cursor und weitere KI-Assistenten.
+- **[Installation](installation/)**: Marketplace in Claude Code einbinden oder das Repository klonen.
+- **[Schnelleinstieg](quick-start/)**: ein Skill, von der Frage bis zum belegten Entwurf.
+- **[Plattformen](platforms/)**: Claude.ai, ChatGPT, Gemini und weitere Assistenten.
 
 ## Was Sie erhalten
 
-- {total} Skills in {areas} Rechtsgebieten des deutschen Rechts und der EU-Compliance.
+- {total} Skills in {areas} Rechtsgebieten. Jedes Rechtsgebiet ist ein Claude-Code-Plugin mit eigenen Subagenten für Recherche, Entwurf und Prüfung.
+- Jeder Skill fragt zuerst nach den zwei oder drei Angaben, die das Ergebnis ändern (`Zuerst klären`), und arbeitet dann.
 - Normzitate verlinkt auf `gesetze-im-internet.de` und `EUR-Lex`.
-- Rechtsprechungsnachweise sind mit `[unverifiziert – prüfen]` gekennzeichnet, solange sie nicht extern geprüft wurden. `[generiert]` (halluzinierte) Fundstellen sind unzulässig.
-- Anbieterneutrales Skill-Format — eine einzige `SKILL.md` läuft über Adapter in Claude, Gemini und GPT.
-- Prüfprotokoll (`VERIFICATION_STATUS.md`) mit dem Stand der bestätigten Rechtsprechungsnachweise.
+- Rechtsprechung, die das Modell nicht bestätigen konnte, ist mit `[unverifiziert – prüfen]` gekennzeichnet; erfundene Fundstellen sind unzulässig.
 
-## Wichtig — bitte zuerst lesen
+## Bitte zuerst lesen
 
-Dies ist keine Rechtsberatung. Jede Skill-Ausgabe ist ein Entwurf zur Prüfung durch eine zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt bzw. Syndikusrechtsanwalt nach § 43a BRAO und § 2 BORA. Prüfen Sie Rechtsprechungsnachweise stets in Beck-Online, juris oder openjur.net, bevor Sie sie gegenüber Mandantschaft oder Gericht verwenden.
+Keine Rechtsberatung. Jede Ausgabe ist ein Entwurf zur Prüfung durch eine zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt (§ 43a BRAO). Mandatsdaten nur über ein § 203 StGB-konformes Gateway verarbeiten und Rechtsprechungsnachweise vor der Verwendung in Beck-Online, juris oder openjur prüfen.
 """,
     "install_body": f"""
-Es gibt drei Wege, AI Skills German Law zu nutzen: als Plugin-Marketplace in Claude Code einbinden, das Repository klonen oder einzelne Skills kopieren.
-
-## Variante 1 — Claude Code (empfohlen)
+## Claude Code (empfohlen)
 
 ```bash
-# Marketplace hinzufügen
 /plugin marketplace add borghei/AI-Skills-German-Law
-
-# Ein Rechtsgebiet installieren
-/plugin install arbeitsrecht
-/plugin install datenschutzrecht
-/plugin install kartellrecht
-
-# Einen Skill ausführen
-/arbeitsrecht:kuendigungs-pruefung
+/plugin install arbeitsrecht@ai-skills-german-law
+/plugin install mietrecht@ai-skills-german-law
 ```
 
-## Variante 2 — Repository klonen
+Installieren Sie die Rechtsgebiete, in denen Sie arbeiten, nicht alle: Claude hält die Beschreibung jedes installierten Skills im Kontext. Die Namen entsprechen den Ordnern unter [`plugins/`]({GITHUB_URL}/tree/main/plugins). Danach fragen Sie einfach, oder Sie rufen einen Skill direkt auf: `/arbeitsrecht:kuendigungs-pruefung`.
+
+## Repository klonen
 
 ```bash
 git clone {GITHUB_URL}.git
 cd AI-Skills-German-Law
-
-# Einen Skill ansehen
-cat arbeitsrecht/skills/abmahnung/SKILL.md
+cat plugins/arbeitsrecht/skills/abmahnung/SKILL.md
 ```
 
-## Variante 3 — Einzelnen Skill kopieren
-
-Wählen Sie den Ordner des gewünschten Rechtsgebiets und kopieren Sie ihn in Ihr Projekt.
+## Ein Rechtsgebiet in ein Projekt kopieren
 
 ```bash
-# Beispiel: die Skills zum Datenschutzrecht in Ihr Projekt übernehmen
-git clone {GITHUB_URL}.git
-cp -r AI-Skills-German-Law/datenschutzrecht your-project/
+mkdir -p ihr-projekt/.claude/skills ihr-projekt/.claude/agents
+cp -r AI-Skills-German-Law/plugins/datenschutzrecht/skills/* ihr-projekt/.claude/skills/
+cp AI-Skills-German-Law/plugins/datenschutzrecht/agents/*.md ihr-projekt/.claude/agents/
 ```
 
-## Prüfen
+## Vor dem ersten echten Mandat
 
-Sehen Sie nach der Installation in `VERIFICATION_STATUS.md` nach, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.
-
-```bash
-cat VERIFICATION_STATUS.md
-```
+Prüfen Sie das Rechtsgebiet in [`docs/VERIFICATION_STATUS.md`]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md): Für die meisten Rechtsgebiete steht eine externe Prüfung der Rechtsprechungsnachweise noch aus.
 """,
     "platforms_body": """
-Jeder Skill ist anbieterneutral. Dieselbe `SKILL.md` läuft in Claude, Gemini und GPT — unterschiedlich ist nur, wie Sie sie laden.
+Dieselbe `SKILL.md` läuft überall. Unterschiedlich ist nur, wie Sie sie laden.
 
 ## Claude Code
 
-Die schnellste Einrichtung. Einmal installieren, per Slash-Befehl ausführen.
-
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht
-/arbeitsrecht:abmahnung
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
+
+Skills laden sich selbst, wenn eine Frage passt. Die Subagenten des Rechtsgebiets (`arbeitsrecht-researcher`, `-drafter`, `-reviewer`) werden mit installiert.
 
 ## Claude.ai (Projects)
 
-Legen Sie ein Projekt an, fügen Sie den Inhalt der `SKILL.md` in die Projektwissensbasis ein und arbeiten Sie dann wie gewohnt.
+1. Projects → Neues Projekt, benannt nach dem Skill (z. B. `Abmahnung`).
+2. Alles unterhalb des Frontmatters der `SKILL.md` in die Projektanweisungen einfügen.
+3. Den Fall in einem neuen Chat schildern.
 
-1. `claude.ai` öffnen → Projects → Neues Projekt.
-2. Benennen Sie es nach dem Skill (z. B. `Abmahnung`).
-3. Fügen Sie den Inhalt der `SKILL.md` als Text in die Projektwissensbasis ein.
-4. Setzen Sie als Custom Instructions: *"Du bist Expertin bzw. Experte für das Rechtsgebiet {Domain}. Nutze das Projektwissen als Fachgrundlage. Antworte auf Deutsch."*
+## Gemini (Gems) und ChatGPT (Custom GPTs)
 
-## Gemini (Gems)
-
-Legen Sie unter `gemini.google.com` ein Gem an und fügen Sie den Inhalt der `SKILL.md` in den System-Prompt ein.
-
-## Gemini CLI
+Aus einem Klon des Repositorys einen fertigen Anweisungsblock erzeugen:
 
 ```bash
-# Die SKILL.md in den Gemini-Einstellungen referenzieren:
-.gemini/skills/abmahnung/SKILL.md
+python3 scripts/route_provider.py --provider gemini --skill arbeitsrecht/skills/abmahnung
+python3 scripts/route_provider.py --provider openai --skill arbeitsrecht/skills/abmahnung
 ```
 
-## ChatGPT (Custom GPTs)
+Das schreibt `plugins/arbeitsrecht/skills/abmahnung/providers/gemini.md` (bzw. `openai.md`). Den Block zwischen den Markierungen `BEGIN` und `END` in ein neues Gem oder in das Feld "Instructions" eines GPT einfügen.
 
-1. `chatgpt.com` → Explore GPTs → Create.
-2. Benennen Sie den GPT nach dem Skill.
-3. Fügen Sie den Inhalt der `SKILL.md` in das Feld "Instructions" ein.
-4. Testen Sie mit dem Beispiel-Prompt am Ende der `SKILL.md`.
+## Cursor, Cline, Aider und andere
 
-## Cursor / Cline / Aider
+Die `SKILL.md` aus der Regeldatei referenzieren oder ihren Inhalt in den System-Prompt einfügen.
 
-Referenzieren Sie die `SKILL.md` aus Ihrer `.cursorrules` (oder dem entsprechenden Pendant) oder fügen Sie den Inhalt in den System-Prompt ein.
-
-## Hinweise
-
-- Die Skill-Ausgaben sind unabhängig vom Anbieter deutsch — das ist beabsichtigt.
-- Jede `SKILL.md` führt die Anbietervarianten im Frontmatter unter `provider_variants:`.
+Die Ausgaben sind auf jeder Plattform deutsch. Das ist beabsichtigt.
 """,
     "qs_body": """
-Führen Sie Ihren ersten Skill in unter 60 Sekunden aus.
-
-## 1. Skill auswählen
-
-Durchsuchen Sie den [Skill-Katalog](../../SKILLS/) und wählen Sie einen Skill. Für diese Anleitung verwenden wir `arbeitsrecht:abmahnung`.
-
-## 2. Marketplace installieren
+## 1. Installieren
 
 ```bash
 /plugin marketplace add borghei/AI-Skills-German-Law
-/plugin install arbeitsrecht
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
 
-## 3. Skill ausführen
+## 2. Fragen
 
-```
-/arbeitsrecht:abmahnung
-```
+Schildern Sie den Fall in eigenen Worten, etwa *"Ein Mitarbeiter kam dreimal zu spät. Ich will abmahnen."* Claude lädt `abmahnung` selbst; `/arbeitsrecht:abmahnung` ruft den Skill direkt auf.
 
-Der Skill fragt ab:
+## 3. Klären, was das Ergebnis bestimmt
 
-- konkretes Verhalten (Datum, Ort, Zeugen)
-- Art der Pflichtverletzung
-- frühere Abmahnungen
-- Position des AN
+Der Skill fragt zuerst nur nach dem, was das Ergebnis ändert:
 
-## 4. Ausgabe prüfen
+- das konkrete Verhalten mit Datum, Ort und Zeugen
+- Art und Gewicht der Pflichtverletzung
+- frühere Abmahnungen wegen gleichartigen Verhaltens
 
-Jede Skill-Ausgabe ist ein Entwurf. Prüfen Sie den deutschen Text, verifizieren Sie alle mit `[unverifiziert – prüfen]` gekennzeichneten Fundstellen in Beck-Online oder juris und passen Sie das Ergebnis an Ihr Mandat an.
+Wer sofort ein Ergebnis will, sagt das: Es kommt, mit den Annahmen vorweg.
 
-## 5. Nachschärfen
+## 4. Entwurf prüfen
 
-Wenn der Entwurf noch nicht passt, geben Sie dem Skill im nächsten Schritt mehr Kontext. Skills arbeiten dialogisch — sie behalten den Stand der Datei und frühere Entscheidungen im Blick.
+Die Ausgabe ist ein Entwurf. Prüfen Sie jede mit `[unverifiziert – prüfen]` gekennzeichnete Fundstelle in Beck-Online oder juris und passen Sie das Ergebnis an Ihr Mandat an. Änderungswünsche gehen im selben Gespräch.
 
-## Nächste Schritte
-
-- Siehe [Plattformen](../platforms/) für die Einrichtung außerhalb von Claude Code.
-- Siehe [Skills schreiben](../../guides/authoring/), um einen eigenen Skill zu erstellen.
-- Siehe [Referenz](../../reference/) für die Konventionen, denen jeder Skill folgt.
+Weiter: [Plattformen](../platforms/) für andere Assistenten, [Skills schreiben](../../guides/authoring/) für eigene Skills.
 """,
-    "authoring_body": """
-Diese Anleitung erklärt, wie Sie einen neuen Skill schreiben, der den Konventionen des Repositorys entspricht.
+    "authoring_body": f"""
+Der vollständige Standard steht in [`docs/AUTHORING.md`]({GITHUB_URL}/blob/main/docs/AUTHORING.md); `scripts/validate.py` setzt ihn durch. Diese Seite ist die Kurzfassung.
 
-## Aufbau eines Skills
-
-Jeder Skill liegt unter `<rechtsgebiet>/skills/<skill-name>/SKILL.md` und folgt diesem Aufbau:
+## Aufbau
 
 ```
+plugins/<rechtsgebiet>/
+├── .claude-plugin/plugin.json
+├── agents/        researcher.md, drafter.md, reviewer.md
+└── skills/<skill>/
+    ├── SKILL.md
+    └── test.md    Sachverhalt + Prüfpunkte für scripts/eval.py
+```
+
+## Frontmatter
+
+```yaml
 ---
-name: skill-name
-description: "Eine prägnante Beschreibung..."
+name: kuendigungs-pruefung
+description: "Prüft eine ordentliche oder fristlose Kündigung auf Wirksamkeit: KSchG, § 102 BetrVG, §§ 622, 626 BGB. Use when eine Kündigung geplant ist oder eine erhaltene Kündigung geprüft werden soll."
 language: de
 agents:
   researcher: ../../agents/researcher.md
   drafter: ../../agents/drafter.md
   reviewer: ../../agents/reviewer.md
-provider_variants:
-  - claude
-  - gemini
-  - openai
+provider_variants: [claude, gemini, openai]
 test: ./test.md
 ---
-
-# /rechtsgebiet:skill-name
-
-## Zweck
-...
-
-## Eingaben
-...
-
-## Sub-Agent-Architektur
-...
-
-## Ablauf
-...
-
-## Quellen und Zitierweise
-...
-
-## Ausgabeformat
-...
-
-## Risiken / typische Fehler
-...
 ```
 
-## Pflichtabschnitte
+`name` entspricht dem Ordnernamen. `description` hat höchstens 300 Zeichen: was der Skill liefert, mit den Normen, die ihn kennzeichnen, dann "Use when" und der Auslöser in den Worten der Nutzerin oder des Nutzers. Claude entscheidet allein anhand dieser Zeile, ob der Skill geladen wird.
 
-1. **Zweck** — was der Skill leistet und wann er einzusetzen ist.
-2. **Eingaben** — welche Angaben die Nutzerin bzw. der Nutzer liefern muss.
-3. **Sub-Agent-Architektur** — wie Researcher, Drafter und Reviewer zusammenwirken.
-4. **Ablauf** — das schrittweise Vorgehen.
-5. **Quellen und Zitierweise** — Normen, Kommentarliteratur, Rechtsprechung (Fundstellen verlinkt).
-6. **Ausgabeformat** — die Form des Arbeitsergebnisses (Schreiben, Vermerk, Tabelle usw.).
-7. **Risiken / typische Fehler** — bekannte Fallstricke.
+## Abschnitte, in dieser Reihenfolge
 
-## Zitierdisziplin
+1. `## Zweck`: zwei bis vier Sätze dazu, was der Skill abfängt.
+2. `## Zuerst klären`: die zwei bis vier Angaben, die das Ergebnis ändern, jeweils mit Grund. Fehlt eine und ist sie entscheidend: nachfragen. Sonst einen vertretbaren Standard annehmen und nennen.
+3. `## Ablauf`: die inhaltliche Prüfung.
+4. `## Ausgabeformat`: die genaue Form des Arbeitsergebnisses.
+5. `## Risiken / typische Fehler`
+6. `## Quellen`
 
-- Normen: Verlinkung auf `gesetze-im-internet.de`.
-- Unionsrecht: Verlinkung auf `EUR-Lex`.
-- Rechtsprechungsnachweise haben genau einen von drei Zuständen:
-  - **(ohne Kennzeichnung, mit URL)** — gegen eine amtliche Quelle geprüft.
-  - **`[unverifiziert – prüfen]`** — Modellwissen, nicht extern geprüft. Die Prüfung obliegt Ihnen.
-  - **`[generiert]`** — in mandatsbezogenen Ausgaben unzulässig.
+Einen Abschnitt zur Sub-Agent-Architektur gibt es nicht mehr. Die Agenten beschreiben sich selbst.
 
-Die verbindlichen Zitierkonventionen finden Sie in [`references/zitierweise.md`](../../reference/).
+## Zitate
 
-## Methodik
+- Normen verlinkt auf `gesetze-im-internet.de`, Unionsrecht auf `EUR-Lex`.
+- Rechtsprechung ohne geprüfte Quelle trägt `[unverifiziert – prüfen]`.
+- `[generiert]` (erfundene) Fundstellen erscheinen nie in mandatsbezogenen Ausgaben.
 
-- Für Vermerke und begründete Mandantenschreiben grundsätzlich **Gutachtenstil**.
-- **Urteilsstil** für Schriftsätze und kurze interne Notizen.
-- **Anspruchsgrundlagenprüfung** in der klassischen Reihenfolge: Vertrag → c.i.c. → GoA → dinglich → Delikt → Bereicherung.
-
-## Testdatei
-
-Zu jedem Skill gehört eine `test.md` mit mindestens einem vollständigen Durchlauf aus Eingabe und Ausgabe. Die Testdatei wird im Frontmatter referenziert (`test: ./test.md`).
+Verbindlich: [`docs/CONVENTIONS.md`]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md) und [`docs/references/zitierweise.md`]({GITHUB_URL}/blob/main/docs/references/zitierweise.md).
 
 ## Einreichen
 
-Öffnen Sie einen Pull Request gegen `main`. Die CI-Pipeline führt die Smoke-Tests aus und prüft das Frontmatter-Schema.
+`python3 scripts/validate.py` und `python3 scripts/eval.py --skill <rechtsgebiet>/skills/<skill>` ausführen, dann einen Pull Request gegen `main` öffnen.
 """,
     "bundles_body": """
-Bundles fassen Skills zusammen, die regelmäßig gemeinsam eingesetzt werden. Sie sind kein eigenes Konzept im Dateibaum — jedes Plugin (Rechtsgebiet) ist selbst ein Bundle.
+Jedes Rechtsgebiet ist ein Plugin und installiert alle seine Skills und seine drei Subagenten. Manche Mandate betreffen mehrere Rechtsgebiete; installieren Sie die passende Kombination.
 
-## Bundles je Rechtsgebiet
+## Häufige Kombinationen
 
-Jeder Ordner eines Rechtsgebiets (z. B. `arbeitsrecht/`, `kartellrecht/`, `datenschutzrecht/`) ist ein in sich geschlossenes Bundle aus Skills, gemeinsam genutzten Agenten und Tests. Mit dem Rechtsgebiet installieren Sie sämtliche darin enthaltenen Skills.
-
-## Bundles über Rechtsgebiete hinweg
-
-Manche Sachverhalte betreffen mehrere Rechtsgebiete. Häufige Kombinationen:
-
-- **M&A-Due-Diligence**: `gesellschaftsrecht`, `kartellrecht`, `aussenwirtschaft-zoll-sanktionen`, `arbeitsrecht` (Sozialauswahl).
+- **M&A-Due-Diligence**: `m-a-transaktionsrecht`, `gesellschaftsrecht`, `kartellrecht`, `arbeitsrecht`.
 - **Launch eines KI-Produkts**: `ki-vo-compliance`, `datenschutzrecht`, `dsa-dma`, `produktrecht`.
 - **Compliance-Grundausstattung**: `geldwaesche-aml-kyc`, `hinweisgeberschutz`, `lieferkettengesetz`, `csrd`.
 - **Prüfung von IT-Verträgen**: `it-recht`, `datenschutzrecht`, `urheber-medienrecht`, `vertragsrecht`.
 - **Vorfall im Betrieb**: `arbeitsrecht`, `datenschutzrecht`, `strafrecht`.
 
-## Bundles in Claude Code zusammenstellen
-
-Mehrere Plugins auf einmal installieren:
+## Kombination in Claude Code installieren
 
 ```bash
-/plugin install gesellschaftsrecht
-/plugin install kartellrecht
-/plugin install aussenwirtschaft-zoll-sanktionen
-/plugin install arbeitsrecht
+/plugin install m-a-transaktionsrecht@ai-skills-german-law
+/plugin install gesellschaftsrecht@ai-skills-german-law
+/plugin install kartellrecht@ai-skills-german-law
+/plugin install arbeitsrecht@ai-skills-german-law
 ```
 
-Die Skills wirken dann über die gemeinsamen Researcher-, Drafter- und Reviewer-Agenten zusammen.
+Für feste Abfolgen mehrerer Skills (etwa einen vollständigen Kündigungs-Workflow) siehe `python3 scripts/orchestrate.py --list-chains`.
 """,
-    "custom_body": """
-Jeder Skill in diesem Repository ist ein Ausgangspunkt. Passen Sie ihn an Ihre Kanzlei, Ihren internen Stil oder Ihr Mandat an.
+    "custom_body": f"""
+Jeder Skill ist ein Ausgangspunkt. Passen Sie ihn an Ihre Kanzlei, Ihren Hausstil oder Ihr Mandat an.
 
-## Was Sie anpassen können
+## Was Sie ändern können
 
-- **Stil**: die voreingestellte Sie-Form durch die Du-Form ersetzen, wenn Ihre Unternehmenskultur das trägt.
-- **Vorlagen**: jeder `Ausgabeformat`-Block lässt sich durch Ihren Briefkopf und Ihre Gliederung ersetzen.
-- **Zitierdichte**: die Zahl der Kommentarnachweise erhöhen oder verringern, je nachdem, ob die Ausgabe an Partner, Mandantschaft oder Gericht geht.
-- **Risikoschwellen**: die Risikohinweise unter `Risiken / typische Fehler` strenger oder großzügiger fassen.
+- **Anrede**: standardmäßig `Sie`; `Du`, wenn Ihre Kultur das trägt.
+- **Vorlagen**: jeden `Ausgabeformat`-Block durch Ihren Briefkopf und Ihre Gliederung ersetzen.
+- **Zitierdichte**: mehr Kommentarnachweise für das Gericht, weniger für das Mandantenschreiben.
+- **Risikoschwellen**: `Risiken / typische Fehler` strenger oder großzügiger fassen.
 
-## Anpassen, ohne Updates zu verlieren
+## Änderungen bei Updates behalten
 
-Forken Sie das Repository. Legen Sie einen Overlay-Ordner `local/` an, der den Pfad des Ursprungs-Rechtsgebiets spiegelt, aber nur Ihre Überschreibungen enthält. Ihre `SKILL.md` unter `local/arbeitsrecht/skills/abmahnung/SKILL.md` verdrängt die stromaufwärts gelegene Fassung, wenn Sie `local/` zuerst laden.
+Forken Sie das Repository und halten Sie Ihre Änderungen auf einem Branch, den Sie auf `main` rebasen. In Claude Code wird ein Skill unter `.claude/skills/<name>/` Ihres Projekts neben dem Plugin geladen; eine lokale Kopie mit eigenem `name` kann also Ihre Hausfassung tragen.
 
-## Eigene Normen und Kommentare ergänzen
+## Eigene Quellen
 
-Ergänzen Sie `references/kommentare.md` und `references/zitierweise.md` in Ihrem Fork. Zitieren Sie daraus wie gewohnt aus Ihrer SKILL.md.
+Kommentare und Zitierregeln in `docs/references/zitierweise.md` Ihres Forks ergänzen ([aktuelle Fassung]({GITHUB_URL}/blob/main/docs/references/zitierweise.md)).
 
-## Anbietervarianten
+## Anbieter
 
-Das Frontmatter-Feld `provider_variants:` steuert, welchen Anbietern ein Skill bereitgestellt wird. Wenn Sie ausschließlich Gemini nutzen, entfernen Sie `claude` und `openai`. Der Skill-Text selbst ändert sich dadurch nicht; es ändert sich nur, welche Adapter anbieterspezifische Manifeste erzeugen.
+`provider_variants:` im Frontmatter steuert, welche Adapter `scripts/route_provider.py` erzeugt. Der Skill-Text ändert sich dadurch nicht.
 """,
     "orch_body": """
-Die Skills dieses Repositorys folgen einer Sub-Agent-Architektur mit drei Rollen: **Researcher**, **Drafter**, **Reviewer**.
+Jedes Rechtsgebiet bringt drei Claude-Code-Subagenten in `plugins/<rechtsgebiet>/agents/` mit: **Researcher**, **Drafter** und **Reviewer**. Es sind gewöhnliche Subagent-Dateien mit `name`, `description` und `tools` im Frontmatter, etwa `arbeitsrecht-researcher`.
 
-## Die drei Agenten
+## Wer was macht
 
-- **Researcher** (`agents/researcher.md`) — ermittelt Normen, Kommentarstellen und Rechtsprechung. Ergebnis ist eine Fundstellensammlung mit Links.
-- **Drafter** (`agents/drafter.md`) — verfasst das Arbeitsergebnis (Schreiben, Vermerk, Schriftsatz, Ausgabevorlage).
-- **Reviewer** (`agents/reviewer.md`) — prüft auf Bestimmtheit, Verhältnismäßigkeit, fehlende Nachweise und Risikohinweise.
+- **Der Skill entwirft im Hauptgespräch.** Bei den meisten Fragen läuft nur er: Er fragt, was das Ergebnis bestimmt, prüft und antwortet.
+- **Researcher** (`Read, Grep, Glob, WebFetch, WebSearch`): sucht und prüft Normen, Rechtsprechung und Kommentarstellen in einem eigenen Kontext, damit die Quellensuche das Gespräch nicht überflutet. Ergebnis ist eine Fundstellensammlung, jede Quelle klassifiziert.
+- **Drafter** (`Read, Grep, Glob, Write`): schreibt ein umfangreiches Arbeitsergebnis (Schriftsatz, Gutachten, Vertrag) aus Sachverhalt und Fundstellen.
+- **Reviewer** (`Read, Grep, Glob, WebFetch`): prüft einen Entwurf, den er nicht selbst geschrieben hat: Fristen, Formerfordernisse, Zitatmarker, Berufsrecht. Weil er nicht an der Argumentation des Entwurfs hängt, findet er, was der Verfasser übersieht.
 
-## Wie die Orchestrierung abläuft
+## Wie Claude einen Agenten wählt
 
-Jede `SKILL.md` deklariert die drei Agenten im Frontmatter:
+Claude liest die `description` jedes Agenten und startet ihn, wenn die Aufgabe passt, etwa *"Use proactively before drafting a Kündigung … when sources must be checked."* Sie können einen Agenten auch beim Namen nennen: *"Lass den arbeitsrecht-reviewer über den Entwurf gehen."*
 
-```yaml
-agents:
-  researcher: ../../agents/researcher.md
-  drafter: ../../agents/drafter.md
-  reviewer: ../../agents/reviewer.md
-```
+Agenten starten keine weiteren Agenten und laufen auf Ihrem Modell.
 
-Der Skill-Text beschreibt anschließend unter `## Sub-Agent-Architektur`, welcher Agent was übernimmt. Zur Laufzeit gilt:
+## Andere Anbieter
 
-1. Der Skill wird geladen.
-2. Der Anbieter führt zuerst den `researcher` auf die Eingaben an.
-3. Der `drafter` verarbeitet die Fundstellensammlung und erstellt das Arbeitsergebnis.
-4. Der `reviewer` bewertet das Ergebnis, weist auf Risiken hin; die Endausgabe besteht aus Arbeitsergebnis und Reviewer-Hinweisen.
+Gemini und ChatGPT kennen keine Subagenten. Dort läuft der Skill allein; für eine unabhängige Prüfung können Sie den Reviewer-Text in einen zweiten Chat einfügen.
 
-## Warum das wichtig ist
+## Anpassen
 
-- **Die Fundstellen entstehen vor dem Arbeitsergebnis**, sodass der Drafter keine Fundstellen erfinden kann.
-- **Der Reviewer hat das letzte Wort** — er sieht Eingabe und Ergebnis und kann die Freigabe verweigern.
-- **Fehler bleiben lokal** — ist ein Nachweis falsch, korrigieren Sie den Researcher; stimmt der Ton nicht, den Drafter.
-
-## Die Agenten anpassen
-
-Bearbeiten Sie `agents/researcher.md`, `agents/drafter.md` und `agents/reviewer.md` in Ihrem Fork. Die Änderung wirkt für jeden Skill, der sie einbindet.
+`plugins/<rechtsgebiet>/agents/*.md` in Ihrem Fork bearbeiten. Das Format steht in [`docs/AUTHORING.md`](https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md).
 """,
     "ref_body": f"""
 Die Referenz verweist auf die verbindliche Dokumentation, der jeder Skill dieses Repositorys folgt.
 
 ## Grundlagendokumente
 
-- **[README.md]({GITHUB_URL}/blob/main/README.md)** — Projektüberblick, Installation und Architektur.
-- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/CONVENTIONS.md)** — anbieterneutrale Konventionen, die jeder Skill einhalten muss (Sprache, Methodik, Zitierdisziplin).
-- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/VERIFICATION_STATUS.md)** — aktueller Stand, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.
+- **[README.md]({GITHUB_URL}/blob/main/README.md)** — Projektüberblick und Installation.
+- **[AUTHORING.md]({GITHUB_URL}/blob/main/docs/AUTHORING.md)** — Standard für Skills und Agenten, durchgesetzt von `scripts/validate.py`.
+- **[CONVENTIONS.md]({GITHUB_URL}/blob/main/docs/CONVENTIONS.md)** — anbieterneutrale Konventionen, die jeder Skill einhalten muss (Sprache, Methodik, Zitierdisziplin).
+- **[VERIFICATION_STATUS.md]({GITHUB_URL}/blob/main/docs/VERIFICATION_STATUS.md)** — aktueller Stand, für welche Plugins eine externe Prüfung der Rechtsprechungsnachweise abgeschlossen ist.
 - **[CHANGELOG.md]({GITHUB_URL}/blob/main/CHANGELOG.md)** — wesentliche Änderungen je Release.
-- **[QUICKSTART.md]({GITHUB_URL}/blob/main/QUICKSTART.md)** — Einstieg in 60 Sekunden.
+- **[QUICKSTART.md]({GITHUB_URL}/blob/main/docs/QUICKSTART.md)** — Installation und erster Durchlauf.
 - **[CONTRIBUTING.md]({GITHUB_URL}/blob/main/CONTRIBUTING.md)** — wie Sie einen Skill ergänzen oder korrigieren.
 
 ## Werkzeuge und Automatisierung
 
 Deterministische Helfer, die ohne Modell laufen, sowie die Eval- und Prüfumgebung:
 
-- **[references/rechner.md]({GITHUB_URL}/blob/main/references/rechner.md)** — deterministische Rechner: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG- und GKG-Gebühren sowie Feiertage aller 16 Bundesländer.
+- **[references/rechner.md]({GITHUB_URL}/blob/main/docs/references/rechner.md)** — deterministische Rechner: Fristen (§§ 187-193 BGB), Verjährung (§§ 195-199 BGB), RVG- und GKG-Gebühren sowie Feiertage aller 16 Bundesländer.
 - **[scripts/verify_citations.py]({GITHUB_URL}/blob/main/scripts/verify_citations.py)** — löst `§`-Anker sowie ECLI- und CELEX-Fundstellen gegen gesetze-im-internet.de auf; standardmäßig nur informatorisch, mit `--strict` als Gate.
 - **[evals/]({GITHUB_URL}/blob/main/evals/README.md)** — verhaltensbasierte, LLM-bewertete Eval-Umgebung (promptfoo), erzeugt aus den `test.md`-Dateien der einzelnen Skills.
-- **[references/mcp-template.json]({GITHUB_URL}/blob/main/references/mcp-template.json)** — Anbindung an Live-Rechtsdaten über den MCP-Server von NeuRIS (rechtsinformationen.bund.de).
+- **[references/mcp-template.json]({GITHUB_URL}/blob/main/docs/references/mcp-template.json)** — Anbindung an Live-Rechtsdaten über den MCP-Server von NeuRIS (rechtsinformationen.bund.de).
 
 ## Konventionen des Repositorys (Kurzfassung)
 
@@ -2591,7 +2397,7 @@ def gen_llms_txt(catalog, lang="en"):
         "```",
         f"git clone {GITHUB_URL}.git",
         "/plugin marketplace add borghei/AI-Skills-German-Law",
-        "/plugin install arbeitsrecht",
+        "/plugin install arbeitsrecht@ai-skills-german-law",
         "/arbeitsrecht:abmahnung",
         "```",
         "",

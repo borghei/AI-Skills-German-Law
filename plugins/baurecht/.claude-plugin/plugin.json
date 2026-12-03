@@ -1,0 +1,11 @@
+{
+  "name": "baurecht",
+  "version": "1.0.0",
+  "description": "Baurecht: privates Baurecht (Bauvertrag §§ 650a ff. BGB, VOB/B, Architektenvertrag, Mängel, Abnahme) und öffentliches Baurecht (BauGB §§ 29–35, Baugenehmigung, Nachbarschutz § 212a BauGB).",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "versicherungsrecht",
+  "version": "1.0.0",
+  "description": "Versicherungsrecht: Deckungsprüfung nach VVG und AVB, Anzeigepflicht §§ 19–22 VVG, Obliegenheiten § 28 VVG mit Quotelung, Maklerhaftung §§ 60–63 VVG.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

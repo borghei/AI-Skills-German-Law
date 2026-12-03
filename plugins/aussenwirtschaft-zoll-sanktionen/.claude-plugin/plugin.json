@@ -1,0 +1,11 @@
+{
+  "name": "aussenwirtschaft-zoll-sanktionen",
+  "version": "1.0.0",
+  "description": "Außenwirtschaft, Zoll und Sanktionen: Dual-Use-Ausfuhrprüfung (VO (EU) 2021/821, BAFA), Sanktionslisten-Screening (u. a. VO 833/2014), Tarifierung und vZTA nach dem Unionszollkodex.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

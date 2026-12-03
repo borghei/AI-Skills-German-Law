@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Orchestrierung - AI Skills German Law</title>
-  <meta name="description" content="Wie Researcher-, Drafter- und Reviewer-Agenten in jedem Skill zusammenwirken.">
+  <meta name="description" content="Die Subagenten Researcher, Drafter und Reviewer jedes Rechtsgebiets und wann Claude sie einsetzt.">
   <link rel="canonical" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/orchestration/">
   <link rel="alternate" hreflang="en" href="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <link rel="alternate" hreflang="de" href="https://borghei.github.io/AI-Skills-German-Law/de/guides/orchestration/">
   <link rel="alternate" hreflang="x-default" href="https://borghei.github.io/AI-Skills-German-Law/guides/orchestration/">
   <meta property="og:title" content="Orchestrierung - AI Skills German Law">
-  <meta property="og:description" content="Wie Researcher-, Drafter- und Reviewer-Agenten in jedem Skill zusammenwirken.">
+  <meta property="og:description" content="Die Subagenten Researcher, Drafter und Reviewer jedes Rechtsgebiets und wann Claude sie einsetzt.">
   <meta property="og:url" content="https://borghei.github.io/AI-Skills-German-Law/de/guides/orchestration/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -353,23 +353,18 @@ code { font-family: var(--font-mono); font-size: 0.875em; }
 <article class="content-page">
   <div class="page-header">
     <h1 class="page-title">Orchestrierung</h1>
-    <p class="page-subtitle">Wie Researcher-, Drafter- und Reviewer-Agenten in jedem Skill zusammenwirken.</p>
+    <p class="page-subtitle">Die Subagenten Researcher, Drafter und Reviewer jedes Rechtsgebiets und wann Claude sie einsetzt.</p>
   </div>
-  <p>Die Skills dieses Repositorys folgen einer Sub-Agent-Architektur mit drei Rollen: <strong>Researcher</strong>, <strong>Drafter</strong>, <strong>Reviewer</strong>.</p>
-<h3>Die drei Agenten</h3>
-<ul><li><strong>Researcher</strong> (<code>agents/researcher.md</code>) — ermittelt Normen, Kommentarstellen und Rechtsprechung. Ergebnis ist eine Fundstellensammlung mit Links.</li><li><strong>Drafter</strong> (<code>agents/drafter.md</code>) — verfasst das Arbeitsergebnis (Schreiben, Vermerk, Schriftsatz, Ausgabevorlage).</li><li><strong>Reviewer</strong> (<code>agents/reviewer.md</code>) — prüft auf Bestimmtheit, Verhältnismäßigkeit, fehlende Nachweise und Risikohinweise.</li></ul>
-<h3>Wie die Orchestrierung abläuft</h3>
-<p>Jede <code>SKILL.md</code> deklariert die drei Agenten im Frontmatter:</p>
-<pre><code>agents:
-  researcher: ../../agents/researcher.md
-  drafter: ../../agents/drafter.md
-  reviewer: ../../agents/reviewer.md</code></pre>
-<p>Der Skill-Text beschreibt anschließend unter <code>## Sub-Agent-Architektur</code>, welcher Agent was übernimmt. Zur Laufzeit gilt:</p>
-<ol><li>Der Skill wird geladen.</li><li>Der Anbieter führt zuerst den <code>researcher</code> auf die Eingaben an.</li><li>Der <code>drafter</code> verarbeitet die Fundstellensammlung und erstellt das Arbeitsergebnis.</li><li>Der <code>reviewer</code> bewertet das Ergebnis, weist auf Risiken hin; die Endausgabe besteht aus Arbeitsergebnis und Reviewer-Hinweisen.</li></ol>
-<h3>Warum das wichtig ist</h3>
-<ul><li><strong>Die Fundstellen entstehen vor dem Arbeitsergebnis</strong>, sodass der Drafter keine Fundstellen erfinden kann.</li><li><strong>Der Reviewer hat das letzte Wort</strong> — er sieht Eingabe und Ergebnis und kann die Freigabe verweigern.</li><li><strong>Fehler bleiben lokal</strong> — ist ein Nachweis falsch, korrigieren Sie den Researcher; stimmt der Ton nicht, den Drafter.</li></ul>
-<h3>Die Agenten anpassen</h3>
-<p>Bearbeiten Sie <code>agents/researcher.md</code>, <code>agents/drafter.md</code> und <code>agents/reviewer.md</code> in Ihrem Fork. Die Änderung wirkt für jeden Skill, der sie einbindet.</p>
+  <p>Jedes Rechtsgebiet bringt drei Claude-Code-Subagenten in <code>plugins/&lt;rechtsgebiet&gt;/agents/</code> mit: <strong>Researcher</strong>, <strong>Drafter</strong> und <strong>Reviewer</strong>. Es sind gewöhnliche Subagent-Dateien mit <code>name</code>, <code>description</code> und <code>tools</code> im Frontmatter, etwa <code>arbeitsrecht-researcher</code>.</p>
+<h3>Wer was macht</h3>
+<ul><li><strong>Der Skill entwirft im Hauptgespräch.</strong> Bei den meisten Fragen läuft nur er: Er fragt, was das Ergebnis bestimmt, prüft und antwortet.</li><li><strong>Researcher</strong> (<code>Read, Grep, Glob, WebFetch, WebSearch</code>): sucht und prüft Normen, Rechtsprechung und Kommentarstellen in einem eigenen Kontext, damit die Quellensuche das Gespräch nicht überflutet. Ergebnis ist eine Fundstellensammlung, jede Quelle klassifiziert.</li><li><strong>Drafter</strong> (<code>Read, Grep, Glob, Write</code>): schreibt ein umfangreiches Arbeitsergebnis (Schriftsatz, Gutachten, Vertrag) aus Sachverhalt und Fundstellen.</li><li><strong>Reviewer</strong> (<code>Read, Grep, Glob, WebFetch</code>): prüft einen Entwurf, den er nicht selbst geschrieben hat: Fristen, Formerfordernisse, Zitatmarker, Berufsrecht. Weil er nicht an der Argumentation des Entwurfs hängt, findet er, was der Verfasser übersieht.</li></ul>
+<h3>Wie Claude einen Agenten wählt</h3>
+<p>Claude liest die <code>description</code> jedes Agenten und startet ihn, wenn die Aufgabe passt, etwa <em>"Use proactively before drafting a Kündigung … when sources must be checked."</em> Sie können einen Agenten auch beim Namen nennen: <em>"Lass den arbeitsrecht-reviewer über den Entwurf gehen."</em></p>
+<p>Agenten starten keine weiteren Agenten und laufen auf Ihrem Modell.</p>
+<h3>Andere Anbieter</h3>
+<p>Gemini und ChatGPT kennen keine Subagenten. Dort läuft der Skill allein; für eine unabhängige Prüfung können Sie den Reviewer-Text in einen zweiten Chat einfügen.</p>
+<h3>Anpassen</h3>
+<p><code>plugins/&lt;rechtsgebiet&gt;/agents/*.md</code> in Ihrem Fork bearbeiten. Das Format steht in <a href="https://github.com/borghei/AI-Skills-German-Law/blob/main/docs/AUTHORING.md"><code>docs/AUTHORING.md</code></a>.</p>
 </article>
 </main>
 <footer class="footer">

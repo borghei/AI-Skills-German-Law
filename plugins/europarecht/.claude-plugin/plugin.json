@@ -1,0 +1,11 @@
+{
+  "name": "europarecht",
+  "version": "1.0.0",
+  "description": "Europarecht: Vorabentscheidung Art. 267 AEUV (CILFIT, Art. 101 Abs. 1 S. 2 GG), Vertragsverletzungsverfahren Art. 258–260 AEUV, Richtlinienumsetzung mit unmittelbarer Wirkung und Staatshaftung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

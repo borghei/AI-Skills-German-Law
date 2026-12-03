@@ -1,0 +1,11 @@
+{
+  "name": "familienrecht",
+  "version": "1.0.0",
+  "description": "Familienrecht (Fachanwaltschaft): Scheidung, Zugewinn, Ehegatten- und Kindesunterhalt (Düsseldorfer Tabelle 2026), Sorge und Umgang, Versorgungsausgleich, Ehevertrag, Ehewohnung, Gewaltschutz, VKH und Verfahrenswert, Vaterschaftsanfechtung.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

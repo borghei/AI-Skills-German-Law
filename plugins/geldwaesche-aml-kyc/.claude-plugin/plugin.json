@@ -1,0 +1,11 @@
+{
+  "name": "geldwaesche-aml-kyc",
+  "version": "1.0.0",
+  "description": "Geldwäscheprävention: GwG-Risikoanalyse § 5, KYC und wirtschaftlich Berechtigter §§ 10 ff., Transparenzregister, Verdachtsmeldung an die FIU § 43 mit Stillhaltepflicht § 46; Ausblick AMLR und AMLA.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

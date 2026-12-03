@@ -1,0 +1,11 @@
+{
+  "name": "cyber-resilience-act",
+  "version": "1.0.0",
+  "description": "Cyber Resilience Act (VO (EU) 2024/2847): Anwendungsbereich und Rollen, Meldepflichten ab 11.09.2026 (24 h / 72 h / 14 Tage), Produktanforderungen nach Anhang I mit SBOM, Konformitätsbewertung und CE.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}

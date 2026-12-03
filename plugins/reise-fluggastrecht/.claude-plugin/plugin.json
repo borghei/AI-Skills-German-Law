@@ -1,0 +1,11 @@
+{
+  "name": "reise-fluggastrecht",
+  "version": "1.0.0",
+  "description": "Reise- und Fluggastrecht: Ausgleichszahlung nach VO (EG) 261/2004 (Art. 5, 7, außergewöhnliche Umstände), Pauschalreise §§ 651a ff. BGB mit Minderung § 651m, Rücktritt § 651h, Insolvenzschutz § 651r.",
+  "license": "Apache-2.0 OR MIT",
+  "author": {
+    "name": "Borghei",
+    "url": "https://github.com/borghei"
+  },
+  "homepage": "https://github.com/borghei/AI-Skills-German-Law"
+}
