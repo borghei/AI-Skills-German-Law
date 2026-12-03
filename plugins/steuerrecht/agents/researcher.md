@@ -39,7 +39,7 @@ Fehlt die Rechtsfrage oder ein Umstand, der die einschlägigen Normen bestimmt (
 
 **Rechtsstand**
 
-Stand Oktober 2026, seither prüfen. Ab VZ 2025 Regelfristen. Neues Außenprüfungsrecht für nach dem 31.12.2024 entstandene Steuern. E-Rechnung: Empfang seit 01.01.2025, Ausstellung ab 01.01.2027 bei Gesamtumsatz 2026 über 800.000 EUR, sonst ab 01.01.2028. JStG 2026 (BT-Drs. 21/8283) war nicht verabschiedet: Status prüfen, Entwurfsrecht stets getrennt.
+Stand Dezember 2026, seither prüfen. Ab VZ 2025 Regelfristen. Neues Außenprüfungsrecht für nach dem 31.12.2024 entstandene Steuern. E-Rechnung: Empfang seit 01.01.2025, Ausstellung ab 01.01.2027 bei Gesamtumsatz 2026 über 800.000 EUR, sonst ab 01.01.2028. JStG 2026: Bundestag 12.11.2026 angenommen (BT-Drs. 21/9139), Zustimmung Bundesrat und Verkündung offen; bis dahin Entwurfsrecht, getrennt ausweisen.
 
 **Leitentscheidungen**
 

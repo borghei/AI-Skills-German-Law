@@ -2,7 +2,7 @@
 
 **Skills für die Fachanwaltschaft Steuerrecht — Schwerpunkt Verfahren mit dem Finanzamt.**
 
-Rechtsstand aller Skills: **Oktober 2026**. Geltendes Recht und Entwurfsrecht sind in jedem Skill getrennt ausgewiesen. Der Regierungsentwurf des **Jahressteuergesetzes 2026** (BT-Drs. 21/8283; Anhörung im Finanzausschuss am 02.11.2026) ist nicht verabschiedet; die Skills markieren seine geplanten Änderungen (u. a. § 367 Abs. 2, 2c AO, § 122a AO ab 2027, § 152 Abs. 4 AO, § 238 Abs. 1a AO, elektronische Kontopfändung) ausdrücklich als „Entwurf".
+Rechtsstand: **Dezember 2026**. Geltendes Recht und Entwurfsrecht sind in jedem Skill getrennt ausgewiesen. Das **Jahressteuergesetz 2026** hat der Bundestag am 12.11.2026 in der Fassung der Beschlussempfehlung (BT-Drs. 21/9139) angenommen; Zustimmung des Bundesrats und Verkündung stehen aus, bis dahin ist es Entwurfsrecht. Die Skills markieren seine geplanten Änderungen (u. a. § 367 AO, § 152 Abs. 4 AO, § 238 Abs. 1a AO, elektronische Kontopfändung, Streichung von § 172 Abs. 1 S. 3 AO) ausdrücklich als „Entwurf“; die zunächst geplante elektronische Bekanntgabe nach § 122a AO ab 2027 hat der Finanzausschuss gestrichen.
 
 ## Skills
 
